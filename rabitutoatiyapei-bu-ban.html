@@ -331,6 +331,11 @@
         border-radius: 12px; font-size: 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700;
       }
       .dialog .btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf8ef; font-weight: 900; }
+      /* X share on the clear results (mirrors the main build):
+         a small surface button stacked under the exit button in
+         portrait; in landscape it shrinks to content width and
+         sits beside the exit button, adding no height */
+      #ov-clear .btn-share { min-height: 44px; font-size: 0.875rem; font-weight: 900; gap: 0.5rem; text-decoration: none; }
       .score-box { margin-top: 1.25rem; border-radius: 12px; background: var(--surface); padding: 0.75rem 1rem; text-align: left; }
       .score-head { display: flex; align-items: baseline; justify-content: space-between; }
       .score-head .k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--dim); }
@@ -1062,6 +1067,9 @@
       .rush-btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf8ef; font-weight: 900; }
       .rush-btn.gold { background: #c19a5b; border-color: #c19a5b; color: #2b2413; font-weight: 900; }
       .rush-btn:disabled { opacity: 0.45; }
+      /* the boss-rush victory panel's X share is an anchor wearing
+         the rush-btn shape (mirrors the main build's stack order) */
+      a.rush-btn { text-decoration: none; gap: 0.5rem; font-weight: 900; }
       .rush-none-note { margin: 0; text-align: center; font-size: 0.875rem; font-weight: 900; color: var(--danger); }
       .rush-record-note { font-size: 0.875rem; font-weight: 900; text-align: center; }
       .rush-record-note .best { color: var(--accent-ink); }
@@ -1266,6 +1274,7 @@
         #ov-clear .finish-banner { grid-column: 1 / -1; grid-row: 5; margin-top: 0.5rem; padding: 0.5rem 0.75rem; }
         #ov-clear .stack { grid-column: 1 / -1; grid-row: 6; flex-direction: row; margin-top: 0.5rem; gap: 0.5rem; }
         #ov-clear .stack .btn { min-height: 44px; flex: 1 1 0; font-size: 0.875rem; padding: 0 0.3rem; }
+        #ov-clear .stack .btn-share { flex: 0 0 auto; width: auto; padding: 0 1rem; }
         /* landscape game-over / pause dialogs: same compact treatment
            as the clear dialog (wider card, smaller type, one row of
            46px buttons) so nothing clips on a short landscape screen */
@@ -1754,6 +1763,7 @@
           <p id="clear-finish" class="finish-banner hidden">全ステージ制覇！ おつかれさま！</p>
           <div class="stack">
             <button type="button" id="btn-exit-c" class="btn primary">マップへもどる</button>
+            <a id="btn-share-c" class="btn btn-share" href="https://twitter.com/intent/tweet" target="_blank" rel="noreferrer" aria-label="クリア結果をXでシェア"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>Xでシェア</a>
           </div>
         </div>
       </div>
@@ -2243,6 +2253,27 @@
         sec = Math.max(0, Math.floor(sec || 0));
         return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
       }
+      /* ---------- X share (clear results) ----------
+         Monetization Phase 0 (mirrors the main build): a small
+         "Xでシェア" button on the clear results and on the
+         boss-rush victory panel. It only OPENS X's post composer
+         (intent/tweet) with the text pre-written — the player
+         reviews and posts it themselves on X; nothing is ever
+         posted automatically. Spoiler discipline: the text
+         carries ONLY the stage's display name and the clear
+         time (plus the game URL and the hashtag) — no stage
+         totals, no boss names, no story beats. */
+      var GAME_URL = "https://rabbit-archer.pages.dev/";
+      function stageClearShareText(stageLabel, stageName, timeSec) {
+        return "「ラビットアーチャー」ステージ" + stageLabel + "「" + stageName + "」をクリア！ タイム " + fmtTime(timeSec) + "\n" + GAME_URL + "\n#ラビットアーチャー";
+      }
+      function rushClearShareText(courseName, timeSec) {
+        return "「ラビットアーチャー」ボスラッシュ「" + courseName + "」を制覇！ 合計タイム " + fmtTime(timeSec) + "\n" + GAME_URL + "\n#ラビットアーチャー";
+      }
+      function xShareHref(text) {
+        return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+      }
+      var X_LOGO_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
       function starsSvg(n, size) {
         var out = '<span class="stars" role="img" aria-label="星 ' + n + '/3">';
         for (var i = 0; i < 3; i++) {
@@ -4513,6 +4544,7 @@
           }
           html += "</div>";
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
+            '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="クリア結果をXでシェア" href="' + xShareHref(rushClearShareText(course.name, rushRun.totalTime)) + '">' + X_LOGO_SVG + "Xでシェア</a>" +
             '<button type="button" id="rush-quit" class="rush-btn">ボス図鑑へもどる</button></div>';
         } else {
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH</p>';
@@ -4529,6 +4561,8 @@
         if (retryBtn) retryBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); retryRush(); });
         var quitBtn = $("rush-quit");
         if (quitBtn) quitBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitRush(); });
+        var shareBtn = $("rush-share");
+        if (shareBtn) shareBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); });
         var saveRetryBtn = $("rush-save-retry");
         if (saveRetryBtn) saveRetryBtn.addEventListener("click", function () {
           if (rushRun && rushRun.lastResult && saveProgress()) {
@@ -5258,6 +5292,7 @@
         ]);
         $("clear-finish").classList.toggle("hidden", stats.stage < STAGES.length);
         $("btn-exit-c").textContent = fromBossGallery ? "ボス図鑑へもどる" : "マップへもどる";
+        $("btn-share-c").href = xShareHref(stageClearShareText(stageNumLabel(stats.stage), def ? def.name : "", stats.timeSec));
         $("controls").classList.add("hidden");
         $("ov-clear").classList.remove("hidden");
       }
@@ -5784,6 +5819,7 @@
       $("btn-restart-p").addEventListener("click", restartStage);
       $("btn-exit-p").addEventListener("click", exitToMap);
       $("btn-exit-c").addEventListener("click", exitAfterClear);
+      $("btn-share-c").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); });
       $("btn-save-retry").addEventListener("click", function () {
         if (saveProgress()) $("clear-savefail").classList.add("hidden");
       });
@@ -5824,5 +5860,6 @@
         __raBoot();
       }
     </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ae5804a2ab444bb9b594f27fd2a59b7"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
