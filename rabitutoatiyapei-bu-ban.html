@@ -1389,6 +1389,64 @@
       .rh-champs .champ-sub { color: #6b5518; }
       .rh-champs .streak-chip { background: #2b2413; color: #f2c14e; }
       .rh-champs .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #6b5518; }
+      /* this week's provisional kings (synced from the main
+         build): a cool steel band directly under the hall of
+         fame — deliberately NOT gold. A pulsing red LIVE dot
+         and a 暫定 chip say "still being fought over — nothing
+         here is final until the week closes", against the
+         confirmed gold above it. Fixed colours, like the gold
+         band, so it reads the same in dark mode. */
+      .rh-prov {
+        margin-top: 1rem; overflow: hidden; border: 2px solid #7d93a8; border-radius: var(--radius);
+        background: linear-gradient(to bottom, #dbe6ef, #e9f0f5 55%, #d3e0ea);
+        color: #1d2733; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
+      }
+      .rh-prov-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.625rem;
+        border-bottom: 1px solid rgba(125, 147, 168, 0.5); padding: 0.75rem 0.875rem 0.5rem;
+      }
+      .rh-prov-head .rh-week { color: #47617a; }
+      /* the LIVE dot's slow breathing pulse (mirrors the main
+         build's live-dot) */
+      @keyframes live-dot-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.78); }
+      }
+      .live-dot {
+        display: inline-block; width: 0.625rem; height: 0.625rem; flex-shrink: 0; border-radius: 999px;
+        background: #c23b31; box-shadow: 0 0 6px rgba(194, 59, 49, 0.8);
+        animation: live-dot-pulse 1.6s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+      .rh-prov-chip {
+        flex-shrink: 0; border-radius: 999px; background: #c23b31; padding: 1px 0.5rem;
+        font-size: 10px; font-weight: 900; letter-spacing: 0.1em; color: #fdf3ec;
+      }
+      .rh-live { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #47617a; display: none; }
+      @media (orientation: landscape) { .rh-live { display: inline; } }
+      .rh-prov .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #47617a; }
+      .prov-list { margin: 0; padding: 0; list-style: none; }
+      .prov-row { border-bottom: 1px solid rgba(125, 147, 168, 0.35); }
+      .prov-row:last-child { border-bottom: none; }
+      .prov-btn {
+        display: flex; width: 100%; align-items: center; gap: 0.625rem;
+        background: none; border: none; padding: 0.5rem 0.875rem; text-align: left;
+        color: inherit; font-family: inherit; cursor: pointer;
+      }
+      .prov-btn:active { background: rgba(255, 255, 255, 0.4); }
+      .prov-face {
+        display: flex; width: 2.5rem; height: 2.5rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: 0.125rem; box-sizing: border-box;
+      }
+      .prov-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      .prov-face img.silhouette { filter: brightness(0); opacity: 0.9; }
+      .prov-face .unknown { font-size: 0.875rem; font-weight: 900; color: #47617a; }
+      .prov-main { min-width: 0; flex: 1; }
+      .prov-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
+      .prov-board.unmet { color: #47617a; }
+      .prov-name { margin-top: 0.125rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 700; color: #47617a; }
+      .prov-time { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .prov-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: #47617a; }
       .rh-note { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       .champ-list { margin: 0.5rem 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
       .champ-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--border); }
@@ -3707,9 +3765,35 @@
         return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">今週1位：</span>' +
           '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + fmtTimeMs(l.timeMs) + "</span></span>";
       }
+      /* This week's provisional kings: every board that
+         already has a record this week, in board-list order
+         (boss boards in stage order, then the rush courses),
+         each with its current No.1 from the same leaders fetch
+         the board rows preview from. Empty until the fetch
+         lands; an empty list after a successful fetch means no
+         board has a record yet this week. Boss faces and names
+         follow the board list's reveal rule: unmet bosses stay
+         silhouettes named ？？？ (mirrors the main build). */
+      function rankProvisionalList() {
+        var rh = rankHome;
+        if (!rh || !rh.leaders) return [];
+        var out = [];
+        var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
+        bosses.forEach(function (s) {
+          var board = rankBossBoardId(s.id);
+          var l = rh.leaders[board];
+          if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: BOSS_ICON[s.boss.kind] || null, met: bossMet(s) });
+        });
+        RUSH_COURSES.forEach(function (c) {
+          var board = rankRushBoardId(c.id);
+          var l = rh.leaders[board];
+          if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: rankBoardIcon(board), met: true });
+        });
+        return out;
+      }
       var rankHome = null;
       function openRankingHome() {
-        rankHome = { champions: null, honors: null, leaders: null, certIndex: null };
+        rankHome = { champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null };
         $("ov-rank-home").classList.remove("hidden");
         renderRankingHome();
         var rh = rankHome;
@@ -3720,7 +3804,7 @@
           if (rankHome === rh) { rh.honors = d; renderRankingHome(); }
         });
         rankFetchLeaders().then(function (d) {
-          if (rankHome === rh && d) { rh.leaders = d.leaders; renderRankingHome(); }
+          if (rankHome === rh && d) { rh.leaders = d.leaders; rh.leadersWeek = d.week; renderRankingHome(); }
         });
       }
       function closeRankingHome() {
@@ -3799,6 +3883,48 @@
                 '<span class="champ-sub"><span class="nm">' + escHtml(c.name) + "</span>" +
                 (c.streak >= 2 ? '<span class="streak-chip">' + c.streak + "連覇中</span>" : "") + "</span></span>" +
                 '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></li>";
+            });
+            html += "</ol>";
+          }
+        }
+        html += "</section>";
+        /* (a2) This week's provisional kings — the live
+           standings: every board that already has a record
+           this week, with its current No.1, from the same
+           leaders fetch. Deliberately NOT the hall of fame's
+           gold: a cool steel band, a pulsing LIVE dot and a
+           暫定 chip say "still being fought over — nothing
+           here is final until the week closes". Rows open
+           their board, exactly like the board list below.
+           Fixed colours, like the gold band, so it reads the
+           same in dark mode (mirrors the main build). While
+           the leaders fetch is in flight (or failed) the band
+           shows its header only. */
+        html += '<section class="rh-prov" aria-label="今週の暫定王者"><div class="rh-prov-head"><span class="live-dot" aria-hidden="true"></span><h3 class="rh-h">今週の暫定王者</h3>' +
+          '<span class="rh-prov-chip">暫定</span>';
+        if (rh.leadersWeek && rankFmtWeekRange(rh.leadersWeek)) {
+          html += '<p class="rh-week">' + rankFmtWeekRange(rh.leadersWeek) + "</p>";
+        }
+        html += '<span class="rh-live" aria-hidden="true">LIVE STANDINGS</span></div>';
+        if (rh.leaders) {
+          var provisional = rankProvisionalList();
+          if (provisional.length === 0) {
+            html += '<p class="rh-empty">今週はまだ記録なし。——最初の暫定王者になろう！</p>';
+          } else {
+            html += '<ol class="prov-list">';
+            provisional.forEach(function (p) {
+              var title = rankBoardTitle(p.board);
+              var face = '<span class="prov-face" aria-hidden="true">' +
+                (p.icon
+                  ? '<img src="' + p.icon + '" alt="" draggable="false"' + (p.met ? "" : ' class="silhouette"') + " />"
+                  : '<span class="unknown">?</span>') +
+                "</span>";
+              html += '<li class="prov-row"><button type="button" class="prov-btn" data-rh-board="' + p.board + '" aria-label="' + escHtml(title) + 'のランキングを開く">' +
+                face +
+                '<span class="prov-main"><span class="prov-board' + (p.met ? "" : " unmet") + '">' + escHtml(title) + "</span>" +
+                '<span class="prov-name">' + escHtml(p.name) + "</span></span>" +
+                '<span class="prov-time">' + fmtTimeMs(p.timeMs) + "</span>" +
+                '<span class="prov-arrow" aria-hidden="true">›</span></button></li>';
             });
             html += "</ol>";
           }
