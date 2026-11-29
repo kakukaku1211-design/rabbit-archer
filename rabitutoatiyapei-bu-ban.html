@@ -1425,6 +1425,34 @@
       .rh-live { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #47617a; display: none; }
       @media (orientation: landscape) { .rh-live { display: inline; } }
       .rh-prov .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #47617a; }
+      /* kings bands layout (synced from the main build): in
+         landscape the two bands sit side by side in two
+         columns — last week's gold hall of fame on the left,
+         this week's LIVE band on the right. In portrait they
+         are too cramped for that, so a tab bar (portrait only)
+         switches between them, defaulting to this week's
+         provisional kings. The wrapper carries the top margin
+         the first band used to wear itself. */
+      .rh-kings { margin-top: 1.5rem; }
+      .rh-kings .rh-champs, .rh-kings .rh-prov { margin-top: 0; }
+      .rh-kings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+      .rh-kings-tab {
+        display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 0.375rem;
+        border: 2px solid var(--border); border-radius: 0.75rem; background: var(--surface);
+        padding: 0 0.5rem; font-size: 0.875rem; font-weight: 900; color: var(--dim);
+        font-family: inherit; cursor: pointer;
+      }
+      .rh-kings-tab .tab-crown { display: flex; flex-shrink: 0; color: #a97b1e; }
+      .rh-kings-tab-last[aria-selected="true"] { border-color: #c19a5b; background: #fbf0cd; color: #2b2413; }
+      .rh-kings-tab-this[aria-selected="true"] { border-color: #7d93a8; background: #e9f0f5; color: #1d2733; }
+      @media (orientation: portrait) {
+        .rh-kings[data-kings-tab="this"] .rh-champs { display: none; }
+        .rh-kings[data-kings-tab="last"] .rh-prov { display: none; }
+      }
+      @media (orientation: landscape) {
+        .rh-kings { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 0.75rem; }
+        .rh-kings-tabs { display: none; }
+      }
       .prov-list { margin: 0; padding: 0; list-style: none; }
       .prov-row { border-bottom: 1px solid rgba(125, 147, 168, 0.35); }
       .prov-row:last-child { border-bottom: none; }
@@ -3793,7 +3821,7 @@
       }
       var rankHome = null;
       function openRankingHome() {
-        rankHome = { champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null };
+        rankHome = { champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this" };
         $("ov-rank-home").classList.remove("hidden");
         renderRankingHome();
         var rh = rankHome;
@@ -3867,6 +3895,17 @@
            2026-11-29). A streak of 2+ wears its 連覇中 chip; a
            single win shows nothing extra. While the fetch is in
            flight (or failed) the section stays quietly empty. */
+        /* Kings bands layout: landscape shows both bands in
+           two columns (last week's gold on the left, this
+           week's LIVE band on the right); portrait switches
+           them by tab, defaulting to this week's provisional
+           kings. The tab bar exists only in portrait. */
+        var kingsTab = rh.kingsTab === "last" ? "last" : "this";
+        html += '<div class="rh-kings" data-kings-tab="' + kingsTab + '">' +
+          '<div class="rh-kings-tabs" role="tablist" aria-label="王者の表示切り替え">' +
+          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(15) + '</span>先週の王者</button>' +
+          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-this" data-kings-tab-btn="this" aria-selected="' + (kingsTab === "this") + '"><span class="live-dot" aria-hidden="true"></span>今週の暫定王者</button>' +
+          "</div>";
         html += '<section class="rh-section rh-champs" aria-label="先週の王者"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(22) + '</span><h3 class="rh-h">先週の王者</h3>';
         if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
@@ -3929,7 +3968,7 @@
             html += "</ol>";
           }
         }
-        html += "</section>";
+        html += "</section></div>";
         /* (b) Every board: the 13 boss boards (emperor bosses +
            Dark K, the gallery's roster) and the 4 rush courses.
            Each row opens that board's existing board screen; an
@@ -3968,6 +4007,13 @@
             RA.unlockAudio(); RA.sfx.click();
             var board = el.getAttribute("data-rh-board");
             openRankingBoard(board, rankBoardTitle(board));
+          });
+        });
+        body.querySelectorAll("[data-kings-tab-btn]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            if (rankHome) rankHome.kingsTab = el.getAttribute("data-kings-tab-btn");
+            renderRankingHome();
           });
         });
         var certBtn = $("rh-cert-open");
