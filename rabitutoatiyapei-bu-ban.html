@@ -954,6 +954,12 @@
       .info-bar .info-main { flex: 1; min-width: 0; }
       .info-bar .info-title { margin: 0; font-size: 0.875rem; font-weight: 900; line-height: 1.5; }
       .info-bar .info-sub { margin: 0.15rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; line-height: 1.6; }
+      /* a record line's segments never break internally: the
+         flex row wraps BETWEEN segments (stars ／ time ／ score
+         ／ clears), never inside one (synced from the main
+         build, 2026-11-29 — the single text run used to split
+         mid-word in the narrow side column: 「1回ク／リア」) */
+      .info-bar .info-sub .nw { white-space: nowrap; }
       .info-bar .info-play {
         min-height: 46px; flex-shrink: 0; border-radius: 12px; border: none; background: var(--accent);
         color: #fbf8ef; padding: 0 1rem; font-size: 0.875rem; font-weight: 900;
@@ -1010,6 +1016,20 @@
         padding: 1px 0.375rem; font-size: 9px; font-weight: 900; line-height: 1.5; white-space: nowrap;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.15);
       }
+      /* 今週○位 badge (図鑑連動, design refresh synced from the
+         main build, 2026-11-29): pinned inside the tile's own
+         top-left corner, the mirror of the 未撃破 chip — only on
+         a beaten boss whose weekly board holds this device's
+         record with a rank. 1st place wears gold. */
+      .boss-rank-chip {
+        position: absolute; left: 0.375rem; top: 0.375rem; z-index: 1; display: flex; align-items: center; gap: 0.125rem;
+        border-radius: 999px; background: var(--text); color: var(--bg);
+        padding: 1px 0.375rem; font-size: 9px; font-weight: 900; line-height: 1.5; white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.15);
+      }
+      .boss-rank-chip.first { background: #f2c14e; color: #2b2413; }
+      .boss-rank-chip .crown { display: flex; flex-shrink: 0; color: #a97b1e; }
       .boss-tile-name {
         margin-top: 0.25rem; width: 100%; min-height: 28px;
         display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -1195,7 +1215,22 @@
       @media (orientation: landscape) { .rank-inner { max-width: 36rem; } }
       .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
       .rank-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.25em; color: var(--dim); }
-      .rank-title { margin: 0.125rem 0 0; font-size: 1.25rem; font-weight: 900; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      /* no truncate (design refresh, synced from the main build,
+         2026-11-29): with the board's face icon beside it, the
+         longest emperor names no longer fit one phone line —
+         the title wraps instead of clipping */
+      .rank-title { margin: 0.125rem 0 0; font-size: 1.25rem; font-weight: 900; line-height: 1.4; }
+      /* the board's face: the boss's own gallery icon in a small
+         framed slot (a rush board wears its course's lead boss);
+         an unmet boss — title still ？？？ — keeps the silhouette
+         treatment, like its gallery tile */
+      .rank-face {
+        display: flex; width: 3.5rem; height: 3.5rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+        padding: 0.25rem; box-sizing: border-box;
+      }
+      .rank-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      .rank-face img.silhouette { filter: brightness(0); opacity: 0.9; }
       .rank-close-btn {
         display: flex; min-height: 44px; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap;
         border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -1215,17 +1250,49 @@
         padding: 0.5rem 0.75rem; font-variant-numeric: tabular-nums;
       }
       .rank-row:last-child { border-bottom: none; }
-      .rank-row.me { background: rgba(193, 154, 91, 0.25); font-weight: 900; }
-      .rank-row .no { width: 2rem; flex-shrink: 0; text-align: right; font-size: 0.875rem; font-weight: 900; }
+      /* podium styling (design refresh, synced from the main
+         build, 2026-11-29): 1st wears a gold band, 2nd silver,
+         3rd bronze; every other rank keeps the plain surface.
+         The player's own row overrides the band with a full
+         inversion (page text colour as the ground, page
+         background as the ink) so it can never blend in. */
+      .rank-row.r1 { background: linear-gradient(to right, #f2c14e, #f7d774, #f2c14e); color: #2b2413; }
+      .rank-row.r2 { background: linear-gradient(to right, #dfe3ea, #eef0f4, #dfe3ea); color: #26231c; }
+      .rank-row.r3 { background: linear-gradient(to right, #e3aa72, #eec39a, #e3aa72); color: #2b2413; }
+      .rank-row.me { background: var(--text); color: var(--bg); font-weight: 900; }
+      .rank-row.top3 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      .rank-row .no { display: flex; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 0.25rem; text-align: right; font-size: 0.875rem; font-weight: 900; }
+      .rank-row.r1 .no { color: #8a6410; }
+      .rank-row.r2 .no { color: #5d6673; }
+      .rank-row.r3 .no { color: #8a5426; }
+      .rank-row.me.r1 .no { color: #f2c14e; }
+      .rank-row.me.r2 .no { color: #dfe3ea; }
+      .rank-row.me.r3 .no { color: #eec39a; }
+      .rank-row .no .crown { display: flex; flex-shrink: 0; }
       .rank-row .nm { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 700; }
       .rank-row.me .nm { font-weight: 900; }
-      .rank-row .you { margin-left: 0.375rem; font-size: 11px; font-weight: 900; color: var(--accent-ink); }
+      .rank-row .you { margin-left: 0.375rem; border-radius: 999px; background: var(--bg); color: var(--text); padding: 1px 0.375rem; font-size: 10px; font-weight: 900; }
+      .rank-row.me.r1 .you { background: #f2c14e; color: #2b2413; }
       .rank-row .tm { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; }
+      .rank-row.top3 .tm { font-size: 15px; }
+      /* the pinned own row (outside the top 50) wears the same
+         full inversion as an in-list own row */
       .rank-me-line {
-        margin-top: 0.5rem; border: 1px solid var(--accent-ink); border-radius: var(--radius);
-        background: rgba(193, 154, 91, 0.2); padding: 0.5rem 0.75rem; text-align: center;
+        margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+        border: 1px solid var(--text); border-radius: var(--radius);
+        background: var(--text); color: var(--bg); padding: 0.5rem 0.75rem; text-align: center;
         font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums;
       }
+      .rank-me-line .crown { display: flex; flex-shrink: 0; color: #f2c14e; }
+      /* an empty board is an open throne, not a void: the copy
+         dares the player to take it (design refresh, 2026-11-29) */
+      .rank-empty {
+        border: 1px dashed #c19a5b; border-radius: var(--radius); background: rgba(242, 193, 78, 0.1);
+        padding: 1.5rem 1rem; text-align: center;
+      }
+      .rank-empty .crown { display: flex; justify-content: center; color: #d9a441; }
+      .rank-empty .big { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 900; line-height: 1.6; }
+      .rank-empty .sub { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       .rank-note { margin-top: 0.5rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
       .rank-msg { padding: 1.5rem 0; text-align: center; font-size: 0.875rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
       .rank-error {
@@ -1297,6 +1364,31 @@
       .rh-h { margin: 0; font-size: 1.125rem; font-weight: 900; }
       .rh-week { margin: 0; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
       .rh-empty { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      /* last week's champions as a hall of fame (design refresh,
+         synced from the main build, 2026-11-29): a dedicated
+         gold band with crowns, so the confirmed honor never
+         blends into the plain lists around it. The band's gold
+         ground and dark ink are fixed colours, so it reads as
+         gold in dark mode too. */
+      .rh-champs {
+        overflow: hidden; border: 2px solid #c19a5b; border-radius: var(--radius);
+        background: linear-gradient(to bottom, #f7e3a1, #fbf0cd 55%, #f3df9d);
+        color: #2b2413; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
+      }
+      .rh-champ-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.625rem;
+        border-bottom: 1px solid rgba(193, 154, 91, 0.5); padding: 0.75rem 0.875rem 0.5rem;
+      }
+      .rh-champ-crown { display: flex; flex-shrink: 0; color: #a97b1e; }
+      .rh-champ-head .rh-week { color: #6b5518; }
+      .rh-hof { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #8a6410; display: none; }
+      @media (orientation: landscape) { .rh-hof { display: inline; } }
+      .rh-champs .champ-list { margin: 0; border: none; border-radius: 0; background: transparent; }
+      .rh-champs .champ-row { border-bottom: 1px solid rgba(193, 154, 91, 0.35); padding: 0.625rem 0.875rem; }
+      .rh-champs .champ-crown { color: #a97b1e; }
+      .rh-champs .champ-sub { color: #6b5518; }
+      .rh-champs .streak-chip { background: #2b2413; color: #f2c14e; }
+      .rh-champs .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #6b5518; }
       .rh-note { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       .champ-list { margin: 0.5rem 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
       .champ-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--border); }
@@ -1316,10 +1408,34 @@
         padding: 0.5rem 0.75rem; text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
       }
       .rh-board-btn:active { transform: scale(0.99); }
-      .rh-board-main { min-width: 0; }
+      .rh-board-main { min-width: 0; flex: 1; }
       .rh-board-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
       .rh-board-name.unmet { color: var(--dim); }
       .rh-board-sub { margin-top: 0.125rem; display: block; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      /* a board row's face: the boss's own gallery sprite, small
+         — unmet bosses stay silhouettes (design refresh,
+         2026-11-29) */
+      .rh-board-face {
+        display: flex; width: 2.75rem; height: 2.75rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        overflow: hidden; border-radius: 8px; background: var(--bg); padding: 0.125rem; box-sizing: border-box;
+      }
+      .rh-board-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      .rh-board-face img.silhouette { filter: brightness(0); opacity: 0.9; }
+      .rh-board-face .unknown { font-size: 1rem; font-weight: 900; color: var(--dim); }
+      /* the "今週1位" preview line under a board row (design
+         refresh, 2026-11-29): a gold leader line when someone
+         holds the board this week, a muted open-throne note
+         when a successful leaders fetch proves nobody does
+         yet, and nothing at all while the fetch is pending or
+         has failed */
+      .rh-leader { margin-top: 0.25rem; display: flex; min-width: 0; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; color: #8a6410; }
+      .rh-leader .crown { display: flex; flex-shrink: 0; color: #d9a441; }
+      .rh-leader .lead { flex-shrink: 0; }
+      .rh-leader .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .rh-leader .tm { flex-shrink: 0; }
+      .rh-leader.empty { font-weight: 700; color: var(--dim); }
+      .rh-leader.empty .crown { color: currentColor; opacity: 0.5; }
+      @media (prefers-color-scheme: dark) { .rh-leader { color: #f2c14e; } }
       .rh-board-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: var(--dim); }
       .rh-medal-grid { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       @media (orientation: landscape) { .rh-medal-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -1645,8 +1761,13 @@
         .world-side .info-bar { flex-direction: column; align-items: stretch; gap: 0.45rem; }
         .world-side .info-bar .info-play { width: 100%; min-height: 40px; }
         .world-side .shard-line { margin-top: 0; }
-        .world-side .unlock-banner { margin-top: 0; }
-        .world-side .map-note { margin: 0; font-size: 10px; line-height: 1.55; }
+        .world-side .unlock-banner { margin-top: 0; padding: 0.375rem 0.75rem; font-size: 13px; }
+        /* the how-to notes are portrait-only (synced from the
+           main build, 2026-11-29): sideways the side column's
+           whole stack — cards + banner — is what has to fit one
+           screen, and the note was the line that ran past the
+           bottom edge and clipped on the user's phone */
+        .world-side .map-note { display: none; }
         .map-layout { height: 100%; }
         .map-col-main { display: flex; flex-direction: column; }
         .map-col-main #stage-map { flex: 1 1 auto; min-height: 0; }
@@ -1659,9 +1780,15 @@
         .map-col-side .world-panel { margin-top: 0; padding: 0.6rem 0.75rem; }
         .map-col-side .world-panel p:not(.wp-name):not(.wp-shard) { display: none; }
         .map-col-side .world-panel .wp-shard { margin-top: 0.3rem; }
-        .map-col-side .info-bar { margin-top: 0; padding: 0.6rem 0.75rem; }
-        .map-col-side .unlock-banner { margin-top: 0; }
-        .map-col-side .map-note { margin: 0; font-size: 10px; line-height: 1.55; }
+        /* the stage card and the unlock banner carry tighter
+           landscape padding / type / margins so the side column
+           fits one screen with no inner scroll (synced from the
+           main build, 2026-11-29) */
+        .map-col-side .info-bar { margin-top: 0; padding: 0.5rem 0.75rem; }
+        .map-col-side .info-bar .info-title { font-size: 13px; line-height: 1.4; }
+        .map-col-side .info-play { min-height: 40px; }
+        .map-col-side .unlock-banner { margin-top: 0; padding: 0.375rem 0.75rem; font-size: 13px; }
+        .map-col-side .map-note { display: none; }
         /* list view: the ten stages become a fixed 5x2 grid of
            compact cards filling the screen — number, name, key
            tags and the best record stay; the description, boss
@@ -1679,10 +1806,10 @@
         #view-list .stage-rec { margin-top: 0.3rem; font-size: 10px; line-height: 1.45; }
       }
       /* very short landscape screens (small phones, browser chrome
-         showing): drop the hint lines and card subtitles so the
-         no-scroll layout above still holds */
+         showing): drop the card subtitles so the no-scroll layout
+         above still holds (the side-column notes are already
+         portrait-only) */
       @media (orientation: landscape) and (max-height: 340px) {
-        .world-side .map-note, .map-col-side .map-note { display: none; }
         #view-list .stage-sub { display: none; }
       }
       .hud { padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); }
@@ -2158,7 +2285,8 @@
     <div id="ov-ranking" class="rank-overlay hidden" role="dialog" aria-modal="true" aria-label="ランキング">
       <div class="rank-inner">
         <div class="rank-head">
-          <div style="min-width:0">
+          <span id="rank-face" class="rank-face hidden" aria-hidden="true"></span>
+          <div style="min-width:0;flex:1">
             <p class="rank-kicker">ランキング</p>
             <h2 class="rank-title" id="rank-title"></h2>
           </div>
@@ -3168,6 +3296,21 @@
       function openRankingBoard(board, title) {
         rankBoard = { board: board, title: title, period: "week", data: null, failed: false, editing: false, seq: 0 };
         $("rank-title").textContent = title;
+        /* The board's face beside the title (design refresh,
+           2026-11-29): the boss's own gallery icon — an unmet
+           boss (title still ？？？) keeps the silhouette
+           treatment, like its gallery tile. */
+        var face = $("rank-face");
+        var icon = rankBoardIcon(board);
+        if (face) {
+          if (icon) {
+            face.innerHTML = '<img src="' + icon + '" alt="" draggable="false"' + (title.indexOf("？？？") >= 0 ? ' class="silhouette"' : "") + " />";
+            face.classList.remove("hidden");
+          } else {
+            face.innerHTML = "";
+            face.classList.add("hidden");
+          }
+        }
         $("ov-ranking").classList.remove("hidden");
         loadRankingBoard();
       }
@@ -3213,11 +3356,24 @@
         } else {
           var html = "";
           if (rb.data.entries.length === 0) {
-            html += '<p class="rank-msg">' + (rb.period === "week" ? "今週はまだ記録がありません。" : "まだ記録がありません。") + "<br />最初の記録をつけよう！</p>";
+            /* An empty board is an open throne, not a void:
+               the copy dares the player to take it (design
+               refresh, synced from the main build, 2026-11-29). */
+            html += '<div class="rank-empty"><span class="crown">' + rankCrownSvg(30) + '</span>' +
+              '<p class="big">まだ1位が空いてる。<br />最初の王者になろう！</p>' +
+              '<p class="sub">' + (rb.period === "week"
+                ? "今週はまだ誰も記録していない。最初の記録が、そのまま今週の1位になる。"
+                : "まだ誰も記録していない。最初の記録が、そのまま永遠の1位候補になる。") + "</p></div>";
           } else {
             html += '<ol class="rank-list">';
             rb.data.entries.forEach(function (e) {
-              html += '<li class="rank-row' + (e.me ? " me" : "") + '"><span class="no">' + e.rank + '位</span>' +
+              /* podium bands for the top 3 (gold / silver /
+                 bronze), the player's own row inverting over
+                 them; 1st place also wears the crown */
+              var cls = "rank-row" + (e.rank <= 3 ? " r" + e.rank + " top3" : "") + (e.me ? " me" : "");
+              html += '<li class="' + cls + '"><span class="no">' +
+                (e.rank === 1 ? '<span class="crown" style="color:' + (e.me ? "#f2c14e" : "#a97b1e") + '">' + rankCrownSvg(15) + "</span>" : "") +
+                e.rank + '位</span>' +
                 '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">あなた</span>' : "") + "</span>" +
                 '<span class="tm">' + fmtTimeMs(e.timeMs) + "</span></li>";
             });
@@ -3225,7 +3381,9 @@
           }
           var myInList = rb.data.entries.some(function (e) { return e.me; });
           if (rb.data.me && !myInList) {
-            html += '<p class="rank-me-line" role="status">あなたは ' + rb.data.me.rank + "位 ／ " + fmtTimeMs(rb.data.me.timeMs) + "</p>";
+            html += '<p class="rank-me-line" role="status">' +
+              (rb.data.me.rank === 1 ? '<span class="crown">' + rankCrownSvg(15) + "</span>" : "") +
+              "<span>あなたは " + rb.data.me.rank + "位 ／ " + fmtTimeMs(rb.data.me.timeMs) + "</span></p>";
           }
           if (!rb.data.me && rankGetOptIn() === "in") {
             html += '<p class="rank-note">あなたの記録はまだありません（自分のベストを更新すると送信されます）</p>';
@@ -3379,6 +3537,33 @@
         return f(monday) + "〜" + f(sunday);
       }
       var RANK_CROWN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>';
+      /* The same crown at any size (fill follows currentColor,
+         like the main build's CrownMark) — the design refresh
+         wears it at 9–30px across the board rows, the champions
+         band, the empty-board dare and the gallery tiles. */
+      function rankCrownSvg(size) {
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>';
+      }
+      /* A board's face icon, from the same gallery sprites the
+         ボス図鑑 tiles use (BOSS_ICON, defined with the gallery
+         below). Boss boards wear their boss's icon; rush boards
+         wear their course's first boss as the course's face
+         (the same lead icon the gallery's course cards lead
+         with). Null when a board has neither. */
+      function rankBoardIcon(board) {
+        if (board.indexOf("boss:") === 0) {
+          var s = STAGES[Number(board.slice(5)) - 1];
+          return (s && s.boss && BOSS_ICON[s.boss.kind]) || null;
+        }
+        var icon = null;
+        RUSH_COURSES.forEach(function (c) {
+          if (rankRushBoardId(c.id) === board) {
+            var first = STAGES[(c.stages[0] || 0) - 1];
+            if (first && first.boss) icon = BOSS_ICON[first.boss.kind] || null;
+          }
+        });
+        return icon;
+      }
       var RANK_MEDAL_DEFS = [
         {
           key: "weeklyWin", label: "週次優勝", sub: "週の確定順位で1位", bg: "#d9a441",
@@ -3481,9 +3666,50 @@
           return "";
         }
       }
+      /* This week's provisional leaders, all boards at once
+         (design refresh, 2026-11-29): GET /api/leaders answers
+         the current week's No.1 on EVERY board in one response
+         ({week, leaders:[{board, name, timeMs}]}), so the
+         ranking home can preview "今週1位：名前 タイム" on each
+         board row without 17 separate board fetches. Boards
+         with no record this week are simply absent from the
+         list. Null on any failure — the caller then shows no
+         preview rows at all (and a board absent from a
+         SUCCESSFUL response reads as still empty). */
+      function rankFetchLeaders() {
+        return rankFetchWithTimeout(RANK_API_BASE + "/api/leaders")
+          .then(function (res) {
+            if (!res || !res.ok) return null;
+            return res.json().then(function (j) {
+              if (typeof j.week !== "string") return null;
+              var leaders = {};
+              (j.leaders || []).forEach(function (l) {
+                if (l && typeof l.board === "string" && typeof l.name === "string" && typeof l.timeMs === "number") {
+                  leaders[l.board] = { name: l.name, timeMs: l.timeMs };
+                }
+              });
+              return { week: j.week, leaders: leaders };
+            }, function () { return null; });
+          });
+      }
+      /* The "今週1位" preview line under a board row: a gold
+         leader line when someone holds the board this week, a
+         muted open-throne note when a successful leaders fetch
+         proves nobody does yet, and nothing at all while the
+         fetch is pending or has failed. */
+      function rankLeaderLineHtml(board) {
+        var rh = rankHome;
+        if (!rh || !rh.leaders) return "";
+        var l = rh.leaders[board];
+        if (!l) {
+          return '<span class="rh-leader empty"><span class="crown">' + rankCrownSvg(11) + "</span>今週はまだ1位が空いてる</span>";
+        }
+        return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">今週1位：</span>' +
+          '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + fmtTimeMs(l.timeMs) + "</span></span>";
+      }
       var rankHome = null;
       function openRankingHome() {
-        rankHome = { champions: null, honors: null, certIndex: null };
+        rankHome = { champions: null, honors: null, leaders: null, certIndex: null };
         $("ov-rank-home").classList.remove("hidden");
         renderRankingHome();
         var rh = rankHome;
@@ -3492,6 +3718,9 @@
         });
         rankFetchHonors().then(function (d) {
           if (rankHome === rh) { rh.honors = d; renderRankingHome(); }
+        });
+        rankFetchLeaders().then(function (d) {
+          if (rankHome === rh && d) { rh.leaders = d.leaders; renderRankingHome(); }
         });
       }
       function closeRankingHome() {
@@ -3503,17 +3732,40 @@
         var html = "";
         bosses.forEach(function (s) {
           var isMet = bossMet(s);
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + rankBossBoardId(s.id) + '" aria-label="' +
+          var board = rankBossBoardId(s.id);
+          var icon = BOSS_ICON[s.boss.kind];
+          /* The boss's face, small — the same gallery sprite;
+             unmet bosses stay silhouettes (design refresh,
+             2026-11-29). */
+          var face = '<span class="rh-board-face" aria-hidden="true">' +
+            (icon
+              ? '<img src="' + icon + '" alt="" draggable="false"' + (isMet ? "" : ' class="silhouette"') + " />"
+              : '<span class="unknown">?</span>') +
+            "</span>";
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' +
             (isMet ? escHtml(s.boss.name) + "のランキングを開く" : "まだ出会っていないボスのランキングを開く") + '">' +
+            face +
             '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(s.boss.name) : "？？？") + "</span>" +
-            '<span class="rh-board-sub">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span></span>" +
+            '<span class="rh-board-sub">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>" +
+            rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
         RUSH_COURSES.forEach(function (c) {
           var unlocked = c.stages.every(function (id) { return isCleared(id); });
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + rankRushBoardId(c.id) + '" aria-label="' + c.name + 'のランキングを開く">' +
+          var board = rankRushBoardId(c.id);
+          /* The course's face: its lead boss's icon, the same
+             one its board screen wears. */
+          var icon = rankBoardIcon(board);
+          var face = '<span class="rh-board-face" aria-hidden="true">' +
+            (icon
+              ? '<img src="' + icon + '" alt="" draggable="false" />'
+              : '<span class="unknown">王</span>') +
+            "</span>";
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + c.name + 'のランキングを開く">' +
+            face +
             '<span class="rh-board-main"><span class="rh-board-name">' + c.name + "（ボスラッシュ）</span>" +
-            '<span class="rh-board-sub">' + (unlocked ? c.subUnlocked : c.subLocked) + "</span></span>" +
+            '<span class="rh-board-sub">' + (unlocked ? c.subUnlocked : c.subLocked) + "</span>" +
+            rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
         return html;
@@ -3525,17 +3777,20 @@
         var html = "";
         /* (a) Last week's champions — the confirmed winners of
            the week that just closed, one row per board that had
-           one. A streak of 2+ wears its 連覇中 chip; a single
-           win shows nothing extra. While the fetch is in flight
-           (or failed) the section stays quietly empty. */
-        html += '<section class="rh-section" aria-label="先週の王者"><div class="rh-head-row"><h3 class="rh-h">先週の王者</h3>';
+           one, presented as a hall of fame: a dedicated gold
+           band with crowns, so the confirmed honor never blends
+           into the plain lists around it (design refresh,
+           2026-11-29). A streak of 2+ wears its 連覇中 chip; a
+           single win shows nothing extra. While the fetch is in
+           flight (or failed) the section stays quietly empty. */
+        html += '<section class="rh-section rh-champs" aria-label="先週の王者"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(22) + '</span><h3 class="rh-h">先週の王者</h3>';
         if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
         }
-        html += "</div>";
+        html += '<span class="rh-hof" aria-hidden="true">HALL OF FAME</span></div>';
         if (rh.champions) {
           if (rh.champions.champions.length === 0) {
-            html += '<p class="rh-empty">先週の優勝者はまだいません。</p>';
+            html += '<p class="rh-empty">先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。</p>';
           } else {
             html += '<ol class="champ-list">';
             rh.champions.champions.forEach(function (c) {
@@ -5210,8 +5465,16 @@
         var unlocked = isUnlocked(s.id);
         var subHtml;
         if (cleared && rec) {
-          subHtml = starsSvg(rec.bestStars, 11) + "<span>" + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") +
-            " ／ " + rec.bestScore.toLocaleString() + "点 ／ " + rec.clears + "回クリア</span>";
+          /* the record line is built from nowrap segments inside
+             the wrapping flex row, so the narrow side column
+             breaks BETWEEN segments (stars ／ time ／ score ／
+             clears) and never inside one — the old single text
+             run split mid-word (「1回ク／リア」, the user's
+             report; synced from the main build, 2026-11-29) */
+          subHtml = starsSvg(rec.bestStars, 11) +
+            '<span class="nw">' + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + "</span>" +
+            '<span class="nw">／ ' + rec.bestScore.toLocaleString() + "点</span>" +
+            '<span class="nw">／ ' + rec.clears + "回クリア</span>";
         } else if (unlocked) {
           subHtml = s.boss ? "<span>BOSS: " + s.boss.name + "</span>" : "<span>まだクリアしていません</span>";
         } else {
@@ -5548,6 +5811,18 @@
            so it reads as part of the tile instead of a sticker
            pasted over the art (layout pass, 2026-11-29) */
         if (isMet && !isBeaten) inner += '<span class="boss-met-chip">未撃破</span>';
+        /* 今週○位 badge (図鑑連動, design refresh 2026-11-29):
+           only on a beaten boss whose weekly board holds this
+           device's record with a rank — fetched quietly when
+           the gallery opens (fetchBossWeekRanks below); absent
+           whenever the fetch failed or there is no record this
+           week. 1st place wears gold. */
+        var weekRank = isBeaten && bossWeekRanks ? bossWeekRanks[s.id] : null;
+        if (weekRank) {
+          inner += '<span class="boss-rank-chip' + (weekRank === 1 ? " first" : "") + '">' +
+            (weekRank === 1 ? '<span class="crown">' + rankCrownSvg(9) + "</span>" : "") +
+            "今週" + weekRank + "位</span>";
+        }
         inner += '<span class="boss-icon-slot">';
         if (icon) {
           inner += '<img src="' + icon + '" alt="" draggable="false" style="height:' + iconHeightPct.toFixed(1) + '%" class="' + (isMet ? (isBeaten ? "" : "unbeaten") : "silhouette") + '" />';
@@ -5625,9 +5900,35 @@
           });
         });
       }
+      /* This week's own rank per beaten boss, for the tile
+         badge (図鑑連動, design refresh 2026-11-29): fetched
+         quietly when the gallery opens — one weekly-board read
+         per BEATEN boss, keeping only this device's rank. Any
+         failure (offline, no record this week, not
+         participating) simply leaves the map without that boss,
+         and the tile renders exactly as before. Null while the
+         fetch for this opening is still in flight. */
+      var bossWeekRanks = null;
+      function fetchBossWeekRanks() {
+        var beatenIds = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121) && isCleared(s.id); })
+          .map(function (s) { return s.id; });
+        if (beatenIds.length === 0) { bossWeekRanks = {}; return; }
+        Promise.all(beatenIds.map(function (id) {
+          return rankFetchBoard(rankBossBoardId(id), "week").then(function (d) {
+            return d && d.me ? [id, d.me.rank] : null;
+          });
+        })).then(function (pairs) {
+          var m = {};
+          pairs.forEach(function (p) { if (p) m[p[0]] = p[1]; });
+          bossWeekRanks = m;
+          if (!$("screen-bosses").classList.contains("hidden")) renderBossGallery();
+        });
+      }
       function openBossGallery() {
+        bossWeekRanks = null;
         renderBossGallery();
         showScreen("bosses");
+        fetchBossWeekRanks();
       }
 
       /* ---------- boss gallery confirmation popup ----------
