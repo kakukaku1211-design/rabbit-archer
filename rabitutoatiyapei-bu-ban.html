@@ -975,9 +975,18 @@
          one small tile per boss — its own sprite as the icon —
          so the whole roster (emperor bosses + Dark K only) fits
          on one screen. Icons are height-normalised in JS so every
-         boss's body renders at the same visual size. */
+         boss's body renders at the same visual size.
+         Layout pass (synced from the main build, 2026-11-29):
+         the roster leads the screen and the boss rush follows
+         it; tiles carry no HP (records, not specs); the name
+         slot and the record block are fixed-height so every
+         tile is the same height, and a name may wrap only
+         before 「エンペラー」 (see bossTileNameHtml in the JS);
+         the 未撃破 chip sits inside the tile's own top-right
+         corner instead of pasted over the art. */
       .boss-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
       .boss-tile {
+        position: relative;
         display: flex; flex-direction: column; align-items: center; width: 100%;
         padding: 0.5rem; box-sizing: border-box; text-align: center;
         border: 1px solid var(--border); border-radius: var(--radius);
@@ -987,18 +996,25 @@
       button.boss-tile:active { transform: scale(0.97); }
       .boss-tile.beaten { border-color: #c19a5b; }
       .boss-tile.unmet { opacity: 0.75; }
-      .boss-icon-slot { position: relative; display: flex; width: 100%; height: 3rem; align-items: flex-end; justify-content: center; }
+      .boss-icon-slot { display: flex; width: 100%; height: 3rem; align-items: flex-end; justify-content: center; }
       .boss-icon-slot img { width: auto; max-width: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
       .boss-icon-slot img.silhouette { filter: brightness(0); opacity: 0.9; }
+      .boss-icon-slot img.unbeaten { opacity: 0.95; }
       .boss-met-chip {
-        position: absolute; right: 0; top: 0; border-radius: 999px; background: var(--danger); color: #fbf8ef;
-        padding: 0 0.375rem; font-size: 9px; font-weight: 900; line-height: 1.7; white-space: nowrap;
+        position: absolute; right: 0.375rem; top: 0.375rem; z-index: 1; border-radius: 999px; background: var(--danger); color: #fbf8ef;
+        padding: 1px 0.375rem; font-size: 9px; font-weight: 900; line-height: 1.5; white-space: nowrap;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.15);
       }
-      .boss-tile-name { margin-top: 0.25rem; width: 100%; font-size: 11px; font-weight: 900; line-height: 1.35; }
+      .boss-tile-name {
+        margin-top: 0.25rem; width: 100%; min-height: 28px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        font-size: 11px; font-weight: 900; line-height: 1.25;
+      }
+      .boss-tile-name .nw { white-space: nowrap; }
       .boss-tile-name.unmet { color: var(--dim); }
       .boss-tile-meta { font-size: 10px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
-      .boss-tile-record { margin-top: 0.125rem; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
-      .boss-tile-note { margin-top: 0.125rem; font-size: 10px; font-weight: 700; color: var(--dim); }
+      .boss-tile-record { margin-top: 0.125rem; min-height: 27px; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
+      .boss-tile-status { font-size: 9.5px; font-weight: 700; color: var(--dim); white-space: nowrap; }
       .boss-gallery-note { margin-top: 1rem; font-size: 11px; font-weight: 700; line-height: 1.7; color: var(--dim); }
       @media (orientation: landscape) {
         .boss-grid { grid-template-columns: repeat(5, 1fr); gap: 0.625rem; }
@@ -1006,7 +1022,8 @@
       }
       /* ---------- boss rush （ボスラッシュ, synced from the main
          build, 2026-11-24) ----------
-         Four course cards above the gallery roster, and the
+         Four course cards below the gallery roster (layout
+         pass, 2026-11-29: the roster leads the screen), and the
          recovery-room screen the run returns to between fights.
          The golden carrot is the sheet carrot recolored to gold
          (assets/339ee3d2c36ad636.png), wearing the main build's
@@ -1027,14 +1044,18 @@
       .rush-card-sub { margin-top: 0.125rem; font-size: 11px; font-weight: 700; color: var(--dim); }
       /* the member strip WRAPS (synced from the main build,
          2026-11-24: the 11-icon 全てコース row ran past the
-         card's edge and its last boss was cut off). Smaller
-         icons on a wrapping row — every course's full roster
-         now stays inside its card, in one row where it fits and
-         two where it must. The silhouette rule is unchanged:
+         card's edge and its last boss was cut off). Every icon
+         sits in the SAME fixed 28px box (layout pass, synced
+         2026-11-29: free height/width sizing made wide and
+         narrow sprites render at visibly different sizes, so
+         one course's row looked uneven) — every course's full
+         roster stays inside its card, in one row where it fits
+         and two where it must. The silhouette rule is unchanged:
          unbeaten bosses stay black. */
       .rush-members { margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.25rem; }
-      .rush-members img { height: 1.5rem; width: auto; max-width: 1.75rem; object-fit: contain; -webkit-user-drag: none; user-select: none; }
-      .rush-members img.silhouette { filter: brightness(0); opacity: 0.9; }
+      .rush-members .rm-slot { display: flex; width: 1.75rem; height: 1.75rem; align-items: flex-end; justify-content: center; }
+      .rush-members .rm-slot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      .rush-members .rm-slot img.silhouette { filter: brightness(0); opacity: 0.9; }
       .rush-members .unknown { font-size: 0.875rem; font-weight: 900; color: var(--dim); }
       .rush-card-foot { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
       .rush-record { font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
@@ -4184,6 +4205,19 @@
         var f = bossFirstFightId(s);
         return f !== null && bossStageMet(f);
       }
+      /* Tile name line-break control (layout pass, synced from
+         the main build, 2026-11-29): an emperor's name may wrap
+         only BEFORE 「エンペラー」, never inside it — the free
+         wrap used to split the word itself （水晶ゴーレムエン／
+         ペラー） and made tile heights ragged. Both halves
+         render as nowrap spans, so the seam between the boss's
+         own name and its title is the only break point; short
+         names simply stay on one line. */
+      function bossTileNameHtml(name) {
+        var i = name.indexOf("エンペラー");
+        if (i <= 0) return name;
+        return '<span class="nw">' + name.slice(0, i) + '</span><span class="nw">エンペラー</span>';
+      }
       function bossTileHtml(s) {
         var b = s.boss;
         var rec = recOf(s.id);
@@ -4192,24 +4226,42 @@
         var isBeaten = clears > 0;
         var icon = BOSS_ICON[b.kind];
         var iconHeightPct = (BOSS_ICON_TARGET_HFRAC / (BOSS_ICON_HFRAC[b.kind] || 1)) * 100;
-        var inner = '<span class="boss-icon-slot">';
+        var inner = "";
+        /* 未撃破 chip: pinned inside the tile's own top-right
+           corner (inset from the frame, with a ring and shadow)
+           so it reads as part of the tile instead of a sticker
+           pasted over the art (layout pass, 2026-11-29) */
+        if (isMet && !isBeaten) inner += '<span class="boss-met-chip">未撃破</span>';
+        inner += '<span class="boss-icon-slot">';
         if (icon) {
-          inner += '<img src="' + icon + '" alt="" draggable="false" style="height:' + iconHeightPct.toFixed(1) + '%" class="' + (isMet ? "" : "silhouette") + '" />';
+          inner += '<img src="' + icon + '" alt="" draggable="false" style="height:' + iconHeightPct.toFixed(1) + '%" class="' + (isMet ? (isBeaten ? "" : "unbeaten") : "silhouette") + '" />';
         } else {
           inner += '<span aria-hidden="true" style="font-size:1.5rem;font-weight:900;color:var(--dim)">' + (isMet ? "王" : "?") + "</span>";
         }
-        if (isMet && !isBeaten) inner += '<span class="boss-met-chip">未撃破</span>';
         inner += "</span>";
-        inner += '<span class="boss-tile-name' + (isMet ? "" : " unmet") + '">' + (isMet ? b.name : "？？？") + "</span>";
-        inner += '<span class="boss-tile-meta">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + " ／ HP " + (isMet ? b.hp : "???") + "</span>";
+        /* Name: fixed two-line slot so one-line and two-line
+           names leave every tile the same height; the wrap
+           point itself is controlled by bossTileNameHtml
+           (never inside 「エンペラー」) */
+        inner += '<span class="boss-tile-name' + (isMet ? "" : " unmet") + '">' + (isMet ? bossTileNameHtml(b.name) : "？？？") + "</span>";
+        /* World / stage only — no HP on the tile: the gallery
+           shows records, not specs (the same policy as the
+           rematch popup's character profile, layout pass
+           2026-11-29) */
+        inner += '<span class="boss-tile-meta">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>";
+        /* Record / status block: fixed height (a beaten boss's
+           stars + record line) so met and unmet tiles align
+           too. The status lines are nowrap at a slightly
+           smaller size — free wrapping used to strand a lone
+           「い」 on its own line. */
+        inner += '<span class="boss-tile-record">';
         if (isBeaten && rec) {
-          inner += '<span class="boss-tile-record">' + starsSvg(rec.bestStars, 11) +
-            '<span class="boss-tile-meta">' + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " + clears + "回撃破</span></span>";
-        } else if (isMet) {
-          inner += '<span class="boss-tile-note">まだ倒せていない</span>';
+          inner += starsSvg(rec.bestStars, 11) +
+            '<span class="boss-tile-meta">' + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " + clears + "回撃破</span>";
         } else {
-          inner += '<span class="boss-tile-note">まだ姿を見せていない</span>';
+          inner += '<span class="boss-tile-status">' + (isMet ? "まだ倒せていない" : "まだ姿を見せていない") + "</span>";
         }
+        inner += "</span>";
         var cls = "boss-tile" + (isBeaten ? " beaten" : "") + (isMet ? "" : " unmet");
         /* A revealed tile is a button, but the tap only opens
            the confirmation popup — the fight itself starts
@@ -4226,11 +4278,16 @@
         var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
         var beaten = 0;
         bosses.forEach(function (s) { if (isCleared(s.id)) beaten++; });
-        setJpText($("boss-gallery-sub"), "撃破 " + beaten + "/" + bosses.length + " —— 皇帝ボスとダークKだけの一覧。初戦か皇帝戦で出会うと姿を現し、倒したボスはタップで確認してから再戦できる");
-        var html = rushSectionHtml() + '<div class="boss-grid">';
+        setJpText($("boss-gallery-sub"), "撃破 " + beaten + "/" + bosses.length + " —— 皇帝ボスとダークKの一覧。出会うと姿を現し、倒したボスはタップで再戦できる");
+        /* Layout pass (synced from the main build, 2026-11-29):
+           the boss tiles lead the screen — the roster is the
+           gallery's main purpose — and the emperor note and the
+           boss rush (a secondary mode) follow them. */
+        var html = '<div class="boss-grid">';
         bosses.forEach(function (s) { html += bossTileHtml(s); });
         html += "</div>";
-        html += '<p class="boss-gallery-note jp-wrap">' + jpStr("皇帝ボスは、各ワールドの10番目で帰ってくる強化再戦。初戦で逃げたボスが、フェーズ2の技を最初から使ってくる。弱点ゲージはボスのHPバーの下——攻撃を当てるほどたまり、満タンで弱点が開いてダメージ2倍になる。") + "</p>";
+        html += '<p class="boss-gallery-note jp-wrap">' + jpStr("皇帝ボスは、各ワールドの10番目で帰ってくる強化再戦。初戦で逃げたボスが、フェーズ2の技を最初から使ってくる。") + "</p>";
+        html += rushSectionHtml();
         $("boss-gallery").innerHTML = html;
         $("boss-gallery").querySelectorAll("[data-boss-info]").forEach(function (el) {
           el.addEventListener("click", function () {
@@ -4375,11 +4432,15 @@
           var def = STAGES[id - 1];
           var kind = def && def.boss ? def.boss.kind : null;
           var icon = kind ? BOSS_ICON[kind] : null;
+          /* every icon sits in the SAME fixed 28px box (layout
+             pass, synced from the main build, 2026-11-29) */
+          html += '<span class="rm-slot">';
           if (icon) {
             html += '<img src="' + icon + '" alt="" draggable="false" class="' + (isCleared(id) ? "" : "silhouette") + '" />';
           } else {
             html += '<span class="unknown">?</span>';
           }
+          html += "</span>";
         });
         html += "</div>";
         if (unlocked) {
@@ -4396,7 +4457,7 @@
       }
       function rushSectionHtml() {
         var html = '<section aria-label="ボスラッシュ"><h2 style="margin:1rem 0 0;font-size:1.125rem;font-weight:900">ボスラッシュ</h2>' +
-          '<p class="rush-note jp-wrap">' + jpStr("皇帝ボスを続けて倒す連戦。ハートは次の戦いへ持ち越し——戦いの合間は休憩ステージへ。コース全体で個数が決まった「金の人参」が置かれていて、実際に歩いて拾うとハート全回復。拾わずに出口の扉へ進んでもよく、残した人参は次の休憩でも使える。コースのボスを全員倒したデータで解放される。") + "</p>" +
+          '<p class="rush-note jp-wrap">' + jpStr("皇帝ボスを続けて倒す連戦。ハートは持ち越しで、合間の休憩では「金の人参」で全回復できる。コースのボスを全員倒すと解放。") + "</p>" +
           '<div class="rush-grid">';
         RUSH_COURSES.forEach(function (c) { html += rushCardHtml(c); });
         html += "</div></section>";
