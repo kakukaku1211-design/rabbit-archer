@@ -121,17 +121,19 @@
          instead of wrapping */
       .big-btn.slim { min-height: 48px; font-size: 15px; }
       .big-btn .btn-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      /* title sub-function chips: ONE row of four icon chips
-         （ものがたり / ボス図鑑 / ランキング / データ — synced
-         from the main build, 2026-11-24, extended 2026-11-29
-         with the ランキング chip): the icon stands over a short
-         label, so all four line up neatly at any width, each the
-         same design and size as before. ものがたり,
+      /* title sub-function chips: ONE row of three icon chips
+         （ものがたり / ボスバトル / データ — synced from the
+         main build, 2026-11-24; back to three with the boss hub
+         unification, 2026-11-30): the icon stands over a short
+         label, so all three line up neatly at any width, each
+         the same design and size as before. ものがたり,
          on the left, opens the story chooser — the opening and
-         the ending are both picked from inside it. ランキング
-         opens its own dedicated screen （先週の王者・ボード・
-         勲章・賞状） — the title carries no champions or medals,
-         only this入口. This shell's
+         the ending are both picked from inside it. ボスバトル
+         is the SINGLE entrance to the boss hub (the old
+         ボス図鑑 / ランキング chips are gone): inside, the
+         kings bands head the screen and the ボス図鑑 /
+         ランキング tabs switch the content — the title carries
+         no champions or medals, only this入口. This shell's
          データ chip merges what used to be
          two separate entrances — save-slot switching and the
          transfer code — into the one データ screen, whose two
@@ -1326,6 +1328,33 @@
         color: var(--text); font-weight: 900; cursor: pointer; font-family: inherit;
       }
       @media (orientation: landscape) { .cb-rank-btn { margin-top: 0.5rem; } }
+      /* the hub board screen's way straight into the fight
+         (hub unification, 2026-11-30): a beaten boss /
+         unlocked course offers its challenge button here —
+         the gallery rematch's exact conditions — and anything
+         else shows the condition as a quiet dashed hint instead
+         of a dead button. Standalone boards (result screens)
+         render neither. */
+      #rank-challenge:empty { display: none; }
+      .rank-challenge-btn {
+        margin-top: 1rem; display: flex; min-height: 52px; width: 100%; align-items: center; justify-content: center;
+        border: none; border-radius: 12px; background: var(--danger); color: #fbf8ef;
+        font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer;
+        box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
+      }
+      .rank-challenge-btn:active { transform: scale(0.99); }
+      .rank-challenge-hint {
+        margin-top: 1rem; border: 1px dashed var(--border); border-radius: 12px;
+        padding: 0.625rem 0.75rem; text-align: center;
+        font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim);
+      }
+      /* the unified boss detail's own-ranks line （今週 / 通算）,
+         beside the slot's record in the gallery popup —
+         present only when a rank could actually be read */
+      .cb-ranks {
+        margin: 0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 900;
+        color: var(--accent-ink); font-variant-numeric: tabular-nums;
+      }
       /* the rush course cards' ranking button: bordered, beside
          挑戦する on an unlocked card and beside the lock note on
          a locked one (every course carries it, like the main
@@ -1337,28 +1366,28 @@
         font-size: 0.875rem; font-weight: 900; color: var(--text); font-family: inherit; cursor: pointer;
       }
       .rush-rank-btn:active { transform: scale(0.97); }
-      /* ---------- ranking home （ランキング専用画面, synced from
-         the main build, 2026-11-29) ----------
-         The title's ランキング chip opens this screen — the whole
-         honor system in one place: last week's champions, every
-         board, this device's medals, and the certificate pickup.
-         It sits BELOW the board overlay (z-index 70) so a board
-         opened from its list stacks on top and closing the board
-         returns here. The certificate viewer (z-index 80) tops
+      /* ---------- boss battle hub （ボスバトル, synced from the
+         main build's hub unification, 2026-11-30) ----------
+         The title's single ボスバトル chip opens ONE hub (the
+         #screen-bosses page) that unifies the old ボス図鑑 and
+         ランキング screens: the kings bands （先週の王者 /
+         今週の暫定王者） head it as a shared header, visible
+         whichever tab is active, and below them the ボス図鑑 /
+         ランキング tabs switch between the gallery (tiles +
+         boss rush courses) and the ranking content (board list,
+         medals, certificate pickup). Boards open over the hub
+         in the board overlay (z-index 70) and closing a board
+         returns here; the certificate viewer (z-index 80) tops
          both. Champions / honors are read from the ranking API
-         each time the screen opens; any failure leaves the
+         each time the hub opens; any failure leaves the
          sections quietly empty. */
-      .rankhome-overlay {
-        position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
-        background: var(--bg); color: var(--text); -webkit-overflow-scrolling: touch;
+      .hub-tabs { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .hub-tab {
+        display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rankhome-inner {
-        margin: 0 auto; display: flex; min-height: 100%; width: 100%; max-width: 28rem; flex-direction: column;
-        padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
-        box-sizing: border-box;
-      }
-      @media (orientation: landscape) { .rankhome-inner { max-width: 48rem; } }
-      .rankhome-title { margin: 0.125rem 0 0; font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+      .hub-tab.active { background: var(--accent); border-color: var(--accent); color: #fbf8ef; }
       .rh-section { margin-top: 1.5rem; }
       .rh-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; }
       .rh-h { margin: 0; font-size: 1.125rem; font-weight: 900; }
@@ -1618,6 +1647,7 @@
         #ov-confirm-boss .cb-icon-slot { height: 5rem; }
         #ov-confirm-boss .c-desc { margin-top: 0.125rem; font-size: 13px; line-height: 1.375; }
         #ov-confirm-boss .confirm-stats, #ov-confirm-boss .cb-status { margin-top: 0.5rem; }
+        #ov-confirm-boss .cb-ranks { text-align: left; }
         #ov-confirm-boss .confirm-q { margin-top: 0.75rem; }
         #ov-confirm-boss .confirm-btns { margin-top: 0.5rem; }
         #ov-confirm-boss .confirm-btns .btn { min-height: 44px; }
@@ -1939,8 +1969,7 @@
             </div>
             <div class="cover-chips">
               <button type="button" id="btn-story" class="cover-chip" aria-label="ものがたりを見る（オープニングとエンディングを選ぶ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M12 7l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 11.8l-1.85 1-.35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg>ものがたり</button>
-              <button type="button" id="btn-bosses" class="cover-chip" aria-label="ボス図鑑 —— 皇帝ボスと再戦"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 5 8.3 4.4 5.5 4.4v13.2c2.8 0 4.9.6 6.5 1.8 1.6-1.2 3.7-1.8 6.5-1.8V4.4c-2.8 0-4.9.6-6.5 1.8z"/><path d="M12 6.2v13.2"/></svg>ボス図鑑</button>
-              <button type="button" id="btn-ranking" class="cover-chip" aria-label="ランキング —— 先週の王者・ボード・勲章・賞状"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>ランキング</button>
+              <button type="button" id="btn-boss-battle" class="cover-chip" aria-label="ボスバトル —— ボス図鑑とランキングのハブを開く"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l10 10"/><path d="M14.5 14.5l-1.8 1.8a2.1 2.1 0 0 1-3-3l1.8-1.8"/><path d="M19.5 4.5l-10 10"/><path d="M9.5 14.5l1.8 1.8a2.1 2.1 0 0 0 3-3l-1.8-1.8"/><path d="M3 21l2.2-2.2M21 21l-2.2-2.2"/></svg>ボスバトル</button>
               <button type="button" id="btn-slots" class="cover-chip" aria-label="データ —— セーブデータ1 で あそんでいます（切替・引き継ぎ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.4" rx="7" ry="2.7"/><path d="M5 5.4v13.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.4"/><path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg>データ</button>
             </div>
             <p id="story-extra-note" class="cover-extra-note hidden"></p>
@@ -2032,7 +2061,16 @@
       </main>
     </div>
 
-    <!-- ============ BOSS GALLERY ============ -->
+    <!-- ============ BOSS BATTLE HUB （ボスバトル) ============
+         One hub behind the title's single ボスバトル chip (the
+         hub unification, synced from the main build, 2026-11-30):
+         the kings bands head it as a shared header (#hub-kings,
+         visible whichever tab is active), and below them the
+         ボス図鑑 / ランキング tabs switch between the gallery
+         (tiles + boss rush courses) and the ranking content
+         (board list, medals, certificate pickup — rendered into
+         #rank-home-body by the ranking module). Boards open
+         over the hub in #ov-ranking. -->
     <div id="screen-bosses" class="page hidden">
       <main class="wrap">
         <div style="display:flex;align-items:center;gap:0.75rem">
@@ -2040,12 +2078,23 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
           <div class="head-text" style="flex:1;min-width:0">
-            <h1 class="screen-title">ボス図鑑</h1>
-            <p id="boss-gallery-sub" style="margin:0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
+            <p class="rank-kicker">BOSS BATTLE</p>
+            <h1 class="screen-title">ボスバトル</h1>
           </div>
           <button type="button" class="icon-btn sound-toggle" aria-label="サウンドをオフにする"></button>
         </div>
-        <div id="boss-gallery"></div>
+        <div id="hub-kings"></div>
+        <div class="hub-tabs" role="tablist" aria-label="ボスバトルのタブ">
+          <button type="button" id="hub-tab-gallery" class="hub-tab active" role="tab" aria-selected="true">ボス図鑑</button>
+          <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
+        </div>
+        <div id="hub-pane-gallery">
+          <p id="boss-gallery-sub" style="margin:1rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
+          <div id="boss-gallery"></div>
+        </div>
+        <div id="hub-pane-ranking" class="hidden">
+          <div id="rank-home-body"></div>
+        </div>
       </main>
     </div>
 
@@ -2344,17 +2393,21 @@
           <div class="cb-right">
             <p class="c-desc" id="cb-desc"></p>
             <div class="confirm-stats hidden" id="cb-rec"></div>
+            <!-- the unified detail's own ranks （今週 / 通算）:
+                 filled by showConfirmBoss when they could be
+                 read from the boss's board; absent otherwise -->
+            <p class="cb-ranks hidden" id="cb-ranks" role="status"></p>
             <p class="cb-status hidden" id="cb-status"></p>
             <p class="confirm-q" id="cb-q">このボスと再戦する？</p>
             <div class="confirm-btns" id="cb-btns">
               <button type="button" id="cb-yes" class="btn primary">再戦する</button>
               <button type="button" id="cb-no" class="btn">やめる</button>
             </div>
-            <!-- the beaten boss's ranking board （ランキングを見る):
+            <!-- the beaten boss's ranking board （順位表を見る):
                  shown only for a beaten boss by showConfirmBoss —
                  an unmet or unbeaten boss's popup carries no
                  ranking入口 (the three-stage reveal rule) -->
-            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">ランキングを見る</button>
+            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">順位表を見る</button>
             <button type="button" id="cb-close" class="cb-close-btn hidden">とじる</button>
           </div>
         </div>
@@ -2383,28 +2436,13 @@
           <button type="button" id="rank-tab-all" class="rank-tab" role="tab" aria-selected="false">通算</button>
         </div>
         <div id="rank-body" class="rank-body"></div>
+        <!-- the way straight into the fight, on hub-opened
+             boards only: filled by renderRankChallenge — a
+             challenge button when the gallery rematch's
+             conditions are met, the condition as a hint when
+             they are not, nothing on standalone boards -->
+        <div id="rank-challenge"></div>
         <div id="rank-join" class="rank-join"></div>
-      </div>
-    </div>
-
-    <!-- ============ RANKING HOME （ランキング専用画面) ============
-         The title's ランキング chip opens this screen: (a) last
-         week's champions, (b) every board (13 boss boards + 4
-         rush courses, each row opening the board screen above),
-         (c) this device's medals and (d) the certificate pickup.
-         Sections are rendered by the ranking-home module in the
-         script; champions / honors come from the ranking API and
-         fail quietly empty. -->
-    <div id="ov-rank-home" class="rankhome-overlay hidden" role="dialog" aria-modal="true" aria-label="ランキング">
-      <div class="rankhome-inner">
-        <div class="rank-head">
-          <div style="min-width:0">
-            <p class="rank-kicker">RANKING</p>
-            <h2 class="rankhome-title">ランキング</h2>
-          </div>
-          <button type="button" id="rank-home-close" class="rank-close-btn" aria-label="ランキングを閉じる">とじる</button>
-        </div>
-        <div id="rank-home-body"></div>
       </div>
     </div>
 
@@ -3377,10 +3415,44 @@
       /* ----- the ranking board screen -----
          A failed load says so plainly with a retry — this screen
          exists to be looked at, unlike the result screens where
-         failures stay silent. */
+         failures stay silent. Boards opened from inside the
+         boss hub (opts.hubTab set) also carry the way straight
+         into the fight (boardChallengeFor + renderRankChallenge
+         below); standalone boards (result screens) pass no opts
+         and render as before. */
       var rankBoard = null;
-      function openRankingBoard(board, title) {
-        rankBoard = { board: board, title: title, period: "week", data: null, failed: false, editing: false, seq: 0 };
+      /* The challenge a hub board screen offers, under the
+         gallery rematch's exact conditions: a boss board
+         challenges only once that boss is beaten in this slot,
+         a rush board only once its course is unlocked (every
+         member beaten). Anything else yields no button — just
+         the hint naming the condition. */
+      function boardChallengeFor(board) {
+        if (board.indexOf("boss:") === 0) {
+          var id = Number(board.slice(5));
+          if (isCleared(id)) {
+            return { challenge: { label: "このボスに挑む", stage: id }, challengeHint: null };
+          }
+          return { challenge: null, challengeHint: "このボスを撃破すると、ここから挑めるようになります" };
+        }
+        var course = null;
+        RUSH_COURSES.forEach(function (c) { if (rankRushBoardId(c.id) === board) course = c; });
+        if (course) {
+          if (course.stages.every(function (id) { return isCleared(id); })) {
+            return { challenge: { label: "このコースに挑む", course: course.id }, challengeHint: null };
+          }
+          return { challenge: null, challengeHint: "コースのボスを全員倒すと、ここから挑めるようになります" };
+        }
+        return { challenge: null, challengeHint: null };
+      }
+      function openRankingBoard(board, title, opts) {
+        rankBoard = { board: board, title: title, period: "week", data: null, failed: false, editing: false, seq: 0,
+          hubTab: opts && opts.hubTab ? opts.hubTab : null, challenge: null, challengeHint: null };
+        if (rankBoard.hubTab) {
+          var ch = boardChallengeFor(board);
+          rankBoard.challenge = ch.challenge;
+          rankBoard.challengeHint = ch.challengeHint;
+        }
         $("rank-title").textContent = title;
         /* The board's face beside the title (design refresh,
            2026-11-29): the boss's own gallery icon — an unmet
@@ -3398,12 +3470,44 @@
           }
         }
         $("ov-ranking").classList.remove("hidden");
+        renderRankChallenge();
         loadRankingBoard();
       }
       function closeRankingBoard() {
         if (rankBoard) rankBoard.seq++;
         rankBoard = null;
         $("ov-ranking").classList.add("hidden");
+        renderRankChallenge();
+      }
+      /* The challenge area under the board list (hub-opened
+         boards only): the fight starts with its hub return —
+         same tab, same board — so leaving the fight lands back
+         on this very board screen. */
+      function renderRankChallenge() {
+        var box = $("rank-challenge");
+        if (!box) return;
+        box.innerHTML = "";
+        var rb = rankBoard;
+        if (!rb) return;
+        if (rb.challenge) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rank-challenge-btn";
+          btn.textContent = rb.challenge.label;
+          btn.setAttribute("aria-label", rb.challenge.label);
+          btn.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            var ch = rb.challenge;
+            var ret = { tab: rb.hubTab || "gallery", board: { board: rb.board, title: rb.title } };
+            closeRankingBoard();
+            hideConfirmBoss();
+            if (ch.stage !== undefined && ch.stage !== null) startGame(ch.stage, { fromHub: ret });
+            else if (ch.course) startRush(ch.course, ret);
+          });
+          box.appendChild(btn);
+        } else if (rb.challengeHint) {
+          box.innerHTML = '<p class="rank-challenge-hint jp-wrap">' + jpStr(rb.challengeHint) + "</p>";
+        }
       }
       function loadRankingBoard() {
         var rb = rankBoard;
@@ -3548,10 +3652,18 @@
         }
       });
 
-      /* ---------- ranking home （ランキング専用画面) ----------
-         Synced from the main build's RankingHome (2026-11-29):
-         the title's ランキング chip opens this screen — the
-         whole honor system in one place: (a) last week's
+      /* ---------- boss battle hub （ボスバトル) ----------
+         Synced from the main build's boss hub unification
+         (2026-11-30): the title's single ボスバトル chip opens
+         ONE hub (the #screen-bosses page) unifying the old
+         ボス図鑑 and ランキング screens — the kings bands head
+         it as a shared header (renderHubKings, into #hub-kings),
+         visible whichever tab is active, and below them the
+         ボス図鑑 / ランキング tabs switch between the gallery
+         and the ranking content (renderRankingHome, into
+         #rank-home-body). The hub's state object below still
+         answers to rankHome — the leaders / honors helpers read
+         it. (a) last week's
          confirmed champions on top, (b) then every board (the
          13 emperor/Dark K boards and the 4 rush courses, each
          opening the existing board screen above), (c) then this
@@ -3820,24 +3932,63 @@
         return out;
       }
       var rankHome = null;
-      function openRankingHome() {
-        rankHome = { champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this" };
-        $("ov-rank-home").classList.remove("hidden");
-        renderRankingHome();
+      /* Open the hub at a tab: fresh state, the gallery
+         re-rendered for the current slot, and the three quiet
+         fetches (champions / honors / leaders) fired — each
+         re-renders the hub when it lands, and any failure
+         leaves its sections quietly empty, as before. */
+      function openBossHub(tab) {
+        rankHome = { tab: tab === "ranking" ? "ranking" : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this" };
+        bossWeekRanks = null;
+        renderBossGallery();
+        renderBossHub();
+        showScreen("bosses");
+        fetchBossWeekRanks();
         var rh = rankHome;
         rankFetchChampions().then(function (d) {
-          if (rankHome === rh) { rh.champions = d; renderRankingHome(); }
+          if (rankHome === rh) { rh.champions = d; renderBossHub(); }
         });
         rankFetchHonors().then(function (d) {
-          if (rankHome === rh) { rh.honors = d; renderRankingHome(); }
+          if (rankHome === rh) { rh.honors = d; renderBossHub(); }
         });
         rankFetchLeaders().then(function (d) {
-          if (rankHome === rh && d) { rh.leaders = d.leaders; rh.leadersWeek = d.week; renderRankingHome(); }
+          if (rankHome === rh && d) { rh.leaders = d.leaders; rh.leadersWeek = d.week; renderBossHub(); }
         });
       }
-      function closeRankingHome() {
+      function closeBossHub() {
         rankHome = null;
-        $("ov-rank-home").classList.add("hidden");
+        renderTitle();
+        showScreen("title");
+      }
+      function setHubTab(tab) {
+        if (!rankHome) return;
+        rankHome.tab = tab === "ranking" ? "ranking" : "gallery";
+        renderBossHub();
+      }
+      /* The hub's shared frame: tab states, pane visibility,
+         the kings bands header and the ranking tab's content. */
+      function renderBossHub() {
+        var rh = rankHome;
+        if (!rh) return;
+        var gTab = $("hub-tab-gallery");
+        var rTab = $("hub-tab-ranking");
+        if (gTab && rTab) {
+          gTab.classList.toggle("active", rh.tab === "gallery");
+          gTab.setAttribute("aria-selected", rh.tab === "gallery" ? "true" : "false");
+          rTab.classList.toggle("active", rh.tab === "ranking");
+          rTab.setAttribute("aria-selected", rh.tab === "ranking" ? "true" : "false");
+        }
+        $("hub-pane-gallery").classList.toggle("hidden", rh.tab !== "gallery");
+        $("hub-pane-ranking").classList.toggle("hidden", rh.tab !== "ranking");
+        renderHubKings();
+        renderRankingHome();
+      }
+      /* A board opened from inside the hub (either tab, or the
+         kings bands): the board screen carries the challenge
+         button / condition hint for the tab it was opened
+         from. */
+      function openHubBoard(board) {
+        openRankingBoard(board, rankBoardTitle(board), { hubTab: rankHome ? rankHome.tab : "gallery" });
       }
       function rankHomeBoardsHtml() {
         var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
@@ -3882,9 +4033,13 @@
         });
         return html;
       }
-      function renderRankingHome() {
+      /* The hub's shared header: the kings bands, rendered
+         above the tabs so they stay on screen whichever tab is
+         active (the promotion side's condition for the
+         unification). */
+      function renderHubKings() {
         var rh = rankHome;
-        var body = $("rank-home-body");
+        var body = $("hub-kings");
         if (!rh || !body) return;
         var html = "";
         /* (a) Last week's champions — the confirmed winners of
@@ -3969,6 +4124,28 @@
           }
         }
         html += "</section></div>";
+        body.innerHTML = html;
+        body.querySelectorAll("[data-rh-board]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            openHubBoard(el.getAttribute("data-rh-board"));
+          });
+        });
+        body.querySelectorAll("[data-kings-tab-btn]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            if (rankHome) rankHome.kingsTab = el.getAttribute("data-kings-tab-btn");
+            renderHubKings();
+          });
+        });
+      }
+      /* The hub's ランキング tab: every board, this device's
+         medals, and the certificate pickup. */
+      function renderRankingHome() {
+        var rh = rankHome;
+        var body = $("rank-home-body");
+        if (!rh || !body) return;
+        var html = "";
         /* (b) Every board: the 13 boss boards (emperor bosses +
            Dark K, the gallery's roster) and the 4 rush courses.
            Each row opens that board's existing board screen; an
@@ -4005,15 +4182,7 @@
         body.querySelectorAll("[data-rh-board]").forEach(function (el) {
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
-            var board = el.getAttribute("data-rh-board");
-            openRankingBoard(board, rankBoardTitle(board));
-          });
-        });
-        body.querySelectorAll("[data-kings-tab-btn]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            RA.unlockAudio(); RA.sfx.click();
-            if (rankHome) rankHome.kingsTab = el.getAttribute("data-kings-tab-btn");
-            renderRankingHome();
+            openHubBoard(el.getAttribute("data-rh-board"));
           });
         });
         var certBtn = $("rh-cert-open");
@@ -4049,9 +4218,15 @@
         if (rankHome) rankHome.certIndex = null;
         $("ov-cert").classList.add("hidden");
       }
-      $("rank-home-close").addEventListener("click", function () {
+      /* the hub's two tabs: 図鑑 (gallery + rush) and
+         ランキング (boards / medals / certificates) */
+      $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
-        closeRankingHome();
+        setHubTab("gallery");
+      });
+      $("hub-tab-ranking").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        setHubTab("ranking");
       });
       $("cert-close").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -4372,11 +4547,14 @@
         $("ending-back-final").classList.toggle("hidden", !(last && endingIndex > 0));
         $("btn-ending-final").classList.toggle("hidden", !(last && fake));
         $("btn-ending-credits").classList.toggle("hidden", !(last && !fake));
-        /* the ending can also close a boss-gallery rematch (stage
+        /* the ending can also close a boss-hub rematch (stage
            100's fake ending / stage 121's true one): its forward
-           button then leads back to the gallery, like every other
-           exit from that run (exitAfterClear routes it there) */
-        $("btn-ending-select").textContent = fromBossGallery ? "ボス図鑑へ" : "ステージ選択へ";
+           button then leads back into the hub, like every other
+           exit from that run (exitAfterClear routes it there),
+           and the タイトルへ button is not offered — it would
+           land on the hub too, duplicating the forward button */
+        $("btn-ending-select").textContent = hubReturn ? hubReturnLabel(hubReturn) : "ステージ選択へ";
+        $("btn-ending-title").classList.toggle("hidden", !!hubReturn);
       }
       function closeEnding() { $("ov-ending").classList.add("hidden"); }
 
@@ -6068,7 +6246,7 @@
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             var c = rushCourseById(el.getAttribute("data-rush-board"));
-            if (c) openRankingBoard(rankRushBoardId(c.id), c.name + "（ボスラッシュ）");
+            if (c) openRankingBoard(rankRushBoardId(c.id), c.name + "（ボスラッシュ）", { hubTab: "gallery" });
           });
         });
       }
@@ -6096,12 +6274,10 @@
           if (!$("screen-bosses").classList.contains("hidden")) renderBossGallery();
         });
       }
-      function openBossGallery() {
-        bossWeekRanks = null;
-        renderBossGallery();
-        showScreen("bosses");
-        fetchBossWeekRanks();
-      }
+      /* Opening the gallery is the hub's job now (openBossHub
+         in the ranking module): it renders this tab alongside
+         the kings bands and the ranking tab, at the tab the
+         player came from. */
 
       /* ---------- boss gallery confirmation popup ----------
          The stage-entry confirmation (ov-confirm-stage) in
@@ -6117,6 +6293,10 @@
          the wording (at the emperor stage itself, or only at
          the x5 first fight, with the emperor still ahead). */
       var confirmBossId = null;
+      /* Sequence guard for the popup's own-ranks fetch: a slow
+         answer for a boss the player has already left (or
+         another boss's popup) must never land. */
+      var cbRanksSeq = 0;
       function showConfirmBoss(id) {
         var s = STAGES[id - 1];
         if (!s || !s.boss) return;
@@ -6140,18 +6320,41 @@
         setJpText($("cb-desc"), BOSS_PROFILE[b.kind] || s.desc);
         var recEl = $("cb-rec");
         var statusEl = $("cb-status");
+        var ranksEl = $("cb-ranks");
+        ranksEl.textContent = "";
+        ranksEl.classList.add("hidden");
+        cbRanksSeq++;
         if (isBeaten && rec) {
           recEl.innerHTML = starsSvg(rec.bestStars, 13) +
             "<span>ベスト " + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " +
             rec.bestScore.toLocaleString() + "点 ／ " + rec.clears + "回撃破</span>";
           recEl.classList.remove("hidden");
           statusEl.classList.add("hidden");
+          /* Own ranks on this boss's board （今週 / 通算）,
+             whenever they can be obtained — the unified detail
+             carries them beside the slot's record; any failure
+             (offline, not participating, no record) simply
+             leaves the line out, like the tile badges. */
+          var rankSeq = cbRanksSeq;
+          Promise.all([
+            rankFetchBoard(rankBossBoardId(s.id), "week"),
+            rankFetchBoard(rankBossBoardId(s.id), "all")
+          ]).then(function (rs) {
+            if (rankSeq !== cbRanksSeq || confirmBossId !== s.id) return;
+            var parts = [];
+            if (rs[0] && rs[0].me) parts.push("今週 " + rs[0].me.rank + "位");
+            if (rs[1] && rs[1].me) parts.push("通算 " + rs[1].me.rank + "位");
+            if (parts.length) {
+              ranksEl.textContent = "ランキング " + parts.join(" ／ ");
+              ranksEl.classList.remove("hidden");
+            }
+          });
           $("cb-q").classList.remove("hidden");
           $("cb-btns").classList.remove("hidden");
           /* The beaten boss's ranking board — offered only here,
              on a beaten boss: an unmet or unbeaten boss's popup
              carries no ranking入口 (the three-stage reveal rule). */
-          $("cb-ranking").setAttribute("aria-label", b.name + "のランキングを見る");
+          $("cb-ranking").setAttribute("aria-label", b.name + "の順位表を見る");
           $("cb-ranking").classList.remove("hidden");
           $("cb-close").classList.add("hidden");
         } else {
@@ -6176,6 +6379,7 @@
       }
       function hideConfirmBoss() {
         confirmBossId = null;
+        cbRanksSeq++;
         var el = $("ov-confirm-boss");
         if (el) el.classList.add("hidden");
       }
@@ -6282,6 +6486,12 @@
          same way. Quitting mid-run (a pause menu's exit) simply
          abandons the attempt — partial runs are never recorded. */
       var rushRun = null;
+      /* Where this rush run returns to inside the boss hub
+         (its HubReturn: the tab — and the board — it was
+         started from). Set by startRush; the gallery's course
+         cards start with the gallery tab, a board screen's
+         challenge with that board. */
+      var rushReturn = null;
       function recordRushClear(cid, totalTime) {
         if (!progress.rush) progress.rush = {};
         var prev = progress.rush[cid] || null;
@@ -6293,9 +6503,10 @@
         var saved = saveProgress();
         return { isBestTime: isBest, clears: progress.rush[cid].clears, saved: saved };
       }
-      function startRush(cid) {
+      function startRush(cid, ret) {
         var course = rushCourseById(cid);
         if (!course) return;
+        rushReturn = ret || { tab: "gallery" };
         rushRun = { course: course, index: 0, hp: 3, carrots: course.carrots, totalTime: 0, totalMs: 0, lastResult: null, recordFired: false, rankRanks: null, rankFired: false };
         startGame(course.stages[0], { rush: true });
       }
@@ -6331,16 +6542,19 @@
         showScreen("rush");
       }
       function exitRush() {
+        var ret = rushReturn || { tab: "gallery" };
         rushRun = null;
+        rushReturn = null;
         rushMode = false;
         restMode = false;
         $("screen-game").classList.remove("resting");
         if (game) { game.destroy(); game = null; }
-        openBossGallery();
+        openBossHub(ret.tab);
+        if (ret.board) openRankingBoard(ret.board.board, ret.board.title, { hubTab: ret.tab });
       }
       function retryRush() {
         if (!rushRun) return;
-        startRush(rushRun.course.id);
+        startRush(rushRun.course.id, rushReturn);
       }
       /* The recovery beat between rush fights, as a playable
          special stage (synced from the main build, 2026-11-24 —
@@ -6364,7 +6578,7 @@
         if (!rushRun) return;
         restMode = true;
         rushMode = false;
-        fromBossGallery = false;
+        hubReturn = null;
         ended = false;
         paused = false;
         hideDialogue();
@@ -6452,7 +6666,7 @@
           html += '<div id="rush-ranking"></div>';
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
             '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="クリア結果をXでシェア" href="' + xShareHref(rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + X_LOGO_SVG + "Xでシェア</a>" +
-            '<button type="button" id="rush-quit" class="rush-btn">ボス図鑑へもどる</button></div>';
+            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
         } else {
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH</p>';
           html += '<h1 class="screen-title" style="margin-top:0.25rem">力尽きた…</h1>';
@@ -6461,7 +6675,7 @@
           html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">' +
             course.name + " ／ 経過タイム " + fmtTime(rushRun.totalTime) + " ／ 金の人参 あと" + rushRun.carrots + "個残っていた</p>";
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
-            '<button type="button" id="rush-quit" class="rush-btn">ボス図鑑へもどる</button></div>';
+            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
         }
         $("rush-room").innerHTML = html;
         var retryBtn = $("rush-retry");
@@ -6539,12 +6753,12 @@
         hideConfirmStage();
       });
       /* the boss popup's 再戦する is the only path from the
-         gallery into a fight — and it keeps the gallery's
-         round trip (fromBossGallery) like the old direct tap */
+         gallery into a fight — and it keeps the hub's round
+         trip (the gallery tab) like the old direct tap */
       $("cb-yes").addEventListener("click", function () {
         var id = confirmBossId;
         hideConfirmBoss();
-        if (id !== null) startGame(id, { fromBossGallery: true });
+        if (id !== null) startGame(id, { fromHub: { tab: "gallery" } });
       });
       $("cb-no").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -6555,11 +6769,13 @@
         hideConfirmBoss();
       });
       /* the popup stays open under the board (the board overlay
-         sits above it), so closing the board returns here */
+         sits above it), so closing the board returns here; the
+         board is a hub board (gallery tab), so it carries the
+         challenge button like any hub board */
       $("cb-ranking").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         var s = confirmBossId !== null ? STAGES[confirmBossId - 1] : null;
-        if (s && s.boss) openRankingBoard(rankBossBoardId(s.id), s.boss.name);
+        if (s && s.boss) openRankingBoard(rankBossBoardId(s.id), s.boss.name, { hubTab: "gallery" });
       });
       /* tapping the dark backdrop (not the panel) closes any
          confirmation, running the exact いいえ path */
@@ -6996,9 +7212,8 @@
       $("btn-slots-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
 
       $("btn-select").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSelect(); });
-      $("btn-bosses").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossGallery(); });
-      $("btn-ranking").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openRankingHome(); });
-      $("btn-bosses-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
+      $("btn-boss-battle").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossHub("gallery"); });
+      $("btn-bosses-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeBossHub(); });
       $("btn-back-title").addEventListener("click", function () { renderTitle(); showScreen("title"); });
       $("btn-story").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openStoryMenu(); });
       $("btn-story-opening").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeStoryMenu(); openOpening(); });
@@ -7033,7 +7248,7 @@
       });
       $("btn-ending-credits").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openCredits(); });
       $("credits-close").addEventListener("click", function () { RA.sfx.click(); closeCredits(); });
-      $("btn-ending-final").addEventListener("click", function () { closeEnding(); startGame(121); });
+      $("btn-ending-final").addEventListener("click", function () { closeEnding(); startGame(121, hubReturn ? { fromHub: hubReturn } : undefined); });
       $("btn-ending-close").addEventListener("click", function () { closeEnding(); });
       $("btn-ending-select").addEventListener("click", function () { closeEnding(); if (game) exitAfterClear(); else openSelect(); });
       $("btn-ending-title").addEventListener("click", function () { closeEnding(); if (game) { game.destroy(); game = null; } renderTitle(); showScreen("title"); });
@@ -7054,14 +7269,28 @@
          updateHud. Mirrors the main build's App.tsx bossGhostHp. */
       var bossGhost = { hp: 0, max: 0 };
       var bossGhostTimer = null;
-      /* True while the current run was launched from the boss
-         gallery （ボス図鑑）: every way out of that run — clear,
-         game over, pause exit, the ending's forward button —
-         returns to the gallery instead of the world map (the
-         user's ask, 2026-11-23: 「ボス再戦画面からボス戦行った
-         時は、ボス再戦画面に戻るようにしたい」). Set by
-         startGame's opts; every other caller leaves it false. */
-      var fromBossGallery = false;
+      /* The current run's way back into the boss hub, when it
+         was launched from inside it (a gallery rematch, a board
+         challenge, a rush course): every way out of that run —
+         clear, game over, pause exit, the ending's forward
+         button — returns to the hub instead of the world map
+         (the user's ask, 2026-11-23: 「ボス再戦画面からボス戦
+         行った時は、ボス再戦画面に戻るようにしたい」, extended
+         by the hub unification, 2026-11-30: the return follows
+         the entrance — { tab, board? }: gallery tab → gallery
+         tab, ranking tab → ranking tab, board → that board
+         reopened). Set by startGame's opts.fromHub; every other
+         caller leaves it null. Rush runs carry theirs in
+         rushReturn instead (the run wrapper owns them). */
+      var hubReturn = null;
+      /* The exit-button label for a hub-started run: it names
+         the exact place inside the hub the run returns to —
+         the board it came from, the ranking tab, or the
+         gallery tab. */
+      function hubReturnLabel(ret) {
+        if (ret && ret.board) return "順位表へもどる";
+        return ret && ret.tab === "ranking" ? "ランキングへもどる" : "ボス図鑑へもどる";
+      }
       /* True while the current run is one fight of a boss rush:
          the pause menu's exit then abandons the whole run, and
          はじめから is not offered — restarting a single fight at
@@ -7074,7 +7303,7 @@
         if (game) game.paused = v;
         $("ov-pause").classList.toggle("hidden", !v);
         if (v) {
-          $("btn-exit-p").textContent = (rushMode || restMode) ? "ボスラッシュをやめる" : fromBossGallery ? "ボス図鑑へもどる" : "マップへもどる";
+          $("btn-exit-p").textContent = (rushMode || restMode) ? "ボスラッシュをやめる" : hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
           $("btn-restart-p").classList.toggle("hidden", rushMode || restMode);
         }
         if (v && restMode && rushRun) {
@@ -7252,7 +7481,7 @@
           ["討伐", String(stats.kills)]
         ]);
         $("clear-finish").classList.toggle("hidden", stats.stage < STAGES.length);
-        $("btn-exit-c").textContent = fromBossGallery ? "ボス図鑑へもどる" : "マップへもどる";
+        $("btn-exit-c").textContent = hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
         var clearShareText = stageClearShareText(stageNumLabel(stats.stage), def ? def.name : "", stats.timeSec, rankClear && rankClear.ranks ? rankClear.ranks.week : null);
         $("btn-share-c").href = xShareHref(clearShareText);
         /* The result card for the file share is drawn now, while
@@ -7289,7 +7518,7 @@
           ["コイン", stats.coins + "/" + stats.coinsTotal],
           ["討伐", String(stats.kills)]
         ]);
-        $("btn-exit-o").textContent = fromBossGallery ? "ボス図鑑へもどる" : "マップへもどる";
+        $("btn-exit-o").textContent = hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
         $("controls").classList.add("hidden");
         $("ov-over").classList.remove("hidden");
       }
@@ -7312,9 +7541,9 @@
         }
         curStage = stage;
         rankClear = null; /* a fresh attempt is a fresh ranking candidate */
-        fromBossGallery = !!(opts && opts.fromBossGallery);
+        hubReturn = (opts && opts.fromHub) || null;
         rushMode = !!(opts && opts.rush);
-        if (rushMode) fromBossGallery = false;
+        if (rushMode) hubReturn = null;
         ended = false;
         paused = false;
         hideDialogue();
@@ -7367,13 +7596,13 @@
               res.shardTotal = RA.shardCount(after);
               shardSnap = after;
             }
-            /* Online ranking (gallery rematches only — a
+            /* Online ranking (hub rematches only — a
                story-mode boss kill never submits and never shows
                ranking UI): this run becomes the ranking
                candidate. The submission itself fires from
                showClear, once the results (and the record's save
                verdict) are on screen. */
-            if (fromBossGallery && def2 && def2.boss) {
+            if (hubReturn && def2 && def2.boss) {
               rankClear = {
                 board: rankBossBoardId(s.stage),
                 title: def2.boss.name,
@@ -7485,27 +7714,33 @@
         renderTitle();
         showScreen("title");
       }
-      /* A run launched from the boss gallery returns THERE when
-         it ends (the user's ask, 2026-11-23): the player came to
-         rematch one boss, so landing on the world map — with its
-         unlock walks and world hops — would only get in the way.
-         The gallery re-renders on the way in, so the boss tile
-         already shows the run's fresh stars / time / clear count. */
-      function exitToBossGallery() {
+      /* A run launched from inside the boss hub returns THERE
+         when it ends (the user's ask, 2026-11-23): the player
+         came to rematch one boss, so landing on the world map —
+         with its unlock walks and world hops — would only get
+         in the way. The return follows the entrance (the hub
+         unification, 2026-11-30): the hub reopens at the same
+         tab, with the same board reopened over it when the
+         fight came from a board — and everything re-renders on
+         the way in, so the boss tile already shows the run's
+         fresh stars / time / clear count. */
+      function exitToBossHub() {
         releaseAllPads();
         if (game) { game.destroy(); game = null; }
-        fromBossGallery = false;
-        openBossGallery();
+        var ret = hubReturn;
+        hubReturn = null;
+        openBossHub(ret ? ret.tab : "gallery");
+        if (ret && ret.board) openRankingBoard(ret.board.board, ret.board.title, { hubTab: ret.tab });
       }
       /* pause / game over: back to the map of the world just
-         played, K standing on the stage just played — or back to
-         the boss gallery when the run started there */
+         played, K standing on the stage just played — or back
+         to the boss hub when the run started there */
       function exitToMap() {
         /* a rush run's pause exit abandons the whole attempt
            (partial runs are never recorded) and lands back on
-           the gallery the run started from */
+           the hub the run started from */
         if (rushMode || restMode) { exitRush(); return; }
-        if (fromBossGallery) { exitToBossGallery(); return; }
+        if (hubReturn) { exitToBossHub(); return; }
         var def = STAGES[curStage - 1];
         applyReturn({ view: "map", world: def ? def.world : currentWorld, standingStage: curStage });
       }
@@ -7520,7 +7755,7 @@
          ワールド screen, where the EXTRA worlds it unlocks make
          their entrance. */
       function exitAfterClear() {
-        if (fromBossGallery) { exitToBossGallery(); return; }
+        if (hubReturn) { exitToBossHub(); return; }
         var def = STAGES[curStage - 1];
         var w = def ? def.world : 1;
         if (curStage === 121) {
