@@ -121,12 +121,17 @@
          instead of wrapping */
       .big-btn.slim { min-height: 48px; font-size: 15px; }
       .big-btn .btn-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      /* title sub-function chips: ONE row of three icon chips
-         （ものがたり / ボス図鑑 / データ — synced from the main
-         build, 2026-11-24): the icon stands over a short label,
-         so all three line up neatly at any width. ものがたり,
+      /* title sub-function chips: ONE row of four icon chips
+         （ものがたり / ボス図鑑 / ランキング / データ — synced
+         from the main build, 2026-11-24, extended 2026-11-29
+         with the ランキング chip): the icon stands over a short
+         label, so all four line up neatly at any width, each the
+         same design and size as before. ものがたり,
          on the left, opens the story chooser — the opening and
-         the ending are both picked from inside it. This shell's
+         the ending are both picked from inside it. ランキング
+         opens its own dedicated screen （先週の王者・ボード・
+         勲章・賞状） — the title carries no champions or medals,
+         only this入口. This shell's
          データ chip merges what used to be
          two separate entrances — save-slot switching and the
          transfer code — into the one データ screen, whose two
@@ -1265,6 +1270,97 @@
         font-size: 0.875rem; font-weight: 900; color: var(--text); font-family: inherit; cursor: pointer;
       }
       .rush-rank-btn:active { transform: scale(0.97); }
+      /* ---------- ranking home （ランキング専用画面, synced from
+         the main build, 2026-11-29) ----------
+         The title's ランキング chip opens this screen — the whole
+         honor system in one place: last week's champions, every
+         board, this device's medals, and the certificate pickup.
+         It sits BELOW the board overlay (z-index 70) so a board
+         opened from its list stacks on top and closing the board
+         returns here. The certificate viewer (z-index 80) tops
+         both. Champions / honors are read from the ranking API
+         each time the screen opens; any failure leaves the
+         sections quietly empty. */
+      .rankhome-overlay {
+        position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+        background: var(--bg); color: var(--text); -webkit-overflow-scrolling: touch;
+      }
+      .rankhome-inner {
+        margin: 0 auto; display: flex; min-height: 100%; width: 100%; max-width: 28rem; flex-direction: column;
+        padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+      }
+      @media (orientation: landscape) { .rankhome-inner { max-width: 48rem; } }
+      .rankhome-title { margin: 0.125rem 0 0; font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+      .rh-section { margin-top: 1.5rem; }
+      .rh-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; }
+      .rh-h { margin: 0; font-size: 1.125rem; font-weight: 900; }
+      .rh-week { margin: 0; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .rh-empty { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .rh-note { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      .champ-list { margin: 0.5rem 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+      .champ-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--border); }
+      .champ-row:last-child { border-bottom: none; }
+      .champ-crown { flex-shrink: 0; color: #d9a441; display: flex; }
+      .champ-main { min-width: 0; flex: 1; }
+      .champ-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
+      .champ-sub { margin-top: 0.125rem; display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .champ-sub .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .streak-chip { flex-shrink: 0; border-radius: 999px; background: var(--accent-ink); padding: 1px 0.375rem; font-size: 10px; font-weight: 900; color: #2b2413; }
+      .champ-time { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rh-board-grid { margin-top: 0.5rem; display: grid; gap: 0.5rem; }
+      @media (orientation: landscape) { .rh-board-grid { grid-template-columns: 1fr 1fr; } }
+      .rh-board-btn {
+        display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 0.5rem;
+        border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+        padding: 0.5rem 0.75rem; text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
+      }
+      .rh-board-btn:active { transform: scale(0.99); }
+      .rh-board-main { min-width: 0; }
+      .rh-board-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
+      .rh-board-name.unmet { color: var(--dim); }
+      .rh-board-sub { margin-top: 0.125rem; display: block; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .rh-board-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: var(--dim); }
+      .rh-medal-grid { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      @media (orientation: landscape) { .rh-medal-grid { grid-template-columns: repeat(4, 1fr); } }
+      .rh-medal { display: flex; align-items: center; gap: 0.625rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
+      .rh-medal.dim { opacity: 0.45; filter: saturate(0.5); }
+      .rh-medal-badge { display: flex; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; color: #fbf8ef; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.25); }
+      .rh-medal-main { min-width: 0; }
+      .rh-medal-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 900; line-height: 1.3; }
+      .rh-medal-label .n { margin-left: 0.25rem; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+      .rh-medal-sub { margin-top: 0.125rem; display: block; font-size: 10px; font-weight: 700; line-height: 1.3; color: var(--dim); }
+      .rh-cert-box { margin-top: 0.75rem; border: 1px solid var(--accent-ink); border-radius: var(--radius); background: rgba(193, 154, 91, 0.15); padding: 0.75rem 1rem; }
+      .rh-cert-box .t { margin: 0; font-size: 0.875rem; font-weight: 900; }
+      .rh-cert-box .d { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      .rh-cert-btn {
+        margin-top: 0.625rem; display: flex; min-height: 48px; width: 100%; align-items: center; justify-content: center;
+        border: none; border-radius: 8px; background: var(--accent); color: #fbf8ef;
+        font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
+      }
+      /* The certificate viewer: the generated image at full width
+         (long-press saves it), with a switcher when last week left
+         more than one. Deliberately free of any touch-callout
+         suppression — the long-press save menu must stay available
+         here (mirrors the main build). */
+      .cert-overlay {
+        position: fixed; inset: 0; z-index: 80; overflow-y: auto; overscroll-behavior: contain;
+        background: rgba(28, 26, 18, 0.85); -webkit-overflow-scrolling: touch;
+      }
+      .cert-inner { margin: 0 auto; display: flex; min-height: 100%; width: 100%; max-width: 42rem; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1rem; box-sizing: border-box; }
+      .cert-img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); }
+      .cert-note { margin: 0.75rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: rgba(251, 248, 239, 0.85); }
+      .cert-btns { margin-top: 0.75rem; display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; }
+      .cert-nav-btn {
+        display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 8px;
+        border: 1px solid rgba(251, 248, 239, 0.4); background: rgba(251, 248, 239, 0.1); padding: 0 1rem;
+        font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-family: inherit; cursor: pointer;
+      }
+      .cert-count { padding: 0 0.25rem; font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
+      .cert-close-btn {
+        display: flex; min-height: 44px; align-items: center; justify-content: center; border: none; border-radius: 8px;
+        background: #fbf8ef; padding: 0 1.25rem; font-size: 0.875rem; font-weight: 900; color: #26231c; font-family: inherit; cursor: pointer;
+      }
 
       /* ---------- entry confirmation dialogs ---------- */
       .confirm-overlay {
@@ -1631,6 +1727,7 @@
             <div class="cover-chips">
               <button type="button" id="btn-story" class="cover-chip" aria-label="ものがたりを見る（オープニングとエンディングを選ぶ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M12 7l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 11.8l-1.85 1-.35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg>ものがたり</button>
               <button type="button" id="btn-bosses" class="cover-chip" aria-label="ボス図鑑 —— 皇帝ボスと再戦"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 5 8.3 4.4 5.5 4.4v13.2c2.8 0 4.9.6 6.5 1.8 1.6-1.2 3.7-1.8 6.5-1.8V4.4c-2.8 0-4.9.6-6.5 1.8z"/><path d="M12 6.2v13.2"/></svg>ボス図鑑</button>
+              <button type="button" id="btn-ranking" class="cover-chip" aria-label="ランキング —— 先週の王者・ボード・勲章・賞状"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>ランキング</button>
               <button type="button" id="btn-slots" class="cover-chip" aria-label="データ —— セーブデータ1 で あそんでいます（切替・引き継ぎ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.4" rx="7" ry="2.7"/><path d="M5 5.4v13.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.4"/><path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg>データ</button>
             </div>
             <p id="story-extra-note" class="cover-extra-note hidden"></p>
@@ -2076,6 +2173,44 @@
       </div>
     </div>
 
+    <!-- ============ RANKING HOME （ランキング専用画面) ============
+         The title's ランキング chip opens this screen: (a) last
+         week's champions, (b) every board (13 boss boards + 4
+         rush courses, each row opening the board screen above),
+         (c) this device's medals and (d) the certificate pickup.
+         Sections are rendered by the ranking-home module in the
+         script; champions / honors come from the ranking API and
+         fail quietly empty. -->
+    <div id="ov-rank-home" class="rankhome-overlay hidden" role="dialog" aria-modal="true" aria-label="ランキング">
+      <div class="rankhome-inner">
+        <div class="rank-head">
+          <div style="min-width:0">
+            <p class="rank-kicker">RANKING</p>
+            <h2 class="rankhome-title">ランキング</h2>
+          </div>
+          <button type="button" id="rank-home-close" class="rank-close-btn" aria-label="ランキングを閉じる">とじる</button>
+        </div>
+        <div id="rank-home-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ CERTIFICATE VIEWER （賞状) ============
+         The certificate image is drawn on an in-game canvas and
+         shown as an <img> so a long press saves it; with several
+         certificates the 前へ／次へ switcher walks through them. -->
+    <div id="ov-cert" class="cert-overlay hidden" role="dialog" aria-modal="true" aria-label="賞状">
+      <div class="cert-inner">
+        <img id="cert-img" class="cert-img" alt="" />
+        <p class="cert-note">画像を長押しすると保存できます</p>
+        <div class="cert-btns">
+          <button type="button" id="cert-prev" class="cert-nav-btn hidden" aria-label="前の賞状">← 前へ</button>
+          <span id="cert-count" class="cert-count hidden" role="status"></span>
+          <button type="button" id="cert-next" class="cert-nav-btn hidden" aria-label="次の賞状">次へ →</button>
+          <button type="button" id="cert-close" class="cert-close-btn" aria-label="賞状を閉じる">とじる</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ ENDING (tap-through carousel, built like the opening storybook) ============ -->
     <div id="ov-ending" class="opening-overlay hidden" role="dialog" aria-modal="true" aria-label="エンディング">
       <img id="ending-bg" class="opening-bg" alt="" aria-hidden="true" />
@@ -2469,7 +2604,12 @@
          posted automatically. Spoiler discipline: the text
          carries ONLY the stage's display name and the clear
          time (plus the game URL and the hashtag) — no stage
-         totals, no boss names, no story beats. */
+         totals, no boss names, no story beats.
+         Step 2 (2026-11-29, also mirrored): where files can be
+         shared, the same buttons open the share sheet with the
+         text plus a canvas-drawn result card — see the
+         drawResultCardImage module right below. The text itself
+         is unchanged. */
       var GAME_URL = "https://rabbit-archer.pages.dev/";
       function stageClearShareText(stageLabel, stageName, timeSec, weekRank) {
         /* A gallery rematch that placed on the weekly board adds
@@ -2486,6 +2626,208 @@
         return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
       }
       var X_LOGO_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
+      /* ---------- X share step 2: the result-card image ----------
+         Synced from the main build (2026-11-29): where the
+         platform can share FILES (navigator.share with files —
+         iOS Safari's share sheet and friends), the share buttons
+         on the clear results and the boss-rush victory panel open
+         the share sheet with the SAME text as the intent link
+         plus a result-card image drawn on the spot. The card is
+         1200×630, drawn on a canvas from art the page already
+         ships — the title cover (the .cover-bg image) as the
+         backdrop and K's cutout (the .rabbit-stand image) at the
+         right — so no new image files are added. It prints
+         exactly the facts the share TEXT already carries: the
+         stage's display name or the rush course name, the clear
+         time, the star rating on a stage clear, and the weekly
+         rank ONLY when one was actually obtained. The card is
+         pre-drawn when the results screen settles (and re-drawn
+         when a weekly rank lands) so the share sheet can open
+         inside the tap. Everywhere else, and on ANY failure in
+         the image/share path, the buttons keep their Phase 0
+         behaviour — the intent/tweet anchor — so sharing can
+         never break the results screens. */
+      function loadShareImage(src) {
+        return new Promise(function (resolve) {
+          if (!src) { resolve(null); return; }
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = src;
+        });
+      }
+      function shareArtSrc(selector) {
+        var el = document.querySelector(selector);
+        return el ? el.getAttribute("src") : null;
+      }
+      function drawResultCardImage(spec) {
+        return new Promise(function (resolve) {
+          try {
+            var W = 1200;
+            var H = 630;
+            var canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            var g = canvas.getContext("2d");
+            if (!g) { resolve(null); return; }
+            var SANS = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            Promise.all([loadShareImage(shareArtSrc(".cover-bg")), loadShareImage(shareArtSrc(".rabbit-stand img"))]).then(function (imgs) {
+              try {
+                var cover = imgs[0];
+                var rabbit = imgs[1];
+                /* Backdrop: the game's cover art, cover-fit; the
+                   paper colour underneath so a failed decode
+                   still reads clean. */
+                g.fillStyle = "#f4efe2";
+                g.fillRect(0, 0, W, H);
+                if (cover && cover.naturalWidth > 0) {
+                  var s = Math.max(W / cover.naturalWidth, H / cover.naturalHeight);
+                  var dw = cover.naturalWidth * s;
+                  var dh = cover.naturalHeight * s;
+                  g.drawImage(cover, (W - dw) / 2, (H - dh) / 2, dw, dh);
+                }
+                /* The results panel over it. */
+                g.beginPath();
+                g.roundRect(36, 36, W - 72, H - 72, 28);
+                g.fillStyle = "rgba(251, 248, 239, 0.95)";
+                g.fill();
+                g.lineWidth = 3;
+                g.strokeStyle = "#ddd3ba";
+                g.stroke();
+                /* K stands at the panel's right, feet on its floor. */
+                if (rabbit && rabbit.naturalWidth > 0) {
+                  var rh = 330;
+                  var rw = (rabbit.naturalWidth / rabbit.naturalHeight) * rh;
+                  g.drawImage(rabbit, W - 60 - rw, H - 52 - rh, rw, rh);
+                }
+                var X0 = 88;
+                var TEXT_W = 640;
+                g.textAlign = "left";
+                g.textBaseline = "alphabetic";
+                g.fillStyle = "#66704c";
+                g.font = "900 30px " + SANS;
+                g.fillText("ラビットアーチャー", X0, 118);
+                /* Heading, wrapped by measured characters
+                   (Japanese has no spaces to break on), at most
+                   three lines. */
+                g.fillStyle = "#26231c";
+                g.font = "900 52px " + SANS;
+                var headingText = spec.heading + " " + spec.verb;
+                var lines = [];
+                var cur = "";
+                for (var ci = 0; ci < headingText.length; ci++) {
+                  var ch = headingText[ci];
+                  if (cur && g.measureText(cur + ch).width > TEXT_W) {
+                    lines.push(cur);
+                    cur = ch;
+                    if (lines.length === 3) break;
+                  } else {
+                    cur += ch;
+                  }
+                }
+                if (cur && lines.length < 3) lines.push(cur);
+                lines.forEach(function (line, i) { g.fillText(line, X0, 190 + i * 64); });
+                /* Clear time: a small label, then the time itself large. */
+                var timeY = 190 + lines.length * 64 + 62;
+                g.fillStyle = "#7a7261";
+                g.font = "700 32px " + SANS;
+                g.fillText(spec.timeLabel, X0, timeY);
+                var labelW = g.measureText(spec.timeLabel).width;
+                g.fillStyle = "#26231c";
+                g.font = "900 62px " + SANS;
+                g.fillText(fmtTime(spec.timeSec), X0 + labelW + 20, timeY);
+                /* Stars (stage clears) and, beside them, the
+                   weekly-rank pill — only when a rank was
+                   actually obtained. */
+                var rowY = timeY + 30;
+                var rowX = X0;
+                if (spec.stars !== null && spec.stars !== undefined) {
+                  var star = new Path2D("M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z");
+                  var size = 44;
+                  for (var si = 0; si < 3; si++) {
+                    g.save();
+                    g.translate(rowX + si * (size + 8), rowY);
+                    g.scale(size / 24, size / 24);
+                    g.fillStyle = si < spec.stars ? "#f2c14e" : "rgba(122,114,97,0.25)";
+                    g.fill(star);
+                    g.lineWidth = 1.1;
+                    g.strokeStyle = si < spec.stars ? "#a97b1e" : "rgba(122,114,97,0.4)";
+                    g.lineJoin = "round";
+                    g.stroke(star);
+                    g.restore();
+                  }
+                  rowX += 3 * size + 2 * 8 + 26;
+                }
+                if (spec.weekRank !== null && spec.weekRank !== undefined) {
+                  var rankLabel = "今週" + spec.weekRank + "位！";
+                  g.font = "900 34px " + SANS;
+                  var tw = g.measureText(rankLabel).width;
+                  g.beginPath();
+                  g.roundRect(rowX, rowY + 2, tw + 36, 46, 23);
+                  g.fillStyle = "#f2c14e";
+                  g.fill();
+                  g.fillStyle = "#2b2413";
+                  g.fillText(rankLabel, rowX + 18, rowY + 37);
+                }
+                /* The game's address, small at the panel's foot. */
+                g.fillStyle = "#7a7261";
+                g.font = "700 24px " + SANS;
+                g.fillText("rabbit-archer.pages.dev", X0, H - 62);
+                canvas.toBlob(function (blob) {
+                  if (!blob) { resolve(null); return; }
+                  try {
+                    resolve(new File([blob], "rabbit-archer-result.png", { type: "image/png" }));
+                  } catch (e) {
+                    resolve(null);
+                  }
+                }, "image/png");
+              } catch (e) {
+                resolve(null);
+              }
+            }, function () { resolve(null); });
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+      /* The pre-drawn card per results surface. The text is kept
+         beside the file so a re-draw (a weekly rank landing a
+         moment after the results appear) replaces both together,
+         and a stale draw never overwrites a newer card. */
+      var shareCards = {
+        clear: { text: "", file: null },
+        rush: { text: "", file: null }
+      };
+      function prepareShareCard(which, text, spec) {
+        var st = shareCards[which];
+        if (!st) return;
+        st.text = text;
+        st.file = null;
+        drawResultCardImage(spec).then(function (f) {
+          if (f && st.text === text) st.file = f;
+        });
+      }
+      /* Try the file share for a tap on a results share button.
+         Returns true when the share sheet took the tap (shared,
+         or the player closed the sheet — their choice, never a
+         bounce into the composer); false when this environment
+         cannot share files, so the caller lets the intent anchor
+         do its Phase 0 work. A share that fails for any other
+         reason falls back to the intent composer here. */
+      function tryShareWithCard(which) {
+        var st = shareCards[which];
+        var file = st ? st.file : null;
+        if (!file || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+        var data = { files: [file], text: st.text };
+        var ok = false;
+        try { ok = navigator.canShare(data); } catch (e) { ok = false; }
+        if (!ok) return false;
+        navigator.share(data).then(function () {}, function (e) {
+          if (e && e.name === "AbortError") return;
+          window.open(xShareHref(st.text), "_blank", "noreferrer");
+        });
+        return true;
+      }
       /* ---------- online ranking （オンラインランキング) ----------
          Ported from the main build's ranking.ts + App.tsx ranking
          UI (2026-11-29), to the same spec. The score boards live
@@ -2729,7 +3071,18 @@
           rc.ranks = ranks;
           if (!$("ov-clear").classList.contains("hidden")) {
             renderClearRanking();
-            $("btn-share-c").href = xShareHref(stageClearShareText(rc.stageLabel, rc.stageName, rc.timeSec, ranks.week));
+            var shareText = stageClearShareText(rc.stageLabel, rc.stageName, rc.timeSec, ranks.week);
+            $("btn-share-c").href = xShareHref(shareText);
+            /* the result card is re-drawn with the weekly rank
+               the text just gained (share step 2) */
+            prepareShareCard("clear", shareText, {
+              heading: "ステージ" + rc.stageLabel + "「" + rc.stageName + "」",
+              verb: "クリア！",
+              timeLabel: "タイム",
+              timeSec: rc.timeSec,
+              stars: rc.stars,
+              weekRank: ranks.week
+            });
           }
         });
       }
@@ -2770,7 +3123,17 @@
           run.rankRanks = ranks;
           var share = $("rush-share");
           if (share) {
-            share.href = xShareHref(rushClearShareText(run.course.name, run.totalTime, ranks.week));
+            var shareText = rushClearShareText(run.course.name, run.totalTime, ranks.week);
+            share.href = xShareHref(shareText);
+            /* the result card is re-drawn with the weekly rank
+               the text just gained (share step 2) */
+            prepareShareCard("rush", shareText, {
+              heading: "ボスラッシュ「" + run.course.name + "」",
+              verb: "制覇！",
+              timeLabel: "合計タイム",
+              timeSec: run.totalTime,
+              weekRank: ranks.week
+            });
             renderRushRanking();
           }
         });
@@ -2939,6 +3302,341 @@
           rankBoard.period = "all";
           loadRankingBoard();
         }
+      });
+
+      /* ---------- ranking home （ランキング専用画面) ----------
+         Synced from the main build's RankingHome (2026-11-29):
+         the title's ランキング chip opens this screen — the
+         whole honor system in one place: (a) last week's
+         confirmed champions on top, (b) then every board (the
+         13 emperor/Dark K boards and the 4 rush courses, each
+         opening the existing board screen above), (c) then this
+         device's own medals, and (d) — when last week left a
+         first place with this device's name on it — the
+         certificate pickup. Nothing here is persisted locally:
+         champions and honors are read from the ranking API each
+         time the screen opens, and any failure (offline, server
+         down) leaves the sections quietly empty instead of
+         raising an error. Boss names follow the gallery's
+         three-stage reveal for the CURRENT slot: a boss this
+         slot has not met stays ？？？ here too, on the champions
+         list and the board list alike (its own certificate is
+         the one exception — winning a board means having beaten
+         that boss, so the certificate prints the true name). */
+      function rankFetchChampions() {
+        return rankFetchWithTimeout(RANK_API_BASE + "/api/champions")
+          .then(function (res) {
+            if (!res || !res.ok) return null;
+            return res.json().then(function (j) {
+              if (typeof j.week !== "string") return null;
+              var champions = [];
+              (j.champions || []).forEach(function (c) {
+                if (c && typeof c.board === "string" && typeof c.name === "string" && typeof c.timeMs === "number") {
+                  champions.push({ board: c.board, name: c.name, timeMs: c.timeMs, streak: typeof c.streak === "number" ? c.streak : 1 });
+                }
+              });
+              return { week: j.week, champions: champions };
+            }, function () { return null; });
+          });
+      }
+      function rankFetchHonors() {
+        var pid = encodeURIComponent(rankGetPlayerId());
+        return rankFetchWithTimeout(RANK_API_BASE + "/api/honors?pid=" + pid)
+          .then(function (res) {
+            if (!res || !res.ok) return null;
+            return res.json().then(function (j) {
+              function num(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+              var m = j.medals || {};
+              var certificates = [];
+              (j.certificates || []).forEach(function (c) {
+                if (c && typeof c.board === "string" && typeof c.name === "string" && typeof c.timeMs === "number" && typeof c.week === "string") {
+                  certificates.push({ board: c.board, name: c.name, timeMs: c.timeMs, week: c.week });
+                }
+              });
+              return {
+                medals: { weeklyWin: num(m.weeklyWin), allTimeFirst: num(m.allTimeFirst), top3: num(m.top3), top10: num(m.top10) },
+                certificates: certificates
+              };
+            }, function () { return null; });
+          });
+      }
+      /* A week key ("2026W47") as its Monday–Sunday date range,
+         for the champions header and the certificate's 対象週
+         line. The boards reset on Mondays (JST) and the key is
+         the ISO week: Jan 4 always sits in week 1, so week 1's
+         Monday anchors the count. Null when the key is not in
+         that shape — callers then simply omit the dates. */
+      function rankFmtWeekRange(week) {
+        var m = /^(\d{4})W(\d{1,2})$/.exec(week);
+        if (!m) return null;
+        var year = Number(m[1]);
+        var wk = Number(m[2]);
+        var jan4 = new Date(Date.UTC(year, 0, 4));
+        var dow = (jan4.getUTCDay() + 6) % 7; // Monday = 0
+        var monday = new Date(jan4.getTime() + (wk - 1) * 7 * 86400000 - dow * 86400000);
+        var sunday = new Date(monday.getTime() + 6 * 86400000);
+        function f(d) { return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日"; }
+        return f(monday) + "〜" + f(sunday);
+      }
+      var RANK_CROWN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>';
+      var RANK_MEDAL_DEFS = [
+        {
+          key: "weeklyWin", label: "週次優勝", sub: "週の確定順位で1位", bg: "#d9a441",
+          mark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>'
+        },
+        {
+          key: "allTimeFirst", label: "通算制覇", sub: "通算ボードで1位を記録", bg: "#e07b39",
+          mark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.85 6.15 6.75.72-5 4.6 1.35 6.66L12 17.35l-5.95 3.28L7.4 13.97l-5-4.6 6.75-.72z"/></svg>'
+        },
+        { key: "top3", label: "トップ3入賞", sub: "週次で3位以内", bg: "#8a94a6", mark: '<span style="font-size:13px;font-weight:900;line-height:1">3</span>' },
+        { key: "top10", label: "トップ10入賞", sub: "週次で10位以内", bg: "#b07a4f", mark: '<span style="font-size:11px;font-weight:900;line-height:1">10</span>' }
+      ];
+      /* A board's display title: boss boards wear the boss's
+         name only once this slot has met that boss (reveal=true
+         is for the player's own certificate, where the win
+         itself proves the meeting); rush boards wear their
+         course name, which never names a boss. */
+      function rankBoardTitle(board, reveal) {
+        if (board.indexOf("boss:") === 0) {
+          var s = STAGES[Number(board.slice(5)) - 1];
+          if (!s || !s.boss) return "？？？";
+          return (reveal || bossMet(s)) ? s.boss.name : "？？？";
+        }
+        var title = board;
+        RUSH_COURSES.forEach(function (c) {
+          if (rankRushBoardId(c.id) === board) title = c.name + "（ボスラッシュ）";
+        });
+        return title;
+      }
+      /* The certificate itself: a fixed-form award drawn on a
+         canvas in the game (never server-generated), carrying
+         the winner's nickname, the board's name, the winning
+         time and the target week's dates. Rendered to a PNG
+         data URL and shown as an <img> so a long press saves
+         it. 1240×880 (√2 ratio, the certificate proportion). */
+      function drawCertificateImage(cert, boardTitle) {
+        try {
+          var W = 1240;
+          var H = 880;
+          var canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          var g = canvas.getContext("2d");
+          if (!g) return "";
+          var SANS = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          /* Paper and a double gold frame. */
+          g.fillStyle = "#fbf8ef";
+          g.fillRect(0, 0, W, H);
+          g.strokeStyle = "#c19a5b";
+          g.lineWidth = 7;
+          g.strokeRect(34, 34, W - 68, H - 68);
+          g.lineWidth = 2;
+          g.strokeRect(54, 54, W - 108, H - 108);
+          /* Corner diamonds on the inner frame. */
+          g.fillStyle = "#c19a5b";
+          [[54, 54], [W - 54, 54], [54, H - 54], [W - 54, H - 54]].forEach(function (p) {
+            g.save();
+            g.translate(p[0], p[1]);
+            g.rotate(Math.PI / 4);
+            g.fillRect(-9, -9, 18, 18);
+            g.restore();
+          });
+          g.textAlign = "center";
+          /* Title, with a gold rule under it. */
+          g.fillStyle = "#26231c";
+          g.font = "900 96px " + SANS;
+          g.fillText("賞 状", W / 2, 208);
+          g.fillStyle = "#c19a5b";
+          g.fillRect(W / 2 - 190, 238, 380, 5);
+          /* The winner's nickname. */
+          g.fillStyle = "#26231c";
+          g.font = "900 56px " + SANS;
+          g.fillText(cert.name + " 殿", W / 2, 348);
+          /* The citation. */
+          g.font = "700 35px " + SANS;
+          var range = rankFmtWeekRange(cert.week);
+          var lines = [
+            "あなたは ラビットアーチャーのランキング",
+            "「" + boardTitle + "」において",
+            "タイム " + fmtTimeMs(cert.timeMs) + " で 第1位になりました",
+            "その健闘をたたえ ここに表彰します"
+          ];
+          lines.forEach(function (line, i) { g.fillText(line, W / 2, 448 + i * 58); });
+          /* The target week and the issuer, with a red seal. */
+          g.fillStyle = "#7a7261";
+          g.font = "700 27px " + SANS;
+          if (range) g.fillText("対象週：" + range, W / 2, 724);
+          g.fillStyle = "#26231c";
+          g.font = "900 30px " + SANS;
+          g.fillText("ラビットアーチャー", W / 2, 782);
+          g.beginPath();
+          g.arc(W - 168, 712, 52, 0, Math.PI * 2);
+          g.fillStyle = "#b5443c";
+          g.fill();
+          g.fillStyle = "#fbf8ef";
+          g.font = "900 44px " + SANS;
+          g.fillText("賞", W - 168, 728);
+          return canvas.toDataURL("image/png");
+        } catch (e) {
+          return "";
+        }
+      }
+      var rankHome = null;
+      function openRankingHome() {
+        rankHome = { champions: null, honors: null, certIndex: null };
+        $("ov-rank-home").classList.remove("hidden");
+        renderRankingHome();
+        var rh = rankHome;
+        rankFetchChampions().then(function (d) {
+          if (rankHome === rh) { rh.champions = d; renderRankingHome(); }
+        });
+        rankFetchHonors().then(function (d) {
+          if (rankHome === rh) { rh.honors = d; renderRankingHome(); }
+        });
+      }
+      function closeRankingHome() {
+        rankHome = null;
+        $("ov-rank-home").classList.add("hidden");
+      }
+      function rankHomeBoardsHtml() {
+        var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
+        var html = "";
+        bosses.forEach(function (s) {
+          var isMet = bossMet(s);
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + rankBossBoardId(s.id) + '" aria-label="' +
+            (isMet ? escHtml(s.boss.name) + "のランキングを開く" : "まだ出会っていないボスのランキングを開く") + '">' +
+            '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(s.boss.name) : "？？？") + "</span>" +
+            '<span class="rh-board-sub">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span></span>" +
+            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
+        });
+        RUSH_COURSES.forEach(function (c) {
+          var unlocked = c.stages.every(function (id) { return isCleared(id); });
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + rankRushBoardId(c.id) + '" aria-label="' + c.name + 'のランキングを開く">' +
+            '<span class="rh-board-main"><span class="rh-board-name">' + c.name + "（ボスラッシュ）</span>" +
+            '<span class="rh-board-sub">' + (unlocked ? c.subUnlocked : c.subLocked) + "</span></span>" +
+            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
+        });
+        return html;
+      }
+      function renderRankingHome() {
+        var rh = rankHome;
+        var body = $("rank-home-body");
+        if (!rh || !body) return;
+        var html = "";
+        /* (a) Last week's champions — the confirmed winners of
+           the week that just closed, one row per board that had
+           one. A streak of 2+ wears its 連覇中 chip; a single
+           win shows nothing extra. While the fetch is in flight
+           (or failed) the section stays quietly empty. */
+        html += '<section class="rh-section" aria-label="先週の王者"><div class="rh-head-row"><h3 class="rh-h">先週の王者</h3>';
+        if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
+          html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
+        }
+        html += "</div>";
+        if (rh.champions) {
+          if (rh.champions.champions.length === 0) {
+            html += '<p class="rh-empty">先週の優勝者はまだいません。</p>';
+          } else {
+            html += '<ol class="champ-list">';
+            rh.champions.champions.forEach(function (c) {
+              html += '<li class="champ-row"><span class="champ-crown">' + RANK_CROWN_SVG + '</span>' +
+                '<span class="champ-main"><span class="champ-board">' + escHtml(rankBoardTitle(c.board)) + "</span>" +
+                '<span class="champ-sub"><span class="nm">' + escHtml(c.name) + "</span>" +
+                (c.streak >= 2 ? '<span class="streak-chip">' + c.streak + "連覇中</span>" : "") + "</span></span>" +
+                '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></li>";
+            });
+            html += "</ol>";
+          }
+        }
+        html += "</section>";
+        /* (b) Every board: the 13 boss boards (emperor bosses +
+           Dark K, the gallery's roster) and the 4 rush courses.
+           Each row opens that board's existing board screen; an
+           unmet boss's name stays ？？？ — the row still opens,
+           showing only nicknames and times. */
+        html += '<section class="rh-section" aria-label="ボード一覧"><h3 class="rh-h">ボード一覧</h3>' +
+          '<p class="rh-note jp-wrap">' + jpStr("ボス単体とボスラッシュの記録。今週と通算の順位が見られます。") + "</p>" +
+          '<div class="rh-board-grid">' + rankHomeBoardsHtml() + "</div></section>";
+        /* (c) This device's medals — the four kinds, stacked as
+           ×n. A kind not yet earned stays dimmed with a ×0, so
+           the collection's shape is visible from the start.
+           (d) The certificate pickup sits with the medals: it
+           exists only when last week left a first place in this
+           device's name. The whole section waits for the honors
+           answer — a failure leaves it quietly absent. */
+        if (rh.honors) {
+          html += '<section class="rh-section" aria-label="あなたの勲章"><h3 class="rh-h">あなたの勲章</h3><div class="rh-medal-grid">';
+          RANK_MEDAL_DEFS.forEach(function (md) {
+            var n = rh.honors.medals[md.key] || 0;
+            html += '<div class="rh-medal' + (n === 0 ? " dim" : "") + '"><span class="rh-medal-badge" style="background-color:' + md.bg + '" aria-hidden="true">' + md.mark + "</span>" +
+              '<span class="rh-medal-main"><span class="rh-medal-label">' + md.label + '<span class="n">×' + n + "</span></span>" +
+              '<span class="rh-medal-sub">' + md.sub + "</span></span></div>";
+          });
+          html += "</div>";
+          var certs = rh.honors.certificates;
+          if (certs.length > 0) {
+            html += '<div class="rh-cert-box"><p class="t">先週 1位になった賞状が ' + certs.length + '枚 あります</p>' +
+              '<p class="d jp-wrap">' + jpStr("賞状は画像で表示されます。長押しで保存して、そのまま投稿もできます。") + "</p>" +
+              '<button type="button" class="rh-cert-btn" id="rh-cert-open" aria-label="賞状を受け取る">賞状を受け取る</button></div>';
+          }
+          html += "</section>";
+        }
+        body.innerHTML = html;
+        body.querySelectorAll("[data-rh-board]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            var board = el.getAttribute("data-rh-board");
+            openRankingBoard(board, rankBoardTitle(board));
+          });
+        });
+        var certBtn = $("rh-cert-open");
+        if (certBtn) certBtn.addEventListener("click", function () {
+          RA.unlockAudio(); RA.sfx.click();
+          openCertificate(0);
+        });
+      }
+      /* The certificate viewer: the generated image at full
+         width (long-press saves it), with a switcher when last
+         week left more than one board in this device's name. */
+      function openCertificate(index) {
+        if (!rankHome || !rankHome.honors) return;
+        var certs = rankHome.honors.certificates;
+        if (!certs.length) return;
+        rankHome.certIndex = ((index % certs.length) + certs.length) % certs.length;
+        var cert = certs[rankHome.certIndex];
+        var title = rankBoardTitle(cert.board, true);
+        var url = drawCertificateImage(cert, title);
+        if (!url) return;
+        var img = $("cert-img");
+        img.src = url;
+        img.alt = title + "で1位になった賞状";
+        var multi = certs.length > 1;
+        $("cert-prev").classList.toggle("hidden", !multi);
+        $("cert-next").classList.toggle("hidden", !multi);
+        var cnt = $("cert-count");
+        cnt.classList.toggle("hidden", !multi);
+        cnt.textContent = (rankHome.certIndex + 1) + " / " + certs.length;
+        $("ov-cert").classList.remove("hidden");
+      }
+      function closeCertificate() {
+        if (rankHome) rankHome.certIndex = null;
+        $("ov-cert").classList.add("hidden");
+      }
+      $("rank-home-close").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        closeRankingHome();
+      });
+      $("cert-close").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        closeCertificate();
+      });
+      $("cert-prev").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        if (rankHome && rankHome.certIndex !== null) openCertificate(rankHome.certIndex - 1);
+      });
+      $("cert-next").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        if (rankHome && rankHome.certIndex !== null) openCertificate(rankHome.certIndex + 1);
       });
 
       function starsSvg(n, size) {
@@ -5298,7 +5996,13 @@
         var quitBtn = $("rush-quit");
         if (quitBtn) quitBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitRush(); });
         var shareBtn = $("rush-share");
-        if (shareBtn) shareBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); });
+        if (shareBtn) shareBtn.addEventListener("click", function (e) {
+          RA.unlockAudio(); RA.sfx.click();
+          /* share step 2: the share sheet with the result card
+             takes the tap where files can be shared; anywhere
+             else the anchor's intent link runs as before */
+          if (tryShareWithCard("rush")) e.preventDefault();
+        });
         var saveRetryBtn = $("rush-save-retry");
         if (saveRetryBtn) saveRetryBtn.addEventListener("click", function () {
           if (rushRun && rushRun.lastResult && saveProgress()) {
@@ -5307,6 +6011,18 @@
           }
         });
         if (phase === "done") {
+          /* The result card for the file share is drawn now,
+             while the panel settles (share step 2); it is
+             re-drawn with the weekly rank if one lands a moment
+             later (rushMaybeSubmit). */
+          var rushShareText = rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null);
+          prepareShareCard("rush", rushShareText, {
+            heading: "ボスラッシュ「" + course.name + "」",
+            verb: "制覇！",
+            timeLabel: "合計タイム",
+            timeSec: rushRun.totalTime,
+            weekRank: rushRun.rankRanks ? rushRun.rankRanks.week : null
+          });
           rushMaybeSubmit();
           renderRushRanking();
         }
@@ -5808,6 +6524,7 @@
 
       $("btn-select").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSelect(); });
       $("btn-bosses").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossGallery(); });
+      $("btn-ranking").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openRankingHome(); });
       $("btn-bosses-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
       $("btn-back-title").addEventListener("click", function () { renderTitle(); showScreen("title"); });
       $("btn-story").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openStoryMenu(); });
@@ -6063,7 +6780,20 @@
         ]);
         $("clear-finish").classList.toggle("hidden", stats.stage < STAGES.length);
         $("btn-exit-c").textContent = fromBossGallery ? "ボス図鑑へもどる" : "マップへもどる";
-        $("btn-share-c").href = xShareHref(stageClearShareText(stageNumLabel(stats.stage), def ? def.name : "", stats.timeSec, rankClear && rankClear.ranks ? rankClear.ranks.week : null));
+        var clearShareText = stageClearShareText(stageNumLabel(stats.stage), def ? def.name : "", stats.timeSec, rankClear && rankClear.ranks ? rankClear.ranks.week : null);
+        $("btn-share-c").href = xShareHref(clearShareText);
+        /* The result card for the file share is drawn now, while
+           the results settle (share step 2); it is re-drawn with
+           the weekly rank if one lands a moment later
+           (rankMaybeSubmitClear). */
+        prepareShareCard("clear", clearShareText, {
+          heading: "ステージ" + stageNumLabel(stats.stage) + "「" + (def ? def.name : "") + "」",
+          verb: "クリア！",
+          timeLabel: "タイム",
+          timeSec: stats.timeSec,
+          stars: stats.stars,
+          weekRank: rankClear && rankClear.ranks ? rankClear.ranks.week : null
+        });
         /* Ranking on a gallery rematch's results: the one-time
            opt-in question while the player has never answered,
            the read-back rank line once joined. It waits for the
@@ -6178,6 +6908,7 @@
                 stageName: def2.name,
                 timeSec: s.timeSec,
                 timeMs: typeof s.timeMs === "number" ? s.timeMs : Math.round(s.timeSec * 1000),
+                stars: typeof s.stars === "number" ? s.stars : null,
                 isBest: !!res.isBestTime,
                 saved: !!res.saved,
                 ranks: null,
@@ -6619,7 +7350,13 @@
       $("btn-restart-p").addEventListener("click", restartStage);
       $("btn-exit-p").addEventListener("click", exitToMap);
       $("btn-exit-c").addEventListener("click", exitAfterClear);
-      $("btn-share-c").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); });
+      $("btn-share-c").addEventListener("click", function (e) {
+        RA.unlockAudio(); RA.sfx.click();
+        /* share step 2: the share sheet with the result card
+           takes the tap where files can be shared; anywhere else
+           the anchor's intent link runs as before */
+        if (tryShareWithCard("clear")) e.preventDefault();
+      });
       $("btn-save-retry").addEventListener("click", function () {
         if (saveProgress()) {
           $("clear-savefail").classList.add("hidden");
