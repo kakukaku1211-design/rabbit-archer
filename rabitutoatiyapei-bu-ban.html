@@ -1205,6 +1205,14 @@
         border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 0.75rem;
         font-size: 0.75rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
+      /* a failed submission speaks up in small print on the
+         result screen (synced from the main build, 2026-11-30):
+         the player won, so silence would read as their name
+         never being carved */
+      .rank-fail {
+        margin: 0.75rem auto 0; max-width: 24rem; text-align: center;
+        font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--danger);
+      }
       .rank-overlay {
         position: fixed; inset: 0; z-index: 70; overflow-y: auto; overscroll-behavior: contain;
         background: var(--bg); color: var(--text); -webkit-overflow-scrolling: touch;
@@ -3095,13 +3103,18 @@
          erasing a slot never touches the ranking identity.
          Participation is opt-in: scores are submitted ONLY after
          the player has said yes once (on a rematch / rush result
-         screen, or later from inside a board screen), and only
-         for a run that updated the player's own local best.
-         Story-mode boss kills never submit and never show
-         ranking UI. Every network call has a short (4s) timeout
-         and is fully caught — offline/failure skips silently on
-         result screens and never blocks play; only the board
-         screen itself shows an error + retry. */
+         screen, or later from inside a board screen). EVERY
+         opted-in hub clear is submitted with its own millisecond
+         time — the server keeps nothing but personal bests, so a
+         slower run can never overwrite a faster record, and a
+         win always reaches the board even when it only beat the
+         slot's whole-second local best by milliseconds (or was
+         set before joining). Story-mode boss kills never submit
+         and never show ranking UI. Every network call has a
+         short (4s) timeout and is fully caught — a failed
+         submission never blocks play; the result screen just
+         notes it in small print, and only the board screen
+         itself shows an error + retry. */
       var RANK_API_BASE = "https://rabbit-archer-ranking.kakukaku1211.workers.dev";
       var RANK_TIMEOUT_MS = 4000;
       var PLAYER_ID_KEY = "rabbit-archer-player-id";
@@ -3217,8 +3230,8 @@
           }
         });
       }
-      /* Submit one personal-best time. Resolves true only when
-         the server accepted it; every failure resolves false so
+      /* Submit one clear time. Resolves true only when the
+         server accepted it; every failure resolves false so
          callers can simply carry on. */
       function rankSubmitScore(board, timeMs) {
         var name = rankGetName().trim() || "ななし";
@@ -3249,13 +3262,18 @@
             }, function () { return null; });
           });
       }
-      /* Submit a best time, then read back this device's rank in
-         both periods. Either rank is null when it could not be
-         obtained — callers show only what they got. */
+      /* The outcome of one submission, as a result screen shows
+         it: whether the time itself reached the server, plus
+         this device's rank in both periods. Either rank is null
+         when it could not be obtained — callers show only what
+         they got. submitted: false is the one case a result
+         screen speaks up about (in small print): the clear
+         happened but its time never reached the board. */
       function rankSubmitAndFetchRanks(board, timeMs) {
-        return rankSubmitScore(board, timeMs).then(function () {
+        return rankSubmitScore(board, timeMs).then(function (submitted) {
           return Promise.all([rankFetchBoard(board, "week"), rankFetchBoard(board, "all")]).then(function (rs) {
             return {
+              submitted: submitted,
               week: rs[0] && rs[0].me ? rs[0].me.rank : null,
               all: rs[1] && rs[1].me ? rs[1].me.rank : null
             };
@@ -3294,28 +3312,42 @@
           onDeclined();
         });
       }
-      /* The small rank line + board入口 on a result screen, once
-         a submission has been read back. Empty while the ranks
-         are still in flight or when neither could be obtained —
-         the result screen simply stays as it was. */
+      /* The small ranking block on a result screen, once a
+         clear's submission has settled. Empty while the
+         submission is still in flight. A FAILED submission is
+         the one case that speaks up even without ranks (small
+         print): the player won, so "nothing happened" would
+         read as their name never being carved. A landed
+         submission shows the read-back ranks, or a plain
+         sent-confirmation when the ranks themselves could not
+         be read back (the time is on the board either way). */
       function rankResultLineHtml(ranks) {
-        if (!ranks || (ranks.week === null && ranks.all === null)) return "";
+        if (!ranks) return "";
+        if (!ranks.submitted) {
+          return '<p class="rank-fail" role="alert">ランキングへの記録送信に失敗しました（通信状態を確認してもう一度挑戦すると送られます）</p>';
+        }
         var parts = [];
         if (ranks.week !== null) parts.push("今週 " + ranks.week + "位");
         if (ranks.all !== null) parts.push("通算 " + ranks.all + "位");
-        return '<div class="rank-line" role="status"><span class="txt">ランキング ' + parts.join(" ／ ") + "</span>" +
+        return '<div class="rank-line" role="status"><span class="txt">' +
+          (parts.length > 0 ? "ランキング " + parts.join(" ／ ") : "ランキングに記録を送信しました") + "</span>" +
           '<button type="button" class="rank-board-btn rank-open-board" aria-label="ランキング全体を見る">ランキング全体を見る</button></div>';
       }
       /* ----- the stage clear screen's ranking (rematches) -----
-         rankClear is the current gallery rematch's candidate:
-         set by startGame's onClear, consumed by showClear. The
-         submission fires once the results are on screen (the
-         local-best verdict and the save verdict ride on it),
-         exactly once per clear. */
+         rankClear is the current hub rematch's candidate: set
+         by startGame's onClear, consumed by showClear. The
+         submission fires once the results are on screen and the
+         record is safely saved, exactly once per clear — and it
+         fires for EVERY opted-in clear, not only a local best:
+         the server keeps personal bests only, so a slower run
+         costs nothing, and a win is never lost to the slot's
+         whole-second local-best verdict (a millisecond-only
+         improvement, or a best set before joining, used to
+         leave the board untouched). */
       var rankClear = null;
       function rankMaybeSubmitClear() {
         var rc = rankClear;
-        if (!rc || rc.fired || !rc.saved || !rc.isBest) return;
+        if (!rc || rc.fired || !rc.saved) return;
         if (rankGetOptIn() !== "in") return;
         rc.fired = true;
         rankSubmitAndFetchRanks(rc.board, rc.timeMs).then(function (ranks) {
@@ -3362,12 +3394,15 @@
       }
       /* ----- the boss-rush victory panel's ranking -----
          Same rule as the rematch: the submission rides on the
-         course record (rushRun.lastResult) and fires once. */
+         course record (rushRun.lastResult) and fires once, for
+         EVERY opted-in course clear — the server keeps
+         personal bests only, so a slower total can never
+         overwrite a faster one. */
       function rushMaybeSubmit() {
         var run = rushRun;
         if (!run || run.rankFired) return;
         var res = run.lastResult;
-        if (!res || !res.saved || !res.isBestTime) return;
+        if (!res || !res.saved) return;
         if (rankGetOptIn() !== "in") return;
         run.rankFired = true;
         rankSubmitAndFetchRanks(rankRushBoardId(run.course.id), run.totalMs).then(function (ranks) {
@@ -3576,7 +3611,7 @@
               "<span>あなたは " + rb.data.me.rank + "位 ／ " + fmtTimeMs(rb.data.me.timeMs) + "</span></p>";
           }
           if (!rb.data.me && rankGetOptIn() === "in") {
-            html += '<p class="rank-note">あなたの記録はまだありません（自分のベストを更新すると送信されます）</p>';
+            html += '<p class="rank-note">あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）</p>';
           }
           body.innerHTML = html;
         }
@@ -3584,7 +3619,7 @@
       }
       /* The board footer's standing participation: join late, or
          rename. Joining here submits nothing by itself — the
-         next personal best (rematch / rush) is what gets sent. */
+         next clear (rematch / rush) is what gets sent. */
       function renderRankingJoin() {
         var box = $("rank-join");
         if (!box || !rankBoard) return;
@@ -3603,7 +3638,7 @@
         var isIn = opt === "in";
         var html = '<p class="t">' + (isIn ? "ニックネームを変更" : "ランキングに参加") + "</p>";
         if (!isIn) {
-          html += '<p class="d jp-wrap">' + jpStr("参加すると、ボス再戦とボスラッシュで自分のベストを更新したときに、タイムが送信されます。公開されるのはニックネームとタイムだけです。") + "</p>";
+          html += '<p class="d jp-wrap">' + jpStr("参加すると、ボス再戦とボスラッシュをクリアするたびに、タイムが送信されます。公開されるのはニックネームとタイムだけです。") + "</p>";
         }
         html += '<label class="rank-name-label">ニックネーム（10文字まで）' +
           '<input type="text" id="rank-name-input" class="rank-name-input" maxlength="10" placeholder="ななし" aria-label="ランキングのニックネーム" value="' + escHtml(rankGetName()) + '" /></label>';
@@ -7496,12 +7531,12 @@
           stars: stats.stars,
           weekRank: rankClear && rankClear.ranks ? rankClear.ranks.week : null
         });
-        /* Ranking on a gallery rematch's results: the one-time
+        /* Ranking on a hub rematch's results: the one-time
            opt-in question while the player has never answered,
            the read-back rank line once joined. It waits for the
-           record save (the local-best verdict rides on it) and
-           for the boss's defeat scene to finish — showClear only
-           runs after both, exactly like the shard panel. */
+           record save and for the boss's defeat scene to finish
+           — showClear only runs after both, exactly like the
+           shard panel. */
         rankMaybeSubmitClear();
         renderClearRanking();
         $("controls").classList.add("hidden");
@@ -7611,7 +7646,6 @@
                 timeSec: s.timeSec,
                 timeMs: typeof s.timeMs === "number" ? s.timeMs : Math.round(s.timeSec * 1000),
                 stars: typeof s.stars === "number" ? s.stars : null,
-                isBest: !!res.isBestTime,
                 saved: !!res.saved,
                 ranks: null,
                 fired: false
