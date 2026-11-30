@@ -729,6 +729,15 @@
          The sound toggle stands free in the hero's top-right
          corner in both orientations. */
       .cover-sound { position: absolute; right: 1.25rem; top: 1.5rem; z-index: 2; }
+      /* language toggle next to the sound toggle on the title
+         cover (mirrors the main build's LocaleToggle): a small
+         segmented pill; the active side takes the accent. */
+      .locale-toggle { position: absolute; right: calc(1.25rem + 2.75rem + 0.5rem); top: 1.5rem; z-index: 2; display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid rgba(251, 248, 239, 0.35); background: rgba(26, 32, 24, 0.45); }
+      .locale-toggle button { border: 0; background: transparent; color: #fbf8ef; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+      .locale-toggle button.on { background: var(--accent); color: #fff; }
+      /* English prose wraps on word boundaries: the Japanese
+         bunsetsu wrapping applies only in Japanese mode */
+      body.locale-en .jp-wrap { word-break: normal; line-break: auto; overflow-wrap: break-word; }
       .cover-left { display: flex; min-width: 0; flex: 1; flex-direction: column; }
       .cover-actions { margin-top: 1rem; display: flex; min-width: 0; flex-direction: column; justify-content: center; }
       .icon-btn.dark { background: rgba(251, 248, 239, 0.15); color: #fbf8ef; border: none; }
@@ -1560,6 +1569,38 @@
       .rh-leader.empty .crown { color: currentColor; opacity: 0.5; }
       @media (prefers-color-scheme: dark) { .rh-leader { color: #f2c14e; } }
       .rh-board-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: var(--dim); }
+      /* ranking sections: single bosses vs boss rush (synced
+         from the main build). The ranking surfaces — the two
+         kings bands and the board list — never mix the two
+         kinds of board into one run of rows: each splits into
+         a 「ボス単体」 section and a 「ボスラッシュ」 section
+         under its own small heading (same screen, headings
+         only, no tabs). A rush row wears the short course name
+         alone (never the truncating 「（ボスラッシュ）」 suffix)
+         plus a chip beside it, so the kind is readable at a
+         glance. The band headings wear their band's ink; the
+         rush heading of a band also rules a hairline above
+         itself when a boss section precedes it. */
+      .rh-sec-h { margin: 0; padding: 0.625rem 0.875rem 0.25rem; font-size: 11px; font-weight: 900; letter-spacing: 0.18em; }
+      .rh-champs .rh-sec-h { color: #8a6410; }
+      .rh-prov .rh-sec-h { color: #47617a; }
+      .rh-sec-h.sep { margin-top: 0.125rem; }
+      .rh-champs .rh-sec-h.sep { border-top: 1px solid rgba(193, 154, 91, 0.35); }
+      .rh-prov .rh-sec-h.sep { border-top: 1px solid rgba(125, 147, 168, 0.35); }
+      .rh-board-h { margin: 0.75rem 0 0; font-size: 0.875rem; font-weight: 900; }
+      .rh-board-h.rush { margin-top: 1rem; }
+      .rush-chip {
+        display: inline-flex; flex-shrink: 0; align-items: center; border-radius: 999px;
+        margin-left: 0.375rem; padding: 1px 0.375rem; vertical-align: middle;
+        font-size: 9px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.5;
+      }
+      .rush-chip.gold { background: #2b2413; color: #f2c14e; }
+      .rush-chip.steel { background: #47617a; color: #eef4f9; }
+      .rush-chip.plain { background: #66704c; color: #fbf8ef; }
+      /* a rush row's title line: the course name truncates,
+         the chip never does */
+      .champ-board.rushline, .prov-board.rushline, .rh-board-name.rushline { display: flex; align-items: center; min-width: 0; }
+      .rushline .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .rh-medal-grid { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       @media (orientation: landscape) { .rh-medal-grid { grid-template-columns: repeat(4, 1fr); } }
       .rh-medal { display: flex; align-items: center; gap: 0.625rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
@@ -1674,6 +1715,7 @@
         .cover-left { width: 44%; flex: none; }
         .cover-actions { margin-top: 0; flex: 1; }
         .cover-sound { top: 1rem; }
+        .locale-toggle { top: 1rem; }
         /* the subtitle and the title stay on ONE line each even
            on narrow landscape phones, where the left column is
            only ~44% of a short screen */
@@ -1947,6 +1989,10 @@
         <img class="cover-bg" src="assets/8524f399e57641cd.jpg" alt="" aria-hidden="true" />
         <div class="cover-veil" aria-hidden="true"></div>
         <div class="cover-inner">
+          <div class="locale-toggle" role="group" aria-label="Language">
+            <button type="button" id="locale-ja" aria-pressed="true">JA</button>
+            <button type="button" id="locale-en" aria-pressed="false">EN</button>
+          </div>
           <button type="button" class="icon-btn dark sound-toggle cover-sound" aria-label="サウンドをオフにする"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
           <div class="cover-left">
             <div>
@@ -2580,6 +2626,135 @@
       function __raInit() {
       var RA = window.RabbitArcher;
       var STAGES = RA.STAGES;
+      /* ---------- locale (JA / EN) ----------
+         Synced from the main build's i18n (2026-12-01). The
+         locale state itself lives in the game bundle
+         (RA.getLocale / RA.setLocale — its own localStorage key,
+         independent of the save slots and the RA1. transfer code;
+         first run follows the browser language). The shell
+         renders through the same dictionary (RA.tr, keyed by the
+         Japanese source string) plus the bundle's name /
+         description helpers, so the DOM UI and the canvas text
+         switch together and Japanese output stays byte-identical
+         (RA.tr returns the source string in ja mode). SHELL_EN
+         below covers only the strings this distribution shell
+         has and the main build does not — the transfer-code
+         guide, the distribution-only notes, its local-save
+         failure wording — plus a few shell-specific variants of
+         main-build lines. */
+      var locale = RA.getLocale();
+      function isEn() { return locale === "en"; }
+      function interpVars(text, vars) {
+        if (!vars) return text;
+        return String(text).replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, k) {
+          return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+        });
+      }
+      var SHELL_EN = {
+        "データ": "Data",
+        "RABBIT ARCHER — 横スクロールアクション": "RABBIT ARCHER — SIDE-SCROLLING ACTION",
+        "データごとに、クリアしたステージ・星・かけらの進み具合が別々に残ります。スロットを切り替えても、ほかのデータの記録は消えません。": "Each slot keeps its own record of cleared stages, stars and shards. Switching slots never erases another slot's records.",
+        "あそぶデータの切替": "Switch Save Data",
+        "あそぶデータを えらんでね（3つまで それぞれ独立）": "Pick the save data to play (up to 3 slots, each independent)",
+        "タイトルへ戻る": "Back to title",
+        "ワールド選択へもどる": "Back to world select",
+        "このワールドのステージいちらんを開く": "Open this world's stage list",
+        "ワールドへもどる": "Back to worlds",
+        "いちらん": "List",
+        "ボスバトルのタブ": "Boss battle tabs",
+        "賞状": "Certificate",
+        "画像を長押しすると保存できます": "Long-press the image to save it",
+        "あそぶデータの切替と、引き継ぎコードの画面です": "Switch which save data you play on, and manage transfer codes.",
+        "データ —— セーブデータ{slot} で あそんでいます（切替・引き継ぎ）": "Data — Playing on Save Data {slot} (switch / transfer)",
+        "引き継ぎコード": "Transfer Code",
+        "記録が残っている方（例：Safari）で、この画面の「コードを作る」を押してコピーする（LINEやメモに送っておいてもOK）": "On the side that has your records (e.g. Safari), press “Make a code” on this screen and copy it (sending it to LINE or a note works too)",
+        "移したい方（例：ホーム画面のアイコン）でこの画面を開き、コードを貼り付ける": "On the side you want to move to (e.g. the home-screen icon), open this screen and paste the code",
+        "「このコードで引き継ぐ」を押して確認すると、そのまま続きから遊べる": "Press “Transfer with This Code” and confirm — you can pick up right where you left off",
+        "※コードを作る前に、移したい方のアイコンやブラウザのデータを消さないでください。元の記録は元の開き方で開けば残っています。": "Note: before making a code, don't delete the icon or browser data on the side you want to move to. Your original records stay put as long as you open the game the original way.",
+        "1. コードを作る（記録がある方で）": "1. Make a code (on the side that has your records)",
+        "引き継ぎコードを作る": "Make a Transfer Code",
+        "コードをコピー": "Copy the Code",
+        "ファイルに保存": "Save to a File",
+        "コードは長めです。全部をコピーしてください。自分宛てのLINEやメモに貼って送ると、ホーム画面版で貼り付けやすくなります。": "The code is long — copy all of it. Pasting it into a note or a message to yourself makes it easy to paste into the home-screen version.",
+        "2. コードで引き継ぐ（移したい方で）": "2. Transfer with a code (on the side you want to move to)",
+        "作ったコードを下に貼り付けてください。ファイルに保存した場合は「ファイルから読み込む」でもOKです。": "Paste the code you made below. If you saved it to a file, “Load from a File” works too.",
+        "ここに引き継ぎコードを貼り付け（RA1. ではじまる長い文字列）": "Paste your transfer code here (a long string starting with RA1.)",
+        "貼り付ける引き継ぎコード": "Transfer code to import",
+        "ファイルから読み込む": "Load from a File",
+        "このコードで引き継ぐ": "Transfer with This Code",
+        "読み込んだ記録で、<strong>今この開き方に残っている記録を上書き</strong>します。よろしいですか？": "The records in this code will <strong>overwrite the records currently kept in this way of opening the game</strong>. Is that OK?",
+        "上書きして引き継ぐ": "Overwrite & Transfer",
+        "この開き方には、まだ引き継げる記録がありません。記録が残っている方（Safariなど）で開いて、そこでコードを作ってください。": "This way of opening the game has no records to transfer yet. Open it the way that has your records (Safari, etc.) and make the code there.",
+        "コードを作りました（{sum}）。「コードをコピー」して、移したい方で貼り付けてください。": "Code created ({sum}). Copy the code and paste it on the side you want to move to.",
+        "記録なし": "No records",
+        "データ{n}：{body}": "Data {n}: {body}",
+        "クリア {c}・通算 {t}回": "{c} cleared · {t} total clears",
+        "コピーしました。移したい方（ホーム画面のアイコンなど）でこの画面を開き、貼り付けてください。": "Copied. Open this screen on the side you want to move to (the home-screen icon, etc.) and paste it.",
+        "自動コピーできませんでした。コードの文字を長押しして全て選択し、コピーしてください。": "Couldn't copy automatically. Long-press the code text, select all of it, and copy it.",
+        "ファイルを保存しました。移したい端末・開き方で「ファイルから読み込む」から選べます。": "File saved. On the device or way of opening you want to move to, pick it from “Load from a File”.",
+        "ファイル保存はこの開き方では使えませんでした。コードのコピーを使ってください。": "Saving to a file isn't available in this way of opening the game. Please use copying the code instead.",
+        "コードを読み取れませんでした。コードの全部（RA1. から最後まで）が貼れているか確認してください。途中で切れていると読み込めません。": "Couldn't read the code. Check that the whole code is pasted (from RA1. to the very end) — a cut-off code can't be read.",
+        "読み込んだ記録：": "Records in this code: ",
+        "引き継ぎをやめました。今の記録はそのままです。": "Transfer cancelled. Your current records are untouched.",
+        "引き継ぎが完了しました！{sum}。セーブデータ{slot} で、そのまま続きから遊べます。": "Transfer complete! {sum}. You can pick up right where you left off on Save Data {slot}.",
+        "記録は読み込みましたが、この開き方への保存に失敗しました。ブラウザのサイトデータが許可されているか確認してください。": "The records were read, but saving them to this way of opening the game failed. Please check that site data is allowed in your browser.",
+        "ファイルを読み込みました。内容を確認したら「このコードで引き継ぐ」を押してください。": "File loaded. Check the contents, then press “Transfer with This Code”.",
+        "ファイルを読めませんでした。コードの貼り付けで試してください。": "Couldn't read the file. Please try pasting the code instead.",
+        "保存先（この端末のブラウザ）に書き込めなかったため、このクリアはまだ記録されていません。": "Couldn't write to this device's browser storage, so this clear hasn't been recorded yet.",
+        "保存先（この端末のブラウザ）に書き込めなかったため、この制覇はまだ記録されていません。": "Couldn't write to this device's browser storage, so this conquest hasn't been recorded yet.",
+        "あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）": "You have no time yet (clear a boss rematch or the boss rush and it will be sent)",
+        "ボスは かけらを持ったまま逃げていった…（かけら {total}/10）——決着はステージ{stage}で！": "The boss fled, still holding the shard… (Shards {total}/10) — the showdown is at Stage {stage}!",
+        "にんじんクリスタルの<br>かけら ゲット！": "Carrot Crystal<br>Shard GET!",
+        "かけら：ボスが持っている": "Shard: held by the boss",
+        "おまけエリア": "Bonus area",
+        "ワールドをタップでKが移動。Kのいるワールドをタップで入室確認。": "Tap a world and K walks to it. Tap the world K is on to confirm entering.",
+        "拠点をタップでKが移動。Kのいる拠点をタップで入室確認。カード派は右上「いちらん」から。": "Tap a spot and K walks to it. Tap the spot K is on to confirm entering. Prefer cards? Use the List button at the top right.",
+        "参加すると、ボス再戦とボスラッシュをクリアするたびに、タイムが送信されます。公開されるのはニックネームとタイムだけです。": "When you join, your time is sent every time you clear a boss rematch or the boss rush. Only your nickname and time are public.",
+        "力尽きた…": "Out of strength…",
+        "{i}体目「{name}」で力尽きた": "Fell to boss #{i} “{name}”",
+        "金の人参 あと{n}個": "Golden carrots: {n} left",
+        " ／ つぎの相手：{name}": " / Next up: {name}",
+        "光の矢 MAX！": "Light Arrow MAX!",
+        "チャージ1段階！": "Charge Lv.1 OK",
+        "ボスのHP": "Boss HP",
+        "移動キー": "Move keys",
+        "ボタンをドラッグで好きな場所へ動かせます": "Drag the buttons wherever you like",
+        "おわる（保存）": "Done (Save)",
+        "ワールドに入りますか": "Enter this world?",
+        "ステージに入りますか": "Enter this stage?",
+        "ボスの詳細": "Boss details",
+        "合計タイム": "Total time",
+        "会話をおわる": "End the conversation",
+        "次のセリフへ": "Next line",
+        "ボスラッシュ「{name}」": "Boss Rush “{name}”",
+        "制覇！": "Conquered!",
+        "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。": "Opening in a browser shows bars at the top and bottom. To play full-screen, use the share button's “Add to Home Screen” and open it from the home-screen icon. If bars still appear after adding, try deleting the icon and adding it again. Note: on iPhone, the browser and the home-screen app may keep records in different places. Making a transfer code under Data → Transfer Code first lets you carry your records straight into the home-screen version."
+      };
+      function T(jp, vars) {
+        if (isEn() && Object.prototype.hasOwnProperty.call(SHELL_EN, jp)) return interpVars(SHELL_EN[jp], vars);
+        return RA.tr(jp, vars);
+      }
+      /* translated text with Japanese bunsetsu wrapping applied
+         (the wrapping itself is a no-op in English mode) */
+      function tjp(jp, vars) { return jpStr(T(jp, vars)); }
+      function stageName(s) { return RA.stageNameOf(s); }
+      function stageSubText(s) { return isEn() ? "" : s.sub; }
+      function bossName(jp) { return RA.bossNameOf(jp); }
+      function tierLabel(jp) { return RA.tierLabelOf(jp); }
+      function stageDesc(s) { return RA.stageDescOf(s); }
+      function worldTab(id) { return id > 10 ? T("エクストラ{n}", { n: id - 10 }) : T("ワールド{n}", { n: id }); }
+      function worldName(wd) { return RA.worldNameOf(wd); }
+      function worldSub(wd) { return RA.worldSubOf(wd); }
+      function worldDesc(wd) { return RA.worldDescOf(wd); }
+      function worldFaces(wd) { return RA.worldFacesOf(wd); }
+      function worldStory(w) { return RA.worldStoryOf(w); }
+      function courseName(c) { return T(c.name); }
+      function courseSub(c, unlocked) { return T(unlocked ? c.subUnlocked : c.subLocked); }
+      function bossProfile(kind, fallback) {
+        if (isEn()) return BOSS_PROFILE_EN[kind] || fallback;
+        return BOSS_PROFILE[kind] || fallback;
+      }
+
 
       /* ---------- Japanese phrase wrapping （文節折り返し) ----------
          Synced from the main build's JpText (2026-11-25). The
@@ -2680,16 +2855,24 @@
          spaces — set as text (or interpolated into innerHTML
          templates) inside a .jp-wrap element. */
       function jpStr(text) {
+        /* bunsetsu wrapping is Japanese-only: in English mode
+           the text wraps on its own word boundaries */
+        if (isEn()) return text;
         var chunks = jpChunks(text);
         return chunks.length <= 1 ? text : chunks.join("\u200B");
       }
       function setJpText(el, text) {
         el.textContent = jpStr(text);
-        el.classList.add("jp-wrap");
+        if (isEn()) el.classList.remove("jp-wrap");
+        else el.classList.add("jp-wrap");
       }
+      /* set an element's text from a Japanese source string,
+         translated for the current locale */
+      function setTText(el, jp, vars) { setJpText(el, T(jp, vars)); }
       /* Static prose written directly in the markup carries
          class "jp": chunk each of its text nodes in place. */
       function jpChunkElement(el) {
+        if (isEn()) return;
         el.classList.add("jp-wrap");
         var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         var nodes = [];
@@ -2878,12 +3061,23 @@
       function stageClearShareText(stageLabel, stageName, timeSec, weekRank) {
         /* A gallery rematch that placed on the weekly board adds
            its rank — only when a rank was actually obtained
-           (mirrors the main build). */
-        var rank = weekRank !== null && weekRank !== undefined ? " 今週" + weekRank + "位！" : "";
+           (mirrors the main build). The English wording is the
+           main build's own. */
+        var has = weekRank !== null && weekRank !== undefined;
+        if (isEn()) {
+          var rankE = has ? " Ranked #" + weekRank + " this week!" : "";
+          return "\"Rabbit Archer\" — Cleared Stage " + stageLabel + " \"" + stageName + "\"! Time " + fmtTime(timeSec) + rankE + "\n" + GAME_URL + "\n#RabbitArcher";
+        }
+        var rank = has ? " 今週" + weekRank + "位！" : "";
         return "「ラビットアーチャー」ステージ" + stageLabel + "「" + stageName + "」をクリア！ タイム " + fmtTime(timeSec) + rank + "\n" + GAME_URL + "\n#ラビットアーチャー";
       }
       function rushClearShareText(courseName, timeSec, weekRank) {
-        var rank = weekRank !== null && weekRank !== undefined ? " 今週" + weekRank + "位！" : "";
+        var has = weekRank !== null && weekRank !== undefined;
+        if (isEn()) {
+          var rankE = has ? " Ranked #" + weekRank + " this week!" : "";
+          return "\"Rabbit Archer\" — Conquered the Boss Rush \"" + courseName + "\"! Total time " + fmtTime(timeSec) + rankE + "\n" + GAME_URL + "\n#RabbitArcher";
+        }
+        var rank = has ? " 今週" + weekRank + "位！" : "";
         return "「ラビットアーチャー」ボスラッシュ「" + courseName + "」を制覇！ 合計タイム " + fmtTime(timeSec) + rank + "\n" + GAME_URL + "\n#ラビットアーチャー";
       }
       function xShareHref(text) {
@@ -2950,14 +3144,27 @@
          time row below always keeps its place. */
       function layoutCardHeading(g, text, maxWidth, sans) {
         var chunks = [];
-        jpChunks(text).forEach(function (c) {
-          var prev = chunks[chunks.length - 1];
-          if (prev && (/^[0-9]+$/.test(c) || (prev.endsWith("ステージ") && /^[0-9X]/.test(c)))) {
-            chunks[chunks.length - 1] = prev + c;
-          } else {
-            chunks.push(c);
-          }
-        });
+        if (isEn()) {
+          /* English headings wrap between words; a bare number
+             stays glued to the word before it ("Stage 121") */
+          text.split(/\s+/).filter(Boolean).forEach(function (w) {
+            var prevE = chunks[chunks.length - 1];
+            if (prevE && /^[0-9X]+$/.test(w)) {
+              chunks[chunks.length - 1] = prevE.replace(/\s+$/, "") + " " + w + " ";
+            } else {
+              chunks.push(w + " ");
+            }
+          });
+        } else {
+          jpChunks(text).forEach(function (c) {
+            var prev = chunks[chunks.length - 1];
+            if (prev && (/^[0-9]+$/.test(c) || (prev.endsWith("ステージ") && /^[0-9X]/.test(c)))) {
+              chunks[chunks.length - 1] = prev + c;
+            } else {
+              chunks.push(c);
+            }
+          });
+        }
         function wrap(splitLong) {
           var lines = [];
           var cur = "";
@@ -3066,7 +3273,7 @@
                 g.textBaseline = "alphabetic";
                 g.fillStyle = "#66704c";
                 g.font = "900 30px " + SANS;
-                g.fillText("ラビットアーチャー", X0, 118);
+                g.fillText(isEn() ? "Rabbit Archer" : "ラビットアーチャー", X0, 118);
                 /* Heading, wrapped between 文節 chunks only (see
                    layoutCardHeading), the font shrinking until
                    it fits. */
@@ -3106,7 +3313,7 @@
                   rowX += 3 * size + 2 * 8 + 26;
                 }
                 if (spec.weekRank !== null && spec.weekRank !== undefined) {
-                  var rankLabel = "今週" + spec.weekRank + "位！";
+                  var rankLabel = isEn() ? "#" + spec.weekRank + " this week!" : "今週" + spec.weekRank + "位！";
                   g.font = "900 34px " + SANS;
                   var tw = g.measureText(rankLabel).width;
                   g.beginPath();
@@ -3375,13 +3582,13 @@
          standing 「ランキングに参加」入口 for anyone who changes
          their mind. */
       function rankJoinPromptHtml() {
-        return '<div class="rank-prompt" role="group" aria-label="ランキング参加の確認">' +
-          '<p class="t">ランキングに参加しますか？</p>' +
-          '<p class="d jp-wrap">' + jpStr("クリアタイムを、ほかのプレイヤーと比べられます。公開されるのはニックネームとタイムだけです。") + "</p>" +
-          '<label class="rank-name-label">ニックネーム（10文字まで）' +
-          '<input type="text" class="rank-name-input" maxlength="10" placeholder="ななし" aria-label="ランキングのニックネーム" value="' + escHtml(rankGetName()) + '" /></label>' +
-          '<div class="rank-prompt-btns"><button type="button" class="btn primary rank-join-btn">参加する</button>' +
-          '<button type="button" class="btn rank-decline-btn">参加しない</button></div></div>';
+        return '<div class="rank-prompt" role="group" aria-label="' + T("ランキング参加の確認") + '">' +
+          '<p class="t">' + T("ランキングに参加しますか？") + "</p>" +
+          '<p class="d jp-wrap">' + tjp("クリアタイムを、ほかのプレイヤーと比べられます。公開されるのはニックネームとタイムだけです。") + "</p>" +
+          '<label class="rank-name-label">' + T("ニックネーム（10文字まで）") +
+          '<input type="text" class="rank-name-input" maxlength="10" placeholder="' + T("ななし") + '" aria-label="' + T("ランキングのニックネーム") + '" value="' + escHtml(rankGetName()) + '" /></label>' +
+          '<div class="rank-prompt-btns"><button type="button" class="btn primary rank-join-btn">' + T("参加する") + "</button>" +
+          '<button type="button" class="btn rank-decline-btn">' + T("参加しない") + "</button></div></div>";
       }
       function wireRankJoinPrompt(box, onJoined, onDeclined) {
         var input = box.querySelector(".rank-name-input");
@@ -3411,14 +3618,14 @@
       function rankResultLineHtml(ranks) {
         if (!ranks) return "";
         if (!ranks.submitted) {
-          return '<p class="rank-fail" role="alert">ランキングへの記録送信に失敗しました（通信状態を確認してもう一度挑戦すると送られます）</p>';
+          return '<p class="rank-fail" role="alert">' + T("ランキングへの記録送信に失敗しました（通信状態を確認してもう一度挑戦すると送られます）") + "</p>";
         }
         var parts = [];
-        if (ranks.week !== null) parts.push("今週 " + ranks.week + "位");
-        if (ranks.all !== null) parts.push("通算 " + ranks.all + "位");
+        if (ranks.week !== null) parts.push(T("今週 {n}位", { n: ranks.week }));
+        if (ranks.all !== null) parts.push(T("通算 {n}位", { n: ranks.all }));
         return '<div class="rank-line" role="status"><span class="txt">' +
-          (parts.length > 0 ? "ランキング " + parts.join(" ／ ") : "ランキングに記録を送信しました") + "</span>" +
-          '<button type="button" class="rank-board-btn rank-open-board" aria-label="ランキング全体を見る">ランキング全体を見る</button></div>';
+          (parts.length > 0 ? T("ランキング {parts}", { parts: parts.join(" ／ ") }) : T("ランキングに記録を送信しました")) + "</span>" +
+          '<button type="button" class="rank-board-btn rank-open-board" aria-label="' + T("ランキング全体を見る") + '">' + T("ランキング全体を見る") + "</button></div>";
       }
       /* ----- the stage clear screen's ranking (rematches) -----
          rankClear is the current hub rematch's candidate: set
@@ -3447,9 +3654,9 @@
             /* the result card is re-drawn with the weekly rank
                the text just gained (share step 2) */
             prepareShareCard("clear", shareText, {
-              heading: "ステージ" + rc.stageLabel + "「" + rc.stageName + "」",
-              verb: "クリア！",
-              timeLabel: "タイム",
+              heading: isEn() ? "Stage " + rc.stageLabel + " \"" + rc.stageName + "\"" : "ステージ" + rc.stageLabel + "「" + rc.stageName + "」",
+              verb: isEn() ? "Cleared!" : "クリア！",
+              timeLabel: isEn() ? "Time" : "タイム",
               timeSec: rc.timeSec,
               stars: rc.stars,
               weekRank: ranks.week,
@@ -3499,14 +3706,14 @@
           run.rankRanks = ranks;
           var share = $("rush-share");
           if (share) {
-            var shareText = rushClearShareText(run.course.name, run.totalTime, ranks.week);
+            var shareText = rushClearShareText(courseName(run.course), run.totalTime, ranks.week);
             share.href = xShareHref(shareText);
             /* the result card is re-drawn with the weekly rank
                the text just gained (share step 2) */
             prepareShareCard("rush", shareText, {
-              heading: "ボスラッシュ「" + run.course.name + "」",
-              verb: "制覇！",
-              timeLabel: "合計タイム",
+              heading: isEn() ? "Boss Rush \"" + courseName(run.course) + "\"" : "ボスラッシュ「" + run.course.name + "」",
+              verb: isEn() ? "Conquered!" : "制覇！",
+              timeLabel: isEn() ? "Total Time" : "合計タイム",
               timeSec: run.totalTime,
               weekRank: ranks.week
             });
@@ -3530,7 +3737,7 @@
           var btn = box.querySelector(".rank-open-board");
           if (btn) btn.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
-            openRankingBoard(rankRushBoardId(run.course.id), run.course.name + "（ボスラッシュ）");
+            openRankingBoard(rankRushBoardId(run.course.id), T("{name}（ボスラッシュ）", { name: courseName(run.course) }));
           });
         } else {
           box.innerHTML = "";
@@ -3555,17 +3762,17 @@
         if (board.indexOf("boss:") === 0) {
           var id = Number(board.slice(5));
           if (isCleared(id)) {
-            return { challenge: { label: "このボスに挑む", stage: id }, challengeHint: null };
+            return { challenge: { label: T("このボスに挑む"), stage: id }, challengeHint: null };
           }
-          return { challenge: null, challengeHint: "このボスを撃破すると、ここから挑めるようになります" };
+          return { challenge: null, challengeHint: T("このボスを撃破すると、ここから挑めるようになります") };
         }
         var course = null;
         RUSH_COURSES.forEach(function (c) { if (rankRushBoardId(c.id) === board) course = c; });
         if (course) {
           if (course.stages.every(function (id) { return isCleared(id); })) {
-            return { challenge: { label: "このコースに挑む", course: course.id }, challengeHint: null };
+            return { challenge: { label: T("このコースに挑む"), course: course.id }, challengeHint: null };
           }
-          return { challenge: null, challengeHint: "コースのボスを全員倒すと、ここから挑めるようになります" };
+          return { challenge: null, challengeHint: T("コースのボスを全員倒すと、ここから挑めるようになります") };
         }
         return { challenge: null, challengeHint: null };
       }
@@ -3631,6 +3838,7 @@
           box.appendChild(btn);
         } else if (rb.challengeHint) {
           box.innerHTML = '<p class="rank-challenge-hint jp-wrap">' + jpStr(rb.challengeHint) + "</p>";
+          /* the hint text is already localized by boardChallengeFor */
         }
       }
       function loadRankingBoard() {
@@ -3658,15 +3866,15 @@
         tabA.setAttribute("aria-selected", rb.period === "all" ? "true" : "false");
         var body = $("rank-body");
         if (rb.failed) {
-          body.innerHTML = '<div class="rank-error" role="alert"><p class="t">ランキングを読み込めませんでした</p>' +
-            '<p class="d">通信環境を確認して、もう一度試してください。</p>' +
-            '<button type="button" class="btn" id="rank-retry">再読み込み</button></div>';
+          body.innerHTML = '<div class="rank-error" role="alert"><p class="t">' + T("ランキングを読み込めませんでした") + "</p>" +
+            '<p class="d">' + T("通信環境を確認して、もう一度試してください。") + "</p>" +
+            '<button type="button" class="btn" id="rank-retry">' + T("再読み込み") + "</button></div>";
           $("rank-retry").addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             loadRankingBoard();
           });
         } else if (!rb.data) {
-          body.innerHTML = '<p class="rank-msg">読み込み中…</p>';
+          body.innerHTML = '<p class="rank-msg">' + T("読み込み中…") + "</p>";
         } else {
           var html = "";
           if (rb.data.entries.length === 0) {
@@ -3674,10 +3882,10 @@
                the copy dares the player to take it (design
                refresh, synced from the main build, 2026-11-29). */
             html += '<div class="rank-empty"><span class="crown">' + rankCrownSvg(30) + '</span>' +
-              '<p class="big">まだ1位が空いてる。<br />最初の王者になろう！</p>' +
+              '<p class="big">' + T("まだ1位が空いてる。") + "<br />" + T("最初の王者になろう！") + "</p>" +
               '<p class="sub">' + (rb.period === "week"
-                ? "今週はまだ誰も記録していない。最初の記録が、そのまま今週の1位になる。"
-                : "まだ誰も記録していない。最初の記録が、そのまま永遠の1位候補になる。") + "</p></div>";
+                ? T("今週はまだ誰も記録していない。最初の記録が、そのまま今週の1位になる。")
+                : T("まだ誰も記録していない。最初の記録が、そのまま永遠の1位候補になる。")) + "</p></div>";
           } else {
             html += '<ol class="rank-list">';
             rb.data.entries.forEach(function (e) {
@@ -3687,8 +3895,8 @@
               var cls = "rank-row" + (e.rank <= 3 ? " r" + e.rank + " top3" : "") + (e.me ? " me" : "");
               html += '<li class="' + cls + '"><span class="no">' +
                 (e.rank === 1 ? '<span class="crown" style="color:' + (e.me ? "#f2c14e" : "#a97b1e") + '">' + rankCrownSvg(15) + "</span>" : "") +
-                e.rank + '位</span>' +
-                '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">あなた</span>' : "") + "</span>" +
+                T("{rank}位", { rank: e.rank }) + "</span>" +
+                '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</span>" +
                 '<span class="tm">' + fmtTimeMs(e.timeMs) + "</span></li>";
             });
             html += "</ol>";
@@ -3697,10 +3905,10 @@
           if (rb.data.me && !myInList) {
             html += '<p class="rank-me-line" role="status">' +
               (rb.data.me.rank === 1 ? '<span class="crown">' + rankCrownSvg(15) + "</span>" : "") +
-              "<span>あなたは " + rb.data.me.rank + "位 ／ " + fmtTimeMs(rb.data.me.timeMs) + "</span></p>";
+              "<span>" + T("あなたは {rank}位 ／ {time}", { rank: rb.data.me.rank, time: fmtTimeMs(rb.data.me.timeMs) }) + "</span></p>";
           }
           if (!rb.data.me && rankGetOptIn() === "in") {
-            html += '<p class="rank-note">あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）</p>';
+            html += '<p class="rank-note">' + T("あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）") + "</p>";
           }
           body.innerHTML = html;
         }
@@ -3715,8 +3923,8 @@
         var rb = rankBoard;
         var opt = rankGetOptIn();
         if (opt === "in" && !rb.editing) {
-          box.innerHTML = '<div class="row"><p class="who">ランキング参加中：<b>' + escHtml(rankGetName().trim() || "ななし") + "</b></p>" +
-            '<button type="button" class="edit-btn" id="rank-name-edit" aria-label="ニックネームを変更する">変更する</button></div>';
+          box.innerHTML = '<div class="row"><p class="who">' + T("ランキング参加中：") + "<b>" + escHtml(rankGetName().trim() || "ななし") + "</b></p>" +
+            '<button type="button" class="edit-btn" id="rank-name-edit" aria-label="' + T("ニックネームを変更する") + '">' + T("変更する") + "</button></div>";
           $("rank-name-edit").addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             rb.editing = true;
@@ -3725,14 +3933,14 @@
           return;
         }
         var isIn = opt === "in";
-        var html = '<p class="t">' + (isIn ? "ニックネームを変更" : "ランキングに参加") + "</p>";
+        var html = '<p class="t">' + (isIn ? T("ニックネームを変更") : T("ランキングに参加")) + "</p>";
         if (!isIn) {
-          html += '<p class="d jp-wrap">' + jpStr("参加すると、ボス再戦とボスラッシュをクリアするたびに、タイムが送信されます。公開されるのはニックネームとタイムだけです。") + "</p>";
+          html += '<p class="d jp-wrap">' + tjp("参加すると、ボス再戦とボスラッシュをクリアするたびに、タイムが送信されます。公開されるのはニックネームとタイムだけです。") + "</p>";
         }
-        html += '<label class="rank-name-label">ニックネーム（10文字まで）' +
-          '<input type="text" id="rank-name-input" class="rank-name-input" maxlength="10" placeholder="ななし" aria-label="ランキングのニックネーム" value="' + escHtml(rankGetName()) + '" /></label>';
-        html += '<div class="rank-prompt-btns"><button type="button" class="btn primary" id="rank-join-submit">' + (isIn ? "保存する" : "参加する") + "</button>" +
-          '<button type="button" class="btn" id="rank-join-cancel">' + (isIn ? "やめる" : "あとで") + "</button></div>";
+        html += '<label class="rank-name-label">' + T("ニックネーム（10文字まで）") +
+          '<input type="text" id="rank-name-input" class="rank-name-input" maxlength="10" placeholder="' + T("ななし") + '" aria-label="' + T("ランキングのニックネーム") + '" value="' + escHtml(rankGetName()) + '" /></label>';
+        html += '<div class="rank-prompt-btns"><button type="button" class="btn primary" id="rank-join-submit">' + (isIn ? T("保存する") : T("参加する")) + "</button>" +
+          '<button type="button" class="btn" id="rank-join-cancel">' + (isIn ? T("やめる") : T("あとで")) + "</button></div>";
         box.innerHTML = html;
         $("rank-join-submit").addEventListener("click", function () {
           RA.unlockAudio(); RA.sfx.click();
@@ -3855,6 +4063,11 @@
         var dow = (jan4.getUTCDay() + 6) % 7; // Monday = 0
         var monday = new Date(jan4.getTime() + (wk - 1) * 7 * 86400000 - dow * 86400000);
         var sunday = new Date(monday.getTime() + 6 * 86400000);
+        if (isEn()) {
+          var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          function fE(d) { return months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(); }
+          return fE(monday) + " – " + fE(sunday);
+        }
         function f(d) { return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日"; }
         return f(monday) + "〜" + f(sunday);
       }
@@ -3907,11 +4120,39 @@
         if (board.indexOf("boss:") === 0) {
           var s = STAGES[Number(board.slice(5)) - 1];
           if (!s || !s.boss) return "？？？";
-          return (reveal || bossMet(s)) ? s.boss.name : "？？？";
+          return (reveal || bossMet(s)) ? bossName(s.boss.name) : "？？？";
         }
         var title = board;
         RUSH_COURSES.forEach(function (c) {
-          if (rankRushBoardId(c.id) === board) title = c.name + "（ボスラッシュ）";
+          if (rankRushBoardId(c.id) === board) title = T("{name}（ボスラッシュ）", { name: courseName(c) });
+        });
+        return title;
+      }
+      /* Ranking sections: single bosses vs boss rush (synced
+         from the main build). The ranking surfaces — the two
+         kings bands and the board list — never mix the two
+         kinds of board into one run of rows: single-boss
+         boards and boss-rush courses are different competitions
+         (a sprint against one boss vs a back-to-back gauntlet),
+         so each surface splits into a 「ボス単体」 section and a
+         「ボスラッシュ」 section under its own small heading —
+         same screen, headings only, no tabs hiding either kind.
+         A rush row wears the short course name alone (never the
+         truncating 「（ボスラッシュ）」 suffix) plus this chip
+         beside it, so the kind is readable at a glance. The
+         board screen's title, the certificate and the rows'
+         aria labels keep the full rankBoardTitle above. */
+      function rankIsRushBoard(board) { return board.indexOf("rush:") === 0; }
+      function rankRushChip(tone) {
+        return '<span class="rush-chip ' + tone + '" aria-hidden="true">' + T("ラッシュ") + "</span>";
+      }
+      /* A ranking row's visible title for a rush board: just
+         the course name (the chip beside it carries the kind);
+         any other board keeps the caller's full title. */
+      function rankRushRowTitle(board, fallback) {
+        var title = fallback;
+        RUSH_COURSES.forEach(function (c) {
+          if (rankRushBoardId(c.id) === board) title = courseName(c);
         });
         return title;
       }
@@ -3952,17 +4193,22 @@
           /* Title, with a gold rule under it. */
           g.fillStyle = "#26231c";
           g.font = "900 96px " + SANS;
-          g.fillText("賞 状", W / 2, 208);
+          g.fillText(isEn() ? "CERTIFICATE" : "賞 状", W / 2, 208);
           g.fillStyle = "#c19a5b";
           g.fillRect(W / 2 - 190, 238, 380, 5);
           /* The winner's nickname. */
           g.fillStyle = "#26231c";
           g.font = "900 56px " + SANS;
-          g.fillText(cert.name + " 殿", W / 2, 348);
+          g.fillText(isEn() ? cert.name : cert.name + " 殿", W / 2, 348);
           /* The citation. */
           g.font = "700 35px " + SANS;
           var range = rankFmtWeekRange(cert.week);
-          var lines = [
+          var lines = isEn() ? [
+            "In the Rabbit Archer ranking",
+            "\"" + boardTitle + "\",",
+            "you placed 1st with a time of " + fmtTimeMs(cert.timeMs) + ".",
+            "We proudly present this award in honor of your achievement."
+          ] : [
             "あなたは ラビットアーチャーのランキング",
             "「" + boardTitle + "」において",
             "タイム " + fmtTimeMs(cert.timeMs) + " で 第1位になりました",
@@ -3972,17 +4218,17 @@
           /* The target week and the issuer, with a red seal. */
           g.fillStyle = "#7a7261";
           g.font = "700 27px " + SANS;
-          if (range) g.fillText("対象週：" + range, W / 2, 724);
+          if (range) g.fillText(isEn() ? "Week: " + range : "対象週：" + range, W / 2, 724);
           g.fillStyle = "#26231c";
           g.font = "900 30px " + SANS;
-          g.fillText("ラビットアーチャー", W / 2, 782);
+          g.fillText(isEn() ? "Rabbit Archer" : "ラビットアーチャー", W / 2, 782);
           g.beginPath();
           g.arc(W - 168, 712, 52, 0, Math.PI * 2);
           g.fillStyle = "#b5443c";
           g.fill();
           g.fillStyle = "#fbf8ef";
           g.font = "900 44px " + SANS;
-          g.fillText("賞", W - 168, 728);
+          g.fillText(isEn() ? "★" : "賞", W - 168, 728);
           return canvas.toDataURL("image/png");
         } catch (e) {
           return "";
@@ -4024,9 +4270,9 @@
         if (!rh || !rh.leaders) return "";
         var l = rh.leaders[board];
         if (!l) {
-          return '<span class="rh-leader empty"><span class="crown">' + rankCrownSvg(11) + "</span>今週はまだ1位が空いてる</span>";
+          return '<span class="rh-leader empty"><span class="crown">' + rankCrownSvg(11) + "</span>" + T("今週はまだ1位が空いてる") + "</span>";
         }
-        return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">今週1位：</span>' +
+        return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">' + T("今週1位：") + "</span>" +
           '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + fmtTimeMs(l.timeMs) + "</span></span>";
       }
       /* This week's provisional kings: every board that
@@ -4116,7 +4362,7 @@
       }
       function rankHomeBoardsHtml() {
         var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
-        var html = "";
+        var html = '<h4 class="rh-board-h">' + T("ボス単体") + '</h4><div class="rh-board-grid">';
         bosses.forEach(function (s) {
           var isMet = bossMet(s);
           var board = rankBossBoardId(s.id);
@@ -4130,13 +4376,14 @@
               : '<span class="unknown">?</span>') +
             "</span>";
           html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' +
-            (isMet ? escHtml(s.boss.name) + "のランキングを開く" : "まだ出会っていないボスのランキングを開く") + '">' +
+            (isMet ? escHtml(T("{name}のランキングを開く", { name: bossName(s.boss.name) })) : T("まだ出会っていないボスのランキングを開く")) + '">' +
             face +
-            '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(s.boss.name) : "？？？") + "</span>" +
-            '<span class="rh-board-sub">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>" +
+            '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(bossName(s.boss.name)) : "？？？") + "</span>" +
+            '<span class="rh-board-sub">' + (s.id === 121 ? T("ステージX") : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>" +
             rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
+        html += '</div><h4 class="rh-board-h rush">' + T("ボスラッシュ") + '</h4><div class="rh-board-grid">';
         RUSH_COURSES.forEach(function (c) {
           var unlocked = c.stages.every(function (id) { return isCleared(id); });
           var board = rankRushBoardId(c.id);
@@ -4148,13 +4395,18 @@
               ? '<img src="' + icon + '" alt="" draggable="false" />'
               : '<span class="unknown">王</span>') +
             "</span>";
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + c.name + 'のランキングを開く">' +
+          /* The row's visible title is the bare course name
+             plus the rush chip — the （ボスラッシュ） suffix
+             stays only in the full rankBoardTitle the board
+             screen and certificate wear. */
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: courseName(c) })) + '">' +
             face +
-            '<span class="rh-board-main"><span class="rh-board-name">' + c.name + "（ボスラッシュ）</span>" +
-            '<span class="rh-board-sub">' + (unlocked ? c.subUnlocked : c.subLocked) + "</span>" +
+            '<span class="rh-board-main"><span class="rh-board-name rushline"><span class="t">' + escHtml(courseName(c)) + "</span>" + rankRushChip("plain") + "</span>" +
+            '<span class="rh-board-sub">' + courseSub(c, unlocked) + "</span>" +
             rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
+        html += "</div>";
         return html;
       }
       /* The hub's shared header: the kings bands, rendered
@@ -4181,28 +4433,48 @@
            kings. The tab bar exists only in portrait. */
         var kingsTab = rh.kingsTab === "last" ? "last" : "this";
         html += '<div class="rh-kings" data-kings-tab="' + kingsTab + '">' +
-          '<div class="rh-kings-tabs" role="tablist" aria-label="王者の表示切り替え">' +
-          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(15) + '</span>先週の王者</button>' +
-          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-this" data-kings-tab-btn="this" aria-selected="' + (kingsTab === "this") + '"><span class="live-dot" aria-hidden="true"></span>今週の暫定王者</button>' +
+          '<div class="rh-kings-tabs" role="tablist" aria-label="' + T("王者の表示切り替え") + '">' +
+          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(15) + "</span>" + T("先週の王者") + "</button>" +
+          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-this" data-kings-tab-btn="this" aria-selected="' + (kingsTab === "this") + '"><span class="live-dot" aria-hidden="true"></span>' + T("今週の暫定王者") + "</button>" +
           "</div>";
-        html += '<section class="rh-section rh-champs" aria-label="先週の王者"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(22) + '</span><h3 class="rh-h">先週の王者</h3>';
+        html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(22) + '</span><h3 class="rh-h">' + T("先週の王者") + "</h3>";
         if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
         }
         html += '<span class="rh-hof" aria-hidden="true">HALL OF FAME</span></div>';
         if (rh.champions) {
           if (rh.champions.champions.length === 0) {
-            html += '<p class="rh-empty">先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。</p>';
+            html += '<p class="rh-empty">' + T("先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。") + "</p>";
           } else {
-            html += '<ol class="champ-list">';
-            rh.champions.champions.forEach(function (c) {
-              html += '<li class="champ-row"><span class="champ-crown">' + RANK_CROWN_SVG + '</span>' +
-                '<span class="champ-main"><span class="champ-board">' + escHtml(rankBoardTitle(c.board)) + "</span>" +
+            /* The band's two sections: single-boss boards
+               first, then the rush courses — never interleaved
+               (see the section note at rankRushChip). A section
+               renders only when it has rows; the empty state
+               above still covers "nothing at all". One row
+               builder is shared by both sections; rush rows
+               show the bare course name plus the gold chip. */
+            var hallBoss = rh.champions.champions.filter(function (c) { return !rankIsRushBoard(c.board); });
+            var hallRush = rh.champions.champions.filter(function (c) { return rankIsRushBoard(c.board); });
+            var champRowHtml = function (c) {
+              var rush = rankIsRushBoard(c.board);
+              var title = rush ? rankRushRowTitle(c.board, rankBoardTitle(c.board)) : rankBoardTitle(c.board);
+              return '<li class="champ-row"><span class="champ-crown">' + RANK_CROWN_SVG + '</span>' +
+                '<span class="champ-main"><span class="champ-board' + (rush ? " rushline" : "") + '">' +
+                (rush ? '<span class="t">' + escHtml(title) + "</span>" + rankRushChip("gold") : escHtml(title)) + "</span>" +
                 '<span class="champ-sub"><span class="nm">' + escHtml(c.name) + "</span>" +
-                (c.streak >= 2 ? '<span class="streak-chip">' + c.streak + "連覇中</span>" : "") + "</span></span>" +
+                (c.streak >= 2 ? '<span class="streak-chip">' + T("{n}連覇中", { n: c.streak }) + "</span>" : "") + "</span></span>" +
                 '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></li>";
-            });
-            html += "</ol>";
+            };
+            if (hallBoss.length > 0) {
+              html += '<h4 class="rh-sec-h">' + T("ボス単体") + '</h4><ol class="champ-list">';
+              hallBoss.forEach(function (c) { html += champRowHtml(c); });
+              html += "</ol>";
+            }
+            if (hallRush.length > 0) {
+              html += '<h4 class="rh-sec-h' + (hallBoss.length > 0 ? " sep" : "") + '">' + T("ボスラッシュ") + '</h4><ol class="champ-list">';
+              hallRush.forEach(function (c) { html += champRowHtml(c); });
+              html += "</ol>";
+            }
           }
         }
         html += "</section>";
@@ -4218,8 +4490,8 @@
            same in dark mode (mirrors the main build). While
            the leaders fetch is in flight (or failed) the band
            shows its header only. */
-        html += '<section class="rh-prov" aria-label="今週の暫定王者"><div class="rh-prov-head"><span class="live-dot" aria-hidden="true"></span><h3 class="rh-h">今週の暫定王者</h3>' +
-          '<span class="rh-prov-chip">暫定</span>';
+        html += '<section class="rh-prov" aria-label="' + T("今週の暫定王者") + '"><div class="rh-prov-head"><span class="live-dot" aria-hidden="true"></span><h3 class="rh-h">' + T("今週の暫定王者") + "</h3>" +
+          '<span class="rh-prov-chip">' + T("暫定") + "</span>";
         if (rh.leadersWeek && rankFmtWeekRange(rh.leadersWeek)) {
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.leadersWeek) + "</p>";
         }
@@ -4227,24 +4499,43 @@
         if (rh.leaders) {
           var provisional = rankProvisionalList();
           if (provisional.length === 0) {
-            html += '<p class="rh-empty">今週はまだ記録なし。——最初の暫定王者になろう！</p>';
+            html += '<p class="rh-empty">' + T("今週はまだ記録なし。——最初の暫定王者になろう！") + "</p>";
           } else {
-            html += '<ol class="prov-list">';
-            provisional.forEach(function (p) {
+            /* The band's two sections, split exactly like the
+               hall of fame's (see the section note at
+               rankRushChip): single-boss boards first, then
+               the rush courses, each under its own heading.
+               One row builder is shared; rush rows show the
+               bare course name plus the steel chip, while the
+               aria label keeps the full board title. */
+            var provBoss = provisional.filter(function (p) { return !rankIsRushBoard(p.board); });
+            var provRush = provisional.filter(function (p) { return rankIsRushBoard(p.board); });
+            var provRowHtml = function (p) {
+              var rush = rankIsRushBoard(p.board);
               var title = rankBoardTitle(p.board);
               var face = '<span class="prov-face" aria-hidden="true">' +
                 (p.icon
                   ? '<img src="' + p.icon + '" alt="" draggable="false"' + (p.met ? "" : ' class="silhouette"') + " />"
                   : '<span class="unknown">?</span>') +
                 "</span>";
-              html += '<li class="prov-row"><button type="button" class="prov-btn" data-rh-board="' + p.board + '" aria-label="' + escHtml(title) + 'のランキングを開く">' +
+              return '<li class="prov-row"><button type="button" class="prov-btn" data-rh-board="' + p.board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: title })) + '">' +
                 face +
-                '<span class="prov-main"><span class="prov-board' + (p.met ? "" : " unmet") + '">' + escHtml(title) + "</span>" +
+                '<span class="prov-main"><span class="prov-board' + (p.met ? "" : " unmet") + (rush ? " rushline" : "") + '">' +
+                (rush ? '<span class="t">' + escHtml(rankRushRowTitle(p.board, title)) + "</span>" + rankRushChip("steel") : escHtml(title)) + "</span>" +
                 '<span class="prov-name">' + escHtml(p.name) + "</span></span>" +
                 '<span class="prov-time">' + fmtTimeMs(p.timeMs) + "</span>" +
                 '<span class="prov-arrow" aria-hidden="true">›</span></button></li>';
-            });
-            html += "</ol>";
+            };
+            if (provBoss.length > 0) {
+              html += '<h4 class="rh-sec-h">' + T("ボス単体") + '</h4><ol class="prov-list">';
+              provBoss.forEach(function (p) { html += provRowHtml(p); });
+              html += "</ol>";
+            }
+            if (provRush.length > 0) {
+              html += '<h4 class="rh-sec-h' + (provBoss.length > 0 ? " sep" : "") + '">' + T("ボスラッシュ") + '</h4><ol class="prov-list">';
+              provRush.forEach(function (p) { html += provRowHtml(p); });
+              html += "</ol>";
+            }
           }
         }
         html += "</section></div>";
@@ -4275,9 +4566,9 @@
            Each row opens that board's existing board screen; an
            unmet boss's name stays ？？？ — the row still opens,
            showing only nicknames and times. */
-        html += '<section class="rh-section" aria-label="ボード一覧"><h3 class="rh-h">ボード一覧</h3>' +
-          '<p class="rh-note jp-wrap">' + jpStr("ボス単体とボスラッシュの記録。今週と通算の順位が見られます。") + "</p>" +
-          '<div class="rh-board-grid">' + rankHomeBoardsHtml() + "</div></section>";
+        html += '<section class="rh-section" aria-label="' + T("ボード一覧") + '"><h3 class="rh-h">' + T("ボード一覧") + "</h3>" +
+          '<p class="rh-note jp-wrap">' + tjp("ボス単体とボスラッシュの記録。今週と通算の順位が見られます。") + "</p>" +
+          rankHomeBoardsHtml() + "</section>";
         /* (c) This device's medals — the four kinds, stacked as
            ×n. A kind not yet earned stays dimmed with a ×0, so
            the collection's shape is visible from the start.
@@ -4286,19 +4577,19 @@
            device's name. The whole section waits for the honors
            answer — a failure leaves it quietly absent. */
         if (rh.honors) {
-          html += '<section class="rh-section" aria-label="あなたの勲章"><h3 class="rh-h">あなたの勲章</h3><div class="rh-medal-grid">';
+          html += '<section class="rh-section" aria-label="' + T("あなたの勲章") + '"><h3 class="rh-h">' + T("あなたの勲章") + '</h3><div class="rh-medal-grid">';
           RANK_MEDAL_DEFS.forEach(function (md) {
             var n = rh.honors.medals[md.key] || 0;
             html += '<div class="rh-medal' + (n === 0 ? " dim" : "") + '"><span class="rh-medal-badge" style="background-color:' + md.bg + '" aria-hidden="true">' + md.mark + "</span>" +
-              '<span class="rh-medal-main"><span class="rh-medal-label">' + md.label + '<span class="n">×' + n + "</span></span>" +
-              '<span class="rh-medal-sub">' + md.sub + "</span></span></div>";
+              '<span class="rh-medal-main"><span class="rh-medal-label">' + T(md.label) + '<span class="n">×' + n + "</span></span>" +
+              '<span class="rh-medal-sub">' + T(md.sub) + "</span></span></div>";
           });
           html += "</div>";
           var certs = rh.honors.certificates;
           if (certs.length > 0) {
-            html += '<div class="rh-cert-box"><p class="t">先週 1位になった賞状が ' + certs.length + '枚 あります</p>' +
-              '<p class="d jp-wrap">' + jpStr("賞状は画像で表示されます。長押しで保存して、そのまま投稿もできます。") + "</p>" +
-              '<button type="button" class="rh-cert-btn" id="rh-cert-open" aria-label="賞状を受け取る">賞状を受け取る</button></div>';
+            html += '<div class="rh-cert-box"><p class="t">' + T("先週 1位になった賞状が {n}枚 あります", { n: certs.length }) + "</p>" +
+              '<p class="d jp-wrap">' + tjp("賞状は画像で表示されます。長押しで保存して、そのまま投稿もできます。") + "</p>" +
+              '<button type="button" class="rh-cert-btn" id="rh-cert-open" aria-label="' + T("賞状を受け取る") + '">' + T("賞状を受け取る") + "</button></div>";
           }
           html += "</section>";
         }
@@ -4329,7 +4620,7 @@
         if (!url) return;
         var img = $("cert-img");
         img.src = url;
-        img.alt = title + "で1位になった賞状";
+        img.alt = T("{title}で1位になった賞状", { title: title });
         var multi = certs.length > 1;
         $("cert-prev").classList.toggle("hidden", !multi);
         $("cert-next").classList.toggle("hidden", !multi);
@@ -4366,7 +4657,7 @@
       });
 
       function starsSvg(n, size) {
-        var out = '<span class="stars" role="img" aria-label="星 ' + n + '/3">';
+        var out = '<span class="stars" role="img" aria-label="' + T("星 {n}/3", { n: n }) + '">';
         for (var i = 0; i < 3; i++) {
           var on = i < n;
           out += '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="' + (on ? "#f2c14e" : "rgba(122,114,97,0.25)") + '" stroke="' + (on ? "#a97b1e" : "rgba(122,114,97,0.4)") + '" stroke-width="1.1" stroke-linejoin="round"/></svg>';
@@ -4386,7 +4677,7 @@
         var m = RA.isMuted();
         document.querySelectorAll(".sound-toggle").forEach(function (b) {
           b.innerHTML = m ? SOUND_OFF : SOUND_ON;
-          b.setAttribute("aria-label", m ? "サウンドをオンにする" : "サウンドをオフにする");
+          b.setAttribute("aria-label", m ? T("サウンドをオンにする") : T("サウンドをオフにする"));
           b.setAttribute("aria-pressed", m ? "true" : "false");
         });
       }
@@ -4456,7 +4747,7 @@
         /* No totals denominators on the player-facing record
            lines (mirrors the main build): the total stage count
            is a spoiler, so clears and stars print bare. */
-        return "クリア " + cleared + " ／ 星 " + stars + " ／ 通算 " + progress.totalClears + " 回クリア";
+        return T("クリア {c} ／ 星 {s} ／ 通算 {t} 回クリア", { c: cleared, s: stars, t: progress.totalClears });
       }
 
       /* ---------- story / crystal shards (derived from clear records) ---------- */
@@ -4470,7 +4761,7 @@
       }
       function shardSlotsHtml(cleared, size) {
         var n = RA.shardCount(cleared);
-        var out = '<span class="shard-slots" role="img" aria-label="にんじんクリスタルのかけら ' + n + '/10">';
+        var out = '<span class="shard-slots" role="img" aria-label="' + T("にんじんクリスタルのかけら {n}/10", { n: n }) + '">';
         for (var w = 1; w <= 10; w++) out += shardSvg(RA.shardHeld(cleared, w), size);
         return out + "</span>";
       }
@@ -4508,7 +4799,9 @@
         var revealPct = n * 10;
         var startPct = hi > 0 ? (hi - 1) * 10 : revealPct;
         var width = Math.round(height * 446 / 717);
-        var label = "にんじんクリスタル：かけら " + n + "/10" + (complete ? (heart ? "、心もそろって完成！" : "、でも心がまだ足りない") : "");
+        var label = complete
+          ? T(heart ? "にんじんクリスタル：かけら {n}/10、心もそろって完成！" : "にんじんクリスタル：かけら {n}/10、でも心がまだ足りない", { n: n })
+          : T("にんじんクリスタル：かけら {n}/10", { n: n });
         var html = '<span class="carrot-crystal' + (lit ? " crystal-glow" : "") + '" role="img" aria-label="' + label + '" style="width:' + width + "px;height:" + height + 'px">' +
           '<img class="cc-ghost" src="assets/f38a69197fc4e14e.png" alt="" aria-hidden="true" draggable="false">' +
           '<span class="cc-reveal" aria-hidden="true" style="clip-path:inset(0 0 ' + (100 - startPct) + "% 0)" + (hi > 0 ? ";transition:clip-path 0.85s cubic-bezier(0.34, 1.2, 0.64, 1) 0.3s" : "") + '"' + (hi > 0 ? ' data-crystal-target="' + revealPct + '"' : "") + ">" +
@@ -4543,9 +4836,9 @@
            the world bosses fall — the journey's progress at a
            glance, always on the title (mirrors the main build). */
         $("story-crystal").innerHTML = carrotCrystalHtml(cleared, { heart: trueCleared, height: 84 });
-        $("story-shard-count").textContent = "かけら " + n + "/10";
+        $("story-shard-count").textContent = T("かけら {n}/10", { n: n });
         var note = $("story-shard-note");
-        setJpText(note, n === 10
+        setTText(note, n === 10
           ? (trueCleared ? "クリスタルは元通り！" : "あとは「心」だけ…！")
           : "ワールドボスを倒して集めよう");
         note.classList.toggle("done", n === 10 && trueCleared);
@@ -4558,10 +4851,10 @@
            says where he waits, in the note line here. */
         var extraNote = $("story-extra-note");
         if (extrasOpen()) {
-          setJpText(extraNote, "エクストラワールド（ステージ101〜120）も解放されているよ——ステージ選択からどうぞ。");
+          setTText(extraNote, "エクストラワールド（ステージ101〜120）も解放されているよ——ステージ選択からどうぞ。");
           extraNote.classList.remove("hidden");
         } else if (isCleared(100)) {
-          setJpText(extraNote, trueCleared
+          setTText(extraNote, trueCleared
             ? "ダークKを倒すと、エクストラワールド（ステージ101〜120）が解放されるよ。"
             : "ワールド10のマップに、ステージX「真・最終決戦」が姿を現したよ。ダークKを倒すと、エクストラワールド（ステージ101〜120）が解放されるよ。");
           extraNote.classList.remove("hidden");
@@ -4594,13 +4887,13 @@
         var bg = document.querySelector(".cover-bg");
         if (bg) $("ending-bg").src = bg.src;
         endingPanels = fake
-          ? [{ crystal: true, heading: RA.FAKE_ENDING_TITLE, caption: "かけら 10/10…でも、クリスタルは光らない" }]
-              .concat(RA.FAKE_ENDING_LINES.map(function (t) { return { text: t }; }))
-              .concat(RA.DARKK_REVEAL_LINES.map(function (t) { return { text: t, dark: true }; }))
-              .concat([{ final: true, heading: "物語は まだ終わらない" }])
-          : [{ crystal: true, heading: RA.ENDING_TITLE, caption: "かけら 10/10 コンプリート！" }]
-              .concat(RA.ENDING_LINES.map(function (t) { return { text: t }; }))
-              .concat([{ final: true, heading: "おわり", text: RA.ENDING_THANKS }]);
+          ? [{ crystal: true, heading: RA.fakeEndingTitle(), caption: T("かけら 10/10…でも、クリスタルは光らない") }]
+              .concat(RA.fakeEndingLines().map(function (t) { return { text: t }; }))
+              .concat(RA.darkkRevealLines().map(function (t) { return { text: t, dark: true }; }))
+              .concat([{ final: true, heading: T("物語は まだ終わらない") }])
+          : [{ crystal: true, heading: RA.endingTitle(), caption: T("かけら 10/10 コンプリート！") }]
+              .concat(RA.endingLines().map(function (t) { return { text: t }; }))
+              .concat([{ final: true, heading: T("おわり"), text: RA.endingThanks() }]);
         endingIndex = 0;
         renderEndingPanel();
         $("ov-ending").classList.remove("hidden");
@@ -4647,7 +4940,7 @@
         var totals = $("ending-totals");
         if (p.final) {
           var stars = STAGES.reduce(function (sum, s) { var r = recOf(s.id); return sum + (r ? r.bestStars : 0); }, 0);
-          totals.textContent = "通算 " + progress.totalClears + " 回クリア ／ 星 " + stars;
+          totals.textContent = T("通算 {t} 回クリア ／ 星 {s}", { t: progress.totalClears, s: stars });
           totals.classList.remove("hidden");
         } else {
           totals.classList.add("hidden");
@@ -4677,7 +4970,7 @@
            exit from that run (exitAfterClear routes it there),
            and the タイトルへ button is not offered — it would
            land on the hub too, duplicating the forward button */
-        $("btn-ending-select").textContent = hubReturn ? hubReturnLabel(hubReturn) : "ステージ選択へ";
+        $("btn-ending-select").textContent = hubReturn ? hubReturnLabel(hubReturn) : T("ステージ選択へ");
         $("btn-ending-title").classList.toggle("hidden", !!hubReturn);
       }
       function closeEnding() { $("ov-ending").classList.add("hidden"); }
@@ -4697,507 +4990,12 @@
          won are friendly rivalry. Extra-world bosses hold no
          shards either. Stage 100 and stage 121 override
          everything with their own scenes. */
-      function DLG_N(text) { return { speaker: "narrator", text: text }; }
-      function DLG_B(text) { return { speaker: "boss", text: text }; }
-      function DLG_K(text) { return { speaker: "k", text: text }; }
-      var OPENING_DIALOGUE = [
-        DLG_N("ある日、森の平和を守るにんじんクリスタルが何者かに砕かれ、持ち去られてしまった。"),
-        DLG_N("砕けたかけらは全部で10個。世界中に散らばり、拾ったボスたちの心を荒らしている。"),
-        DLG_K("かけらを全部集めて、クリスタルを元通りにする。森の平和は、ぼくが取り戻す！"),
-        DLG_N("弓の得意なこうさぎ「K」の旅が、いま始まる——")
-      ];
-      var OPENING_PANELS = [
-        { heading: "その日、森で", text: "ある日、森の平和を守るにんじんクリスタルが何者かに砕かれ、かけらが世界中に散らばってしまった。" },
-        { heading: "散らばった かけら", text: "かけらは全部で10個。拾った各地のボスたちは、その力に心を荒らされているという。" },
-        { heading: "こうさぎ K の旅立ち", text: "「かけらを全部集めて、クリスタルを元通りにする！」弓の得意なこうさぎ「K」は、森の平和を取り戻すため、世界へ旅に出た。" },
-        { heading: "ぼうけんの はじまり", text: "行く手には、森・紅葉林・雪原・花畑・遺跡…さまざまな世界と、かけらを持つボスたちが待っている。さあ、旅のはじまりだ！" }
-      ];
-      var BOSS_INTRO_DIALOGUE = {
-        slime: {
-          first: [
-            DLG_N("森の奥——大きなスライムが、オレンジに光るかけらを大事そうに抱えていた。"),
-            DLG_B("キラキラのかけら、ボクのものだもん！　返すもんか！"),
-            DLG_K("そのかけらがないと、森の平和は戻らないんだ。お願い、返して。"),
-            DLG_B("やだやだ！　ほしかったら、跳ねるボクを倒してみせて！")
-          ],
-          plus: [
-            DLG_B("あ、Kだ！　この前は正気に戻してくれて、ありがとう。"),
-            DLG_K("スライムキング、元気そうだね。"),
-            DLG_B("うん！　だから今日は恩返しの本気勝負だもん！　子分もいっぱい呼ぶもん、覚悟してね！")
-          ]
-        },
-        boar: {
-          first: [
-            DLG_N("雪原の主が、かけらを背に、地響きとともに現れた。"),
-            DLG_B("この雪原はオレ様のなわばりだ！　かけらは誰にも渡さん！"),
-            DLG_K("なわばりは荒らさない。かけらだけ返してくれれば、すぐ帰るよ。"),
-            DLG_B("問答無用！　オレ様の突進、受けてみろ！")
-          ],
-          plus: [
-            DLG_B("また来たな、K！　正気に戻ってから、稽古を積んできたんだ。"),
-            DLG_K("大王、なんだか前より速そうだね…。"),
-            DLG_B("当然だ！　今度は突進2連続だ。オレ様の本気、見せてやる！")
-          ]
-        },
-        mammoth: {
-          first: [
-            DLG_N("雪原の奥——氷の眠りから目覚めた、巨大なユキマンモスが地響きとともに現れた。"),
-            DLG_B("この雪原は、わしの眠る場所…。かけらは渡さん…！"),
-            DLG_K("なわばりは荒らさないよ。かけらだけ返してくれれば、すぐ帰るから。"),
-            DLG_B("問答無用！　わしの突進と雪玉、受けてみよ！")
-          ],
-          plus: [
-            DLG_B("やあK！　この前は正気に戻してくれて、礼を言うぞ。"),
-            DLG_K("皇帝、今日は勝負に来たよ。"),
-            DLG_B("うむ！　皇帝の突進は2連続、雪玉も本気だ。しかと受けてみよ！")
-          ]
-        },
-        hedgehog: {
-          first: [
-            DLG_N("紅葉の森の奥。トゲの王が、かけらをトゲで囲って守っていた。"),
-            DLG_B("近づくな！　かけらはトゲで守るんだ！"),
-            DLG_K("トゲは怖いけど、引けないんだ。かけらを返して！"),
-            DLG_B("なら、丸まったボクを止めてみせろ！")
-          ],
-          plus: [
-            DLG_B("Kか…この前は正気に戻してくれて、世話になったな。"),
-            DLG_K("皇帝、今日は勝負に来たよ。"),
-            DLG_B("ふん、皇帝のトゲは前よりずっと硬いんだ！　本気で来い！")
-          ]
-        },
-        bee: {
-          first: [
-            DLG_N("花畑の女王が、かけらを宝物のように抱えて飛んできた。"),
-            DLG_B("ブーン！　かけらは女王の宝物よ！"),
-            DLG_K("女王さま、その宝物は世界の平和のために必要なんだ。"),
-            DLG_B("ダメよ！　ほしければ、この針をかわしてみせて！")
-          ],
-          plus: [
-            DLG_B("あら、Kじゃない。今日は勝負しに来たの？"),
-            DLG_K("うん、皇帝の針は速いって聞いたよ。"),
-            DLG_B("ふふ、皇帝の針は2連続よ。覚悟なさい！")
-          ]
-        },
-        turtle: {
-          first: [
-            DLG_N("遺跡の王は、かけらを甲羅の下に隠して眠っていた…。"),
-            DLG_B("のそ…のそ…かけらは渡さないぞ…"),
-            DLG_K("王さま、かけらを返してくれたら、またゆっくり眠れるよ。"),
-            DLG_B("ねむい…でも、渡さない…のそ…本気で来るなら相手をするぞ…")
-          ],
-          plus: [
-            DLG_B("おお、Kか…のそ…正気に戻してくれた礼に、本気で相手をしよう…"),
-            DLG_K("皇帝の甲羅は硬いって聞いてる。気をつけて戦うよ。"),
-            DLG_B("皇帝の甲羅は前より硬いぞ…のそ…かかってこい…")
-          ]
-        },
-        mole: {
-          first: [
-            DLG_N("土の下から、かけらを抱えたモグラの王が顔を出した。"),
-            DLG_B("土の下はボクの世界！　かけらは渡さない！"),
-            DLG_K("顔を出している間しか届かない…でも、やってみせる！"),
-            DLG_B("捕まえられるものなら、捕まえてみせて！")
-          ],
-          plus: [
-            DLG_B("やあK！　正気に戻してくれたお礼に、本気勝負だよ。"),
-            DLG_K("皇帝は2回顔を出すんだってね。"),
-            DLG_B("その通り！　捕まえてみせて！")
-          ]
-        },
-        golem: {
-          first: [
-            DLG_N("水晶洞窟の最奥。巨大なゴーレムが、胸にかけらをはめ込んで眠っていた。"),
-            DLG_B("水晶の体は　誰にも　砕けない！"),
-            DLG_K("その胸のかけら、洞窟の外の世界に必要なんだ！"),
-            DLG_B("ホシケレバ…チカラヅクデ　ウバエ！")
-          ],
-          plus: [
-            DLG_B("マタ　キタナ、K。コノマエハ　アリガトウ。"),
-            DLG_K("皇帝、今日は本気勝負だよ。"),
-            DLG_B("ヨシ…コンドハ　サイショカラ　ホンキダ。カカッテコイ！")
-          ]
-        },
-        bat: {
-          first: [
-            DLG_N("夜空の浮島。コウモリの王が、かけらをぶら下げて舞い降りた。"),
-            DLG_B("キキッ！　夜空からかけらを守っている！"),
-            DLG_K("空から来るなら、空で受けるよ。かけらを返して！"),
-            DLG_B("急降下をかわせるかな？　キキッ、やってみせて！")
-          ],
-          plus: [
-            DLG_B("キキッ、Kか！　この前はまいったよ。"),
-            DLG_K("皇帝の急降下は2連続なんだってね。"),
-            DLG_B("その通り！　夜空の本気、見せてやる。行くぞ！")
-          ]
-        },
-        eagle: {
-          first: [
-            DLG_N("黄金の浮島。白金のワシの王が、かけらをぶら下げて舞い降りた。"),
-            DLG_B("グワッ！　白金の空からかけらを守っている！"),
-            DLG_K("空から来るなら、空で受けるよ。かけらを返して！"),
-            DLG_B("急降下をかわせるかな？　グワッ、やってみせて！")
-          ],
-          plus: [
-            DLG_B("グワッ、Kか！　この前はまいったよ。"),
-            DLG_K("皇帝の急降下は2連続、竜巻も出すんだってね。"),
-            DLG_B("その通り！　黄金の空の本気、見せてやる。行くぞ！")
-          ]
-        },
-        ghost: {
-          first: [
-            DLG_N("月夜の古城。冷たい風とともに、ユーレイの王がすうっと現れた。"),
-            DLG_B("ふふふ…かけらは　あげないよ…"),
-            DLG_K("消えたり現れたり…でも、見えている間は戦える！"),
-            DLG_B("つかまえられるかな…？　ふふふ…")
-          ],
-          plus: [
-            DLG_B("ふふふ…また会えたね、K…"),
-            DLG_K("神さま、今度は急降下が2連続なんだよね。"),
-            DLG_B("神の力、見せてあげる…ふふふ…本気で来て…")
-          ]
-        },
-        vampire: {
-          first: [
-            DLG_N("月夜の古城。冷たい霧の中から、黒マントのコウモリ伯爵がすうっと現れた。"),
-            DLG_B("ふふふ…よく来たな、子兎。わたしはこの城の主、コウモリ伯爵。"),
-            DLG_K("伯爵、そのかけらがないと、森の平和は戻らないんだ。返して！"),
-            DLG_B("ほほう…ならば、伯爵の霧と爪と魔力を、すべてかわせたら考えよう…")
-          ],
-          plus: [
-            DLG_B("ふふふ…また会えたね、K…"),
-            DLG_K("伯爵、今度は急襲も魔力弾も2連続なんだよね。"),
-            DLG_B("伯爵の全て、見せてあげよう…ふふふ…本気で来て…")
-          ]
-        },
-        sandworm: {
-          first: [
-            DLG_N("砂漠の深淵。砂の下から、龍の骨格がゆっくりとせり上がってきた。"),
-            DLG_B("ガラガラ…わしは太古の砂龍。かけらは、この骨で守っておる…"),
-            DLG_K("砂に潜る龍…！　でも、出てきた頭は踏めそうだね。かけらを返して！"),
-            DLG_B("ほほう…砂の波とこの顎、かわせるかな？　カタカタ…！")
-          ],
-          plus: [
-            DLG_B("カタカタ…K、また来たな。"),
-            DLG_K("皇帝の噛みつきは2連続なんだってね。"),
-            DLG_B("その通りカタカタ！　本気で行くぞ！")
-          ]
-        },
-        spike: {
-          first: [
-            DLG_N("砂漠の洞窟跡。トゲだらけの王が、かけらを転がして守っていた。"),
-            DLG_B("ゴロゴロ…！　かけらはトゲで守る！"),
-            DLG_K("踏めない相手には、弓がある。かけらを返して！"),
-            DLG_B("ゴロゴロ、止めてみせろ！")
-          ],
-          plus: [
-            DLG_B("ゴロゴロ…K、また来たな。"),
-            DLG_K("皇帝のトゲはもっと痛いって聞いたよ。"),
-            DLG_B("その通りゴロ！　本気で行くゴロ！")
-          ]
-        },
-        pyon: {
-          first: [
-            DLG_B("ピョン！　皇帝さまのかけら、渡さないピョン！"),
-            DLG_K("跳ね回る相手は苦手だけど…かけらを返して！"),
-            DLG_B("跳ねて跳ねて、捕まらないピョン！")
-          ],
-          plus: [
-            DLG_B("ピョン！　今度は本気ピョン！"),
-            DLG_K("また勝負だね、行くよ！"),
-            DLG_B("ピョンピョン、かかってくるピョン！")
-          ]
-        },
-        candy: {
-          first: [
-            DLG_N("お菓子の国の王さまが、飴の玉座から跳ね下りてきた。"),
-            DLG_B("あま〜い国の王さまに、ようこそ！"),
-            DLG_K("王さま、今日は力くらべに来たよ！"),
-            DLG_B("よかろう！　甘い甘い本気、味わっていけ！")
-          ],
-          plus: [
-            DLG_B("おお、K！　皇帝の甘さを味わいに来たか！"),
-            DLG_K("うん、今度はお菓子の子分も呼ぶんだってね。"),
-            DLG_B("皇帝の甘さは本物だぞ！　子分もいっぱい呼ぶぞ、かかってこい！")
-          ]
-        },
-        core: {
-          first: [
-            DLG_N("電脳遺跡の最奥で、眠っていた守護コアが目を覚ました。"),
-            DLG_B("ケイサン…カイシ。侵入者を　ハイジョ　する…"),
-            DLG_K("戦いに来たんじゃない…でも、止まってはくれないみたいだね。"),
-            DLG_B("レーザー、ジュンビ　カンリョウ…！")
-          ],
-          plus: [
-            DLG_B("サイキドウ…フルスペック…カイドウ。皇帝コア、ユク…"),
-            DLG_K("皇帝コア、今度は最初から全力なんだね。"),
-            DLG_B("ケイサン　ズミ。マケル　ワケニハ　イカナイ…！")
-          ]
-        },
-        magma: {
-          first: [
-            DLG_N("火山の玉座。クリスタルの番人、マグマの王が静かに目を開けた。"),
-            DLG_B("よくぞ来た、弓の子兎。最後のかけらは、この玉座が守っておる！"),
-            DLG_K("番人さま、かけらを集めてクリスタルを直しに来ました！"),
-            DLG_B("ならば、その覚悟を試させてもらおう。番人の炎、受けてみよ！")
-          ],
-          plus: [
-            DLG_B("皇帝の炎は、かけらを狙う影を焼き払うためにある！"),
-            DLG_K("番人さま、本気で来てください！"),
-            DLG_B("よかろう…全力の炎、受けてみよ！")
-          ]
-        },
-        darkk: {
-          first: [
-            DLG_N("闇の中——もう一匹の弓使いが、静かに立っていた。"),
-            DLG_B("フフフ…よく来たな、K。クリスタルの「心」は、オレがいただいた…！"),
-            DLG_K("ダークK…！　クリスタルを砕いたのは、本当に君なんだね。"),
-            DLG_B("かけら集め、ご苦労だったな。だが『心』は渡さん。力は、強い者のものだ！"),
-            DLG_K("違うよ。クリスタルは、みんなの平和を守るものだ——取り返す！")
-          ],
-          plus: []
-        }
-      };
-      /* Stage-10 grudge-rematch intros: while the shard is still
-         the boss's, the powered-up boss comes back for revenge —
-         it never thanked K or asked for a friendly rematch. The
-         friendly "plus" scenes above are for replays once the
-         shard has been won. */
-      var BOSS_REVENGE_INTRO_DIALOGUE = {
-        slime: [
-          DLG_N("森の奥——あのスライムが、前より大きく膨らんで待ち構えていた。かけらはまだ、その体の中で光っている。"),
-          DLG_B("K！　このまえは よくもやってくれたもん！　力をためて、もどってきたもん！"),
-          DLG_B("かけらは わたさないもん！　こんどこそ、ボクが勝つもん！"),
-          DLG_K("やっぱり諦めてなかったんだね…。いいよ、今度こそ決着をつけよう！")
-        ],
-        boar: [
-          DLG_N("雪原に地響き——あの大王が、雪を巻き上げて戻ってきた。かけらはまだ、その背で光っている。"),
-          DLG_B("K！　あの日はよくもやってくれたな！　稽古で力を増して戻ってきたぞ！"),
-          DLG_B("かけらは渡さん！　今度こそオレ様が勝つ！"),
-          DLG_K("大王、今度こそ決着だよ。かけら、返してもらう！")
-        ],
-        mammoth: [
-          DLG_N("雪原の最奥。逃げた皇帝が、雪をまとい一回り大きくなって待ち構えていた。"),
-          DLG_B("帰ってきたぞ、このやろう！　前の借りは倍にして返す！"),
-          DLG_K("皇帝、今度は突進が2連続で雪玉も多いんだよね…。でも、かけらは返してもらう！"),
-          DLG_B("その通り！　皇帝の本気、しかと受けてみよ！")
-        ],
-        hedgehog: [
-          DLG_N("紅葉の森の奥。トゲの王が、前より鋭いトゲを逆立てて待っていた。"),
-          DLG_B("K…！　この前はよくも…！　トゲを磨いて戻ってきたんだ！"),
-          DLG_B("かけらは渡さない！　皇帝のトゲ、今度は折れない！"),
-          DLG_K("皇帝、今度こそ決着をつけよう。かけらを返して！")
-        ],
-        bee: [
-          DLG_N("花畑の上空——女王が、前より速い羽音で戻ってきた。かけらはまだ、宝物のように光っている。"),
-          DLG_B("ブーン！　K、あのときはよくもやってくれたわね！"),
-          DLG_B("力をつけて戻ってきたわ！　かけらは女王のもの。今度こそ勝つのは私よ！"),
-          DLG_K("女王さま、今度こそ決着です。かけらを返してください！")
-        ],
-        turtle: [
-          DLG_N("遺跡の奥。王は眠っていなかった——前より硬い甲羅で、静かに待ち構えていた。"),
-          DLG_B("のそ…Kか…あの日は、よくも起こしてくれたな…のそ…"),
-          DLG_B("甲羅を鍛えて戻ってきたぞ…かけらは渡さない…のそ…今度は負けない…"),
-          DLG_K("王さま、今度こそ決着をつけよう。かけらを返して！")
-        ],
-        mole: [
-          DLG_N("土の中から地響き——あのモグラの王が、前より大きなツメで戻ってきた。"),
-          DLG_B("K！　この前はよくも！　ツメを磨いて戻ってきたよ！"),
-          DLG_B("かけらは渡さない！　今度こそボクが勝つ！"),
-          DLG_K("今度こそ決着だよ。かけらを返して！")
-        ],
-        golem: [
-          DLG_N("水晶洞窟の最奥。ゴーレムは眠っていなかった——胸のかけらが、前より強く光っている。"),
-          DLG_B("K…コノマエハ　ヨクモ…！　カラダヲ　キタエテ　モドッテキタ！"),
-          DLG_B("カケラハ　ワタサナイ！　コンドコソ　ワタシガ　カツ！"),
-          DLG_K("皇帝、今度こそ決着だ。かけらを返してもらう！")
-        ],
-        bat: [
-          DLG_N("夜空の浮島。コウモリの王が、前より大きな翼で舞い戻ってきた。"),
-          DLG_B("キキッ！　K、あのときはよくもやってくれたな！"),
-          DLG_B("力をつけて戻ってきたぞ！　かけらは渡さん、今度こそ勝つ！"),
-          DLG_K("皇帝、今度こそ決着だよ。空で受けて立つ！")
-        ],
-        eagle: [
-          DLG_N("天空の奥。逃げた王が、翼を鍛えて舞い戻ってきた。"),
-          DLG_B("帰ってきたぞ、グワッ！　このやろう、前の借りは返す！"),
-          DLG_K("皇帝の急降下は2連続なんだってね。気をつけるよ！"),
-          DLG_B("その通り！　白金の翼のパワーアップ、見せてやる。行くぞ！")
-        ],
-        ghost: [
-          DLG_N("月夜の古城。冷たい風——あのユーレイの王が、前より濃い闇をまとって現れた。"),
-          DLG_B("ふふふ…K…あのときの かりは かえすよ…"),
-          DLG_B("力をためて もどってきたの…かけらは あげない…こんどこそ…"),
-          DLG_K("神さま、今度こそ決着をつけよう。かけらを返して！")
-        ],
-        vampire: [
-          DLG_N("玉座の間。逃げた伯爵が、皇帝の力をまとって待ち構えていた。"),
-          DLG_B("帰ってきたぞ、このやろう…！　前の借りは、皇帝の力で返す！"),
-          DLG_K("伯爵、今度は急襲も魔力弾も2連続なんだよね…。でも、かけらは返してもらう！"),
-          DLG_B("その通り。霧・爪・魔力弾・眷属——伯爵の全て、さあ受けてみせよ！")
-        ],
-        sandworm: [
-          DLG_N("深淵の最奥。逃げた砂龍が、皇帝の力をまとって砂からせり上がった。"),
-          DLG_B("帰ってきたぞ、カタカタ…！　このやろう、前の借りは返す！"),
-          DLG_K("皇帝の噛みつきは2連続なんだってね…でも、かけらは返してもらう！"),
-          DLG_B("その通り！　パワーアップした骨の龍、砂ごと噛み砕いてやる！")
-        ],
-        spike: [
-          DLG_N("砂漠の洞窟跡。トゲだらけの王が、前より大きなトゲで転がり戻ってきた。"),
-          DLG_B("ゴロゴロ…！　K、この前はよくもゴロ！"),
-          DLG_B("トゲを磨いて戻ってきたゴロ！　かけらは渡さないゴロ、今度こそ勝つゴロ！"),
-          DLG_K("皇帝、今度こそ決着だ。弓で止めてみせる！")
-        ],
-        pyon: [
-          DLG_B("ピョン！　K、この前はよくもピョン！"),
-          DLG_B("もっと高く跳べるようになって、戻ってきたピョン！　かけらは渡さないピョン！"),
-          DLG_K("今度こそ決着だよ。かけらを返して！")
-        ]
-      };
-      /* Stage-5 defeat lines: beaten, but the boss refuses to
-         give up the shard and escapes, vowing to return stronger.
-         The shard changes hands only at the stage-10 rematch. */
-      var BOSS_DEFIANT_LINES = {
-        slime: "ま、まけたもん…でも、かけらは わたさないもん！　このやろう、覚えてろだもん！　もっと強くなって、もどってくるもん！",
-        boar: "クッ…まけたか…。だが、かけらは渡さん！　このやろう、覚えてろ！　力をつけて、必ず戻ってくる！",
-        mammoth: "クッ…負けたか…。でも、まだ終わってないぞ！　このやろう、覚えてろ！　かけらは渡さん——雪原の最奥で雪をまとい、パワーアップして待ってるぞ！",
-        hedgehog: "クッ…まけた…でも、かけらは渡さない！　覚えてろ…トゲをもっと磨いて、戻ってくる！",
-        bee: "クッ…まいったわ…でも、かけらは女王のものよ！　覚えてなさい…力をつけて、必ず戻ってくるわ！",
-        turtle: "のそ…まけたか…でも、かけらは渡さないぞ…のそ…甲羅を鍛えて…必ず戻ってくる…のそ…",
-        mole: "クッ…まけた…！　でも、かけらは渡さない！　覚えてろ、ツメを磨いて戻ってくる！",
-        golem: "クッ…マケタ…デモ、カケラハ　ワタサナイ…！　オボエテイロ…カラダヲ　キタエテ、カナラズ　モドル…！",
-        bat: "クッ…まいった、キキッ…でも、かけらは渡さん！　覚えてろ、力をつけて戻ってくるぞ！",
-        eagle: "クッ…負けた、グワッ…。でも、まだだ！　このやろう、覚えてろ！　かけらは渡さない——天空の奥で翼を鍛えて、パワーアップして待ってるぞ、グワッ！",
-        ghost: "クッ…まけた…でも、かけらは あげない…おぼえてて…力をためて、かならず もどってくる…",
-        vampire: "クッ…負けたか…。でも、まだだ！　このやろう、覚えてろ！　かけらは渡さん——玉座の間で、皇帝となって待っているぞ…ふふふ…",
-        sandworm: "クッ…負けたか、カタカタ…。でも、まだだ！　このやろう、覚えてろ！　かけらは渡さない——深淵の奥の砂に潜って、パワーアップして待ってるぞ！",
-        spike: "クッ…まけたゴロ…でも、かけらは渡さないゴロ！　覚えてろゴロ、トゲを磨いて戻ってくるゴロ！",
-        pyon: "クッ…まけたピョン…でも、かけらは渡さないピョン！　覚えてろピョン、もっと跳んで戻ってくるピョン！",
-        magma: "クッ…やるな、弓の子兎。だが、かけらは渡さん！　番人は退けない——力を増して、必ず戻ってくる！"
-      };
-      var MAGMA_100_INTRO = [
-        DLG_N("火山の最奥、皇帝の玉座。最後のかけらが、炎の中で光っていた。"),
-        DLG_B("…来たか、弓の子兎。あの日の決着の続きだ——力を増して戻ってきた皇帝から、かけらを奪えるか！"),
-        DLG_B("かけらは守り抜く…！　クリスタルの心を狙う影からな！"),
-        DLG_K("影…？　番人さま、何かを知っているの？"),
-        DLG_B("問う前に、勝ってみせよ！　皇帝の炎は、影を焼き払うためにある！")
-      ];
-      function bossIntroDialogue(stage, kind, plus) {
-        if (stage === 100) return MAGMA_100_INTRO;
-        var d = BOSS_INTRO_DIALOGUE[kind];
-        if (!d) return [];
-        if (plus) {
-          /* while the shard is still the boss's, the stage-10
-             fight is the grudge rematch: the boss returns powered
-             up and out for revenge. Only once the shard is K's do
-             replays use the friendly rivalry scenes. */
-          var w = Math.ceil(stage / 10);
-          if (w <= 10 && !RA.shardHeld(clearedSet(), w)) {
-            var rv = BOSS_REVENGE_INTRO_DIALOGUE[kind];
-            if (rv && rv.length) return rv;
-          }
-          return d.plus.length > 0 ? d.plus : d.first;
-        }
-        return d.first;
-      }
-      var BOSS_SANE_LINES = {
-        slime: "ハッ…！　あたまがスッキリした…ボク、かけらに操られてたんだ…",
-        boar: "ハッ…！　オレ様は…何をしていたんだ…かけらの力に、呑まれていたのか…",
-        mammoth: "ハッ…！　わしは…何をしていた…かけらの力に、呑まれていたのか…",
-        hedgehog: "ハッ…トゲが、すうっと落ち着いた…ボク、荒れてたんだね…",
-        bee: "ハッ…！　頭がクリアになったわ…かけらに、心を焼かれていたのね…",
-        turtle: "ハッ…のそ…長い夢から、覚めた気分だ…のそ…",
-        mole: "ハッ…！　土の中より、頭が軽いや…かけらのせいだったんだ…",
-        golem: "ハッ…アタマノ　モヤガ　ハレタ…ワタシハ　マモルハズガ、アラシテイタ…",
-        bat: "ハッ…！　キキッ…夜空が、まっすぐ見える…操られてたんだな…",
-        eagle: "ハッ…！　グワッ…黄金の空が、まっすぐ見える…操られてたんだな…",
-        ghost: "ハッ…ふふ…なんだか、軽い…荒れていたのは、かけらのせい…",
-        vampire: "ハッ…！　なんだか、目が覚めたようだ…かけらの力に、酔っていたのか…",
-        sandworm: "ハッ…ガラ…長い夢から、覚めた…かけらに、操られておったか…",
-        spike: "ハッ…ゴロ…トゲのイライラが、消えたゴロ…",
-        pyon: "ハッ…ピョン…あたまスッキリ、ピョン…",
-        candy: "まいった！　甘い国一番の強さ、しかと見たぞ！",
-        core: "テイシ…ショウブ、シュウリョウ。アナタハ…ツヨイ…",
-        magma: "ハッ…見事だ。番人の目に狂いはなかった——そなたこそ、かけらを託すにふさわしい。",
-        darkk: "クッ…負けた…"
-      };
-      var BOSS_PLUS_DEFEAT_LINES = {
-        slime: "まいったもん！　やっぱりKは強いもん。また勝負だもん！",
-        boar: "まいった！　オレ様の本気を受け切るとはな。また稽古して出直す！",
-        mammoth: "まいった！　わしの本気を受け切るとはな。また雪原で勝負だ！",
-        hedgehog: "まいった…皇帝のトゲより、君の弓が上だったね。",
-        bee: "まいったわ。皇帝の針、全部かわすなんて…また勝負よ！",
-        turtle: "まいった…のそ…皇帝の甲羅も、君の前では眠くなる…のそ…",
-        mole: "まいった！　今度こそ捕まえたと思ったのに！",
-        golem: "マケタ…デモ　イイショウブダッタ。マタ　タタカオウ。",
-        bat: "まいった、キキッ！　皇帝の急降下をかわし切るとはな！",
-        eagle: "まいった、グワッ！　皇帝の急降下をかわし切るとはな！",
-        ghost: "まいった…ふふふ、いい勝負だった…また遊ぼう…",
-        vampire: "まいった…！　伯爵の全てを受け切るとはな。見事だ、子兎…",
-        sandworm: "まいった、カタカタ…！　皇帝の顎より、君の弓が上だったか…また砂の底で勝負だ！",
-        spike: "まいったゴロ！　皇帝のトゲ、次はもっと磨くゴロ。",
-        pyon: "まいったピョン！　また跳んで勝負ピョン！",
-        candy: "皇帝の甘さ、完敗だ！　まいった、いい勝負だったぞ！",
-        core: "ケッカ…カンハイ。デモ、ツギハ　マケナイ…カクシュウ、カイシ…",
-        magma: "見事だ…皇帝の炎を、受け切ったな。",
-        darkk: "クッ…負けた…"
-      };
-      function bossDefeatDialogue(stage, kind, plus, shardEarned, shardHeldBefore) {
-        if (stage === 121) {
-          return [
-            DLG_B("クッ…負けた…。オレは、力を独り占めしようとして…間違っていた…"),
-            DLG_B("『心』は返す。クリスタルは…お前の言う通り、みんなのものだ…"),
-            DLG_K("ダークK、もう独り占めはやめよう。森はみんなで守るんだ。"),
-            DLG_N("クリスタルの「心」を取り戻した！")
-          ];
-        }
-        if (stage === 100) {
-          return [
-            DLG_B("見事だ、弓の子兎…。かけらは、そなたに託そう。"),
-            DLG_K("ありがとう、番人さま！　これで全部揃った——"),
-            DLG_B("だが、気をつけよ…。『心』の気配がない。影はまだ、近くにおる…"),
-            DLG_N("最後のかけらを手に入れた！")
-          ];
-        }
-        if (shardEarned) {
-          /* the stage-10 rematch is won: the boss comes back to
-             its senses and entrusts the shard — the only moment a
-             shard changes hands */
-          return [
-            DLG_B(BOSS_SANE_LINES[kind]),
-            DLG_B("このかけら、持っていってくれ。…荒らして、すまなかった。"),
-            DLG_K("ありがとう。必ずクリスタルを元通りにするよ。"),
-            DLG_N("にんじんクリスタルのかけらを手に入れた！")
-          ];
-        }
-        if (plus) {
-          /* a replayed rematch (shard already K's), or an
-             extra-world emperor: friendly rivalry */
-          return [
-            DLG_B(BOSS_PLUS_DEFEAT_LINES[kind]),
-            DLG_K("いい勝負だった！　また戦おう。")
-          ];
-        }
-        if (!shardHeldBefore && stage <= 100 && BOSS_DEFIANT_LINES[kind]) {
-          /* stage 5: beaten but unbowed — the boss keeps the
-             shard and escapes, vowing to return stronger. The
-             closing narration is the main build's current text
-             (story.ts, 2026-11-24 wording pass): no stage-number
-             callout, just the road to the rematch — the magma
-             keeper retreats to his throne in his own register. */
-          return [
-            DLG_B(BOSS_DEFIANT_LINES[kind]),
-            DLG_K("ま、待って…！　かけらはまだ、あいつの手に…"),
-            DLG_N(kind === "magma"
-              ? "番人は玉座のある奥へ退いていった。かけらは、まだあの者の手の中。決着は、この先の再戦で——。"
-              : "ボスはワールドの奥へ逃げていった。かけらは、まだあいつの手の中。決着は、この先の再戦で——。")
-          ];
-        }
-        return [
-          DLG_B(BOSS_SANE_LINES[kind]),
-          DLG_K("いい勝負だった！　また戦おう。")
-        ];
-      }
-
+      /* The dialogue tables themselves (opening, boss intros,
+         defeats, the magma-100 scene) moved into the game
+         bundle with the i18n sync (2026-12-01): RA.openingDialogue
+         / RA.bossIntroDialogue / RA.bossDefeatDialogue return the
+         scene for the current locale, so this shell no longer
+         keeps its own copies to drift from the main build. */
       /* ---------- dialogue overlay control ---------- */
       var dlgLines = null;
       var dlgIndex = 0;
@@ -5224,9 +5022,9 @@
       function renderDlgLine() {
         var line = dlgLines[Math.min(dlgIndex, dlgLines.length - 1)];
         var sp = $("dlg-speaker");
-        if (line.speaker === "boss") { sp.textContent = dlgBossName || "ボス"; sp.className = "dlg-speaker boss"; }
+        if (line.speaker === "boss") { sp.textContent = dlgBossName || T("ボス"); sp.className = "dlg-speaker boss"; }
         else if (line.speaker === "k") { sp.textContent = "K"; sp.className = "dlg-speaker k"; }
-        else { sp.textContent = "ものがたり"; sp.className = "dlg-speaker"; }
+        else { sp.textContent = T("ものがたり"); sp.className = "dlg-speaker"; }
         $("dlg-count").textContent = (dlgIndex + 1) + "/" + dlgLines.length;
         var el = $("dlg-line");
         setJpText(el, line.text);
@@ -5234,8 +5032,8 @@
         void el.offsetWidth;
         el.classList.add("dialogue-line");
         var last = dlgIndex >= dlgLines.length - 1;
-        $("dlg-next").textContent = last ? "タップで おわる ▼" : "タップで つづく ▼";
-        $("dlg-advance").setAttribute("aria-label", last ? "会話をおわる" : "次のセリフへ");
+        $("dlg-next").textContent = last ? T("タップで おわる ▼") : T("タップで つづく ▼");
+        $("dlg-advance").setAttribute("aria-label", last ? T("会話をおわる") : T("次のセリフへ"));
       }
       function advanceDialogue() {
         if (!dlgLines) return;
@@ -5272,9 +5070,9 @@
         $("ov-dialogue").classList.add("hidden");
       }
       function introLinesFor(stage) {
-        if (stage === 1) return OPENING_DIALOGUE;
+        if (stage === 1) return RA.openingDialogue();
         var def = STAGES[stage - 1];
-        if (def && def.boss) return bossIntroDialogue(stage, def.boss.kind, !!def.boss.plus);
+        if (def && def.boss) return RA.bossIntroDialogue(stage, def.boss.kind, !!def.boss.plus);
         return [];
       }
 
@@ -5294,7 +5092,7 @@
         var unlocked = isCleared(100);
         $("btn-story-ending").classList.toggle("hidden", !unlocked);
         $("story-ending-locked").classList.toggle("hidden", unlocked);
-        if (unlocked) $("story-ending-sub").textContent = isCleared(121) ? "―― 真エンディング" : "―― 旅のおわり…？";
+        if (unlocked) $("story-ending-sub").textContent = isCleared(121) ? T("―― 真エンディング") : T("―― 旅のおわり…？");
         $("ov-story-menu").classList.remove("hidden");
       }
       function closeStoryMenu() { $("ov-story-menu").classList.add("hidden"); }
@@ -5309,7 +5107,8 @@
         $("ov-opening").classList.remove("hidden");
       }
       function renderOpeningPanel() {
-        var p = OPENING_PANELS[Math.min(openingIndex, OPENING_PANELS.length - 1)];
+        var panels = RA.openingPanels();
+        var p = panels[Math.min(openingIndex, panels.length - 1)];
         setJpText($("opening-heading"), p.heading);
         setJpText($("opening-text"), p.text);
         var panel = $("opening-panel");
@@ -5317,10 +5116,10 @@
         void panel.offsetWidth;
         panel.classList.add("opening-panel");
         var dots = "";
-        OPENING_PANELS.forEach(function (_, i) { dots += '<span class="' + (i === openingIndex ? "on" : "") + '"></span>'; });
+        panels.forEach(function (_, i) { dots += '<span class="' + (i === openingIndex ? "on" : "") + '"></span>'; });
         $("opening-dots").innerHTML = dots;
-        var last = openingIndex >= OPENING_PANELS.length - 1;
-        $("opening-next").textContent = last ? "ぼうけんへ 出発！" : "つぎへ";
+        var last = openingIndex >= panels.length - 1;
+        $("opening-next").textContent = last ? T("ぼうけんへ 出発！") : T("つぎへ");
         /* Back + skip share one row (mirrors the main build):
            もどる steps one panel back, スキップ closes — the
            row itself only exists while either button does. */
@@ -5336,24 +5135,24 @@
         var bossNames = [];
         STAGES.forEach(function (s) { if (s.boss && bossNames.indexOf(s.boss.name) < 0) bossNames.push(s.boss.name); });
         var stars = STAGES.reduce(function (sum, s) { var r = recOf(s.id); return sum + (r ? r.bestStars : 0); }, 0);
-        var html = '<p class="c-kicker">TRUE ENDING</p><h2 class="jp-wrap">' + jpStr(RA.ENDING_TITLE) + "</h2>" +
+        var html = '<p class="c-kicker">TRUE ENDING</p><h2 class="jp-wrap">' + jpStr(RA.endingTitle()) + "</h2>" +
           '<div style="margin-top:1rem;display:flex;justify-content:center">' + carrotCrystalHtml(new Set(STAGES.map(function (s) { return s.id; })), { heart: true, height: 118 }) + "</div>" +
-          '<div class="c-lines">' + RA.ENDING_LINES.map(function (l) { return '<p class="jp-wrap">' + jpStr(l) + "</p>"; }).join("") + "</div>" +
-          "<h3>— 旅の記録 —</h3>" +
+          '<div class="c-lines">' + RA.endingLines().map(function (l) { return '<p class="jp-wrap">' + jpStr(l) + "</p>"; }).join("") + "</div>" +
+          "<h3>" + T("— 旅の記録 —") + "</h3>" +
           RA.WORLD_DEFS.map(function (w) {
-            return '<div class="c-world"><p class="t jp-wrap">' + jpStr("ワールド" + w.world + "　" + w.name) + '<span class="jp-wrap">' + jpStr(w.sub) + '</span></p><p class="d jp-wrap">' + jpStr(RA.WORLD_STORY[w.world] || "") + "</p></div>";
+            return '<div class="c-world"><p class="t jp-wrap">' + jpStr(worldTab(w.world) + "　" + worldName(w)) + '<span class="jp-wrap">' + jpStr(worldSub(w)) + '</span></p><p class="d jp-wrap">' + jpStr(RA.worldStoryOf(w.world) || "") + "</p></div>";
           }).join("") +
-          "<h3>— たたかったボスたち —</h3>" +
-          bossNames.map(function (n) { return '<p class="c-boss">' + n + "</p>"; }).join("") +
-          '<h3>— スタッフ —</h3><div class="c-staff">' +
-          '<p class="jp-wrap">' + jpStr("ものがたり ―― 砕かれたにんじんクリスタルの伝説") + "</p>" +
-          '<p class="jp-wrap">' + jpStr("キャラクター原案・イラスト ―― プレイヤーの描いたキャラクターシート／採用した生成シート") + "</p>" +
-          '<p class="jp-wrap">' + jpStr("おんがく ―― プロシージャルBGM（WebAudio）") + "</p>" +
-          '<p class="jp-wrap">' + jpStr("スペシャルサンクス ―― あそんでくれた あなた") + "</p></div>" +
-          '<p class="c-totals">通算 ' + progress.totalClears + " 回クリア ／ 星 " + stars + "</p>" +
-          '<p class="c-thanks jp-wrap">' + jpStr(RA.ENDING_THANKS) + "</p>" +
-          '<p class="c-end">— おわり —</p>' +
-          '<button type="button" id="credits-close2" class="credits-close2">とじる</button>';
+          "<h3>" + T("— たたかったボスたち —") + "</h3>" +
+          bossNames.map(function (n) { return '<p class="c-boss">' + bossName(n) + "</p>"; }).join("") +
+          "<h3>" + T("— スタッフ —") + '</h3><div class="c-staff">' +
+          '<p class="jp-wrap">' + tjp("ものがたり ―― 砕かれたにんじんクリスタルの伝説") + "</p>" +
+          '<p class="jp-wrap">' + tjp("キャラクター原案・イラスト ―― プレイヤーの描いたキャラクターシート／採用した生成シート") + "</p>" +
+          '<p class="jp-wrap">' + tjp("おんがく ―― プロシージャルBGM（WebAudio）") + "</p>" +
+          '<p class="jp-wrap">' + tjp("スペシャルサンクス ―― あそんでくれた あなた") + "</p></div>" +
+          '<p class="c-totals">' + T("通算 {t} 回クリア ／ 星 {s}", { t: progress.totalClears, s: stars }) + "</p>" +
+          '<p class="c-thanks jp-wrap">' + jpStr(RA.endingThanks()) + "</p>" +
+          '<p class="c-end">' + T("— おわり —") + "</p>" +
+          '<button type="button" id="credits-close2" class="credits-close2">' + T("とじる") + "</button>";
         var sc = $("credits-scroll");
         sc.innerHTML = html;
         $("ov-credits").classList.remove("hidden");
@@ -5371,7 +5170,7 @@
         var btn = $("btn-continue");
         if (next !== undefined) {
           btn.classList.remove("hidden");
-          $("btn-continue-label").textContent = "つづきから —— ステージ" + stageNumLabel(next) + " " + STAGES[next - 1].name;
+          $("btn-continue-label").textContent = T("つづきから —— ステージ{label} {name}", { label: stageNumLabel(next), name: stageName(STAGES[next - 1]) });
           btn.onclick = function () { startGame(next); };
         } else {
           btn.classList.add("hidden");
@@ -5381,12 +5180,12 @@
         /* the stage-select button no longer prints the total
            stage count (synced from the main build, 2026-11-24:
            the total is a spoiler kept out of player-facing text) */
-        $("btn-select").textContent = "ステージ選択";
+        $("btn-select").textContent = T("ステージ選択");
         if (currentSlot) {
           /* the chip's visible label is just データ (the merged
              data screen's name); which slot is live rides in the
              aria-label, like the main build's chip */
-          $("btn-slots").setAttribute("aria-label", "データ —— セーブデータ" + currentSlot + " で あそんでいます（切替・引き継ぎ）");
+          $("btn-slots").setAttribute("aria-label", T("データ —— セーブデータ{slot} で あそんでいます（切替・引き継ぎ）", { slot: currentSlot }));
         }
         renderStory();
       }
@@ -5403,9 +5202,12 @@
          Dark K (stage 121) is beaten in the current save slot — or
          the slot had already unlocked them under the old stage-100
          rule (see extrasOpen / migrateExtras). */
-      var WORLDS = RA.WORLD_DEFS.map(function (w) {
-        return { id: w.world, name: w.world > 10 ? "エクストラ" + (w.world - 10) : "ワールド" + w.world, sub: w.name };
-      });
+      function buildWorlds() {
+        return RA.WORLD_DEFS.map(function (w) {
+          return { id: w.world, name: worldTab(w.world), sub: worldName(w) };
+        });
+      }
+      var WORLDS = buildWorlds();
       var MAP_BG = {
         1: "assets/377931295981fcfc.jpg", 2: "assets/7bd6c2f54201fdf7.jpg", 3: "assets/462c709d255a3392.jpg", 4: "assets/61c6f1764adbfc62.jpg",
         5: "assets/208294665d40f039.jpg", 6: "assets/e188802de3ef5eb3.jpg", 7: "assets/0ff6d7b2e2ee58d0.jpg", 8: "assets/77b9b27734f1daf5.jpg",
@@ -5527,16 +5329,16 @@
         if (s.id === 121) {
           return '<div class="unlock-banner unlock-banner-crystal" role="status">' +
             '<span class="crystal-heart-pulse" aria-hidden="true">' + carrotCrystalHtml(clearedSet(), { heart: false, height: 56 }) + "</span>" +
-            '<p style="margin:0;text-align:left;font-size:0.875rem;font-weight:900;line-height:1.45">あたらしい道が開いた！ ステージ' + stageNoLabel(s) + "「" + s.name + "」が開いたよ" +
-            '<span style="display:block;margin-top:0.15rem;font-size:0.75rem;font-weight:900;line-height:1.45">にんじんクリスタルが かすかに脈打った…「心」が この先で呼んでいる！</span></p></div>';
+            '<p style="margin:0;text-align:left;font-size:0.875rem;font-weight:900;line-height:1.45">' + T("あたらしい道が開いた！ ステージ{label}「{name}」が開いたよ", { label: stageNoLabel(s), name: stageName(s) }) +
+            '<span style="display:block;margin-top:0.15rem;font-size:0.75rem;font-weight:900;line-height:1.45">' + T("にんじんクリスタルが かすかに脈打った…「心」が この先で呼んでいる！") + "</span></p></div>";
         }
-        return '<p class="unlock-banner" role="status">あたらしい道が開いた！ ステージ' + stageNoLabel(s) + "「" + s.name + "」が開いたよ</p>";
+        return '<p class="unlock-banner" role="status">' + T("あたらしい道が開いた！ ステージ{label}「{name}」が開いたよ", { label: stageNoLabel(s), name: stageName(s) }) + "</p>";
       }
       function unlockWorldBannerHtml() {
         var w = null;
         WORLDS.forEach(function (x) { if (x.id === unlockWorldId) w = x; });
         if (!w) return "";
-        return '<p class="unlock-banner" role="status">あたらしい道が開いた！ ' + w.name + "「" + w.sub + "」が開いたよ</p>";
+        return '<p class="unlock-banner" role="status">' + T("あたらしい道が開いた！ {tab}「{title}」が開いたよ", { tab: w.name, title: w.sub }) + "</p>";
       }
 
       function extrasOpen() { return slotExtrasOpen(progress); }
@@ -5625,14 +5427,14 @@
         $("cw-img").src = MAP_BG[id] || MAP_BG[1];
         $("cw-kicker").textContent = w.name;
         $("cw-name").textContent = w.sub;
-        setJpText($("cw-desc"), wd ? wd.desc : "");
-        setJpText($("cw-story"), wd ? (RA.WORLD_STORY[wd.world] || "") : "");
-        $("cw-faces").textContent = wd ? "とうじょう：" + wd.faces : "";
-        var html = "<span>クリア " + worldClearedCount(id) + "/10 ／ 星 " + worldStars(id) + "/30</span>";
+        setJpText($("cw-desc"), wd ? worldDesc(wd) : "");
+        setJpText($("cw-story"), wd ? (RA.worldStoryOf(wd.world) || "") : "");
+        $("cw-faces").textContent = wd ? T("とうじょう：") + worldFaces(wd) : "";
+        var html = "<span>" + T("クリア {c}/10 ／ 星 {s}/30", { c: worldClearedCount(id), s: worldStars(id) }) + "</span>";
         if (id <= 10) {
           html += RA.shardHeld(clearedSet(), id)
-            ? '<span style="color:var(--accent)">かけら入手済み</span>'
-            : "<span>かけら：ボスが持っている</span>";
+            ? '<span style="color:var(--accent)">' + T("かけら入手済み") + "</span>"
+            : "<span>" + T("かけら：ボスが持っている") + "</span>";
         }
         $("cw-stats").innerHTML = html;
         $("ov-confirm-world").classList.remove("hidden");
@@ -5653,25 +5455,25 @@
         var s = STAGES[id - 1];
         if (!s) return;
         var w = WORLDS[s.world - 1];
-        $("cs-kicker").textContent = "ステージ" + stageNoLabel(s) + " ／ " + (w ? w.name + " " + w.sub : "");
-        $("cs-name").textContent = s.name;
-        $("cs-sub").textContent = s.sub;
+        $("cs-kicker").textContent = T("ステージ{label}", { label: stageNoLabel(s) }) + " ／ " + (w ? w.name + " " + w.sub : "");
+        $("cs-name").textContent = stageName(s);
+        $("cs-sub").textContent = stageSubText(s);
+        $("cs-sub").classList.toggle("hidden", isEn());
         var bossHtml = "";
         if (s.boss) {
-          bossHtml = '<span class="boss-tag" style="font-size:11px;padding:0.2rem 0.5rem">' + s.boss.tierLabel + " BOSS: " + s.boss.name + "</span>";
+          bossHtml = '<span class="boss-tag" style="font-size:11px;padding:0.2rem 0.5rem">' + tierLabel(s.boss.tierLabel) + " BOSS: " + bossName(s.boss.name) + "</span>";
           if (s.world <= 10 && !RA.shardHeld(clearedSet(), s.world)) {
-            bossHtml += ' <span class="shard-chip" style="font-size:11px;padding:0.2rem 0.5rem">かけら持ち</span>';
+            bossHtml += ' <span class="shard-chip" style="font-size:11px;padding:0.2rem 0.5rem">' + T("かけら持ち") + "</span>";
           }
         }
         $("cs-boss").innerHTML = bossHtml;
         $("cs-boss").style.display = s.boss ? "" : "none";
-        setJpText($("cs-desc"), s.desc);
+        setJpText($("cs-desc"), stageDesc(s));
         var rec = recOf(s.id);
         var recEl = $("cs-rec");
         if (rec && rec.clears > 0) {
           recEl.innerHTML = starsSvg(rec.bestStars, 13) +
-            "<span>ベスト " + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " +
-            rec.bestScore.toLocaleString() + "点 ／ " + rec.clears + "回クリア</span>";
+            "<span>" + T("ベスト {time} ／ {score}点 ／ {n}回クリア", { time: rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—", score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>";
           recEl.classList.remove("hidden");
         } else {
           recEl.innerHTML = "";
@@ -5692,7 +5494,7 @@
           RA.sfx.click();
           var hint = $("world-hint");
           if (hint) {
-            setJpText(hint, w.name + "「" + w.sub + "」はまだ開いていません。前のワールドを進めると開きます。");
+            setJpText(hint, T("{tab}「{title}」はまだ開いていません。前のワールドを進めると開きます。", { tab: w.name, title: w.sub }));
             hint.classList.remove("hidden");
           }
           return;
@@ -5751,15 +5553,15 @@
         var sub;
         if (standingWorld <= 10) {
           sub = RA.shardHeld(clearedSet(), standingWorld)
-            ? '<span style="font-weight:700;color:var(--accent)">かけら入手済み</span>'
-            : "<span>かけら：ボスが持っている</span>";
+            ? '<span style="font-weight:700;color:var(--accent)">' + T("かけら入手済み") + "</span>"
+            : "<span>" + T("かけら：ボスが持っている") + "</span>";
         } else {
-          sub = "<span>おまけエリア</span>";
+          sub = "<span>" + T("おまけエリア") + "</span>";
         }
         bar.innerHTML =
           '<div class="info-main"><p class="info-title">' + w.name + " " + w.sub + "</p>" +
-          '<p class="info-sub"><span>クリア ' + worldClearedCount(standingWorld) + "/10 ／ 星 " + worldStars(standingWorld) + "/30</span>" + sub + "</p></div>" +
-          '<button type="button" class="info-play" id="world-enter-btn">はいる</button>';
+          '<p class="info-sub"><span>' + T("クリア {c}/10 ／ 星 {s}/30", { c: worldClearedCount(standingWorld), s: worldStars(standingWorld) }) + "</span>" + sub + "</p></div>" +
+          '<button type="button" class="info-play" id="world-enter-btn">' + T("はいる") + "</button>";
         $("world-enter-btn").addEventListener("click", function () {
           RA.unlockAudio(); RA.sfx.click(); showConfirmWorld(standingWorld);
         });
@@ -5823,9 +5625,8 @@
           html += '<div class="map-node-wrap' + (isStanding ? " standing-wrap" : "") + '" style="left:' + pos.x + "%;top:" + pos.y + '%">' +
             '<button type="button" class="' + cls + '" data-world="' + w.id + '" aria-label="' +
             (open
-              ? (isStanding ? w.name + " " + w.sub + "。Kがいます。タップすると入るか確認します" : w.name + " " + w.sub + "。タップするとKが移動します") +
-                "（クリア " + worldClearedCount(w.id) + "/10）"
-              : w.name + " " + w.sub + " は未解放。前のワールドを進めると開きます") + '">' +
+              ? T(isStanding ? "{tab} {title}。Kがいます。タップすると入るか確認します（クリア {c}/10）" : "{tab} {title}。タップするとKが移動します（クリア {c}/10）", { tab: w.name, title: w.sub, c: worldClearedCount(w.id) })
+              : T("{tab} {title} は未解放。前のワールドを進めると開きます", { tab: w.name, title: w.sub })) + '">' +
             '<img src="' + (MAP_BG[w.id] || MAP_BG[1]) + '" alt="" aria-hidden="true" />' +
             (open ? "" : '<span class="lock-veil">' + LOCK_SVG17 + "</span>") +
             (w.id <= 10 ? '<span class="shard-badge' + (RA.shardHeld(cleared, w.id) ? " held" : "") + '" aria-hidden="true">◆</span>' : "") +
@@ -5841,11 +5642,11 @@
         html += '<div class="world-side">';
         html += '<div class="info-bar" id="world-infobar"></div>';
         html += '<div class="shard-line">' + shardSlotsHtml(cleared, 13) +
-          '<span class="count">かけら ' + RA.shardCount(cleared) + "/10</span></div>";
+          '<span class="count">' + T("かけら {n}/10", { n: RA.shardCount(cleared) }) + "</span></div>";
         html += '<div id="world-unlock-slot"></div>';
-        html += '<p class="map-note jp-wrap">' + jpStr("ワールドをタップでKが移動。Kのいるワールドをタップで入室確認。") + "</p>";
+        html += '<p class="map-note jp-wrap">' + tjp("ワールドをタップでKが移動。Kのいるワールドをタップで入室確認。") + "</p>";
         if (!extrasOpen()) {
-          html += '<p class="map-note jp-wrap">' + jpStr("ダークKを倒すと、まだ見ぬ世界がこのマップに現れるらしい…。") + "</p>";
+          html += '<p class="map-note jp-wrap">' + tjp("ダークKを倒すと、まだ見ぬ世界がこのマップに現れるらしい…。") + "</p>";
         }
         html += '<p id="world-hint" class="map-hint hidden" role="status"></p>';
         html += "</div></div>";
@@ -5867,7 +5668,7 @@
         if (!isUnlocked(s.id)) {
           RA.sfx.click();
           var hint = $("map-hint");
-          setJpText(hint, "ステージ" + stageNoLabel(s) + "「" + s.name + "」はまだ開いていません。前のステージをクリアすると開きます。");
+          setJpText(hint, T("ステージ{label}「{name}」はまだ開いていません。前のステージをクリアすると開きます。", { label: stageNoLabel(s), name: stageName(s) }));
           hint.classList.remove("hidden");
           return;
         }
@@ -5947,18 +5748,18 @@
              report; synced from the main build, 2026-11-29) */
           subHtml = starsSvg(rec.bestStars, 11) +
             '<span class="nw">' + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + "</span>" +
-            '<span class="nw">／ ' + rec.bestScore.toLocaleString() + "点</span>" +
-            '<span class="nw">／ ' + rec.clears + "回クリア</span>";
+            '<span class="nw">' + T("／ {score}点", { score: rec.bestScore.toLocaleString() }) + "</span>" +
+            '<span class="nw">' + T("／ {n}回クリア", { n: rec.clears }) + "</span>";
         } else if (unlocked) {
-          subHtml = s.boss ? "<span>BOSS: " + s.boss.name + "</span>" : "<span>まだクリアしていません</span>";
+          subHtml = s.boss ? "<span>BOSS: " + bossName(s.boss.name) + "</span>" : "<span>" + T("まだクリアしていません") + "</span>";
         } else {
-          subHtml = "<span>前のステージをクリアすると開きます</span>";
+          subHtml = "<span>" + T("前のステージをクリアすると開きます") + "</span>";
         }
         bar.innerHTML =
-          '<div class="info-bar"><div class="info-main"><p class="info-title">ステージ' + stageNoLabel(s) + " " + s.name +
-          (s.boss ? ' <span class="boss-tag">' + s.boss.tierLabel + "</span>" : "") + "</p>" +
+          '<div class="info-bar"><div class="info-main"><p class="info-title">' + T("ステージ{label}", { label: stageNoLabel(s) }) + " " + stageName(s) +
+          (s.boss ? ' <span class="boss-tag">' + tierLabel(s.boss.tierLabel) + "</span>" : "") + "</p>" +
           '<p class="info-sub">' + subHtml + "</p></div>" +
-          '<button type="button" class="info-play" id="map-play-btn"' + (unlocked ? "" : " disabled") + ">あそぶ</button></div>";
+          '<button type="button" class="info-play" id="map-play-btn"' + (unlocked ? "" : " disabled") + ">" + T("あそぶ") + "</button></div>";
         var btn = $("map-play-btn");
         if (btn && unlocked) {
           btn.addEventListener("click", function () {
@@ -6009,8 +5810,8 @@
             (isUnlockNode && unlockRevealed ? " unlock-pop unlock-glow" : "") +
             '" data-stage="' + s.id + '" style="width:' + size + "px;height:" + size + "px;background:" + bg + ";color:" + fg + '" aria-label="' +
             (nodeOpen
-              ? "ステージ" + stageNoLabel(s) + " " + s.name + (isStanding ? "。Kがいます。タップすると入るか確認します" : "。タップするとKが移動します")
-              : "ステージ" + stageNoLabel(s) + " " + s.name + " は未解放。前のステージをクリアすると開きます") + '">' +
+              ? T("ステージ{label} {name}", { label: stageNoLabel(s), name: stageName(s) }) + T(isStanding ? "。Kがいます。タップすると入るか確認します" : "。タップするとKが移動します")
+              : T("ステージ{label} {name} は未解放。前のステージをクリアすると開きます", { label: stageNoLabel(s), name: stageName(s) })) + '">' +
             (nodeOpen ? (s.id === 121 ? "X" : String(i + 1)) : LOCK_SVG) +
             (isBoss && nodeOpen && s.world <= 10 && !RA.shardHeld(cleared, s.world) ? '<span class="boss-shard" aria-hidden="true">◆</span>' : "") +
             "</button>" +
@@ -6050,24 +5851,24 @@
           card.type = "button";
           card.className = "stage-card" + (isBoss && unlocked ? " boss" : "") + (unlocked ? "" : " locked");
           card.disabled = !unlocked;
-          card.setAttribute("aria-label", unlocked ? "ステージ" + stageNoLabel(s) + " " + s.name + " をプレイ" : "ステージ" + stageNoLabel(s) + " " + s.name + " は未解放。前のステージをクリアすると開きます");
+          card.setAttribute("aria-label", unlocked ? T("ステージ{label} {name} をプレイ", { label: stageNoLabel(s), name: stageName(s) }) : T("ステージ{label} {name} は未解放。前のステージをクリアすると開きます", { label: stageNoLabel(s), name: stageName(s) }));
           var numCls = "stage-num" + (cleared ? " cleared" : isBoss && unlocked ? " boss" : unlocked ? "" : " locked");
           var numInner = unlocked ? stageNoLabel(s) : LOCK_SVG;
           var html = '<span style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap"><span class="' + numCls + '"' + (s.id === 121 && !cleared ? ' style="background:#2c2838;color:#fbf8ef"' : "") + '>' + numInner + "</span>";
-          if (isBoss) html += '<span class="boss-tag">' + s.boss.tierLabel + "</span>";
-          if (isBoss && unlocked && s.world <= 10 && !RA.shardHeld(clearedNow, s.world)) html += '<span class="shard-chip">かけら持ち</span>';
-          if (s.env) html += '<span class="env-chip">' + (s.env === "water" ? "水中" : s.env === "desert" ? "砂漠" : "洞窟") + "</span>";
-          if (!isBoss && s.env !== "water" && s.id >= 21 && [33, 38, 44, 47].indexOf(s.id) < 0) html += '<span class="climb-chip">ハシゴ</span>';
-          if (!isBoss && s.env !== "water" && s.id >= 57) html += '<span class="climb-chip">ツタ壁</span>';
-          if (cleared) html += '<span class="cleared-tag">クリア済み</span>';
+          if (isBoss) html += '<span class="boss-tag">' + tierLabel(s.boss.tierLabel) + "</span>";
+          if (isBoss && unlocked && s.world <= 10 && !RA.shardHeld(clearedNow, s.world)) html += '<span class="shard-chip">' + T("かけら持ち") + "</span>";
+          if (s.env) html += '<span class="env-chip">' + (s.env === "water" ? T("水中") : s.env === "desert" ? T("砂漠") : T("洞窟")) + "</span>";
+          if (!isBoss && s.env !== "water" && s.id >= 21 && [33, 38, 44, 47].indexOf(s.id) < 0) html += '<span class="climb-chip">' + T("ハシゴ") + "</span>";
+          if (!isBoss && s.env !== "water" && s.id >= 57) html += '<span class="climb-chip">' + T("ツタ壁") + "</span>";
+          if (cleared) html += '<span class="cleared-tag">' + T("クリア済み") + "</span>";
           html += "</span>";
-          html += '<span class="stage-name">' + s.name + '</span><span class="stage-sub">' + s.sub + "</span>";
-          if (isBoss && unlocked) html += '<span class="boss-name">BOSS: ' + s.boss.name + "</span>";
+          html += '<span class="stage-name">' + stageName(s) + '</span>' + (isEn() ? "" : '<span class="stage-sub">' + s.sub + "</span>");
+          if (isBoss && unlocked) html += '<span class="boss-name">BOSS: ' + bossName(s.boss.name) + "</span>";
           if (cleared && rec) {
             html += '<span class="stage-rec">' + starsSvg(rec.bestStars, 12) + "<br>" +
-              (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " + rec.bestScore.toLocaleString() + "点 ／ " + rec.clears + "回</span>";
+              (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + T("／ {score}点 ／ {n}回", { score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>";
           } else {
-            html += '<span class="stage-desc jp-wrap">' + jpStr(unlocked ? s.desc : "前のステージをクリアすると開きます。") + "</span>";
+            html += '<span class="stage-desc jp-wrap">' + jpStr(unlocked ? stageDesc(s) : T("前のステージをクリアすると開きます。")) + "</span>";
           }
           card.innerHTML = html;
           if (unlocked) card.addEventListener("click", function () { startGame(s.id); });
@@ -6082,11 +5883,11 @@
         var selRoot = $("screen-select");
         selRoot.classList.remove("sv-world", "sv-map", "sv-list");
         selRoot.classList.add("sv-" + selectView);
-        $("select-totals").textContent = "セーブデータ" + currentSlot + " ／ " + totalsText();
+        $("select-totals").textContent = T("セーブデータ{slot}", { slot: currentSlot }) + " ／ " + totalsText();
         var lwn = $("list-world-name");
         if (lwn) {
           var lwd = RA.WORLD_DEFS[currentWorld - 1];
-          lwn.textContent = selectView === "list" && lwd ? lwd.name + " — " + lwd.sub : "";
+          lwn.textContent = selectView === "list" && lwd ? worldName(lwd) + " — " + worldSub(lwd) : "";
         }
         var hasSnow = STAGES.some(function (s) { return s.world === currentWorld && s.theme === 3; });
         $("select-bg-img").classList.toggle("hidden", !hasSnow);
@@ -6100,17 +5901,17 @@
             if (wd.world <= 10) {
               var got = RA.shardHeld(clearedNow, wd.world);
               shardHtml = '<p class="wp-shard">' + shardSlotsHtml(clearedNow, 13) +
-                (got ? '<span class="got">かけら：入手済み</span>' : '<span class="notyet">かけら：ボスが持っている</span>') + "</p>";
+                (got ? '<span class="got">' + T("かけら：入手済み") + "</span>" : '<span class="notyet">' + T("かけら：ボスが持っている") + "</span>") + "</p>";
             } else {
-              shardHtml = '<p class="wp-shard"><span class="notyet">おまけエリア</span></p>';
+              shardHtml = '<p class="wp-shard"><span class="notyet">' + T("おまけエリア") + "</span></p>";
             }
             panel.innerHTML =
-              '<p class="wp-name" style="margin:0;color:var(--text)">' + wd.name + ' <span class="wp-sub">— ' + wd.sub + "</span></p>" +
-              '<p class="jp-wrap">' + jpStr(wd.desc) + "</p>" +
-              '<p class="wp-story jp-wrap">' + jpStr(RA.WORLD_STORY[wd.world]) + "</p>" +
-              '<p class="wp-faces">とうじょう：' + wd.faces + "</p>" + shardHtml +
+              '<p class="wp-name" style="margin:0;color:var(--text)">' + worldName(wd) + ' <span class="wp-sub">— ' + worldSub(wd) + "</span></p>" +
+              '<p class="jp-wrap">' + jpStr(worldDesc(wd)) + "</p>" +
+              '<p class="wp-story jp-wrap">' + jpStr(RA.worldStoryOf(wd.world)) + "</p>" +
+              '<p class="wp-faces">' + T("とうじょう：") + worldFaces(wd) + "</p>" + shardHtml +
               (wd.world === 10 && isCleared(100) && !isCleared(121)
-                ? '<p class="jp-wrap" style="margin-top:0.4rem;font-size:0.75rem;font-weight:900;line-height:1.6;color:var(--danger)">' + jpStr("ステージX「真・最終決戦」が姿を現した——ダークKが待っている！") + "</p>"
+                ? '<p class="jp-wrap" style="margin-top:0.4rem;font-size:0.75rem;font-weight:900;line-height:1.6;color:var(--danger)">' + tjp("ステージX「真・最終決戦」が姿を現した——ダークKが待っている！") + "</p>"
                 : "");
             panel.classList.remove("hidden");
             /* the landscape map screen shows this same card in
@@ -6241,6 +6042,38 @@
         core: "電脳遺跡の最奥で眠っていた守護コア。感情を持たないはずの機械で、すべてを計算で判断する。片言の機械言葉で話し、敗北すらも「学習」のデータとして取り込む。皇帝として再起動した今も、その静かな知性は遺跡を守り続けている。",
         darkk: "にんじんクリスタルを砕いた黒幕。Kと同じく弓を操る、もう一匹のこうさぎ。クリスタルの中心にある「心」を奪い、「力は、強い者のものだ」と信じて疑わない。Kとは正反対の考えを持つ、静かで冷たい弓使いだ。"
       };
+
+      /* English boss profiles — copied verbatim from the main
+         build's BOSS_PROFILE_EN (App.tsx); the Japanese table
+         above stays the source for ja mode */
+      var BOSS_PROFILE_EN = {
+        slime:
+          "King of the big slimes who lives deep in the forest. He adores anything sparkly, and hugged the shard he found tight, insisting “It's MINE!”. A sore loser who flees shouting “You'll pay for this!” — yet impossible to hate, and once he's back to his senses he apologizes honestly. A king beloved by everyone in the forest.",
+        hedgehog:
+          "The Spike King of the maple forest. He drives away anyone who comes near with his spikes, but he is really timid — he was only desperate to protect the shard. When he returns as emperor, it turns out he polished every single spike: a hard worker whose earnestness has earned the respect of all his forest friends.",
+        mammoth:
+          "An ancient Snow Mammoth who slept for ages in the snowfield's depths. A stately giant who speaks in an old-fashioned way, and normally a gentle lord who watches over the snowfield's peace. He treasures his sleeping place and the snowfield above all else, and even while the shard's power had him running wild, somewhere inside he was waiting for the moment he would wake.",
+        bee:
+          "The Queen Bee who rules the flower hill. Graceful in manner, with a fiercely competitive streak — admired by everyone in the hive. She declared the shard she found “the Queen's treasure” and would hand it to no one. Even when she dances back as emperor, that pride of hers has not changed one bit.",
+        turtle:
+          "King of the sunset Ruins Kingdom. An easygoing, sleepy fellow who ambles along saying “slow…”. He dislikes conflict, and kept the shard hidden under his shell, guarding it as he slept. In truth, he is a gentle king who loves peace more than anyone.",
+        golem:
+          "A giant crystal statue that slept at the crystal cave's deepest point. With a shard set into its chest, it has guarded the cave all this time. Clumsy and slow of speech, it took to heart — more than anyone — that it had rampaged through the very cave it was meant to protect.",
+        eagle:
+          "The platinum Eagle King who rules the floating islands of the sky. A king who carries the sky's pride, dancing across the golden sky with a “Caw!”. He believed that carrying off the shard was his way of protecting the sky's peace. Defeated, he retrains his wings and returns — a stoic soul.",
+        vampire:
+          "Count Bat, lord of the old castle in the moonlight. A courteous gentleman in a black cape who calls K “little rabbit”. He guarded the shard at his throne as “the castle's treasure” — though in truth, he was drunk on its power. A lord worthy of his old castle, who never loses his dignity even in defeat.",
+        sandworm:
+          "A bone sand dragon that has slept since ancient times in the desert abyss. A legendary creature who speaks with a “rattle” and “clatter” of bones. It guarded the shard through one long dream, and even now that it has woken, it loves the quiet at the bottom of the sand. Its giant frame is feared by everyone in the desert.",
+        magma:
+          "The Magma King who sits in the volcano castle. The Carrot Crystal's final guardian — he never stole the shard; he protected it from the shadow hunting the crystal's “Heart”: a king of true loyalty. He challenged K to battle in order to test his resolve, and only in defeat acknowledged him: “You are the one worthy of being entrusted with the shards.”",
+        candy:
+          "Emperor of Candy Land, born at the edge of the world once peace had returned. A cheerful, mischievous king who loves sweets and tests of strength. He has nothing to do with the fight over the shards — he simply enjoys his bouts with K from the bottom of his heart. His cookie and lollipop minions adore him.",
+        core:
+          "The guardian core that slept at the cyber ruins' deepest point. A machine that should have no emotions, judging everything by calculation. It speaks in broken machine words, and takes in even defeat as data for “learning”. Even now, rebooted as emperor, its quiet intelligence keeps watch over the ruins.",
+        darkk:
+          "The mastermind who shattered the Carrot Crystal. Another young rabbit who wields a bow, just like K. He stole the “Heart” at the crystal's center, believing without a doubt that “power belongs to the strong”. A quiet, cold bow-user whose way of thinking is the exact opposite of K's.",
+      };
       /* one stage of a boss counts as met once entered at
          least once (the encounter log) or cleared (clear rows
          from before the encounter log existed count too) */
@@ -6267,6 +6100,11 @@
          own name and its title is the only break point; short
          names simply stay on one line. */
       function bossTileNameHtml(name) {
+        if (isEn()) {
+          var j = name.indexOf(" Emperor");
+          if (j <= 0) return name;
+          return '<span class="nw">' + name.slice(0, j) + '</span><span class="nw"> Emperor</span>';
+        }
         var i = name.indexOf("エンペラー");
         if (i <= 0) return name;
         return '<span class="nw">' + name.slice(0, i) + '</span><span class="nw">エンペラー</span>';
@@ -6284,7 +6122,7 @@
            corner (inset from the frame, with a ring and shadow)
            so it reads as part of the tile instead of a sticker
            pasted over the art (layout pass, 2026-11-29) */
-        if (isMet && !isBeaten) inner += '<span class="boss-met-chip">未撃破</span>';
+        if (isMet && !isBeaten) inner += '<span class="boss-met-chip">' + T("未撃破") + "</span>";
         /* 今週○位 badge (図鑑連動, design refresh 2026-11-29):
            only on a beaten boss whose weekly board holds this
            device's record with a rank — fetched quietly when
@@ -6295,7 +6133,7 @@
         if (weekRank) {
           inner += '<span class="boss-rank-chip' + (weekRank === 1 ? " first" : "") + '">' +
             (weekRank === 1 ? '<span class="crown">' + rankCrownSvg(9) + "</span>" : "") +
-            "今週" + weekRank + "位</span>";
+            T("今週{n}位", { n: weekRank }) + "</span>";
         }
         inner += '<span class="boss-icon-slot">';
         if (icon) {
@@ -6308,12 +6146,12 @@
            names leave every tile the same height; the wrap
            point itself is controlled by bossTileNameHtml
            (never inside 「エンペラー」) */
-        inner += '<span class="boss-tile-name' + (isMet ? "" : " unmet") + '">' + (isMet ? bossTileNameHtml(b.name) : "？？？") + "</span>";
+        inner += '<span class="boss-tile-name' + (isMet ? "" : " unmet") + '">' + (isMet ? bossTileNameHtml(bossName(b.name)) : "？？？") + "</span>";
         /* World / stage only — no HP on the tile: the gallery
            shows records, not specs (the same policy as the
            rematch popup's character profile, layout pass
            2026-11-29) */
-        inner += '<span class="boss-tile-meta">' + (s.id === 121 ? "ステージX" : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>";
+        inner += '<span class="boss-tile-meta">' + (s.id === 121 ? T("ステージX") : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>";
         /* Record / status block: fixed height (a beaten boss's
            stars + record line) so met and unmet tiles align
            too. The status lines are nowrap at a slightly
@@ -6322,9 +6160,9 @@
         inner += '<span class="boss-tile-record">';
         if (isBeaten && rec) {
           inner += starsSvg(rec.bestStars, 11) +
-            '<span class="boss-tile-meta">' + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " + clears + "回撃破</span>";
+            '<span class="boss-tile-meta">' + T("{time} ／ {n}回撃破", { time: rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—", n: clears }) + "</span>";
         } else {
-          inner += '<span class="boss-tile-status">' + (isMet ? "まだ倒せていない" : "まだ姿を見せていない") + "</span>";
+          inner += '<span class="boss-tile-status">' + (isMet ? T("まだ倒せていない") : T("まだ姿を見せていない")) + "</span>";
         }
         inner += "</span>";
         var cls = "boss-tile" + (isBeaten ? " beaten" : "") + (isMet ? "" : " unmet");
@@ -6335,15 +6173,15 @@
            nothing it may show yet. */
         if (isMet) {
           return '<button type="button" class="' + cls + '" data-boss-info="' + s.id + '" aria-label="' +
-            (isBeaten ? b.name + "と再戦する（ステージ" + stageNumLabel(s.id) + "）" : b.name + "の詳細を見る（未撃破）") + '">' + inner + "</button>";
+            (isBeaten ? T("{name}と再戦する（ステージ{label}）", { name: bossName(b.name), label: stageNumLabel(s.id) }) : T("{name}の詳細を見る（未撃破）", { name: bossName(b.name) })) + '">' + inner + "</button>";
         }
-        return '<div class="' + cls + '" aria-label="まだ姿を見せていないボス">' + inner + "</div>";
+        return '<div class="' + cls + '" aria-label="' + T("まだ姿を見せていないボス") + '">' + inner + "</div>";
       }
       function renderBossGallery() {
         var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
         var beaten = 0;
         bosses.forEach(function (s) { if (isCleared(s.id)) beaten++; });
-        setJpText($("boss-gallery-sub"), "撃破 " + beaten + "/" + bosses.length + " —— 皇帝ボスとダークKの一覧。出会うと姿を現し、倒したボスはタップで再戦できる");
+        setTText($("boss-gallery-sub"), "撃破 {beaten}/{total} —— 皇帝ボスとダークKの一覧。出会うと姿を現し、倒したボスはタップで再戦できる", { beaten: beaten, total: bosses.length });
         /* Layout pass (synced from the main build, 2026-11-29):
            the boss tiles lead the screen — the roster is the
            gallery's main purpose — and the emperor note and the
@@ -6351,7 +6189,7 @@
         var html = '<div class="boss-grid">';
         bosses.forEach(function (s) { html += bossTileHtml(s); });
         html += "</div>";
-        html += '<p class="boss-gallery-note jp-wrap">' + jpStr("皇帝ボスは、各ワールドの10番目で帰ってくる強化再戦。初戦で逃げたボスが、フェーズ2の技を最初から使ってくる。") + "</p>";
+        html += '<p class="boss-gallery-note jp-wrap">' + tjp("皇帝ボスは、各ワールドの10番目で帰ってくる強化再戦。初戦で逃げたボスが、フェーズ2の技を最初から使ってくる。") + "</p>";
         html += rushSectionHtml();
         $("boss-gallery").innerHTML = html;
         $("boss-gallery").querySelectorAll("[data-boss-info]").forEach(function (el) {
@@ -6370,7 +6208,7 @@
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             var c = rushCourseById(el.getAttribute("data-rush-board"));
-            if (c) openRankingBoard(rankRushBoardId(c.id), c.name + "（ボスラッシュ）", { hubTab: "gallery" });
+            if (c) openRankingBoard(rankRushBoardId(c.id), T("{name}（ボスラッシュ）", { name: courseName(c) }), { hubTab: "gallery" });
           });
         });
       }
@@ -6428,8 +6266,8 @@
         var b = s.boss;
         var rec = recOf(s.id);
         var isBeaten = !!(rec && rec.clears > 0);
-        $("ov-confirm-boss").setAttribute("aria-label", isBeaten ? b.name + "と再戦しますか" : b.name + "の詳細");
-        $("cb-kicker").textContent = (s.id === 121 ? "ステージX" : "ステージ" + stageNumLabel(s.id) + " ／ ワールド" + s.world) + " ／ " + b.tierLabel;
+        $("ov-confirm-boss").setAttribute("aria-label", isBeaten ? T("{name}と再戦しますか", { name: bossName(b.name) }) : T("{name}の詳細", { name: bossName(b.name) }));
+        $("cb-kicker").textContent = (s.id === 121 ? T("ステージX") : T("ステージ{label} ／ ワールド{world}", { label: stageNumLabel(s.id), world: s.world })) + " ／ " + tierLabel(b.tierLabel);
         var icon = BOSS_ICON[b.kind];
         if (icon) {
           $("cb-icon").src = icon;
@@ -6439,9 +6277,9 @@
           $("cb-icon").style.display = "none";
           $("cb-icon-fallback").style.display = "";
         }
-        $("cb-name").textContent = b.name;
-        $("cb-sub").textContent = s.name + "（" + s.sub + "）";
-        setJpText($("cb-desc"), BOSS_PROFILE[b.kind] || s.desc);
+        $("cb-name").textContent = bossName(b.name);
+        $("cb-sub").textContent = isEn() ? stageName(s) : s.name + "（" + s.sub + "）";
+        setJpText($("cb-desc"), bossProfile(b.kind, stageDesc(s)));
         var recEl = $("cb-rec");
         var statusEl = $("cb-status");
         var ranksEl = $("cb-ranks");
@@ -6450,8 +6288,7 @@
         cbRanksSeq++;
         if (isBeaten && rec) {
           recEl.innerHTML = starsSvg(rec.bestStars, 13) +
-            "<span>ベスト " + (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + " ／ " +
-            rec.bestScore.toLocaleString() + "点 ／ " + rec.clears + "回撃破</span>";
+            "<span>" + T("ベスト {time} ／ {score}点 ／ {n}回撃破", { time: rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—", score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>";
           recEl.classList.remove("hidden");
           statusEl.classList.add("hidden");
           /* Own ranks on this boss's board （今週 / 通算）,
@@ -6466,10 +6303,10 @@
           ]).then(function (rs) {
             if (rankSeq !== cbRanksSeq || confirmBossId !== s.id) return;
             var parts = [];
-            if (rs[0] && rs[0].me) parts.push("今週 " + rs[0].me.rank + "位");
-            if (rs[1] && rs[1].me) parts.push("通算 " + rs[1].me.rank + "位");
+            if (rs[0] && rs[0].me) parts.push(T("今週 {n}位", { n: rs[0].me.rank }));
+            if (rs[1] && rs[1].me) parts.push(T("通算 {n}位", { n: rs[1].me.rank }));
             if (parts.length) {
-              ranksEl.textContent = "ランキング " + parts.join(" ／ ");
+              ranksEl.textContent = T("ランキング {parts}", { parts: parts.join(" ／ ") });
               ranksEl.classList.remove("hidden");
             }
           });
@@ -6478,20 +6315,19 @@
           /* The beaten boss's ranking board — offered only here,
              on a beaten boss: an unmet or unbeaten boss's popup
              carries no ranking入口 (the three-stage reveal rule). */
-          $("cb-ranking").setAttribute("aria-label", b.name + "の順位表を見る");
+          $("cb-ranking").setAttribute("aria-label", T("{name}の順位表を見る", { name: bossName(b.name) }));
           $("cb-ranking").classList.remove("hidden");
           $("cb-close").classList.add("hidden");
         } else {
           recEl.innerHTML = "";
           recEl.classList.add("hidden");
           if (bossStageMet(s.id)) {
-            setJpText(statusEl, "まだ倒せていない。再戦は撃破後にここからできる——いまはステージ" + stageNumLabel(s.id) + "のマップから挑戦できる。");
+            setTText(statusEl, "まだ倒せていない。再戦は撃破後にここからできる——いまはステージ{label}のマップから挑戦できる。", { label: stageNumLabel(s.id) });
           } else {
             var f = bossFirstFightId(s);
             var fd = f !== null ? STAGES[f - 1] : null;
-            setJpText(statusEl, fd
-              ? "初戦のステージ" + f + "「" + fd.name + "」で出会ったボス。皇帝はステージ" + stageNumLabel(s.id) + "で帰ってくる——倒すとここから再戦できる。"
-              : "まだ倒せていない。");
+            if (fd) setTText(statusEl, "初戦のステージ{n}「{name}」で出会ったボス。皇帝はステージ{label}で帰ってくる——倒すとここから再戦できる。", { n: f, name: stageName(fd), label: stageNumLabel(s.id) });
+            else setTText(statusEl, "まだ倒せていない。");
           }
           statusEl.classList.remove("hidden");
           $("cb-q").classList.add("hidden");
@@ -6550,13 +6386,13 @@
         var unlocked = unbeaten.length === 0;
         var rec = (progress.rush || {})[c.id] || null;
         var html = '<div class="rush-card ' + (unlocked ? "unlocked" : "locked") + '">';
-        html += '<div class="rush-card-head"><span class="rush-card-name">' + c.name + '</span>' +
-          '<span class="rush-card-meta">' + c.stages.length + "体 ／ " + (c.carrots > 0 ? "金の人参 " + c.carrots + "個" : "回復なし") + "</span></div>";
+        html += '<div class="rush-card-head"><span class="rush-card-name">' + courseName(c) + '</span>' +
+          '<span class="rush-card-meta">' + (c.carrots > 0 ? T("{n}体 ／ 金の人参 {c}個", { n: c.stages.length, c: c.carrots }) : T("{n}体 ／ 回復なし", { n: c.stages.length })) + "</span></div>";
         /* while the 全て course is locked its last member is
            never named (the game's standing secrecy about Dark
            K), so the card says ？？？; once unlocked, every
            member has been beaten and the name is safe to print */
-        html += '<p class="rush-card-sub">' + (unlocked ? c.subUnlocked : c.subLocked) + "</p>";
+        html += '<p class="rush-card-sub">' + courseSub(c, unlocked) + "</p>";
         html += '<div class="rush-members" aria-hidden="true">';
         c.stages.forEach(function (id) {
           var def = STAGES[id - 1];
@@ -6576,22 +6412,22 @@
         if (unlocked) {
           html += '<div class="rush-card-foot"><span class="rush-record">' +
             (rec
-              ? "ベスト " + (rec.bestTimeSec !== null && rec.bestTimeSec !== undefined ? fmtTime(rec.bestTimeSec) : "—") + " ／ " + rec.clears + "回制覇"
-              : "まだ制覇していない") +
-            '</span><span class="rush-card-btns"><button type="button" class="rush-rank-btn" data-rush-board="' + c.id + '" aria-label="' + c.name + 'のランキングを見る">ランキング</button>' +
-            '<button type="button" class="rush-go" data-rush-start="' + c.id + '" aria-label="' + c.name + 'に挑戦する（ボスラッシュ）">挑戦する</button></span></div>';
+              ? T("ベスト {time} ／ {n}回制覇", { time: rec.bestTimeSec !== null && rec.bestTimeSec !== undefined ? fmtTime(rec.bestTimeSec) : "—", n: rec.clears })
+              : T("まだ制覇していない")) +
+            '</span><span class="rush-card-btns"><button type="button" class="rush-rank-btn" data-rush-board="' + c.id + '" aria-label="' + T("{name}のランキングを見る", { name: courseName(c) }) + '">' + T("ランキング") + "</button>" +
+            '<button type="button" class="rush-go" data-rush-start="' + c.id + '" aria-label="' + T("{name}に挑戦する（ボスラッシュ）", { name: courseName(c) }) + '">' + T("挑戦する") + "</button></span></div>";
         } else {
           /* every course card carries the ranking入口, locked or
              not (mirrors the main build) */
-          html += '<div class="rush-card-foot"><p class="rush-locked-note" style="margin-top:0">未解放 —— あと' + unbeaten.length + "体倒すと解放（このコースのボスを全員倒すと開く）</p>" +
-            '<button type="button" class="rush-rank-btn" data-rush-board="' + c.id + '" aria-label="' + c.name + 'のランキングを見る">ランキング</button></div>';
+          html += '<div class="rush-card-foot"><p class="rush-locked-note" style="margin-top:0">' + T("未解放 —— あと{n}体倒すと解放（このコースのボスを全員倒すと開く）", { n: unbeaten.length }) + "</p>" +
+            '<button type="button" class="rush-rank-btn" data-rush-board="' + c.id + '" aria-label="' + T("{name}のランキングを見る", { name: courseName(c) }) + '">' + T("ランキング") + "</button></div>";
         }
         html += "</div>";
         return html;
       }
       function rushSectionHtml() {
-        var html = '<section aria-label="ボスラッシュ"><h2 style="margin:1rem 0 0;font-size:1.125rem;font-weight:900">ボスラッシュ</h2>' +
-          '<p class="rush-note jp-wrap">' + jpStr("皇帝ボスを続けて倒す連戦。ハートは持ち越しで、合間の休憩では「金の人参」で全回復できる。コースのボスを全員倒すと解放。") + "</p>" +
+        var html = '<section aria-label="' + T("ボスラッシュ") + '"><h2 style="margin:1rem 0 0;font-size:1.125rem;font-weight:900">' + T("ボスラッシュ") + "</h2>" +
+          '<p class="rush-note jp-wrap">' + tjp("皇帝ボスを続けて倒す連戦。ハートは持ち越しで、合間の休憩では「金の人参」で全回復できる。コースのボスを全員倒すと解放。") + "</p>" +
           '<div class="rush-grid">';
         RUSH_COURSES.forEach(function (c) { html += rushCardHtml(c); });
         html += "</div></section>";
@@ -6708,11 +6544,11 @@
         hideDialogue();
         lastHp = -1;
         lastHud = null;
-        $("hud-stage").textContent = "休憩ステージ";
+        $("hud-stage").textContent = T("休憩ステージ");
         var chip = $("hud-rush");
         chip.classList.add("rest");
         chip.classList.toggle("empty", rushRun.carrots <= 0);
-        chip.innerHTML = '<img src="' + GOLD_CARROT_IMG + '" alt="" draggable="false" />金の人参 あと <span id="hud-rest-left">' + rushRun.carrots + "</span> 個";
+        chip.innerHTML = '<img src="' + GOLD_CARROT_IMG + '" alt="" draggable="false" />' + (isEn() ? 'Golden carrots: <span id="hud-rest-left">' + rushRun.carrots + "</span> left" : '金の人参 あと <span id="hud-rest-left">' + rushRun.carrots + "</span> 個");
         chip.classList.remove("hidden");
         $("ov-pause").classList.add("hidden");
         $("ov-clear").classList.add("hidden");
@@ -6768,16 +6604,16 @@
         if (phase === "done") {
           var res = rushRun.lastResult;
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH CLEAR</p>';
-          html += '<h1 class="screen-title" style="margin-top:0.25rem">' + course.name + " 制覇！</h1>";
-          html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">全' + total + "体を倒し切った！ 合計タイム " + fmtTime(rushRun.totalTime) + " ／ 残りハート " + rushRun.hp + " ／ 金の人参 あと" + rushRun.carrots + "個</p>";
+          html += '<h1 class="screen-title" style="margin-top:0.25rem">' + T("{name} 制覇！", { name: courseName(course) }) + "</h1>";
+          html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">' + T("全{total}体を倒し切った！ 合計タイム {time} ／ 残りハート {hp} ／ 金の人参 あと{c}個", { total: total, time: fmtTime(rushRun.totalTime), hp: rushRun.hp, c: rushRun.carrots }) + "</p>";
           html += '<div class="rush-panel">';
           if (res && res.saved) {
-            html += '<p class="rush-record-note">' + (res.isBestTime ? '<span class="best">ベストタイム更新！</span>' : "記録しました") +
-              '<span class="count">' + res.clears + "回目の制覇</span></p>";
+            html += '<p class="rush-record-note">' + (res.isBestTime ? '<span class="best">' + T("ベストタイム更新！") + "</span>" : T("記録しました")) +
+              '<span class="count">' + T("{n}回目の制覇", { n: res.clears }) + "</span></p>";
           } else {
-            html += '<div class="save-fail" role="alert" style="margin:0;max-width:none"><p class="t">記録を保存できませんでした</p>' +
-              '<p class="d">保存先（この端末のブラウザ）に書き込めなかったため、この制覇はまだ記録されていません。</p>' +
-              '<button type="button" id="rush-save-retry" class="btn-retry">保存をやり直す</button></div>';
+            html += '<div class="save-fail" role="alert" style="margin:0;max-width:none"><p class="t">' + T("記録を保存できませんでした") + "</p>" +
+              '<p class="d">' + T("保存先（この端末のブラウザ）に書き込めなかったため、この制覇はまだ記録されていません。") + "</p>" +
+              '<button type="button" id="rush-save-retry" class="btn-retry">' + T("保存をやり直す") + "</button></div>";
           }
           html += "</div>";
           /* Ranking on the course-clear results: the one-time
@@ -6788,17 +6624,17 @@
              landed: its best-time verdict is what a submission
              rides on. */
           html += '<div id="rush-ranking"></div>';
-          html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
-            '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="クリア結果をシェア" href="' + xShareHref(rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + SHARE_SVG + "シェア</a>" +
+          html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">' + T("もう一度挑戦") + "</button>" +
+            '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="' + T("クリア結果をシェア") + '" href="' + xShareHref(rushClearShareText(courseName(course), rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + SHARE_SVG + T("シェア") + "</a>" +
             '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
         } else {
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH</p>';
-          html += '<h1 class="screen-title" style="margin-top:0.25rem">力尽きた…</h1>';
+          html += '<h1 class="screen-title" style="margin-top:0.25rem">' + T("力尽きた…") + "</h1>";
           html += '<p style="margin-top:0.5rem;font-size:0.875rem;font-weight:700;line-height:1.7;font-variant-numeric:tabular-nums">' +
-            (index + 1) + "体目「" + (stageDef.boss ? stageDef.boss.name : "") + "」で力尽きた —— " + (index > 0 ? index + "体撃破" : "まだ1体も倒せなかった") + "</p>";
+            T("{i}体目「{name}」で力尽きた", { i: index + 1, name: stageDef.boss ? bossName(stageDef.boss.name) : "" }) + " —— " + (index > 0 ? T("{n}体撃破", { n: index }) : T("まだ1体も倒せなかった")) + "</p>";
           html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">' +
-            course.name + " ／ 経過タイム " + fmtTime(rushRun.totalTime) + " ／ 金の人参 あと" + rushRun.carrots + "個残っていた</p>";
-          html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
+            T("{course} ／ 経過タイム {time} ／ 金の人参 あと{c}個残っていた", { course: courseName(course), time: fmtTime(rushRun.totalTime), c: rushRun.carrots }) + "</p>";
+          html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">' + T("もう一度挑戦") + "</button>" +
             '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
         }
         $("rush-room").innerHTML = html;
@@ -6826,11 +6662,11 @@
              while the panel settles (share step 2); it is
              re-drawn with the weekly rank if one lands a moment
              later (rushMaybeSubmit). */
-          var rushShareText = rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null);
+          var rushShareText = rushClearShareText(courseName(course), rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null);
           prepareShareCard("rush", rushShareText, {
-            heading: "ボスラッシュ「" + course.name + "」",
-            verb: "制覇！",
-            timeLabel: "合計タイム",
+            heading: isEn() ? "Boss Rush \"" + courseName(course) + "\"" : "ボスラッシュ「" + course.name + "」",
+            verb: isEn() ? "Conquered!" : "制覇！",
+            timeLabel: isEn() ? "Total Time" : "合計タイム",
             timeSec: rushRun.totalTime,
             weekRank: rushRun.rankRanks ? rushRun.rankRanks.week : null
           });
@@ -6899,7 +6735,7 @@
       $("cb-ranking").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         var s = confirmBossId !== null ? STAGES[confirmBossId - 1] : null;
-        if (s && s.boss) openRankingBoard(rankBossBoardId(s.id), s.boss.name, { hubTab: "gallery" });
+        if (s && s.boss) openRankingBoard(rankBossBoardId(s.id), bossName(s.boss.name), { hubTab: "gallery" });
       });
       /* tapping the dark backdrop (not the panel) closes any
          confirmation, running the exact いいえ path */
@@ -6956,13 +6792,13 @@
           var confirming = eraseConfirmSlot === n;
           var card = document.createElement("section");
           card.className = "slot-card" + (isCurrent ? " current" : "");
-          card.setAttribute("aria-label", "セーブデータ" + n);
+          card.setAttribute("aria-label", T("セーブデータ{slot}", { slot: n }));
           var html = '<div class="slot-head"><span class="slot-num' + (sum.empty ? " empty" : "") + '">' + n + "</span>" +
-            '<div style="flex:1;min-width:0"><p class="slot-name">データ' + n +
-            (isCurrent ? '<span class="slot-current-badge">いまのデータ</span>' : "") + "</p>" +
+            '<div style="flex:1;min-width:0"><p class="slot-name">' + T("データ{slot}", { slot: n }) +
+            (isCurrent ? '<span class="slot-current-badge">' + T("いまのデータ") + "</span>" : "") + "</p>" +
             (sum.empty
-              ? '<p class="slot-sub">まだ はじまっていない —— あたらしい ぼうけん</p>'
-              : '<p class="slot-sub">ステージ' + stageNumLabel(sum.reached) + " まで到達 ／ 通算 " + sum.totalClears + " 回クリア</p>") +
+              ? '<p class="slot-sub">' + T("まだ はじまっていない —— あたらしい ぼうけん") + "</p>"
+              : '<p class="slot-sub">' + T("ステージ{label} まで到達 ／ 通算 {t} 回クリア", { label: stageNumLabel(sum.reached), t: sum.totalClears }) + "</p>") +
             "</div>" +
             (sum.empty ? "" : '<img src="' + RABBIT_IMG + '" alt="" aria-hidden="true" style="height:48px;width:auto;flex-shrink:0" />') +
             "</div>";
@@ -6970,23 +6806,23 @@
             var heldArr = [];
             var cs = slotClearedSet(n);
             for (var w = 1; w <= 10; w++) heldArr.push(RA.shardHeld(cs, w));
-            var shardHtml = '<span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="shard-slots" role="img" aria-label="にんじんクリスタルのかけら ' + sum.shards + '/10">';
+            var shardHtml = '<span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="shard-slots" role="img" aria-label="' + T("にんじんクリスタルのかけら {n}/10", { n: sum.shards }) + '">';
             heldArr.forEach(function (h) { shardHtml += shardSvg(h, 12); });
-            shardHtml += "</span>かけら " + sum.shards + "/10</span>";
-            html += '<div class="slot-stats"><span>クリア ' + sum.cleared + "</span>" +
-              '<span style="display:inline-flex;align-items:center;gap:0.4rem">' + starsSvg(Math.min(3, sum.stars), 12) + " 星 " + sum.stars + "</span>" +
+            shardHtml += "</span>" + T("かけら {n}/10", { n: sum.shards }) + "</span>";
+            html += '<div class="slot-stats"><span>' + T("クリア {n}", { n: sum.cleared }) + "</span>" +
+              '<span style="display:inline-flex;align-items:center;gap:0.4rem">' + starsSvg(Math.min(3, sum.stars), 12) + " " + T("星 {n}", { n: sum.stars }) + "</span>" +
               shardHtml +
-              (sum.cleared === STAGES.length ? '<span class="badge gold" style="font-size:10px;padding:0.1rem 0.5rem">全ステージ制覇！</span>' : "") +
+              (sum.cleared === STAGES.length ? '<span class="badge gold" style="font-size:10px;padding:0.1rem 0.5rem">' + T("全ステージ制覇！") + "</span>" : "") +
               "</div>";
           }
           if (confirming) {
-            html += '<div class="slot-erase"><p class="jp-wrap">' + jpStr("データ" + n + "を 消しますか？ このデータの記録は 全部消えて、もとには戻りません。") + "</p>" +
-              '<div class="confirm-btns" style="margin-top:0.75rem"><button type="button" class="btn danger" data-act="erase-yes" style="background:var(--danger);border-color:var(--danger);color:#fbf8ef;font-weight:900">はい、消す</button>' +
-              '<button type="button" class="btn" data-act="erase-no">いいえ</button></div></div>';
+            html += '<div class="slot-erase"><p class="jp-wrap">' + tjp("データ{slot}を 消しますか？ このデータの記録は 全部消えて、もとには戻りません。", { slot: n }) + "</p>" +
+              '<div class="confirm-btns" style="margin-top:0.75rem"><button type="button" class="btn danger" data-act="erase-yes" style="background:var(--danger);border-color:var(--danger);color:#fbf8ef;font-weight:900">' + T("はい、消す") + "</button>" +
+              '<button type="button" class="btn" data-act="erase-no">' + T("いいえ") + "</button></div></div>";
           } else {
             html += '<div class="slot-actions"><button type="button" class="btn primary" data-act="pick">' +
-              (sum.empty ? "このデータで はじめる" : "このデータで あそぶ") + "</button>" +
-              (sum.empty ? "" : '<button type="button" class="btn danger-outline" data-act="erase" aria-label="データ' + n + 'を消す">消す</button>') +
+              (sum.empty ? T("このデータで はじめる") : T("このデータで あそぶ")) + "</button>" +
+              (sum.empty ? "" : '<button type="button" class="btn danger-outline" data-act="erase" aria-label="' + T("データ{slot}を消す", { slot: n }) + '">' + T("消す") + "</button>") +
               "</div>";
           }
           card.innerHTML = html;
@@ -7055,7 +6891,7 @@
         [1, 2, 3].forEach(function (n) {
           var p = slotsObj[n];
           var c = transferCountCleared(p);
-          parts.push("データ" + n + "：" + (c === 0 && !(p && p.totalClears) ? "記録なし" : "クリア " + c + "・通算 " + (p ? (p.totalClears || 0) : 0) + "回"));
+          parts.push(T("データ{n}：{body}", { n: n, body: c === 0 && !(p && p.totalClears) ? T("記録なし") : T("クリア {c}・通算 {t}回", { c: c, t: p ? (p.totalClears || 0) : 0 }) }));
         });
         return parts.join(" ／ ");
       }
@@ -7223,12 +7059,12 @@
         var status = $("transfer-export-status");
         if (!transferHasData(allSlots.slots)) {
           $("transfer-export-area").classList.add("hidden");
-          setTransferStatus(status, "この開き方には、まだ引き継げる記録がありません。記録が残っている方（Safariなど）で開いて、そこでコードを作ってください。", "err");
+          setTransferStatus(status, T("この開き方には、まだ引き継げる記録がありません。記録が残っている方（Safariなど）で開いて、そこでコードを作ってください。"), "err");
           return;
         }
         $("transfer-export-text").value = makeTransferCode();
         $("transfer-export-area").classList.remove("hidden");
-        setTransferStatus(status, "コードを作りました（" + transferSummaryText(allSlots.slots) + "）。「コードをコピー」して、移したい方で貼り付けてください。", "ok");
+        setTransferStatus(status, T("コードを作りました（{sum}）。「コードをコピー」して、移したい方で貼り付けてください。", { sum: transferSummaryText(allSlots.slots) }), "ok");
         var ta = $("transfer-export-text");
         ta.focus(); ta.select();
       });
@@ -7237,7 +7073,7 @@
         var ta = $("transfer-export-text");
         var code = ta.value;
         function done(ok) {
-          setTransferStatus(status, ok ? "コピーしました。移したい方（ホーム画面のアイコンなど）でこの画面を開き、貼り付けてください。" : "自動コピーできませんでした。コードの文字を長押しして全て選択し、コピーしてください。", ok ? "ok" : "err");
+          setTransferStatus(status, ok ? T("コピーしました。移したい方（ホーム画面のアイコンなど）でこの画面を開き、貼り付けてください。") : T("自動コピーできませんでした。コードの文字を長押しして全て選択し、コピーしてください。"), ok ? "ok" : "err");
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(function () { done(true); }, function () {
@@ -7267,9 +7103,9 @@
           a.click();
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-          setTransferStatus($("transfer-export-status"), "ファイルを保存しました。移したい端末・開き方で「ファイルから読み込む」から選べます。", "ok");
+          setTransferStatus($("transfer-export-status"), T("ファイルを保存しました。移したい端末・開き方で「ファイルから読み込む」から選べます。"), "ok");
         } catch (e) {
-          setTransferStatus($("transfer-export-status"), "ファイル保存はこの開き方では使えませんでした。コードのコピーを使ってください。", "err");
+          setTransferStatus($("transfer-export-status"), T("ファイル保存はこの開き方では使えませんでした。コードのコピーを使ってください。"), "err");
         }
       });
       function attemptTransferParse() {
@@ -7280,11 +7116,11 @@
         } catch (e) {
           pendingTransfer = null;
           $("transfer-confirm").classList.add("hidden");
-          setTransferStatus(status, "コードを読み取れませんでした。コードの全部（RA1. から最後まで）が貼れているか確認してください。途中で切れていると読み込めません。", "err");
+          setTransferStatus(status, T("コードを読み取れませんでした。コードの全部（RA1. から最後まで）が貼れているか確認してください。途中で切れていると読み込めません。"), "err");
           return;
         }
         pendingTransfer = parsed;
-        $("transfer-confirm-sum").textContent = "読み込んだ記録：" + transferSummaryText(parsed.slots);
+        $("transfer-confirm-sum").textContent = T("読み込んだ記録：") + transferSummaryText(parsed.slots);
         $("transfer-confirm").classList.remove("hidden");
         setTransferStatus(status, "", "");
         var box = $("transfer-confirm");
@@ -7295,7 +7131,7 @@
         RA.unlockAudio(); RA.sfx.click();
         pendingTransfer = null;
         $("transfer-confirm").classList.add("hidden");
-        setTransferStatus($("transfer-status"), "引き継ぎをやめました。今の記録はそのままです。", "");
+        setTransferStatus($("transfer-status"), T("引き継ぎをやめました。今の記録はそのままです。"), "");
       });
       $("btn-transfer-yes").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -7317,7 +7153,7 @@
         eraseConfirmSlot = null;
         renderSlots();
         renderTitle();
-        setTransferStatus($("transfer-status"), saved ? "引き継ぎが完了しました！" + sum + "。セーブデータ" + currentSlot + " で、そのまま続きから遊べます。" : "記録は読み込みましたが、この開き方への保存に失敗しました。ブラウザのサイトデータが許可されているか確認してください。", saved ? "ok" : "err");
+        setTransferStatus($("transfer-status"), saved ? T("引き継ぎが完了しました！{sum}。セーブデータ{slot} で、そのまま続きから遊べます。", { sum: sum, slot: currentSlot }) : T("記録は読み込みましたが、この開き方への保存に失敗しました。ブラウザのサイトデータが許可されているか確認してください。"), saved ? "ok" : "err");
       });
       $("transfer-file").addEventListener("change", function () {
         var f = this.files && this.files[0];
@@ -7326,13 +7162,15 @@
         var reader = new FileReader();
         reader.onload = function () {
           $("transfer-import-text").value = String(reader.result || "");
-          setTransferStatus($("transfer-status"), "ファイルを読み込みました。内容を確認したら「このコードで引き継ぐ」を押してください。", "");
+          setTransferStatus($("transfer-status"), T("ファイルを読み込みました。内容を確認したら「このコードで引き継ぐ」を押してください。"), "");
         };
-        reader.onerror = function () { setTransferStatus($("transfer-status"), "ファイルを読めませんでした。コードの貼り付けで試してください。", "err"); };
+        reader.onerror = function () { setTransferStatus($("transfer-status"), T("ファイルを読めませんでした。コードの貼り付けで試してください。"), "err"); };
         reader.readAsText(f);
       });
 
       $("btn-slots").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSlots(); });
+      $("locale-ja").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); setLocale("ja"); });
+      $("locale-en").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); setLocale("en"); });
       $("btn-slots-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
 
       $("btn-select").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSelect(); });
@@ -7345,7 +7183,7 @@
       $("btn-story-close").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeStoryMenu(); });
       $("opening-next").addEventListener("click", function () {
         RA.sfx.click();
-        if (openingIndex >= OPENING_PANELS.length - 1) closeOpening();
+        if (openingIndex >= RA.openingPanels().length - 1) closeOpening();
         else { openingIndex++; renderOpeningPanel(); }
       });
       $("opening-back").addEventListener("click", function () {
@@ -7377,9 +7215,250 @@
       $("btn-ending-select").addEventListener("click", function () { closeEnding(); if (game) exitAfterClear(); else openSelect(); });
       $("btn-ending-title").addEventListener("click", function () { closeEnding(); if (game) { game.destroy(); game = null; } renderTitle(); showScreen("title"); });
 
+
+      /* ---------- static locale application ----------
+         Everything written directly in the markup is set from
+         the same dictionaries here, once at boot and again on
+         every language switch (the toggle lives on the title
+         cover, like the main build — switching re-renders the
+         title; every other screen renders on open through T()
+         anyway). Prose elements go through setTText so Japanese
+         keeps its bunsetsu wrapping and English never gets it. */
+      function setBtnLabel(el, text) {
+        if (!el) return;
+        for (var i = 0; i < el.childNodes.length; i++) {
+          var nd = el.childNodes[i];
+          if (nd.nodeType === 3 && nd.textContent.trim()) { nd.textContent = text; return; }
+        }
+      }
+      function setAria(el, jp, vars) { if (el) el.setAttribute("aria-label", T(jp, vars)); }
+      function setText(el, jp, vars) { if (el) el.textContent = T(jp, vars); }
+      function applyStaticLocale() {
+        /* title cover */
+        setText(document.querySelector("#screen-title .kicker"), "RABBIT ARCHER — 横スクロールアクション");
+        var storyLine = document.querySelector(".cover-story-line");
+        if (storyLine) setJpText(storyLine, RA.storyTitleLine());
+        var rabbitImg = document.querySelector(".rabbit-stand img");
+        if (rabbitImg) rabbitImg.setAttribute("alt", T("弓と矢筒を背負ったウサギの弓使い"));
+        setText($("all-clear"), "全ステージ制覇！ おつかれさま——タイムとコインの記録更新に挑もう。");
+        setAria($("btn-story"), "ものがたりを見る（オープニングとエンディングを選ぶ）");
+        setBtnLabel($("btn-story"), T("ものがたり"));
+        setAria($("btn-boss-battle"), "ボスバトル —— ボス図鑑とランキングのハブを開く");
+        setBtnLabel($("btn-boss-battle"), T("ボスバトル"));
+        setBtnLabel($("btn-slots"), T("データ"));
+        setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
+        /* back buttons */
+        ["btn-slots-back", "btn-bosses-back", "btn-back-title"].forEach(function (id) { setAria($(id), "タイトルへ戻る"); });
+        /* data (slots) screen */
+        setText(document.querySelector("#screen-slots .screen-title"), "データ");
+        setText(document.querySelector("#screen-slots .head-text p"), "あそぶデータの切替と、引き継ぎコードの画面です");
+        setText(document.querySelector("#screen-slots .data-sec-title"), "あそぶデータの切替");
+        setText(document.querySelector("#screen-slots .data-sec-title + p"), "あそぶデータを えらんでね（3つまで それぞれ独立）");
+        var slotsProse = document.querySelectorAll("#screen-slots main > p.jp");
+        if (slotsProse.length) setTText(slotsProse[0], "データごとに、クリアしたステージ・星・かけらの進み具合が別々に残ります。スロットを切り替えても、ほかのデータの記録は消えません。");
+        /* transfer panel */
+        var tp = $("transfer-panel");
+        if (tp) {
+          tp.setAttribute("aria-label", T("引き継ぎコード"));
+          setText(tp.querySelector("h2"), "引き継ぎコード");
+          var stepKeys = [
+            "記録が残っている方（例：Safari）で、この画面の「コードを作る」を押してコピーする（LINEやメモに送っておいてもOK）",
+            "移したい方（例：ホーム画面のアイコン）でこの画面を開き、コードを貼り付ける",
+            "「このコードで引き継ぐ」を押して確認すると、そのまま続きから遊べる"
+          ];
+          tp.querySelectorAll(".transfer-steps li").forEach(function (li, i) { if (stepKeys[i]) li.textContent = T(stepKeys[i]); });
+          setTText(tp.querySelector(".t-lead"), "※コードを作る前に、移したい方のアイコンやブラウザのデータを消さないでください。元の記録は元の開き方で開けば残っています。");
+          var secs = tp.querySelectorAll(".transfer-sec");
+          if (secs[0]) {
+            setText(secs[0].querySelector("h3"), "1. コードを作る（記録がある方で）");
+            setTText(secs[0].querySelector("p.jp"), "コードは長めです。全部をコピーしてください。自分宛てのLINEやメモに貼って送ると、ホーム画面版で貼り付けやすくなります。");
+          }
+          if (secs[1]) {
+            setText(secs[1].querySelector("h3"), "2. コードで引き継ぐ（移したい方で）");
+            setTText(secs[1].querySelector("p.jp"), "作ったコードを下に貼り付けてください。ファイルに保存した場合は「ファイルから読み込む」でもOKです。");
+          }
+          var confirmP = document.querySelector("#transfer-confirm p.jp");
+          if (confirmP) confirmP.innerHTML = T("読み込んだ記録で、<strong>今この開き方に残っている記録を上書き</strong>します。よろしいですか？");
+        }
+        setText($("btn-transfer-export"), "引き継ぎコードを作る");
+        setAria($("transfer-export-text"), "引き継ぎコード");
+        setText($("btn-transfer-copy"), "コードをコピー");
+        setText($("btn-transfer-download"), "ファイルに保存");
+        var importText = $("transfer-import-text");
+        if (importText) {
+          importText.setAttribute("placeholder", T("ここに引き継ぎコードを貼り付け（RA1. ではじまる長い文字列）"));
+          importText.setAttribute("aria-label", T("貼り付ける引き継ぎコード"));
+        }
+        setText($("btn-transfer-import"), "このコードで引き継ぐ");
+        setText(document.querySelector('label[for="transfer-file"]'), "ファイルから読み込む");
+        setText($("btn-transfer-yes"), "上書きして引き継ぐ");
+        setText($("btn-transfer-no"), "やめる");
+        /* boss hub */
+        setText(document.querySelector("#screen-bosses .screen-title"), "ボスバトル");
+        setAria(document.querySelector(".hub-tabs"), "ボスバトルのタブ");
+        setText($("hub-tab-gallery"), "ボス図鑑");
+        setText($("hub-tab-ranking"), "ランキング");
+        setAria($("screen-rush"), "ボスラッシュ");
+        /* stage select */
+        setText(document.querySelector("#screen-select .screen-title"), "ステージ選択");
+        setAria($("btn-to-worlds"), "ワールド選択へもどる");
+        setBtnLabel($("btn-to-worlds"), T("ワールドへもどる"));
+        setAria($("btn-to-list"), "このワールドのステージいちらんを開く");
+        setBtnLabel($("btn-to-list"), T("いちらん"));
+        setAria($("btn-to-map"), "マップへもどる");
+        setBtnLabel($("btn-to-map"), T("マップへもどる"));
+        var mapNote = document.querySelector("#view-map .map-note");
+        if (mapNote) setTText(mapNote, "拠点をタップでKが移動。Kのいる拠点をタップで入室確認。カード派は右上「いちらん」から。");
+        /* game HUD statics */
+        setAria($("game-canvas"), "ゲーム画面。ボタンかキーで移動・ジャンプ・弓を操作します");
+        setAria($("hud-topline"), "ゴールまでの進み具合");
+        setAria($("hud-progress-wrap"), "ゴールまでの進み具合");
+        setText($("hud-star"), "スター中！");
+        var coinsLs = $("hud-coins-ls");
+        if (coinsLs && coinsLs.firstChild) coinsLs.firstChild.textContent = T("コイン") + " ";
+        document.querySelectorAll(".hud-stats > span").forEach(function (sp, i) {
+          var labels = [null, "コイン", "討伐", "スコア"];
+          if (labels[i] && sp.firstChild && sp.firstChild.nodeType === 3) sp.firstChild.textContent = T(labels[i]) + " ";
+        });
+        setAria(document.querySelector(".boss-track"), "ボスのHP");
+        setText($("hud-chip-weak"), "弱点！ ダメージ2倍");
+        setText($("hud-chip-atk"), "攻撃中！");
+        setText($("hud-chip-enr"), "怒り状態！");
+        setAria($("btn-pause"), "一時停止");
+        setAria(document.querySelector(".move-keys"), "移動キー");
+        document.querySelectorAll(".pad-btn").forEach(function (b) {
+          var n = b.getAttribute("data-btn");
+          if (n === "left") b.setAttribute("aria-label", T("左へ移動"));
+          else if (n === "right") b.setAttribute("aria-label", T("右へ移動"));
+          else if (n === "shoot") b.setAttribute("aria-label", T("弓を撃つ"));
+          else if (n === "jump") b.setAttribute("aria-label", T("ジャンプ"));
+        });
+        var jumpSmall = document.querySelector('.pad-btn[data-btn="jump"] small');
+        if (jumpSmall) jumpSmall.textContent = T("ジャンプ");
+        /* button-layout editor */
+        setAria($("ov-btnlayout"), "ボタン配置の編集");
+        setText(document.querySelector(".lb-title"), "ボタン配置");
+        setText(document.querySelector(".lb-hint"), "ボタンをドラッグで好きな場所へ動かせます");
+        setText($("btn-layout-reset"), "初期配置に戻す");
+        setText($("btn-layout-done"), "おわる（保存）");
+        /* pause */
+        setText(document.querySelector("#ov-pause h2"), "一時停止");
+        setText(document.querySelector("#ov-pause .sound-row span"), "サウンド切替");
+        setText($("btn-resume"), "つづける");
+        setText($("btn-restart-p"), "はじめから");
+        setText($("btn-layout-p"), "ボタン配置");
+        /* clear / game over */
+        setText(document.querySelector("#clear-savefail .t"), "記録を保存できませんでした");
+        setTText(document.querySelector("#clear-savefail .d"), "保存先（この端末のブラウザ）に書き込めなかったため、このクリアはまだ記録されていません。");
+        setText($("btn-save-retry"), "保存をやり直す");
+        setText(document.querySelector(".score-head .k"), "スコア");
+        setText($("clear-finish"), "全ステージ制覇！ おつかれさま！");
+        setAria($("btn-share-c"), "クリア結果をシェア");
+        setText(document.querySelector("#ov-over h2"), "力尽きた…");
+        var overSub = document.querySelector("#ov-over .sub");
+        if (overSub && overSub.firstChild) overSub.firstChild.textContent = T("スコア") + " ";
+        setText($("btn-retry-o"), "リトライ");
+        /* dialogue */
+        setAria($("ov-dialogue"), "会話シーン");
+        setText($("dlg-skip"), "スキップ");
+        setAria($("dlg-skip"), "会話をスキップ");
+        setAria($("dlg-advance"), "次のセリフへ");
+        /* entry confirmations */
+        setAria($("ov-confirm-world"), "ワールドに入りますか");
+        setText(document.querySelector("#ov-confirm-world .confirm-q"), "このワールドにはいる？");
+        setText($("cw-yes"), "はい");
+        setText($("cw-no"), "いいえ");
+        setAria($("ov-confirm-stage"), "ステージに入りますか");
+        setText(document.querySelector("#ov-confirm-stage .confirm-q"), "このステージにはいる？");
+        setText($("cs-yes"), "はい");
+        setText($("cs-no"), "いいえ");
+        setAria($("ov-confirm-boss"), "ボスの詳細");
+        setText($("cb-q"), "このボスと再戦する？");
+        setText($("cb-yes"), "再戦する");
+        setText($("cb-no"), "やめる");
+        setText($("cb-ranking"), "順位表を見る");
+        setText($("cb-close"), "とじる");
+        /* ranking board */
+        setAria($("ov-ranking"), "ランキング");
+        setText(document.querySelector(".rank-kicker"), "ランキング");
+        setText($("rank-close"), "とじる");
+        setAria($("rank-close"), "ランキングを閉じる");
+        setAria(document.querySelector(".rank-tabs"), "ランキングの期間");
+        setText($("rank-tab-week"), "今週");
+        setText($("rank-tab-all"), "通算");
+        /* certificate viewer */
+        setAria($("ov-cert"), "賞状");
+        setText(document.querySelector(".cert-note"), "画像を長押しすると保存できます");
+        setText($("cert-prev"), "← 前へ");
+        setAria($("cert-prev"), "前の賞状");
+        setText($("cert-next"), "次へ →");
+        setAria($("cert-next"), "次の賞状");
+        setText($("cert-close"), "とじる");
+        setAria($("cert-close"), "賞状を閉じる");
+        /* story menu / opening / ending / credits */
+        setAria($("ov-story-menu"), "ものがたり");
+        setText(document.querySelector("#ov-story-menu .opening-kicker"), "STORY — ものがたり");
+        setText(document.querySelector(".story-menu-heading"), "どの お話を みる？");
+        setBtnLabel($("btn-story-opening"), T("オープニング"));
+        var openingSub = document.querySelector("#btn-story-opening .story-menu-sub");
+        if (openingSub) openingSub.textContent = T("―― 旅のはじまり");
+        setBtnLabel($("btn-story-ending"), T("エンディング"));
+        setText(document.querySelector(".story-menu-locked-title"), "エンディング");
+        setText(document.querySelector(".story-menu-locked-note"), "旅の終わりまで進むと、ここで見られるようになる");
+        setText($("btn-story-close"), "とじる");
+        setAria($("btn-story-close"), "ものがたりを閉じる");
+        setAria($("ov-opening"), "オープニング");
+        setText(document.querySelector("#ov-opening .opening-kicker"), "OPENING — 旅のはじまり");
+        setText($("opening-back"), "もどる");
+        setAria($("opening-back"), "前のパネルへもどる");
+        setText($("opening-skip"), "スキップ");
+        setAria($("opening-skip"), "オープニングをスキップ");
+        setAria($("ov-ending"), "エンディング");
+        setText($("ending-next"), "つぎへ");
+        setText($("ending-back"), "もどる");
+        setAria($("ending-back"), "前のパネルへもどる");
+        setText($("ending-skip"), "スキップ");
+        setAria($("ending-skip"), "エンディングをスキップ");
+        setText($("btn-ending-final"), "真・最終決戦へ —— ダークKに挑む");
+        setText($("btn-ending-credits"), "エンドロールを見る");
+        setText($("btn-ending-select"), "ステージ選択へ");
+        setText($("btn-ending-title"), "タイトルへ");
+        setText($("btn-ending-close"), "とじる");
+        setText($("ending-back-final"), "もどる");
+        setAria($("ending-back-final"), "前のパネルへもどる");
+        setAria($("ov-credits"), "エンドロール");
+        setText($("credits-close"), "とじる");
+        setAria($("credits-close"), "エンドロールを閉じる");
+      }
+      function syncLocaleToggle() {
+        var ja = $("locale-ja");
+        var en = $("locale-en");
+        if (!ja || !en) return;
+        ja.classList.toggle("on", !isEn());
+        en.classList.toggle("on", isEn());
+        ja.setAttribute("aria-pressed", String(!isEn()));
+        en.setAttribute("aria-pressed", String(isEn()));
+      }
+      function applyLocale() {
+        document.documentElement.lang = locale;
+        document.body.classList.toggle("locale-en", isEn());
+        syncLocaleToggle();
+        WORLDS = buildWorlds();
+        applyStaticLocale();
+      }
+      function setLocale(l) {
+        if (l === locale) return;
+        RA.setLocale(l);
+        locale = RA.getLocale();
+        applyLocale();
+        renderTitle();
+        syncSoundButtons();
+      }
+
       /* Render the title before wiring the game screen, so a failure in
          the game-screen setup below can never leave the title blank. */
       try { renderTitle(); showScreen("title"); } catch (e) { /* static fallback stays */ }
+      applyLocale();
 
       /* ---------- game ---------- */
       var game = null;
@@ -7412,8 +7491,8 @@
          the board it came from, the ranking tab, or the
          gallery tab. */
       function hubReturnLabel(ret) {
-        if (ret && ret.board) return "順位表へもどる";
-        return ret && ret.tab === "ranking" ? "ランキングへもどる" : "ボス図鑑へもどる";
+        if (ret && ret.board) return T("順位表へもどる");
+        return ret && ret.tab === "ranking" ? T("ランキングへもどる") : T("ボス図鑑へもどる");
       }
       /* True while the current run is one fight of a boss rush:
          the pause menu's exit then abandons the whole run, and
@@ -7427,7 +7506,7 @@
         if (game) game.paused = v;
         $("ov-pause").classList.toggle("hidden", !v);
         if (v) {
-          $("btn-exit-p").textContent = (rushMode || restMode) ? "ボスラッシュをやめる" : hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
+          $("btn-exit-p").textContent = (rushMode || restMode) ? T("ボスラッシュをやめる") : hubReturn ? hubReturnLabel(hubReturn) : T("マップへもどる");
           $("btn-restart-p").classList.toggle("hidden", rushMode || restMode);
         }
         if (v && restMode && rushRun) {
@@ -7435,11 +7514,11 @@
              build): hearts, the stock left in the room, and who
              waits through the door */
           var nd = STAGES[rushRun.course.stages[rushRun.index + 1] - 1];
-          $("pause-sub").textContent = "休憩ステージ ／ ハート " + (lastHud ? lastHud.hp : rushRun.hp) + "/3 ／ 金の人参 あと" + rushRun.carrots + "個" +
-            (nd && nd.boss ? " ／ つぎの相手：" + nd.boss.name : "");
+          $("pause-sub").textContent = T("休憩ステージ ／ ハート {hp}/3 ／ 金の人参 あと{n}個", { hp: lastHud ? lastHud.hp : rushRun.hp, n: rushRun.carrots }) +
+            (nd && nd.boss ? T(" ／ つぎの相手：{name}", { name: bossName(nd.boss.name) }) : "");
         } else if (v && lastHud) {
           var def = STAGES[curStage - 1];
-          $("pause-sub").textContent = "ステージ" + stageNumLabel(curStage) + " " + (def ? def.name : "") + " ／ " + fmtTime(lastHud.timeSec) + " ／ コイン " + lastHud.coins + " ／ 討伐 " + lastHud.kills + " ／ スコア " + lastHud.score.toLocaleString();
+          $("pause-sub").textContent = T("ステージ{label} {name} ／ {time} ／ コイン {c} ／ 討伐 {k} ／ スコア {s}", { label: stageNumLabel(curStage), name: def ? stageName(def) : "", time: fmtTime(lastHud.timeSec), c: lastHud.coins, k: lastHud.kills, s: lastHud.score.toLocaleString() });
         }
       }
       function updateHud(h) {
@@ -7454,7 +7533,7 @@
           void hearts.offsetWidth;
           hearts.classList.add("heart-pop");
           if (h.hp <= 1) hearts.classList.add("pulsing"); else hearts.classList.remove("pulsing");
-          hearts.setAttribute("aria-label", "残り体力 ハート " + h.hp + "/" + h.maxHp);
+          hearts.setAttribute("aria-label", T("残り体力 ハート {hp}/{max}", { hp: h.hp, max: h.maxHp }));
         }
         $("hud-star").classList.toggle("hidden", !h.star);
         $("hud-coins").textContent = h.coins + "/" + h.coinsTotal;
@@ -7462,7 +7541,7 @@
         $("hud-kills").textContent = h.kills;
         $("hud-score").textContent = h.score.toLocaleString();
         var combo = $("hud-combo");
-        if (h.combo >= 2) { combo.classList.remove("hidden"); combo.textContent = h.combo + "コンボ ×" + h.comboMult; }
+        if (h.combo >= 2) { combo.classList.remove("hidden"); combo.textContent = T("{combo}コンボ ×{mult}", { combo: h.combo, mult: h.comboMult }); }
         else combo.classList.add("hidden");
         var charge = $("hud-charge");
         if (h.charge > 0) {
@@ -7470,7 +7549,7 @@
           var clvl = h.chargeLevel || 0;
           charge.classList.toggle("ready", clvl >= 1);
           charge.classList.toggle("max", clvl >= 2);
-          charge.textContent = clvl >= 2 ? "光の矢 MAX！" : clvl >= 1 ? "チャージ1段階！" : "チャージ中…";
+          charge.textContent = clvl >= 2 ? T("光の矢 MAX！") : clvl >= 1 ? T("チャージ1段階！") : T("チャージ中…");
         } else charge.classList.add("hidden");
         $("hud-time").textContent = fmtTime(h.timeSec);
         var hasBoss = h.bossMax > 0;
@@ -7478,7 +7557,7 @@
         $("hud-progress-wrap").classList.toggle("hidden", hasBoss);
         $("hud-topline").classList.toggle("hidden", hasBoss);
         if (hasBoss) {
-          $("hud-boss-name").textContent = h.bossName;
+          $("hud-boss-name").textContent = bossName(h.bossName);
           $("hud-boss-hp").textContent = h.bossHp + "/" + h.bossMax;
           /* Ghost gauge: the red bar drops at once; the white ghost
              of the HP just lost holds for 0.45s, then drains to the
@@ -7504,9 +7583,9 @@
           $("hud-boss-ghost").style.width = (bossGhost.hp / Math.max(1, h.bossMax)) * 100 + "%";
           $("hud-boss-fill").style.width = (h.bossHp / Math.max(1, h.bossMax)) * 100 + "%";
           var note = $("hud-boss-note");
-          if (h.bossWeak) { note.textContent = "弱点！ いま攻撃するとダメージ2倍"; note.style.color = "#f2c14e"; }
-          else if (h.bossAttacking) { note.textContent = "攻撃中！ 踏むと相打ちで自分もダメージ"; note.style.color = "#ff9a8a"; }
-          else if (h.bossEnraged) { note.textContent = "怒り状態！ 攻撃が速くなっている"; note.style.color = "#f2c14e"; }
+          if (h.bossWeak) { note.textContent = T("弱点！ いま攻撃するとダメージ2倍"); note.style.color = "#f2c14e"; }
+          else if (h.bossAttacking) { note.textContent = T("攻撃中！ 踏むと相打ちで自分もダメージ"); note.style.color = "#ff9a8a"; }
+          else if (h.bossEnraged) { note.textContent = T("怒り状態！ 攻撃が速くなっている"); note.style.color = "#f2c14e"; }
           else note.textContent = "";
           /* landscape shows the same states as compact chips */
           $("hud-boss-chips").classList.toggle("on", !!(h.bossWeak || h.bossAttacking || h.bossEnraged));
@@ -7548,13 +7627,12 @@
             }).join("");
             shardHtml = '<div class="shard-panel shard-get-panel" role="status">' + sparkHtml +
               '<div class="shard-get-flex">' + carrotCrystalHtml(clearedSet(), { highlight: def.world, height: 108 }) +
-              '<div class="shard-get-text"><p class="t">にんじんクリスタルの<br>かけら ゲット！</p>' +
-              '<p class="d jp-wrap">' + jpStr(def.boss.name + "は正気を取り戻した！") + "<br>" + jpStr("かけら " + res.shardTotal + "/10" +
-              (res.shardTotal >= 10 ? " ——全部集まった！" : " ——あと " + (10 - res.shardTotal) + " 個でクリスタルが完成するよ")) + "</p></div></div></div>";
+              '<div class="shard-get-text"><p class="t">' + T("にんじんクリスタルの<br>かけら ゲット！") + "</p>" +
+              '<p class="d jp-wrap">' + jpStr(T("{name}は正気を取り戻した！", { name: bossName(def.boss.name) })) + "<br>" + jpStr(T(res.shardTotal >= 10 ? "かけら {total}/10 ——全部集まった！" : "かけら {total}/10 ——あと {rest} 個でクリスタルが完成するよ", { total: res.shardTotal, rest: 10 - res.shardTotal })) + "</p></div></div></div>";
           } else if (!res.shardHeldAfter) {
-            shardHtml = '<p class="shard-note jp-wrap" role="status">' + jpStr("ボスは かけらを持ったまま逃げていった…（かけら " + res.shardTotal + "/10）——決着はステージ" + def.world * 10 + "で！") + "</p>";
+            shardHtml = '<p class="shard-note jp-wrap" role="status">' + jpStr(T("ボスは かけらを持ったまま逃げていった…（かけら {total}/10）——決着はステージ{stage}で！", { total: res.shardTotal, stage: def.world * 10 })) + "</p>";
           } else {
-            shardHtml = '<p class="shard-note jp-wrap" role="status">' + jpStr("このワールドのかけらは入手済み（かけら " + res.shardTotal + "/10）") + "</p>";
+            shardHtml = '<p class="shard-note jp-wrap" role="status">' + jpStr(T("このワールドのかけらは入手済み（かけら {total}/10）", { total: res.shardTotal })) + "</p>";
           }
         }
         $("clear-shard").innerHTML = shardHtml;
@@ -7564,9 +7642,9 @@
            stat tiles below are the whole screen, and the single
            way out is マップへもどる */
         $("clear-kicker").textContent = "STAGE " + stageNumLabel(stats.stage) + " CLEAR";
-        $("clear-title").textContent = isBoss ? "ボス撃破！" : "ゴール！";
-        $("clear-sub").innerHTML = "ステージ" + stageNumLabel(stats.stage) + (def ? "「" + def.name + "」" : "") +
-          (isBoss && def ? '<span style="color:var(--dim)"> ／ ' + def.boss.tierLabel + " " + def.boss.name + "</span>" : "");
+        $("clear-title").textContent = isBoss ? T("ボス撃破！") : T("ゴール！");
+        $("clear-sub").innerHTML = T("ステージ{label}「{name}」", { label: stageNumLabel(stats.stage), name: def ? stageName(def) : "" }) +
+          (isBoss && def ? '<span style="color:var(--dim)"> ／ ' + tierLabel(def.boss.tierLabel) + " " + bossName(def.boss.name) + "</span>" : "");
         $("clear-stars").innerHTML = starsSvg(stats.stars, 38);
         /* star goals as a checklist (mirrors the main build):
            the goals are judged separately, and the note shows the
@@ -7577,45 +7655,45 @@
            the three goals earn the full ★3) */
         var goalList = (stats.goals && stats.goals.length) ? stats.goals : [
           isBoss
-            ? { label: "目安タイム以内に撃破", hit: stats.timeSec <= (def ? def.parSec : 0) }
-            : { label: "コイン70%以上", hit: stats.coins / Math.max(1, stats.coinsTotal) >= 0.7 },
-          { label: "ノーダメージ", hit: !!stats.noDamage }
+            ? { label: T("目安タイム以内に撃破"), hit: stats.timeSec <= (def ? def.parSec : 0) }
+            : { label: T("コイン70%以上"), hit: stats.coins / Math.max(1, stats.coinsTotal) >= 0.7 },
+          { label: T("ノーダメージ"), hit: !!stats.noDamage }
         ];
         $("clear-star-note").innerHTML =
-          '<span class="goal-head">星の目標（3つのうち2つ達成で ★3）</span>' +
-          '<span class="goal-line"><span class="mark on">★</span>クリア</span>' +
+          '<span class="goal-head">' + T("星の目標（3つのうち2つ達成で ★3）") + "</span>" +
+          '<span class="goal-line"><span class="mark on">★</span>' + T("クリア") + "</span>" +
           goalList.map(function (g) {
             return '<span class="goal-line' + (g.hit ? " hit" : "") + '"><span class="mark' + (g.hit ? " on" : "") + '">' + (g.hit ? "★" : "☆") + "</span>" + g.label + "</span>";
           }).join("");
         $("clear-savefail").classList.toggle("hidden", !!res.saved);
         var badges = "";
-        if (res.isFirst) badges += '<span class="badge">初クリア！ 次のステージが開いたよ</span>';
-        else if (res.isBestScore) badges += '<span class="badge gold">ベストスコア更新！</span>';
-        else if (res.isBestTime) badges += '<span class="badge gold">ベストタイム更新！</span>';
+        if (res.isFirst) badges += '<span class="badge">' + T("初クリア！ 次のステージが開いたよ") + "</span>";
+        else if (res.isBestScore) badges += '<span class="badge gold">' + T("ベストスコア更新！") + "</span>";
+        else if (res.isBestTime) badges += '<span class="badge gold">' + T("ベストタイム更新！") + "</span>";
         $("clear-badges").innerHTML = badges;
         $("clear-score").textContent = stats.score.toLocaleString();
-        var lines = '<div class="row"><span>コイン</span><b>+' + stats.coinScore.toLocaleString() + '</b></div>' +
-          '<div class="row"><span>討伐（コンボ込み）</span><b>+' + stats.killScore.toLocaleString() + "</b></div>";
-        if (stats.timeBonus > 0) lines += '<div class="row"><span>タイムボーナス（目安 ' + (def ? fmtTime(def.parSec) : "") + '）</span><b>+' + stats.timeBonus.toLocaleString() + "</b></div>";
-        if (stats.noDamage) lines += '<div class="row"><span>ノーダメージボーナス</span><b>+500</b></div>';
+        var lines = '<div class="row"><span>' + T("コイン") + "</span><b>+" + stats.coinScore.toLocaleString() + "</b></div>" +
+          '<div class="row"><span>' + T("討伐（コンボ込み）") + "</span><b>+" + stats.killScore.toLocaleString() + "</b></div>";
+        if (stats.timeBonus > 0) lines += '<div class="row"><span>' + T("タイムボーナス（目安 {par}）", { par: def ? fmtTime(def.parSec) : "" }) + "</span><b>+" + stats.timeBonus.toLocaleString() + "</b></div>";
+        if (stats.noDamage) lines += '<div class="row"><span>' + T("ノーダメージボーナス") + "</span><b>+500</b></div>";
         $("clear-lines").innerHTML = lines;
         $("clear-stats").innerHTML = statCells([
-          ["タイム", fmtTime(stats.timeSec)],
-          ["コイン", stats.coins + "/" + stats.coinsTotal],
-          ["討伐", String(stats.kills)]
+          [T("タイム"), fmtTime(stats.timeSec)],
+          [T("コイン"), stats.coins + "/" + stats.coinsTotal],
+          [T("討伐"), String(stats.kills)]
         ]);
         $("clear-finish").classList.toggle("hidden", stats.stage < STAGES.length);
-        $("btn-exit-c").textContent = hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
-        var clearShareText = stageClearShareText(stageNumLabel(stats.stage), def ? def.name : "", stats.timeSec, rankClear && rankClear.ranks ? rankClear.ranks.week : null);
+        $("btn-exit-c").textContent = hubReturn ? hubReturnLabel(hubReturn) : T("マップへもどる");
+        var clearShareText = stageClearShareText(stageNumLabel(stats.stage), def ? stageName(def) : "", stats.timeSec, rankClear && rankClear.ranks ? rankClear.ranks.week : null);
         $("btn-share-c").href = xShareHref(clearShareText);
         /* The result card for the file share is drawn now, while
            the results settle (share step 2); it is re-drawn with
            the weekly rank if one lands a moment later
            (rankMaybeSubmitClear). */
         prepareShareCard("clear", clearShareText, {
-          heading: "ステージ" + stageNumLabel(stats.stage) + "「" + (def ? def.name : "") + "」",
-          verb: "クリア！",
-          timeLabel: "タイム",
+          heading: isEn() ? "Stage " + stageNumLabel(stats.stage) + " \"" + (def ? stageName(def) : "") + "\"" : "ステージ" + stageNumLabel(stats.stage) + "「" + (def ? def.name : "") + "」",
+          verb: isEn() ? "Cleared!" : "クリア！",
+          timeLabel: isEn() ? "Time" : "タイム",
           timeSec: stats.timeSec,
           stars: stats.stars,
           weekRank: rankClear && rankClear.ranks ? rankClear.ranks.week : null,
@@ -7642,11 +7720,11 @@
         var isBoss = !!(def && def.boss);
         $("over-score").textContent = stats.score.toLocaleString();
         $("over-stats").innerHTML = statCells([
-          [isBoss ? "ボスへのダメージ" : "進んだ先", Math.round((lastHud ? lastHud.progress : 0) * 100) + "%"],
-          ["コイン", stats.coins + "/" + stats.coinsTotal],
-          ["討伐", String(stats.kills)]
+          [isBoss ? T("ボスへのダメージ") : T("進んだ先"), Math.round((lastHud ? lastHud.progress : 0) * 100) + "%"],
+          [T("コイン"), stats.coins + "/" + stats.coinsTotal],
+          [T("討伐"), String(stats.kills)]
         ]);
-        $("btn-exit-o").textContent = hubReturn ? hubReturnLabel(hubReturn) : "マップへもどる";
+        $("btn-exit-o").textContent = hubReturn ? hubReturnLabel(hubReturn) : T("マップへもどる");
         $("controls").classList.add("hidden");
         $("ov-over").classList.remove("hidden");
       }
@@ -7678,11 +7756,11 @@
         lastHp = -1;
         lastHud = null;
         var def = STAGES[stage - 1];
-        $("hud-stage").textContent = "STAGE " + stageNumLabel(stage) + " " + (def ? def.name : "");
+        $("hud-stage").textContent = "STAGE " + stageNumLabel(stage) + " " + (def ? stageName(def) : "");
         var rushChip = $("hud-rush");
         rushChip.classList.remove("rest", "empty");
         if (rushMode && rushRun) {
-          rushChip.textContent = "ボスラッシュ " + (rushRun.index + 1) + "/" + rushRun.course.stages.length + "体目";
+          rushChip.textContent = T("ボスラッシュ {i}/{t}体目", { i: rushRun.index + 1, t: rushRun.course.stages.length });
           rushChip.classList.remove("hidden");
         } else {
           rushChip.classList.add("hidden");
@@ -7733,11 +7811,11 @@
             if (hubReturn && def2 && def2.boss) {
               rankClear = {
                 board: rankBossBoardId(s.stage),
-                title: def2.boss.name,
+                title: bossName(def2.boss.name),
                 stage: s.stage,
                 bossKind: def2.boss.kind,
                 stageLabel: stageNumLabel(s.stage),
-                stageName: def2.name,
+                stageName: stageName(def2),
                 timeSec: s.timeSec,
                 timeMs: typeof s.timeMs === "number" ? s.timeMs : Math.round(s.timeSec * 1000),
                 stars: typeof s.stars === "number" ? s.stars : null,
@@ -7762,7 +7840,7 @@
             if (s.stage === 121 && res.saved) wantEnding = "true";
             var defC = STAGES[s.stage - 1];
             var defeatLines = (defC && defC.boss)
-              ? bossDefeatDialogue(s.stage, defC.boss.kind, !!defC.boss.plus, !!res.shardEarned, !!res.shardHeldBefore)
+              ? RA.bossDefeatDialogue(s.stage, defC.boss.kind, !!defC.boss.plus, !!res.shardEarned)
               : null;
             if (defeatLines && defeatLines.length) {
               ended = true;
@@ -7770,7 +7848,7 @@
               $("controls").classList.add("hidden");
               pendingClear = { stats: s, res: res };
               pendingEnding = wantEnding;
-              showDialogue(defeatLines, defC.boss.name, "defeat");
+              showDialogue(defeatLines, bossName(defC.boss.name), "defeat");
             } else {
               showClear(s, res);
               if (wantEnding) openEnding(wantEnding);
@@ -7800,7 +7878,7 @@
         var introLines = rushMode ? [] : introLinesFor(stage);
         if (introLines.length) {
           game.paused = true;
-          showDialogue(introLines, def && def.boss ? def.boss.name : "", "intro");
+          showDialogue(introLines, def && def.boss ? bossName(def.boss.name) : "", "intro");
         }
       }
       /* Leaving a run lands on the select screen the way the
