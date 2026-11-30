@@ -1006,11 +1006,11 @@
          before 「エンペラー」 (see bossTileNameHtml in the JS);
          the 未撃破 chip sits inside the tile's own top-right
          corner instead of pasted over the art. */
-      .boss-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .boss-grid { margin-top: 0.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375rem; }
       .boss-tile {
         position: relative;
         display: flex; flex-direction: column; align-items: center; width: 100%;
-        padding: 0.5rem; box-sizing: border-box; text-align: center;
+        padding: 0.375rem 0.5rem; box-sizing: border-box; text-align: center;
         border: 1px solid var(--border); border-radius: var(--radius);
         background: var(--surface); color: var(--text); font: inherit;
       }
@@ -1018,7 +1018,7 @@
       button.boss-tile:active { transform: scale(0.97); }
       .boss-tile.beaten { border-color: #c19a5b; }
       .boss-tile.unmet { opacity: 0.75; }
-      .boss-icon-slot { display: flex; width: 100%; height: 3rem; align-items: flex-end; justify-content: center; }
+      .boss-icon-slot { display: flex; width: 100%; height: 2.5rem; align-items: flex-end; justify-content: center; }
       .boss-icon-slot img { width: auto; max-width: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
       .boss-icon-slot img.silhouette { filter: brightness(0); opacity: 0.9; }
       .boss-icon-slot img.unbeaten { opacity: 0.95; }
@@ -1051,10 +1051,10 @@
       .boss-tile-meta { font-size: 10px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
       .boss-tile-record { margin-top: 0.125rem; min-height: 27px; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
       .boss-tile-status { font-size: 9.5px; font-weight: 700; color: var(--dim); white-space: nowrap; }
-      .boss-gallery-note { margin-top: 1rem; font-size: 11px; font-weight: 700; line-height: 1.7; color: var(--dim); }
+      .boss-gallery-note { margin-top: 0.75rem; font-size: 11px; font-weight: 700; line-height: 1.7; color: var(--dim); }
       @media (orientation: landscape) {
-        .boss-grid { grid-template-columns: repeat(5, 1fr); gap: 0.625rem; }
-        .boss-icon-slot { height: 4rem; }
+        .boss-grid { grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+        .boss-icon-slot { height: 3.5rem; }
       }
       /* ---------- boss rush （ボスラッシュ, synced from the main
          build, 2026-11-24) ----------
@@ -1066,12 +1066,12 @@
          pulsing gold glow and twinkling sparkles so it reads as
          a special item at a glance; a used-up carrot renders dim
          and grey — the room shows the course's whole stock. */
-      .rush-note { margin-top: 0.125rem; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
-      .rush-grid { margin-top: 0.625rem; display: grid; gap: 0.5rem; }
+      .rush-note { margin-top: 0.125rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
+      .rush-grid { margin-top: 0.5rem; display: grid; gap: 0.375rem; }
       @media (orientation: landscape) {
         .rush-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-      .rush-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
+      .rush-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.5rem 0.625rem; }
       .rush-card.unlocked { border-color: #c19a5b; }
       .rush-card.locked { opacity: 0.8; }
       .rush-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
@@ -1099,7 +1099,7 @@
       .rush-go {
         display: flex; min-height: 40px; flex-shrink: 0; align-items: center; justify-content: center;
         border: none; border-radius: 8px; background: var(--danger); padding: 0 1rem;
-        font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-family: inherit; cursor: pointer;
+        font-size: 0.8125rem; font-weight: 900; color: #fbf8ef; font-family: inherit; cursor: pointer;
       }
       .rush-go:active { transform: scale(0.97); }
       .gold-carrot { position: relative; display: inline-block; flex-shrink: 0; }
@@ -1185,14 +1185,18 @@
          board. The board is a fixed overlay above every other
          surface (z 70: the boss popup sits at 60, the credits at
          65), with its own scroll — the same shape as the main
-         build's RankingBoard. */
+         build's RankingBoard.
+         Compaction pass (synced from the main build,
+         2026-12-01): the face slot is 56→44px, the title, the
+         empty-throne box, the rows and every margin shrank a
+         step (see the boss-battle hub note below). */
       .rank-prompt {
         margin: 0.75rem auto 0; max-width: 24rem; border: 1px solid var(--border); border-radius: 12px;
         background: var(--surface); padding: 0.75rem 1rem; text-align: left;
       }
       .rank-prompt .t { margin: 0; font-size: 0.875rem; font-weight: 900; }
       .rank-prompt .d { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
-      .rank-name-label { display: block; margin-top: 0.5rem; font-size: 11px; font-weight: 700; color: var(--dim); }
+      .rank-name-label { display: block; margin-top: 0.375rem; font-size: 11px; font-weight: 700; color: var(--dim); }
       .rank-name-input {
         margin-top: 0.125rem; width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px;
         background: var(--bg); color: var(--text); padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 700; font-family: inherit;
@@ -1228,23 +1232,23 @@
       }
       .rank-inner {
         margin: 0 auto; display: flex; min-height: 100%; width: 100%; max-width: 28rem; flex-direction: column;
-        padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+        padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
         box-sizing: border-box;
       }
       @media (orientation: landscape) { .rank-inner { max-width: 36rem; } }
       .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-      .rank-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.25em; color: var(--dim); }
+      .rank-kicker { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; color: var(--dim); }
       /* no truncate (design refresh, synced from the main build,
          2026-11-29): with the board's face icon beside it, the
          longest emperor names no longer fit one phone line —
          the title wraps instead of clipping */
-      .rank-title { margin: 0.125rem 0 0; font-size: 1.25rem; font-weight: 900; line-height: 1.4; }
+      .rank-title { margin: 0.125rem 0 0; font-size: 1.125rem; font-weight: 900; line-height: 1.375; }
       /* the board's face: the boss's own gallery icon in a small
          framed slot (a rush board wears its course's lead boss);
          an unmet boss — title still ？？？ — keeps the silhouette
          treatment, like its gallery tile */
       .rank-face {
-        display: flex; width: 3.5rem; height: 3.5rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        display: flex; width: 2.75rem; height: 2.75rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
         overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
         padding: 0.25rem; box-sizing: border-box;
       }
@@ -1253,20 +1257,20 @@
       .rank-close-btn {
         display: flex; min-height: 44px; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap;
         border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-        padding: 0 1rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
+        padding: 0 0.875rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rank-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .rank-tabs { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .rank-tab {
         display: flex; min-height: 40px; align-items: center; justify-content: center; border-radius: 8px;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
-        font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
+        font-size: 0.8125rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
       .rank-tab.active { background: var(--accent); border-color: var(--accent); color: #fbf8ef; }
-      .rank-body { margin-top: 0.75rem; flex: 1; }
+      .rank-body { margin-top: 0.5rem; flex: 1; }
       .rank-list { margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
       .rank-row {
-        display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--border);
-        padding: 0.5rem 0.75rem; font-variant-numeric: tabular-nums;
+        display: flex; min-height: 40px; box-sizing: border-box; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border);
+        padding: 0.375rem 0.625rem; font-variant-numeric: tabular-nums;
       }
       .rank-row:last-child { border-bottom: none; }
       /* podium styling (design refresh, synced from the main
@@ -1279,7 +1283,7 @@
       .rank-row.r2 { background: linear-gradient(to right, #dfe3ea, #eef0f4, #dfe3ea); color: #26231c; }
       .rank-row.r3 { background: linear-gradient(to right, #e3aa72, #eec39a, #e3aa72); color: #2b2413; }
       .rank-row.me { background: var(--text); color: var(--bg); font-weight: 900; }
-      .rank-row.top3 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      .rank-row.top3 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
       .rank-row .no { display: flex; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 0.25rem; text-align: right; font-size: 0.875rem; font-weight: 900; }
       .rank-row.r1 .no { color: #8a6410; }
       .rank-row.r2 .no { color: #5d6673; }
@@ -1288,55 +1292,55 @@
       .rank-row.me.r2 .no { color: #dfe3ea; }
       .rank-row.me.r3 .no { color: #eec39a; }
       .rank-row .no .crown { display: flex; flex-shrink: 0; }
-      .rank-row .nm { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 700; }
+      .rank-row .nm { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; }
       .rank-row.me .nm { font-weight: 900; }
       .rank-row .you { margin-left: 0.375rem; border-radius: 999px; background: var(--bg); color: var(--text); padding: 1px 0.375rem; font-size: 10px; font-weight: 900; }
       .rank-row.me.r1 .you { background: #f2c14e; color: #2b2413; }
-      .rank-row .tm { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; }
-      .rank-row.top3 .tm { font-size: 15px; }
+      .rank-row .tm { flex-shrink: 0; font-size: 0.8125rem; font-weight: 900; }
+      .rank-row.top3 .tm { font-size: 0.875rem; }
       /* the pinned own row (outside the top 50) wears the same
          full inversion as an in-list own row */
       .rank-me-line {
-        margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+        margin-top: 0.375rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem;
         border: 1px solid var(--text); border-radius: var(--radius);
-        background: var(--text); color: var(--bg); padding: 0.5rem 0.75rem; text-align: center;
-        font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums;
+        background: var(--text); color: var(--bg); padding: 0.375rem 0.75rem; text-align: center;
+        font-size: 0.8125rem; font-weight: 900; font-variant-numeric: tabular-nums;
       }
       .rank-me-line .crown { display: flex; flex-shrink: 0; color: #f2c14e; }
       /* an empty board is an open throne, not a void: the copy
          dares the player to take it (design refresh, 2026-11-29) */
       .rank-empty {
         border: 1px dashed #c19a5b; border-radius: var(--radius); background: rgba(242, 193, 78, 0.1);
-        padding: 1.5rem 1rem; text-align: center;
+        padding: 1rem 0.75rem; text-align: center;
       }
       .rank-empty .crown { display: flex; justify-content: center; color: #d9a441; }
-      .rank-empty .big { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 900; line-height: 1.6; }
-      .rank-empty .sub { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
-      .rank-note { margin-top: 0.5rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
-      .rank-msg { padding: 1.5rem 0; text-align: center; font-size: 0.875rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
+      .rank-empty .big { margin: 0.375rem 0 0; font-size: 0.9375rem; font-weight: 900; line-height: 1.625; }
+      .rank-empty .sub { margin: 0.25rem 0 0; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
+      .rank-note { margin-top: 0.375rem; text-align: center; font-size: 0.6875rem; font-weight: 700; color: var(--dim); }
+      .rank-msg { padding: 1rem 0; text-align: center; font-size: 0.875rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
       .rank-error {
         border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
-        padding: 1.25rem 1rem; text-align: center;
+        padding: 1rem 0.75rem; text-align: center;
       }
       .rank-error .t { margin: 0; font-size: 0.875rem; font-weight: 900; }
       .rank-error .d { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
       .rank-error .btn {
-        margin-top: 0.75rem; display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: center;
+        margin-top: 0.625rem; display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: center;
         border-radius: 8px; border: 1px solid var(--accent); background: var(--accent);
         color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rank-join { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.75rem 1rem; }
+      .rank-join { margin-top: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
       .rank-join:empty { display: none; }
       .rank-join .row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-      .rank-join .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 700; margin: 0; }
+      .rank-join .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; margin: 0; }
       .rank-join .who b { font-weight: 900; }
       .rank-join .edit-btn {
         display: flex; min-height: 40px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px;
         border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0 0.75rem;
-        font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
+        font-size: 0.8125rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rank-join .t { margin: 0; font-size: 0.875rem; font-weight: 900; }
-      .rank-join .d { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      .rank-join .t { margin: 0; font-size: 0.8125rem; font-weight: 900; }
+      .rank-join .d { margin: 0.125rem 0 0; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
       /* the boss popup's ranking入口: a full-width bordered button
          under the rematch buttons, beaten bosses only */
       .cb-rank-btn {
@@ -1354,16 +1358,16 @@
          render neither. */
       #rank-challenge:empty { display: none; }
       .rank-challenge-btn {
-        margin-top: 1rem; display: flex; min-height: 52px; width: 100%; align-items: center; justify-content: center;
+        margin-top: 0.75rem; display: flex; min-height: 48px; width: 100%; align-items: center; justify-content: center;
         border: none; border-radius: 12px; background: var(--danger); color: #fbf8ef;
-        font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer;
+        font-size: 0.9375rem; font-weight: 900; font-family: inherit; cursor: pointer;
         box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
       }
       .rank-challenge-btn:active { transform: scale(0.99); }
       .rank-challenge-hint {
-        margin-top: 1rem; border: 1px dashed var(--border); border-radius: 12px;
-        padding: 0.625rem 0.75rem; text-align: center;
-        font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim);
+        margin-top: 0.75rem; border: 1px dashed var(--border); border-radius: 12px;
+        padding: 0.5rem 0.75rem; text-align: center;
+        font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim);
       }
       /* the unified boss detail's own-ranks line （今週 / 通算）,
          beside the slot's record in the gallery popup —
@@ -1380,7 +1384,7 @@
       .rush-rank-btn {
         display: flex; min-height: 40px; flex-shrink: 0; align-items: center; justify-content: center;
         border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 0 0.75rem;
-        font-size: 0.875rem; font-weight: 900; color: var(--text); font-family: inherit; cursor: pointer;
+        font-size: 0.8125rem; font-weight: 900; color: var(--text); font-family: inherit; cursor: pointer;
       }
       .rush-rank-btn:active { transform: scale(0.97); }
       /* ---------- boss battle hub （ボスバトル, synced from the
@@ -1397,19 +1401,28 @@
          returns here; the certificate viewer (z-index 80) tops
          both. Champions / honors are read from the ranking API
          each time the hub opens; any failure leaves the
-         sections quietly empty. */
-      .hub-tabs { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+         sections quietly empty.
+         Compaction pass (synced from the main build,
+         2026-12-01): the kings bands, the ranking tab's board
+         rows (face 44→36px, row min-height 52→44px), the
+         gallery tiles, the rush cards, the medals and the
+         certificate box all shrank a step — headings, crowns,
+         paddings, gaps and text — while every button keeps
+         its 40–48px height, so a whole board screen (through
+         the challenge button and the join box) fits one
+         landscape screen. */
+      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .hub-tab {
         display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
         font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
       .hub-tab.active { background: var(--accent); border-color: var(--accent); color: #fbf8ef; }
-      .rh-section { margin-top: 1.5rem; }
+      .rh-section { margin-top: 1rem; }
       .rh-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; }
-      .rh-h { margin: 0; font-size: 1.125rem; font-weight: 900; }
+      .rh-h { margin: 0; font-size: 1rem; font-weight: 900; }
       .rh-week { margin: 0; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
-      .rh-empty { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .rh-empty { margin: 0.5rem 0 0; font-size: 0.8125rem; font-weight: 700; color: var(--dim); }
       /* last week's champions as a hall of fame (design refresh,
          synced from the main build, 2026-11-29): a dedicated
          gold band with crowns, so the confirmed honor never
@@ -1422,19 +1435,19 @@
         color: #2b2413; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
       }
       .rh-champ-head {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.625rem;
-        border-bottom: 1px solid rgba(193, 154, 91, 0.5); padding: 0.75rem 0.875rem 0.5rem;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem;
+        border-bottom: 1px solid rgba(193, 154, 91, 0.5); padding: 0.5rem 0.75rem 0.375rem;
       }
       .rh-champ-crown { display: flex; flex-shrink: 0; color: #a97b1e; }
       .rh-champ-head .rh-week { color: #6b5518; }
       .rh-hof { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #8a6410; display: none; }
       @media (orientation: landscape) { .rh-hof { display: inline; } }
       .rh-champs .champ-list { margin: 0; border: none; border-radius: 0; background: transparent; }
-      .rh-champs .champ-row { border-bottom: 1px solid rgba(193, 154, 91, 0.35); padding: 0.625rem 0.875rem; }
+      .rh-champs .champ-row { border-bottom: 1px solid rgba(193, 154, 91, 0.35); padding: 0.375rem 0.75rem; }
       .rh-champs .champ-crown { color: #a97b1e; }
       .rh-champs .champ-sub { color: #6b5518; }
       .rh-champs .streak-chip { background: #2b2413; color: #f2c14e; }
-      .rh-champs .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #6b5518; }
+      .rh-champs .rh-empty { margin: 0; padding: 0.5rem 0.75rem; color: #6b5518; }
       /* this week's provisional kings (synced from the main
          build): a cool steel band directly under the hall of
          fame — deliberately NOT gold. A pulsing red LIVE dot
@@ -1448,8 +1461,8 @@
         color: #1d2733; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15);
       }
       .rh-prov-head {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.625rem;
-        border-bottom: 1px solid rgba(125, 147, 168, 0.5); padding: 0.75rem 0.875rem 0.5rem;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem;
+        border-bottom: 1px solid rgba(125, 147, 168, 0.5); padding: 0.5rem 0.75rem 0.375rem;
       }
       .rh-prov-head .rh-week { color: #47617a; }
       /* the LIVE dot's slow breathing pulse (mirrors the main
@@ -1470,7 +1483,7 @@
       }
       .rh-live { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #47617a; display: none; }
       @media (orientation: landscape) { .rh-live { display: inline; } }
-      .rh-prov .rh-empty { margin: 0; padding: 0.75rem 0.875rem; color: #47617a; }
+      .rh-prov .rh-empty { margin: 0; padding: 0.5rem 0.75rem; color: #47617a; }
       /* kings bands layout (synced from the main build): in
          landscape the two bands sit side by side in two
          columns — last week's gold hall of fame on the left,
@@ -1479,13 +1492,13 @@
          switches between them, defaulting to this week's
          provisional kings. The wrapper carries the top margin
          the first band used to wear itself. */
-      .rh-kings { margin-top: 1.5rem; }
+      .rh-kings { margin-top: 0.75rem; }
       .rh-kings .rh-champs, .rh-kings .rh-prov { margin-top: 0; }
-      .rh-kings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+      .rh-kings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem; }
       .rh-kings-tab {
         display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 0.375rem;
         border: 2px solid var(--border); border-radius: 0.75rem; background: var(--surface);
-        padding: 0 0.5rem; font-size: 0.875rem; font-weight: 900; color: var(--dim);
+        padding: 0 0.5rem; font-size: 0.8125rem; font-weight: 900; color: var(--dim);
         font-family: inherit; cursor: pointer;
       }
       .rh-kings-tab .tab-crown { display: flex; flex-shrink: 0; color: #a97b1e; }
@@ -1503,52 +1516,52 @@
       .prov-row { border-bottom: 1px solid rgba(125, 147, 168, 0.35); }
       .prov-row:last-child { border-bottom: none; }
       .prov-btn {
-        display: flex; width: 100%; align-items: center; gap: 0.625rem;
-        background: none; border: none; padding: 0.5rem 0.875rem; text-align: left;
+        display: flex; width: 100%; min-height: 40px; box-sizing: border-box; align-items: center; gap: 0.5rem;
+        background: none; border: none; padding: 0.25rem 0.75rem; text-align: left;
         color: inherit; font-family: inherit; cursor: pointer;
       }
       .prov-btn:active { background: rgba(255, 255, 255, 0.4); }
       .prov-face {
-        display: flex; width: 2.5rem; height: 2.5rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        display: flex; width: 2rem; height: 2rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
         overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: 0.125rem; box-sizing: border-box;
       }
       .prov-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
       .prov-face img.silhouette { filter: brightness(0); opacity: 0.9; }
       .prov-face .unknown { font-size: 0.875rem; font-weight: 900; color: #47617a; }
       .prov-main { min-width: 0; flex: 1; }
-      .prov-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
+      .prov-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 900; }
       .prov-board.unmet { color: #47617a; }
-      .prov-name { margin-top: 0.125rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 700; color: #47617a; }
-      .prov-time { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-      .prov-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: #47617a; }
-      .rh-note { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      .prov-name { margin-top: 1px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.6875rem; font-weight: 700; color: #47617a; }
+      .prov-time { flex-shrink: 0; font-size: 0.8125rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .prov-arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: #47617a; }
+      .rh-note { margin: 0.125rem 0 0; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
       .champ-list { margin: 0.5rem 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-      .champ-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--border); }
+      .champ-row { display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem 0.75rem; border-bottom: 1px solid var(--border); }
       .champ-row:last-child { border-bottom: none; }
       .champ-crown { flex-shrink: 0; color: #d9a441; display: flex; }
       .champ-main { min-width: 0; flex: 1; }
-      .champ-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
-      .champ-sub { margin-top: 0.125rem; display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .champ-board { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 900; }
+      .champ-sub { margin-top: 1px; display: flex; align-items: center; gap: 0.375rem; font-size: 0.6875rem; font-weight: 700; color: var(--dim); }
       .champ-sub .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .streak-chip { flex-shrink: 0; border-radius: 999px; background: var(--accent-ink); padding: 1px 0.375rem; font-size: 10px; font-weight: 900; color: #2b2413; }
-      .champ-time { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-      .rh-board-grid { margin-top: 0.5rem; display: grid; gap: 0.5rem; }
+      .champ-time { flex-shrink: 0; font-size: 0.8125rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rh-board-grid { margin-top: 0.375rem; display: grid; gap: 0.375rem; }
       @media (orientation: landscape) { .rh-board-grid { grid-template-columns: 1fr 1fr; } }
       .rh-board-btn {
-        display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 0.5rem;
+        display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 0.5rem;
         border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
-        padding: 0.5rem 0.75rem; text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
+        padding: 0.375rem 0.625rem; text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
       }
       .rh-board-btn:active { transform: scale(0.99); }
       .rh-board-main { min-width: 0; flex: 1; }
-      .rh-board-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 900; }
+      .rh-board-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 900; }
       .rh-board-name.unmet { color: var(--dim); }
-      .rh-board-sub { margin-top: 0.125rem; display: block; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .rh-board-sub { margin-top: 1px; display: block; font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
       /* a board row's face: the boss's own gallery sprite, small
          — unmet bosses stay silhouettes (design refresh,
          2026-11-29) */
       .rh-board-face {
-        display: flex; width: 2.75rem; height: 2.75rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
+        display: flex; width: 2.25rem; height: 2.25rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
         overflow: hidden; border-radius: 8px; background: var(--bg); padding: 0.125rem; box-sizing: border-box;
       }
       .rh-board-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
@@ -1560,7 +1573,7 @@
          when a successful leaders fetch proves nobody does
          yet, and nothing at all while the fetch is pending or
          has failed */
-      .rh-leader { margin-top: 0.25rem; display: flex; min-width: 0; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; color: #8a6410; }
+      .rh-leader { margin-top: 0.125rem; display: flex; min-width: 0; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; color: #8a6410; }
       .rh-leader .crown { display: flex; flex-shrink: 0; color: #d9a441; }
       .rh-leader .lead { flex-shrink: 0; }
       .rh-leader .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1568,7 +1581,7 @@
       .rh-leader.empty { font-weight: 700; color: var(--dim); }
       .rh-leader.empty .crown { color: currentColor; opacity: 0.5; }
       @media (prefers-color-scheme: dark) { .rh-leader { color: #f2c14e; } }
-      .rh-board-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 900; color: var(--dim); }
+      .rh-board-arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: var(--dim); }
       /* ranking sections: single bosses vs boss rush (synced
          from the main build). The ranking surfaces — the two
          kings bands and the board list — never mix the two
@@ -1581,14 +1594,14 @@
          glance. The band headings wear their band's ink; the
          rush heading of a band also rules a hairline above
          itself when a boss section precedes it. */
-      .rh-sec-h { margin: 0; padding: 0.625rem 0.875rem 0.25rem; font-size: 11px; font-weight: 900; letter-spacing: 0.18em; }
+      .rh-sec-h { margin: 0; padding: 0.5rem 0.75rem 0.125rem; font-size: 10px; font-weight: 900; letter-spacing: 0.18em; }
       .rh-champs .rh-sec-h { color: #8a6410; }
       .rh-prov .rh-sec-h { color: #47617a; }
       .rh-sec-h.sep { margin-top: 0.125rem; }
       .rh-champs .rh-sec-h.sep { border-top: 1px solid rgba(193, 154, 91, 0.35); }
       .rh-prov .rh-sec-h.sep { border-top: 1px solid rgba(125, 147, 168, 0.35); }
-      .rh-board-h { margin: 0.75rem 0 0; font-size: 0.875rem; font-weight: 900; }
-      .rh-board-h.rush { margin-top: 1rem; }
+      .rh-board-h { margin: 0.625rem 0 0; font-size: 0.8125rem; font-weight: 900; }
+      .rh-board-h.rush { margin-top: 0.75rem; }
       .rush-chip {
         display: inline-flex; flex-shrink: 0; align-items: center; border-radius: 999px;
         margin-left: 0.375rem; padding: 1px 0.375rem; vertical-align: middle;
@@ -1601,20 +1614,20 @@
          the chip never does */
       .champ-board.rushline, .prov-board.rushline, .rh-board-name.rushline { display: flex; align-items: center; min-width: 0; }
       .rushline .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .rh-medal-grid { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .rh-medal-grid { margin-top: 0.375rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
       @media (orientation: landscape) { .rh-medal-grid { grid-template-columns: repeat(4, 1fr); } }
-      .rh-medal { display: flex; align-items: center; gap: 0.625rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
+      .rh-medal { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.5rem 0.625rem; }
       .rh-medal.dim { opacity: 0.45; filter: saturate(0.5); }
-      .rh-medal-badge { display: flex; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; color: #fbf8ef; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.25); }
+      .rh-medal-badge { display: flex; width: 36px; height: 36px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; color: #fbf8ef; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.25); }
       .rh-medal-main { min-width: 0; }
       .rh-medal-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 900; line-height: 1.3; }
       .rh-medal-label .n { margin-left: 0.25rem; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
       .rh-medal-sub { margin-top: 0.125rem; display: block; font-size: 10px; font-weight: 700; line-height: 1.3; color: var(--dim); }
-      .rh-cert-box { margin-top: 0.75rem; border: 1px solid var(--accent-ink); border-radius: var(--radius); background: rgba(193, 154, 91, 0.15); padding: 0.75rem 1rem; }
+      .rh-cert-box { margin-top: 0.625rem; border: 1px solid var(--accent-ink); border-radius: var(--radius); background: rgba(193, 154, 91, 0.15); padding: 0.625rem 0.75rem; }
       .rh-cert-box .t { margin: 0; font-size: 0.875rem; font-weight: 900; }
       .rh-cert-box .d { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       .rh-cert-btn {
-        margin-top: 0.625rem; display: flex; min-height: 48px; width: 100%; align-items: center; justify-content: center;
+        margin-top: 0.5rem; display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: center;
         border: none; border-radius: 8px; background: var(--accent); color: #fbf8ef;
         font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
@@ -2143,7 +2156,7 @@
           <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
         </div>
         <div id="hub-pane-gallery">
-          <p id="boss-gallery-sub" style="margin:1rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
+          <p id="boss-gallery-sub" style="margin:0.75rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
           <div id="boss-gallery"></div>
         </div>
         <div id="hub-pane-ranking" class="hidden">
@@ -3881,7 +3894,7 @@
             /* An empty board is an open throne, not a void:
                the copy dares the player to take it (design
                refresh, synced from the main build, 2026-11-29). */
-            html += '<div class="rank-empty"><span class="crown">' + rankCrownSvg(30) + '</span>' +
+            html += '<div class="rank-empty"><span class="crown">' + rankCrownSvg(24) + '</span>' +
               '<p class="big">' + T("まだ1位が空いてる。") + "<br />" + T("最初の王者になろう！") + "</p>" +
               '<p class="sub">' + (rb.period === "week"
                 ? T("今週はまだ誰も記録していない。最初の記録が、そのまま今週の1位になる。")
@@ -4071,7 +4084,7 @@
         function f(d) { return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日"; }
         return f(monday) + "〜" + f(sunday);
       }
-      var RANK_CROWN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>';
+      var RANK_CROWN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 6.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 1.664a1 1 0 0 0 1.516-.294z"/><path d="M5 20h14v2H5z"/></svg>';
       /* The same crown at any size (fill follows currentColor,
          like the main build's CrownMark) — the design refresh
          wears it at 9–30px across the board rows, the champions
@@ -4434,10 +4447,10 @@
         var kingsTab = rh.kingsTab === "last" ? "last" : "this";
         html += '<div class="rh-kings" data-kings-tab="' + kingsTab + '">' +
           '<div class="rh-kings-tabs" role="tablist" aria-label="' + T("王者の表示切り替え") + '">' +
-          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(15) + "</span>" + T("先週の王者") + "</button>" +
+          '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(14) + "</span>" + T("先週の王者") + "</button>" +
           '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-this" data-kings-tab-btn="this" aria-selected="' + (kingsTab === "this") + '"><span class="live-dot" aria-hidden="true"></span>' + T("今週の暫定王者") + "</button>" +
           "</div>";
-        html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(22) + '</span><h3 class="rh-h">' + T("先週の王者") + "</h3>";
+        html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(18) + '</span><h3 class="rh-h">' + T("先週の王者") + "</h3>";
         if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
         }
@@ -6426,7 +6439,7 @@
         return html;
       }
       function rushSectionHtml() {
-        var html = '<section aria-label="' + T("ボスラッシュ") + '"><h2 style="margin:1rem 0 0;font-size:1.125rem;font-weight:900">' + T("ボスラッシュ") + "</h2>" +
+        var html = '<section aria-label="' + T("ボスラッシュ") + '"><h2 style="margin:0.75rem 0 0;font-size:1rem;font-weight:900">' + T("ボスラッシュ") + "</h2>" +
           '<p class="rush-note jp-wrap">' + tjp("皇帝ボスを続けて倒す連戦。ハートは持ち越しで、合間の休憩では「金の人参」で全回復できる。コースのボスを全員倒すと解放。") + "</p>" +
           '<div class="rush-grid">';
         RUSH_COURSES.forEach(function (c) { html += rushCardHtml(c); });
