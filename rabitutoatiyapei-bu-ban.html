@@ -32,7 +32,7 @@
          owns the per-device saves and the transfer codes, and talks
          to the game only through window.RabbitArcher. -->
     <title>ラビットアーチャー配布版</title>
-    <!-- OGP / Twitter card: a shared link (the clear screen's X
+    <!-- OGP / Twitter card: a shared link (the clear screen's
          share button, or any SNS post carrying the URL) renders
          as a large card with the cover-art icon -->
     <meta property="og:title" content="ラビットアーチャー" />
@@ -350,7 +350,7 @@
         border-radius: 12px; font-size: 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700;
       }
       .dialog .btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf8ef; font-weight: 900; }
-      /* X share on the clear results (mirrors the main build):
+      /* Share on the clear results (mirrors the main build):
          a small surface button stacked under the exit button in
          portrait; in landscape it shrinks to content width and
          sits beside the exit button, adding no height */
@@ -1138,7 +1138,7 @@
       .rush-btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf8ef; font-weight: 900; }
       .rush-btn.gold { background: #c19a5b; border-color: #c19a5b; color: #2b2413; font-weight: 900; }
       .rush-btn:disabled { opacity: 0.45; }
-      /* the boss-rush victory panel's X share is an anchor wearing
+      /* the boss-rush victory panel's share is an anchor wearing
          the rush-btn shape (mirrors the main build's stack order) */
       a.rush-btn { text-decoration: none; gap: 0.5rem; font-weight: 900; }
       .rush-none-note { margin: 0; text-align: center; font-size: 0.875rem; font-weight: 900; color: var(--danger); }
@@ -2307,7 +2307,7 @@
           <div id="clear-ranking"></div>
           <div class="stack">
             <button type="button" id="btn-exit-c" class="btn primary">マップへもどる</button>
-            <a id="btn-share-c" class="btn btn-share" href="https://twitter.com/intent/tweet" target="_blank" rel="noreferrer" aria-label="クリア結果をXでシェア"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>Xでシェア</a>
+            <a id="btn-share-c" class="btn btn-share" href="https://twitter.com/intent/tweet" target="_blank" rel="noreferrer" aria-label="クリア結果をシェア"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 13.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5.5"/></svg>シェア</a>
           </div>
         </div>
       </div>
@@ -2855,16 +2855,20 @@
         sec = Math.max(0, Math.floor(sec || 0));
         return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
       }
-      /* ---------- X share (clear results) ----------
+      /* ---------- share (clear results) ----------
          Monetization Phase 0 (mirrors the main build): a small
-         "Xでシェア" button on the clear results and on the
-         boss-rush victory panel. It only OPENS X's post composer
-         (intent/tweet) with the text pre-written — the player
-         reviews and posts it themselves on X; nothing is ever
-         posted automatically. Spoiler discipline: the text
-         carries ONLY the stage's display name and the clear
-         time (plus the game URL and the hashtag) — no stage
-         totals, no boss names, no story beats.
+         share button on the clear results and on the boss-rush
+         victory panel. Where the OS share sheet is available it
+         opens THAT (any destination the player picks — X, LINE,
+         Threads, save image…), so the button is labelled plainly
+         「シェア」, not after one service; only the no-share-sheet
+         fallback OPENS X's post composer (intent/tweet) with the
+         text pre-written — the player reviews and posts it
+         themselves; nothing is ever posted automatically.
+         Spoiler discipline: the text carries ONLY the stage's
+         display name and the clear time (plus the game URL and
+         the hashtag) — no stage totals, no boss names, no story
+         beats.
          Step 2 (2026-11-29, also mirrored): where files can be
          shared, the same buttons open the share sheet with the
          text plus a canvas-drawn result card — see the
@@ -2885,8 +2889,8 @@
       function xShareHref(text) {
         return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
       }
-      var X_LOGO_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
-      /* ---------- X share step 2: the result-card image ----------
+      var SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 13.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5.5"/></svg>';
+      /* ---------- share step 2: the result-card image ----------
          Synced from the main build (2026-11-29): where the
          platform can share FILES (navigator.share with files —
          iOS Safari's share sheet and friends), the share buttons
@@ -2906,7 +2910,17 @@
          inside the tap. Everywhere else, and on ANY failure in
          the image/share path, the buttons keep their Phase 0
          behaviour — the intent/tweet anchor — so sharing can
-         never break the results screens. */
+         never break the results screens.
+         Card layout pass (2026-11-30, also synced): the heading
+         wraps only BETWEEN 文節 chunks (layoutCardHeading below,
+         on jpChunks) with the font stepping down until it fits,
+         and a BOSS-stage clear also stands the beaten boss's
+         gallery icon (BOSS_ICON below) on the card, flipped to
+         face K — its face only, never its name (the heading
+         stays the stage display name). Stage X (121) is the
+         spoiler exception: its boss renders as a black
+         silhouette. Rush and normal-stage cards keep the K +
+         cover composition unchanged. */
       function loadShareImage(src) {
         return new Promise(function (resolve) {
           if (!src) { resolve(null); return; }
@@ -2920,6 +2934,56 @@
         var el = document.querySelector(selector);
         return el ? el.getAttribute("src") : null;
       }
+      /* Card heading layout (synced from the main build,
+         2026-11-30): the heading may only break BETWEEN 文節
+         chunks (jpChunks — the same segmentation the shell's
+         prose wrapping uses), never inside a word: the old
+         char-by-char wrap split 「ハチエンペ／ラーのす」
+         mid-name on the shared card (the user's report). The
+         stage-number chunk is glued onto ステージ so the label
+         itself never splits either. The font steps down
+         52 → 46 → 40 → 34 until the chunks fit in at most three
+         lines; a single chunk still wider than the measure at
+         the smallest size is char-split as the last resort (the
+         same safety valve as the prose wrapping's
+         overflow-wrap:anywhere), capped at four lines so the
+         time row below always keeps its place. */
+      function layoutCardHeading(g, text, maxWidth, sans) {
+        var chunks = [];
+        jpChunks(text).forEach(function (c) {
+          var prev = chunks[chunks.length - 1];
+          if (prev && (/^[0-9]+$/.test(c) || (prev.endsWith("ステージ") && /^[0-9X]/.test(c)))) {
+            chunks[chunks.length - 1] = prev + c;
+          } else {
+            chunks.push(c);
+          }
+        });
+        function wrap(splitLong) {
+          var lines = [];
+          var cur = "";
+          chunks.forEach(function (chunk) {
+            var pieces = splitLong && g.measureText(chunk).width > maxWidth ? Array.from(chunk) : [chunk];
+            pieces.forEach(function (piece) {
+              if (cur && g.measureText(cur + piece).width > maxWidth) {
+                lines.push(cur);
+                cur = piece;
+              } else {
+                cur += piece;
+              }
+            });
+          });
+          if (cur) lines.push(cur);
+          return lines;
+        }
+        var sizes = [52, 46, 40, 34];
+        for (var zi = 0; zi < sizes.length; zi++) {
+          g.font = "900 " + sizes[zi] + "px " + sans;
+          var zlines = wrap(false);
+          if (zlines.length <= 3) return { lines: zlines, size: sizes[zi] };
+        }
+        g.font = "900 34px " + sans;
+        return { lines: wrap(true).slice(0, 4), size: 34 };
+      }
       function drawResultCardImage(spec) {
         return new Promise(function (resolve) {
           try {
@@ -2931,10 +2995,12 @@
             var g = canvas.getContext("2d");
             if (!g) { resolve(null); return; }
             var SANS = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
-            Promise.all([loadShareImage(shareArtSrc(".cover-bg")), loadShareImage(shareArtSrc(".rabbit-stand img"))]).then(function (imgs) {
+            var bossSrc = spec.bossKind ? BOSS_ICON[spec.bossKind] : null;
+            Promise.all([loadShareImage(shareArtSrc(".cover-bg")), loadShareImage(shareArtSrc(".rabbit-stand img")), bossSrc ? loadShareImage(bossSrc) : Promise.resolve(null)]).then(function (imgs) {
               try {
                 var cover = imgs[0];
                 var rabbit = imgs[1];
+                var boss = imgs[2];
                 /* Backdrop: the game's cover art, cover-fit; the
                    paper colour underneath so a failed decode
                    still reads clean. */
@@ -2954,6 +3020,40 @@
                 g.lineWidth = 3;
                 g.strokeStyle = "#ddd3ba";
                 g.stroke();
+                /* A boss-stage clear: the beaten boss stands at
+                   K's left, flipped to face him — its gallery
+                   icon, sized by the gallery's own body-height
+                   normalisation (BOSS_ICON_HFRAC below) so every
+                   boss reads at one size on the same floor line.
+                   Stage X's boss is flattened to a black
+                   silhouette first (an offscreen source-in fill
+                   keeps only its shape), so the card never shows
+                   its face. */
+                if (boss && boss.naturalWidth > 0 && spec.bossKind) {
+                  var frac = BOSS_ICON_HFRAC[spec.bossKind] || 1;
+                  var bh = 238 / frac;
+                  var bw = (boss.naturalWidth / boss.naturalHeight) * bh;
+                  if (bw > 300) { bh *= 300 / bw; bw = 300; }
+                  var bsrc = boss;
+                  if (spec.bossSilhouette) {
+                    var off = document.createElement("canvas");
+                    off.width = Math.max(1, Math.ceil(bw));
+                    off.height = Math.max(1, Math.ceil(bh));
+                    var og = off.getContext("2d");
+                    if (og) {
+                      og.drawImage(boss, 0, 0, bw, bh);
+                      og.globalCompositeOperation = "source-in";
+                      og.fillStyle = "#26231c";
+                      og.fillRect(0, 0, off.width, off.height);
+                      bsrc = off;
+                    }
+                  }
+                  g.save();
+                  g.translate(W - 274, H - 52 - bh);
+                  g.scale(-1, 1);
+                  g.drawImage(bsrc, 0, 0, bw, bh);
+                  g.restore();
+                }
                 /* K stands at the panel's right, feet on its floor. */
                 if (rabbit && rabbit.naturalWidth > 0) {
                   var rh = 330;
@@ -2967,28 +3067,15 @@
                 g.fillStyle = "#66704c";
                 g.font = "900 30px " + SANS;
                 g.fillText("ラビットアーチャー", X0, 118);
-                /* Heading, wrapped by measured characters
-                   (Japanese has no spaces to break on), at most
-                   three lines. */
+                /* Heading, wrapped between 文節 chunks only (see
+                   layoutCardHeading), the font shrinking until
+                   it fits. */
                 g.fillStyle = "#26231c";
-                g.font = "900 52px " + SANS;
-                var headingText = spec.heading + " " + spec.verb;
-                var lines = [];
-                var cur = "";
-                for (var ci = 0; ci < headingText.length; ci++) {
-                  var ch = headingText[ci];
-                  if (cur && g.measureText(cur + ch).width > TEXT_W) {
-                    lines.push(cur);
-                    cur = ch;
-                    if (lines.length === 3) break;
-                  } else {
-                    cur += ch;
-                  }
-                }
-                if (cur && lines.length < 3) lines.push(cur);
-                lines.forEach(function (line, i) { g.fillText(line, X0, 190 + i * 64); });
+                var headingLayout = layoutCardHeading(g, spec.heading + " " + spec.verb, TEXT_W, SANS);
+                var lineH = Math.round(headingLayout.size * (64 / 52));
+                headingLayout.lines.forEach(function (line, i) { g.fillText(line, X0, 190 + i * lineH); });
                 /* Clear time: a small label, then the time itself large. */
-                var timeY = 190 + lines.length * 64 + 62;
+                var timeY = 190 + headingLayout.lines.length * lineH + 62;
                 g.fillStyle = "#7a7261";
                 g.font = "700 32px " + SANS;
                 g.fillText(spec.timeLabel, X0, timeY);
@@ -3365,7 +3452,9 @@
               timeLabel: "タイム",
               timeSec: rc.timeSec,
               stars: rc.stars,
-              weekRank: ranks.week
+              weekRank: ranks.week,
+              bossKind: rc.bossKind,
+              bossSilhouette: rc.stage === 121
             });
           }
         });
@@ -6700,7 +6789,7 @@
              rides on. */
           html += '<div id="rush-ranking"></div>';
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">もう一度挑戦</button>' +
-            '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="クリア結果をXでシェア" href="' + xShareHref(rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + X_LOGO_SVG + "Xでシェア</a>" +
+            '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="クリア結果をシェア" href="' + xShareHref(rushClearShareText(course.name, rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + SHARE_SVG + "シェア</a>" +
             '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
         } else {
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH</p>';
@@ -7529,7 +7618,11 @@
           timeLabel: "タイム",
           timeSec: stats.timeSec,
           stars: stats.stars,
-          weekRank: rankClear && rankClear.ranks ? rankClear.ranks.week : null
+          weekRank: rankClear && rankClear.ranks ? rankClear.ranks.week : null,
+          /* A boss-stage clear stands the beaten boss on the
+             card, facing K (stage X as a silhouette only). */
+          bossKind: def && def.boss ? def.boss.kind : undefined,
+          bossSilhouette: stats.stage === 121
         });
         /* Ranking on a hub rematch's results: the one-time
            opt-in question while the player has never answered,
@@ -7641,6 +7734,8 @@
               rankClear = {
                 board: rankBossBoardId(s.stage),
                 title: def2.boss.name,
+                stage: s.stage,
+                bossKind: def2.boss.kind,
                 stageLabel: stageNumLabel(s.stage),
                 stageName: def2.name,
                 timeSec: s.timeSec,
