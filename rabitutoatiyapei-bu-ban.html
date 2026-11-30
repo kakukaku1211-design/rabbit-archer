@@ -1226,23 +1226,35 @@
         margin: 0.75rem auto 0; max-width: 24rem; text-align: center;
         font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--danger);
       }
+      /* fixed layout (synced from the main build, 2026-12-01):
+         the overlay itself never scrolls — the header, the
+         period tabs, the challenge button and the participation
+         panel stay on screen, and only the ranking list in the
+         middle (.rank-body) scrolls */
       .rank-overlay {
-        position: fixed; inset: 0; z-index: 70; overflow-y: auto; overscroll-behavior: contain;
-        background: var(--bg); color: var(--text); -webkit-overflow-scrolling: touch;
+        position: fixed; inset: 0; z-index: 70; overflow: hidden; overscroll-behavior: contain;
+        background: var(--bg); color: var(--text);
       }
       .rank-inner {
-        margin: 0 auto; display: flex; min-height: 100%; width: 100%; max-width: 28rem; flex-direction: column;
+        margin: 0 auto; display: flex; height: 100%; width: 100%; max-width: 28rem; flex-direction: column;
         padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
         box-sizing: border-box;
       }
-      @media (orientation: landscape) { .rank-inner { max-width: 36rem; } }
-      .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      @media (orientation: landscape) {
+        .rank-inner {
+          max-width: 36rem;
+          padding-top: max(0.5rem, env(safe-area-inset-top));
+          padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+      }
+      .rank-head { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
       .rank-kicker { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; color: var(--dim); }
       /* no truncate (design refresh, synced from the main build,
          2026-11-29): with the board's face icon beside it, the
          longest emperor names no longer fit one phone line —
          the title wraps instead of clipping */
       .rank-title { margin: 0.125rem 0 0; font-size: 1.125rem; font-weight: 900; line-height: 1.375; }
+      @media (orientation: landscape) { .rank-title { margin-top: 0; font-size: 1rem; } }
       /* the board's face: the boss's own gallery icon in a small
          framed slot (a rush board wears its course's lead boss);
          an unmet boss — title still ？？？ — keeps the silhouette
@@ -1252,6 +1264,7 @@
         overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
         padding: 0.25rem; box-sizing: border-box;
       }
+      @media (orientation: landscape) { .rank-face { width: 2.25rem; height: 2.25rem; } }
       .rank-face img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
       .rank-face img.silhouette { filter: brightness(0); opacity: 0.9; }
       .rank-close-btn {
@@ -1259,14 +1272,25 @@
         border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
         padding: 0 0.875rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rank-tabs { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .rank-tabs { margin-top: 0.5rem; display: grid; flex-shrink: 0; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .rank-tab {
         display: flex; min-height: 40px; align-items: center; justify-content: center; border-radius: 8px;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
         font-size: 0.8125rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
       .rank-tab.active { background: var(--accent); border-color: var(--accent); color: #fbf8ef; }
-      .rank-body { margin-top: 0.5rem; flex: 1; }
+      @media (orientation: landscape) {
+        .rank-tabs { margin-top: 0.375rem; }
+        .rank-tab { min-height: 34px; }
+      }
+      /* the one scrolling region of the board screen: it takes
+         whatever height the fixed header / tabs / challenge /
+         participation leave it, down to nothing */
+      .rank-body {
+        margin-top: 0.5rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      @media (orientation: landscape) { .rank-body { margin-top: 0.375rem; } }
       .rank-list { margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
       .rank-row {
         display: flex; min-height: 40px; box-sizing: border-box; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border);
@@ -1316,6 +1340,11 @@
       .rank-empty .crown { display: flex; justify-content: center; color: #d9a441; }
       .rank-empty .big { margin: 0.375rem 0 0; font-size: 0.9375rem; font-weight: 900; line-height: 1.625; }
       .rank-empty .sub { margin: 0.25rem 0 0; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
+      @media (orientation: landscape) {
+        .rank-empty { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .rank-empty .big { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.375; }
+        .rank-empty .sub { margin-top: 0.125rem; font-size: 0.625rem; line-height: 1.375; }
+      }
       .rank-note { margin-top: 0.375rem; text-align: center; font-size: 0.6875rem; font-weight: 700; color: var(--dim); }
       .rank-msg { padding: 1rem 0; text-align: center; font-size: 0.875rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
       .rank-error {
@@ -1329,7 +1358,8 @@
         border-radius: 8px; border: 1px solid var(--accent); background: var(--accent);
         color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
-      .rank-join { margin-top: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
+      .rank-join { margin-top: 0.75rem; flex-shrink: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.625rem 0.75rem; }
+      @media (orientation: landscape) { .rank-join { margin-top: 0.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; } }
       .rank-join:empty { display: none; }
       .rank-join .row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
       .rank-join .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; margin: 0; }
@@ -1339,6 +1369,7 @@
         border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0 0.75rem;
         font-size: 0.8125rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
+      @media (orientation: landscape) { .rank-join .edit-btn { min-height: 36px; } }
       .rank-join .t { margin: 0; font-size: 0.8125rem; font-weight: 900; }
       .rank-join .d { margin: 0.125rem 0 0; font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim); }
       /* the boss popup's ranking入口: a full-width bordered button
@@ -1356,6 +1387,7 @@
          else shows the condition as a quiet dashed hint instead
          of a dead button. Standalone boards (result screens)
          render neither. */
+      #rank-challenge { flex-shrink: 0; }
       #rank-challenge:empty { display: none; }
       .rank-challenge-btn {
         margin-top: 0.75rem; display: flex; min-height: 48px; width: 100%; align-items: center; justify-content: center;
@@ -1368,6 +1400,10 @@
         margin-top: 0.75rem; border: 1px dashed var(--border); border-radius: 12px;
         padding: 0.5rem 0.75rem; text-align: center;
         font-size: 0.6875rem; font-weight: 700; line-height: 1.625; color: var(--dim);
+      }
+      @media (orientation: landscape) {
+        .rank-challenge-btn { margin-top: 0.5rem; min-height: 42px; }
+        .rank-challenge-hint { margin-top: 0.5rem; padding-top: 0.375rem; padding-bottom: 0.375rem; }
       }
       /* the unified boss detail's own-ranks line （今週 / 通算）,
          beside the slot's record in the gallery popup —
@@ -2487,6 +2523,9 @@
          when the player's own record sits outside the top 50 —
          their position pinned under the list. The footer carries
          the standing participation入口 (join late / rename).
+         Fixed layout (synced from the main build, 2026-12-01):
+         the header, tabs, challenge button and participation
+         panel never leave the screen — only #rank-body scrolls.
          Filled and driven by the ranking module in the script. -->
     <div id="ov-ranking" class="rank-overlay hidden" role="dialog" aria-modal="true" aria-label="ランキング">
       <div class="rank-inner">
