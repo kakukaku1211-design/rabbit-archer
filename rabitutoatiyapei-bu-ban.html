@@ -1655,6 +1655,31 @@
       .rh-live { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #47617a; display: none; }
       @media (orientation: landscape) { .rh-live { display: inline; } }
       .rh-prov .rh-empty { margin: 0; padding: 0.5rem 0.75rem; color: #47617a; }
+      /* kings bands folding (synced from the main build,
+         2026-12-01): each band folds to a few rows — portrait
+         4, landscape 2 — with the viewer's own crowns first,
+         a "他○件を見る" button opening the full sectioned
+         list and a "たたむ" button folding it back. The
+         one-line summary of the viewer's own crowns stays
+         inside the band whether it is folded or not, and each
+         band's open/closed choice is remembered on the device
+         (see KINGS_BANDS_KEY in the script). */
+      .rh-mine-line {
+        display: flex; align-items: center; gap: 0.375rem; margin: 0;
+        padding: 0.5rem 0.75rem 0.125rem; font-size: 0.75rem; font-weight: 900;
+      }
+      .rh-mine-line.gold { color: #6b5518; }
+      .rh-mine-line.steel { color: #47617a; }
+      .rh-mine-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 999px; background: #c23b31; }
+      .rh-fold-btn {
+        display: flex; min-height: 36px; width: 100%; box-sizing: border-box; align-items: center; justify-content: center; gap: 0.25rem;
+        border: none; background: transparent; padding: 0.375rem 0.75rem;
+        font-size: 0.75rem; font-weight: 900; font-family: inherit; cursor: pointer;
+      }
+      .rh-fold-btn.gold { border-top: 1px solid rgba(193, 154, 91, 0.35); color: #6b5518; }
+      .rh-fold-btn.gold:active { background: rgba(255, 255, 255, 0.3); }
+      .rh-fold-btn.steel { border-top: 1px solid rgba(125, 147, 168, 0.35); color: #47617a; }
+      .rh-fold-btn.steel:active { background: rgba(255, 255, 255, 0.4); }
       /* kings bands layout (synced from the main build): in
          landscape the two bands sit side by side in two
          columns — last week's gold hall of fame on the left,
@@ -4785,6 +4810,30 @@
         });
         return out;
       }
+      /* ---------- kings bands folding (synced from the main
+         build, 2026-12-01) ----------
+         The bands' open/closed state is a DEVICE preference,
+         kept in localStorage under its own key — like the
+         locale and the pad layout, it has nothing to do with
+         the save slots or the RA1. transfer code, and it is
+         never sent anywhere. Both bands start folded; what
+         the player last chose is what they get next time. */
+      var KINGS_BANDS_KEY = "rabbit-archer-kings-bands";
+      function loadKingsBandOpen() {
+        try {
+          var raw = localStorage.getItem(KINGS_BANDS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return { last: parsed.last === true, this: parsed.this === true };
+          }
+        } catch (e) { /* storage unavailable or corrupt — both bands start folded */ }
+        return { last: false, this: false };
+      }
+      function saveKingsBandOpen(open) {
+        try {
+          localStorage.setItem(KINGS_BANDS_KEY, JSON.stringify(open));
+        } catch (e) { /* storage unavailable — the choice just doesn't persist */ }
+      }
       var rankHome = null;
       /* Open the hub at a tab: fresh state, the gallery
          re-rendered for the current slot, and the three quiet
@@ -4792,7 +4841,7 @@
          re-renders the hub when it lands, and any failure
          leaves its sections quietly empty, as before. */
       function openBossHub(tab) {
-        rankHome = { tab: tab === "ranking" || tab === "rush" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null };
+        rankHome = { tab: tab === "ranking" || tab === "rush" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null, bandOpen: loadKingsBandOpen(), myKings: [] };
         bossWeekRanks = null;
         renderBossGallery();
         renderBossRush();
@@ -4830,11 +4879,17 @@
           var silver = 0;
           var bronze = 0;
           var bestRank = null;
-          results.forEach(function (d) {
+          /* Boards whose current No.1 is this device — the
+             kings bands fold around these and count them in
+             their summary line, so they ride along on the
+             same reads (mirrors the main build). */
+          var kings = [];
+          results.forEach(function (d, bi) {
             if (!d) return;
             answered++;
             if (!d.me) return;
             entered++;
+            if (d.me.rank === 1) kings.push(weekBoards[bi]);
             bestRank = bestRank === null ? d.me.rank : Math.min(bestRank, d.me.rank);
             if (!d.entries.length) return;
             var m = rankMedalStanding(d.entries[0].timeMs, d.me.timeMs).medal;
@@ -4844,6 +4899,7 @@
           });
           if (answered > 0) {
             rh.myWeek = { boards: entered, gold: gold, silver: silver, bronze: bronze, bestRank: bestRank };
+            rh.myKings = kings;
             renderBossHub();
           }
         });
@@ -4971,6 +5027,60 @@
         var body = $("hub-kings");
         if (!rh || !body) return;
         var html = "";
+        /* ---------- folding (synced from the main build,
+           2026-12-01) ----------
+           Each band folds independently; the choice persists
+           on the device (KINGS_BANDS_KEY). Folded, a band
+           shows the viewer's own crowns first (the boards
+           that matter most to the person looking), then the
+           rest in board order — rush before duels, as in the
+           full list — cut at the fold limit: 4 in portrait,
+           2 in landscape. Expanded, the band renders its
+           usual two sections in full. A one-line summary of
+           the viewer's own crowns stays inside the band
+           whether it is folded or not. */
+        var foldLimit = (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(orientation: landscape)").matches) ? 2 : 4;
+        /* Whose crowns are "mine": this week's are pid-exact
+           (the hub's per-board reads named the boards
+           directly — rh.myKings). Last week's champions carry
+           only a name, so they are matched against this
+           device's ranking name — and only when the player
+           actually set one, so an unset name never claims a
+           stranger's ななし crowns. */
+        var myName = rankGetName().trim();
+        var hallMine = function (c) { return myName !== "" && c.name === myName; };
+        var myKings = rh.myKings || [];
+        var provMine = function (p) { return myKings.indexOf(p.board) >= 0; };
+        var championsList = rh.champions ? rh.champions.champions : [];
+        var hallBossAll = championsList.filter(function (c) { return !rankIsRushBoard(c.board); });
+        var hallRushAll = championsList.filter(function (c) { return rankIsRushBoard(c.board); });
+        var hallAll = hallRushAll.concat(hallBossAll);
+        var hallMineCount = hallAll.filter(hallMine).length;
+        var provisionalAll = rh.leaders ? rankProvisionalList() : [];
+        var provBossAll = provisionalAll.filter(function (p) { return !rankIsRushBoard(p.board); });
+        var provRushAll = provisionalAll.filter(function (p) { return rankIsRushBoard(p.board); });
+        /* The provisional list is generated boss boards
+           first, but the band displays rush before duels (its
+           section order) — the folded list follows the same
+           display order. */
+        var provAll = provRushAll.concat(provBossAll);
+        var provMineCount = provAll.filter(provMine).length;
+        var bandOpen = rh.bandOpen || { last: false, this: false };
+        var hallFolded = !bandOpen.last && hallAll.length > foldLimit;
+        var provFolded = !bandOpen.this && provAll.length > foldLimit;
+        var hallShown = hallFolded
+          ? hallAll.filter(hallMine).concat(hallAll.filter(function (c) { return !hallMine(c); })).slice(0, foldLimit)
+          : null;
+        var provShown = provFolded
+          ? provAll.filter(provMine).concat(provAll.filter(function (p) { return !provMine(p); })).slice(0, foldLimit)
+          : null;
+        /* The fold toggle at a band's foot: folded it counts
+           the hidden rows, expanded it offers the way back. */
+        var foldBtnHtml = function (band, open, hidden, tone) {
+          return '<button type="button" class="rh-fold-btn ' + tone + '" data-kings-fold="' + band + '" aria-expanded="' + open + '">' +
+            (open ? T("たたむ") : T("他{n}件を見る", { n: hidden })) +
+            '<span aria-hidden="true">' + (open ? "▴" : "▾") + "</span></button>";
+        };
         /* (a) Last week's champions — the confirmed winners of
            the week that just closed, one row per board that had
            one, presented as a hall of fame: a dedicated gold
@@ -4995,6 +5105,9 @@
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
         }
         html += '<span class="rh-hof" aria-hidden="true">HALL OF FAME</span></div>';
+        if (rh.champions && hallMineCount > 0) {
+          html += '<p class="rh-mine-line gold"><span class="rh-champ-crown">' + rankCrownSvg(13) + "</span>" + T("あなたは{n}ボードで先週の王者", { n: hallMineCount }) + "</p>";
+        }
         if (rh.champions) {
           if (rh.champions.champions.length === 0) {
             html += '<p class="rh-empty">' + T("先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。") + "</p>";
@@ -5025,15 +5138,27 @@
                 (c.streak >= 2 ? '<span class="streak-chip">' + T("{n}連覇中", { n: c.streak }) + "</span>" : "") + "</span></span>" +
                 '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></div></li>";
             };
-            if (hallRush.length > 0) {
-              html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="champ-list">';
-              hallRush.forEach(function (c) { html += champRowHtml(c); });
+            if (hallShown) {
+              /* Folded: one flat list — own crowns first,
+                 then the rest in display order (rush before
+                 duels) — cut at the fold limit, with the
+                 count of the hidden rows on the toggle. */
+              html += '<ol class="champ-list">';
+              hallShown.forEach(function (c) { html += champRowHtml(c); });
               html += "</ol>";
-            }
-            if (hallBoss.length > 0) {
-              html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
-              hallBoss.forEach(function (c) { html += champRowHtml(c); });
-              html += "</ol>";
+              html += foldBtnHtml("last", false, hallAll.length - hallShown.length, "gold");
+            } else {
+              if (hallRush.length > 0) {
+                html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="champ-list">';
+                hallRush.forEach(function (c) { html += champRowHtml(c); });
+                html += "</ol>";
+              }
+              if (hallBoss.length > 0) {
+                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
+                hallBoss.forEach(function (c) { html += champRowHtml(c); });
+                html += "</ol>";
+              }
+              if (hallAll.length > foldLimit) html += foldBtnHtml("last", true, 0, "gold");
             }
           }
         }
@@ -5056,8 +5181,11 @@
           html += '<p class="rh-week">' + rankFmtWeekRange(rh.leadersWeek) + "</p>";
         }
         html += '<span class="rh-live" aria-hidden="true">LIVE STANDINGS</span></div>';
+        if (rh.leaders && provMineCount > 0) {
+          html += '<p class="rh-mine-line steel"><span class="rh-mine-dot" aria-hidden="true"></span>' + T("あなたは{n}ボードで暫定1位", { n: provMineCount }) + "</p>";
+        }
         if (rh.leaders) {
-          var provisional = rankProvisionalList();
+          var provisional = provisionalAll;
           if (provisional.length === 0) {
             html += '<p class="rh-empty">' + T("今週はまだ記録なし。——最初の暫定王者になろう！") + "</p>";
           } else {
@@ -5087,15 +5215,27 @@
                 '<span class="prov-time">' + fmtTimeMs(p.timeMs) + "</span>" +
                 '<span class="prov-arrow" aria-hidden="true">›</span></button></li>';
             };
-            if (provRush.length > 0) {
-              html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="prov-list">';
-              provRush.forEach(function (p) { html += provRowHtml(p); });
+            if (provShown) {
+              /* Folded: one flat list — own crowns first,
+                 then the rest in display order (rush before
+                 duels) — cut at the fold limit, with the
+                 count of the hidden rows on the toggle. */
+              html += '<ol class="prov-list">';
+              provShown.forEach(function (p) { html += provRowHtml(p); });
               html += "</ol>";
-            }
-            if (provBoss.length > 0) {
-              html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
-              provBoss.forEach(function (p) { html += provRowHtml(p); });
-              html += "</ol>";
+              html += foldBtnHtml("this", false, provisional.length - provShown.length, "steel");
+            } else {
+              if (provRush.length > 0) {
+                html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="prov-list">';
+                provRush.forEach(function (p) { html += provRowHtml(p); });
+                html += "</ol>";
+              }
+              if (provBoss.length > 0) {
+                html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
+                provBoss.forEach(function (p) { html += provRowHtml(p); });
+                html += "</ol>";
+              }
+              if (provisional.length > foldLimit) html += foldBtnHtml("this", true, 0, "steel");
             }
           }
         }
@@ -5114,7 +5254,32 @@
             renderHubKings();
           });
         });
+        body.querySelectorAll("[data-kings-fold]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            if (!rankHome) return;
+            var band = el.getAttribute("data-kings-fold");
+            var next = {
+              last: !!(rankHome.bandOpen && rankHome.bandOpen.last),
+              this: !!(rankHome.bandOpen && rankHome.bandOpen.this)
+            };
+            if (band === "last") next.last = !next.last; else next.this = !next.this;
+            rankHome.bandOpen = next;
+            saveKingsBandOpen(next);
+            renderHubKings();
+          });
+        });
       }
+      /* The fold limit follows the orientation (4 portrait /
+         2 landscape): rotating the device re-renders the bands
+         so a folded band re-cuts at the new limit, exactly like
+         the main build's useIsLandscape. */
+      try {
+        var kingsMq = window.matchMedia("(orientation: landscape)");
+        var kingsMqChange = function () { if (rankHome) renderHubKings(); };
+        if (kingsMq.addEventListener) kingsMq.addEventListener("change", kingsMqChange);
+        else if (kingsMq.addListener) kingsMq.addListener(kingsMqChange);
+      } catch (e) { /* no matchMedia — the limit is read at render time anyway */ }
       /* The hub's ランキング tab: every board, this device's
          medals, and the certificate pickup. */
       function renderRankingHome() {
