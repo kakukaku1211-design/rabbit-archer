@@ -1331,6 +1331,110 @@
         font-size: 0.8125rem; font-weight: 900; font-variant-numeric: tabular-nums;
       }
       .rank-me-line .crown { display: flex; flex-shrink: 0; color: #f2c14e; }
+      /* ---------- threshold medals + board focus view (UI
+         refresh, synced from the main build, 2026-12-01) ----------
+         Every board grades times against its CURRENT No.1
+         (gold ×1.05 / silver ×1.15 / bronze ×1.30, computed on
+         the client — see rankMedalStanding). Rows wear the
+         medal mark; the legend bar under the period tabs names
+         the three lines and carries the focus/top-50 switch;
+         the focus view leads with the champion as a dedicated
+         card; an empty board gains the par as a provisional
+         row; and the player's own row is pinned under the list
+         at all times, next-medal gap included. */
+      .rank-row .medal, .rank-pin .medal, .rank-champ .medal { display: flex; flex-shrink: 0; }
+      .rank-legend {
+        margin-top: 0.5rem; display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 0.5rem;
+      }
+      @media (orientation: landscape) { .rank-legend { margin-top: 0.375rem; } }
+      .rank-legend .guide { display: flex; align-items: center; gap: 0.375rem; font-size: 10px; font-weight: 900; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .rank-legend .guide .g { display: flex; align-items: center; gap: 0.125rem; }
+      .rank-view-btn {
+        display: flex; min-height: 32px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 0.625rem;
+        font-size: 11px; font-weight: 900; font-family: inherit; cursor: pointer;
+      }
+      /* the champion card heading the focus view: hall-of-fame
+         gold, crown, name and time (fixed colours, like the
+         kings bands, so it reads as gold in dark mode too) */
+      .rank-champ {
+        border: 2px solid #c19a5b; border-radius: var(--radius);
+        background: linear-gradient(to bottom, #f7e3a1, #fbf0cd 55%, #f3df9d);
+        color: #2b2413; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15); padding: 0.5rem 0.75rem;
+      }
+      @media (orientation: landscape) { .rank-champ { padding-top: 0.375rem; padding-bottom: 0.375rem; } }
+      .rank-champ .top { display: flex; align-items: center; gap: 0.375rem; }
+      .rank-champ .crown { display: flex; flex-shrink: 0; color: #a97b1e; }
+      .rank-champ .lbl { font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #8a6410; }
+      .rank-champ .tm { margin-left: auto; display: flex; align-items: center; gap: 0.375rem; font-size: 1rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rank-champ .nm {
+        margin: 0.125rem 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-size: 0.9375rem; font-weight: 900; line-height: 1.375;
+      }
+      .rank-champ .you { margin-left: 0.375rem; border-radius: 999px; background: #2b2413; color: #f2c14e; padding: 1px 0.375rem; font-size: 10px; font-weight: 900; vertical-align: middle; }
+      .rank-list-wrap { margin-top: 0.5rem; }
+      @media (orientation: landscape) { .rank-list-wrap { margin-top: 0.375rem; } }
+      /* the ⋮ markers bracketing the focus window when it does
+         not reach the board's top / bottom */
+      .rank-gap { padding: 0.125rem 0; text-align: center; font-size: 0.75rem; font-weight: 900; line-height: 1; color: var(--dim); border-bottom: 1px solid var(--border); }
+      .rank-gap.last { border-bottom: none; }
+      /* the provisional par row on an empty board: dashed and
+         labelled, so it never reads as someone's record */
+      .rank-par-row {
+        margin-top: 0.5rem; display: flex; min-height: 40px; box-sizing: border-box; align-items: center; gap: 0.5rem;
+        border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.375rem 0.625rem;
+      }
+      .rank-par-row .chip { flex-shrink: 0; border-radius: 999px; background: var(--accent); color: #fbf8ef; padding: 0.125rem 0.5rem; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; }
+      .rank-par-row .prov { min-width: 0; flex: 1; font-size: 11px; font-weight: 700; color: var(--dim); }
+      .rank-par-row .tm { flex-shrink: 0; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      /* the player's own row, pinned under the list at ALL
+         times: the same full inversion as an in-list own row,
+         with the gap to the next medal under the main line */
+      #rank-mepin:empty { display: none; }
+      .rank-pin {
+        margin-top: 0.5rem; flex-shrink: 0; border-radius: var(--radius); background: var(--text); color: var(--bg);
+        padding: 0.375rem 0.625rem; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.15); font-variant-numeric: tabular-nums;
+      }
+      @media (orientation: landscape) { .rank-pin { margin-top: 0.375rem; } }
+      .rank-pin .main { display: flex; align-items: center; gap: 0.5rem; }
+      .rank-pin .no { display: flex; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 0.25rem; text-align: right; font-size: 0.875rem; font-weight: 900; }
+      .rank-pin.r1 .no { color: #f2c14e; }
+      .rank-pin.r2 .no { color: #dfe3ea; }
+      .rank-pin.r3 .no { color: #eec39a; }
+      .rank-pin .no .crown { display: flex; flex-shrink: 0; color: #f2c14e; }
+      .rank-pin .nm { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 900; }
+      .rank-pin .you { margin-left: 0.375rem; border-radius: 999px; background: var(--bg); color: var(--text); padding: 1px 0.375rem; font-size: 10px; font-weight: 900; }
+      .rank-pin.r1 .you { background: #f2c14e; color: #2b2413; }
+      .rank-pin .tm { flex-shrink: 0; font-size: 0.8125rem; font-weight: 900; }
+      .rank-pin .next { margin: 0.125rem 0 0; text-align: right; font-size: 11px; font-weight: 700; opacity: 0.9; }
+      /* the threshold-medal standing on a result screen: a
+         full-width second line under the rank line, one group
+         per period */
+      .rank-medals-line { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.75rem; font-size: 0.75rem; }
+      .rank-medals-line .grp { display: inline-flex; align-items: center; gap: 0.375rem; }
+      .rank-medals-line .per { font-weight: 900; color: var(--dim); }
+      .medal-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.375rem; }
+      .medal-note .mn { font-weight: 900; }
+      .medal-note .gap { font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      /* the boss detail popup's own-medal line, under its
+         own-ranks line (same shape as the result screens') */
+      .cb-medals { margin: 0.25rem 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.75rem; font-size: 0.75rem; }
+      .cb-medals .grp { display: inline-flex; align-items: center; gap: 0.375rem; }
+      .cb-medals .per { font-weight: 900; color: var(--dim); }
+      /* "your week" summary strip on the hub, under the kings
+         bands: boards entered this week, this week's threshold
+         medals by tier, and the week's best rank */
+      #hub-myweek:empty { display: none; }
+      .hub-myweek {
+        margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.875rem;
+        border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.5rem 0.75rem;
+      }
+      .hub-myweek .lbl { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--dim); }
+      .hub-myweek .item { font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .hub-myweek .item b { font-weight: 900; }
+      .hub-myweek .medals { display: flex; align-items: center; gap: 0.375rem; }
+      .hub-myweek .medals .cap { font-weight: 700; color: var(--dim); }
+      .hub-myweek .medals .cnt { display: flex; align-items: center; gap: 0.125rem; }
       /* an empty board is an open throne, not a void: the copy
          dares the player to take it (design refresh, 2026-11-29) */
       .rank-empty {
@@ -1479,7 +1583,15 @@
       .rh-hof { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: #8a6410; display: none; }
       @media (orientation: landscape) { .rh-hof { display: inline; } }
       .rh-champs .champ-list { margin: 0; border: none; border-radius: 0; background: transparent; }
-      .rh-champs .champ-row { border-bottom: 1px solid rgba(193, 154, 91, 0.35); padding: 0.375rem 0.75rem; }
+      /* each champion stands on its own card inside the band
+         (UI refresh, synced from the main build, 2026-12-01:
+         the kings bands' promotion to dedicated cards) */
+      .rh-champs .champ-row { border-bottom: none; padding: 3px 0.5rem; }
+      .champ-card {
+        display: flex; align-items: center; gap: 0.625rem; border: 1px solid rgba(193, 154, 91, 0.6);
+        border-radius: 8px; background: rgba(255, 255, 255, 0.45); padding: 0.375rem 0.625rem;
+        box-shadow: 0 1px 2px rgba(60, 50, 20, 0.12);
+      }
       .rh-champs .champ-crown { color: #a97b1e; }
       .rh-champs .champ-sub { color: #6b5518; }
       .rh-champs .streak-chip { background: #2b2413; color: #f2c14e; }
@@ -1549,14 +1661,16 @@
         .rh-kings-tabs { display: none; }
       }
       .prov-list { margin: 0; padding: 0; list-style: none; }
-      .prov-row { border-bottom: 1px solid rgba(125, 147, 168, 0.35); }
-      .prov-row:last-child { border-bottom: none; }
+      /* each provisional king stands on its own card inside
+         the band, like the hall of fame's (UI refresh, synced
+         from the main build, 2026-12-01) */
+      .prov-row { padding: 3px 0.5rem; }
       .prov-btn {
         display: flex; width: 100%; min-height: 40px; box-sizing: border-box; align-items: center; gap: 0.5rem;
-        background: none; border: none; padding: 0.25rem 0.75rem; text-align: left;
-        color: inherit; font-family: inherit; cursor: pointer;
+        background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(125, 147, 168, 0.5); border-radius: 8px; padding: 0.25rem 0.625rem; text-align: left;
+        color: inherit; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.12);
       }
-      .prov-btn:active { background: rgba(255, 255, 255, 0.4); }
+      .prov-btn:active { background: rgba(255, 255, 255, 0.75); }
       .prov-face {
         display: flex; width: 2rem; height: 2rem; flex-shrink: 0; align-items: flex-end; justify-content: center;
         overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: 0.125rem; box-sizing: border-box;
@@ -1746,6 +1860,7 @@
         #ov-confirm-boss .c-desc { margin-top: 0.125rem; font-size: 13px; line-height: 1.375; }
         #ov-confirm-boss .confirm-stats, #ov-confirm-boss .cb-status { margin-top: 0.5rem; }
         #ov-confirm-boss .cb-ranks { text-align: left; }
+        #ov-confirm-boss .cb-medals { justify-content: flex-start; }
         #ov-confirm-boss .confirm-q { margin-top: 0.75rem; }
         #ov-confirm-boss .confirm-btns { margin-top: 0.5rem; }
         #ov-confirm-boss .confirm-btns .btn { min-height: 44px; }
@@ -2195,6 +2310,11 @@
           <button type="button" class="icon-btn sound-toggle" aria-label="サウンドをオフにする"></button>
         </div>
         <div id="hub-kings"></div>
+        <!-- "your week" summary strip (UI refresh, 2026-12-01):
+             filled by renderHubMyWeek when at least one board
+             read has answered; empty (and display:none) until
+             then -->
+        <div id="hub-myweek"></div>
         <div class="hub-tabs" role="tablist" aria-label="ボスバトルのタブ">
           <button type="button" id="hub-tab-gallery" class="hub-tab active" role="tab" aria-selected="true">ボス図鑑</button>
           <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
@@ -2513,6 +2633,11 @@
                  filled by showConfirmBoss when they could be
                  read from the boss's board; absent otherwise -->
             <p class="cb-ranks hidden" id="cb-ranks" role="status"></p>
+            <!-- the detail's own threshold-medal standing
+                 （今週 / 通算）: filled by showConfirmBoss from
+                 the same board reads as the ranks line above;
+                 absent otherwise (UI refresh, 2026-12-01) -->
+            <p class="cb-medals hidden" id="cb-medals" role="status"></p>
             <p class="cb-status hidden" id="cb-status"></p>
             <p class="confirm-q" id="cb-q">このボスと再戦する？</p>
             <div class="confirm-btns" id="cb-btns">
@@ -2531,14 +2656,22 @@
     </div>
 
     <!-- ============ RANKING BOARD （オンラインランキング) ============
-         One board, full-screen: a 週次／通算 toggle, the top 50,
-         this device's row highlighted wherever it sits, and —
-         when the player's own record sits outside the top 50 —
-         their position pinned under the list. The footer carries
-         the standing participation入口 (join late / rename).
+         One board, full-screen: a 週次／通算 toggle and the
+         board's standings. The default view (UI refresh, synced
+         from the main build, 2026-12-01) leads with the champion
+         as a dedicated card, then this device's own row with
+         five neighbours above and below; 「上位を見る」 switches
+         to the full top 50. Every row wears its threshold-medal
+         mark (against the board's current No.1), and the
+         player's own row is ALSO pinned under the list at all
+         times, next-medal gap included. An empty board keeps
+         its open-throne invitation and gains the par as a
+         provisional row. The footer carries the standing
+         participation入口 (join late / rename).
          Fixed layout (synced from the main build, 2026-12-01):
-         the header, tabs, challenge button and participation
-         panel never leave the screen — only #rank-body scrolls.
+         the header, tabs, legend, pinned own row, challenge
+         button and participation panel never leave the screen —
+         only #rank-body scrolls.
          Filled and driven by the ranking module in the script. -->
     <div id="ov-ranking" class="rank-overlay hidden" role="dialog" aria-modal="true" aria-label="ランキング">
       <div class="rank-inner">
@@ -2554,7 +2687,16 @@
           <button type="button" id="rank-tab-week" class="rank-tab" role="tab" aria-selected="true">今週</button>
           <button type="button" id="rank-tab-all" class="rank-tab" role="tab" aria-selected="false">通算</button>
         </div>
+        <!-- the medal legend + focus/top-50 switch (UI refresh,
+             2026-12-01): filled by renderRankLegend once a
+             non-empty board is on screen -->
+        <div id="rank-legend" class="rank-legend hidden"></div>
         <div id="rank-body" class="rank-body"></div>
+        <!-- the player's own row, pinned under the list at all
+             times (UI refresh, 2026-12-01): filled by
+             renderRankMePin whenever this device has a record
+             on the board on display -->
+        <div id="rank-mepin"></div>
         <!-- the way straight into the fight, on hub-opened
              boards only: filled by renderRankChallenge — a
              challenge button when the gallery rematch's
@@ -3621,20 +3763,108 @@
             }, function () { return null; });
           });
       }
+      /* ---------- threshold medals （閾値メダル, GT7-style
+         top-ratio; synced from the main build's ranking.ts,
+         2026-12-01) ----------
+         Every board, in whichever period is on display, also
+         grades times against its CURRENT No.1: within ×1.05 of
+         the top time is gold, ×1.15 silver, ×1.30 bronze. The
+         medal is computed entirely on the client from data the
+         board fetch already returns (the top entry plus this
+         device's own time) — no server change, no extra
+         request. Because the bar moves with the top time, a
+         medal says "how close to the champion" rather than
+         "which rank", so it gives a target even on a board
+         whose top ranks are out of reach — and even a lone
+         entrant (whose own time IS the top) reads as gold. */
+      var RANK_MEDAL_LINES = [
+        { tier: "gold", ratio: 1.05 },
+        { tier: "silver", ratio: 1.15 },
+        { tier: "bronze", ratio: 1.30 }
+      ];
+      /* { medal: tier|null, next: { tier, gapMs }|null } — the
+         medal this time earns against the board's top time
+         (null outside the bronze line), and the next medal up
+         with the milliseconds still to shave for its line
+         (null when already gold). */
+      function rankMedalStanding(topMs, myMs) {
+        if (!(topMs > 0)) return { medal: null, next: null };
+        for (var i = 0; i < RANK_MEDAL_LINES.length; i++) {
+          var line = RANK_MEDAL_LINES[i];
+          if (myMs <= topMs * line.ratio) {
+            if (i === 0) return { medal: line.tier, next: null };
+            var above = RANK_MEDAL_LINES[i - 1];
+            return {
+              medal: line.tier,
+              next: { tier: above.tier, gapMs: Math.max(1, Math.ceil(myMs - topMs * above.ratio)) }
+            };
+          }
+        }
+        var bronze = RANK_MEDAL_LINES[RANK_MEDAL_LINES.length - 1];
+        return {
+          medal: null,
+          next: { tier: bronze.tier, gapMs: Math.max(1, Math.ceil(myMs - topMs * bronze.ratio)) }
+        };
+      }
+      /* A gap to the next medal, spoken in seconds: "0.842",
+         "1.23", "65" — millisecond precision under ten seconds
+         (that is where medals are won), trailing zeroes trimmed
+         so whole seconds read plain. */
+      function rankFmtGapSec(ms) {
+        return String(Number((Math.max(0, ms) / 1000).toFixed(3)));
+      }
+      /* The medal mark: a simple ribboned disc in the tier's
+         metal (the main build's MedalMark, same paths and
+         colours). */
+      function rankMedalSvg(tier, size) {
+        var fill = tier === "gold" ? "#f2c14e" : tier === "silver" ? "#d9dfe7" : "#e2a068";
+        var edge = tier === "gold" ? "#a97b1e" : tier === "silver" ? "#79828e" : "#96602c";
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 2h3l1.6 5.4L13.6 2h3l-2.3 7.6h-4.6z" fill="' + edge + '" opacity="0.85"/><circle cx="12" cy="15.6" r="5.7" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.5"/><circle cx="12" cy="15.6" r="2.3" fill="none" stroke="' + edge + '" stroke-width="1.1" opacity="0.7"/></svg>';
+      }
+      function rankMedalName(tier) {
+        return tier === "gold" ? T("金メダル") : tier === "silver" ? T("銀メダル") : T("銅メダル");
+      }
+      /* One standing as a compact note: the medal's mark + name
+         (when a medal is held) and the gap to the next medal in
+         seconds (whenever a next medal exists — including from
+         outside the medal zone, where the next medal is
+         bronze). */
+      function rankMedalNoteHtml(standing) {
+        var html = '<span class="medal-note">';
+        if (standing.medal) {
+          html += '<span class="medal" aria-hidden="true">' + rankMedalSvg(standing.medal, 14) + '</span>' +
+            '<span class="mn">' + rankMedalName(standing.medal) + "</span>";
+        }
+        if (standing.next) {
+          html += '<span class="gap">' + T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(standing.next.gapMs) }) + "</span>";
+        }
+        return html + "</span>";
+      }
       /* The outcome of one submission, as a result screen shows
          it: whether the time itself reached the server, plus
          this device's rank in both periods. Either rank is null
          when it could not be obtained — callers show only what
          they got. submitted: false is the one case a result
          screen speaks up about (in small print): the clear
-         happened but its time never reached the board. */
+         happened but its time never reached the board. The
+         medal standings ride along (UI refresh, 2026-12-01),
+         computed from the same board reads that produced the
+         ranks — null when either the rank or the board's top
+         time could not be read. */
       function rankSubmitAndFetchRanks(board, timeMs) {
         return rankSubmitScore(board, timeMs).then(function (submitted) {
           return Promise.all([rankFetchBoard(board, "week"), rankFetchBoard(board, "all")]).then(function (rs) {
+            function standingOf(d) {
+              if (!d || !d.me) return null;
+              var top = d.entries.length ? d.entries[0].timeMs : undefined;
+              return top === undefined ? null : rankMedalStanding(top, d.me.timeMs);
+            }
             return {
               submitted: submitted,
               week: rs[0] && rs[0].me ? rs[0].me.rank : null,
-              all: rs[1] && rs[1].me ? rs[1].me.rank : null
+              all: rs[1] && rs[1].me ? rs[1].me.rank : null,
+              weekMedal: standingOf(rs[0]),
+              allMedal: standingOf(rs[1])
             };
           });
         });
@@ -3688,8 +3918,22 @@
         var parts = [];
         if (ranks.week !== null) parts.push(T("今週 {n}位", { n: ranks.week }));
         if (ranks.all !== null) parts.push(T("通算 {n}位", { n: ranks.all }));
+        /* The threshold-medal standing of this clear, per
+           period (UI refresh, synced from the main build,
+           2026-12-01): the medal earned against each board's
+           current No.1 and the seconds still missing to the
+           next one — the "one more try" target, shown the
+           moment the result lands. */
+        var medalsHtml = "";
+        if (ranks.weekMedal || ranks.allMedal) {
+          medalsHtml = '<span class="rank-medals-line">' +
+            (ranks.weekMedal ? '<span class="grp"><span class="per">' + T("今週") + "</span>" + rankMedalNoteHtml(ranks.weekMedal) + "</span>" : "") +
+            (ranks.allMedal ? '<span class="grp"><span class="per">' + T("通算") + "</span>" + rankMedalNoteHtml(ranks.allMedal) + "</span>" : "") +
+            "</span>";
+        }
         return '<div class="rank-line" role="status"><span class="txt">' +
           (parts.length > 0 ? T("ランキング {parts}", { parts: parts.join(" ／ ") }) : T("ランキングに記録を送信しました")) + "</span>" +
+          medalsHtml +
           '<button type="button" class="rank-board-btn rank-open-board" aria-label="' + T("ランキング全体を見る") + '">' + T("ランキング全体を見る") + "</button></div>";
       }
       /* ----- the stage clear screen's ranking (rematches) -----
@@ -3842,7 +4086,7 @@
         return { challenge: null, challengeHint: null };
       }
       function openRankingBoard(board, title, opts) {
-        rankBoard = { board: board, title: title, period: "week", data: null, failed: false, editing: false, seq: 0,
+        rankBoard = { board: board, title: title, period: "week", view: "focus", data: null, failed: false, editing: false, seq: 0,
           hubTab: opts && opts.hubTab ? opts.hubTab : null, challenge: null, challengeHint: null };
         if (rankBoard.hubTab) {
           var ch = boardChallengeFor(board);
@@ -3920,6 +4164,115 @@
           renderRankingBoard();
         });
       }
+      /* The board's par （目安タイム） in seconds, for the
+         empty-board provisional row: a boss board wears its
+         stage's par; a rush board sums its member stages' pars
+         (a rush total is the sum of its stage times, so the
+         pars sum the same way). Undefined when the board has
+         neither. */
+      function rankBoardParSec(board) {
+        if (board.indexOf("boss:") === 0) {
+          var s = STAGES[Number(board.slice(5)) - 1];
+          return s ? s.parSec : undefined;
+        }
+        var par = undefined;
+        RUSH_COURSES.forEach(function (c) {
+          if (rankRushBoardId(c.id) === board) {
+            par = c.stages.reduce(function (sum, id) {
+              var st = STAGES[id - 1];
+              return sum + (st && typeof st.parSec === "number" ? st.parSec : 0);
+            }, 0);
+          }
+        });
+        return par;
+      }
+      /* The medal legend + view switch, slim and always visible
+         while a non-empty board is on screen, so the marks on
+         the rows explain themselves and the full board is one
+         tap away. The switch only exists when the full list
+         actually shows more than the focus window. */
+      function renderRankLegend() {
+        var rb = rankBoard;
+        var box = $("rank-legend");
+        if (!box) return;
+        var entries = rb && rb.data ? rb.data.entries : [];
+        if (!rb || !entries.length) {
+          box.innerHTML = "";
+          box.classList.add("hidden");
+          return;
+        }
+        var focusRows = rankFocusRows(rb.data);
+        var html = '<span class="guide" aria-label="' + T("メダルの目安（1位のタイム比）") + '">' +
+          '<span class="g">' + rankMedalSvg("gold", 12) + "×1.05</span>" +
+          '<span class="g">' + rankMedalSvg("silver", 12) + "×1.15</span>" +
+          '<span class="g">' + rankMedalSvg("bronze", 12) + "×1.30</span></span>";
+        if (entries.length > focusRows.length) {
+          var toAll = rb.view === "focus";
+          html += '<button type="button" class="rank-view-btn" id="rank-view-toggle" aria-label="' +
+            (toAll ? T("上位を見る（トップ50）") : T("自分の周辺にもどる")) + '">' +
+            (toAll ? T("上位を見る（トップ50）") : T("自分の周辺にもどる")) + "</button>";
+        }
+        box.innerHTML = html;
+        box.classList.remove("hidden");
+        var toggle = $("rank-view-toggle");
+        if (toggle) toggle.addEventListener("click", function () {
+          RA.unlockAudio(); RA.sfx.click();
+          rb.view = rb.view === "focus" ? "all" : "focus";
+          renderRankingBoard();
+        });
+      }
+      /* The focus view's window: this device's own row with
+         five neighbours above and below — the race the player
+         is actually in — or the top of the board when the
+         player has no row in the fetched list to centre on. */
+      function rankFocusRows(data) {
+        var myEntry = null;
+        data.entries.forEach(function (e) { if (e.me) myEntry = e; });
+        if (!myEntry) return data.entries.slice(0, 6);
+        return data.entries.filter(function (e) { return Math.abs(e.rank - myEntry.rank) <= 5; });
+      }
+      /* One standings row, shared by the focus window and the
+         full list: podium bands for the top 3 (gold / silver /
+         bronze), the player's own row inverting over them, 1st
+         place wearing the crown, and the threshold-medal mark
+         the row's time earns against the board's current No.1. */
+      function rankRowHtml(e, topMs) {
+        var st = topMs !== undefined ? rankMedalStanding(topMs, e.timeMs) : null;
+        var cls = "rank-row" + (e.rank <= 3 ? " r" + e.rank + " top3" : "") + (e.me ? " me" : "");
+        return '<li class="' + cls + '"><span class="no">' +
+          (e.rank === 1 ? '<span class="crown" style="color:' + (e.me ? "#f2c14e" : "#a97b1e") + '">' + rankCrownSvg(15) + "</span>" : "") +
+          T("{rank}位", { rank: e.rank }) + "</span>" +
+          '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</span>" +
+          (st && st.medal ? '<span class="medal" aria-hidden="true">' + rankMedalSvg(st.medal, 15) + "</span>" : "") +
+          '<span class="tm">' + fmtTimeMs(e.timeMs) + "</span></li>";
+      }
+      /* The player's own row, pinned under the list at ALL
+         times (not only outside the top 50 as before): rank,
+         name, medal and time on one line, the gap to the next
+         medal under it — the personal target stays on screen
+         however far the list scrolls. */
+      function renderRankMePin() {
+        var rb = rankBoard;
+        var box = $("rank-mepin");
+        if (!box) return;
+        if (!rb || !rb.data || !rb.data.me) { box.innerHTML = ""; return; }
+        var me = rb.data.me;
+        var entries = rb.data.entries;
+        var topMs = entries.length ? entries[0].timeMs : undefined;
+        var st = topMs !== undefined ? rankMedalStanding(topMs, me.timeMs) : null;
+        var myEntry = null;
+        entries.forEach(function (e) { if (e.me) myEntry = e; });
+        var myName = myEntry ? myEntry.name : (rankGetName().trim() || "ななし");
+        var html = '<div class="rank-pin' + (me.rank <= 3 ? " r" + me.rank : "") + '" role="status"><div class="main">' +
+          '<span class="no">' + (me.rank === 1 ? '<span class="crown">' + rankCrownSvg(15) + "</span>" : "") +
+          T("{rank}位", { rank: me.rank }) + "</span>" +
+          '<span class="nm">' + escHtml(myName) + '<span class="you">' + T("あなた") + "</span></span>" +
+          (st && st.medal ? '<span class="medal" aria-hidden="true">' + rankMedalSvg(st.medal, 15) + "</span>" : "") +
+          '<span class="tm">' + fmtTimeMs(me.timeMs) + "</span></div>" +
+          (st && st.next ? '<p class="next">' + T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(st.next.gapMs) }) + "</p>" : "") +
+          "</div>";
+        box.innerHTML = html;
+      }
       function renderRankingBoard() {
         var rb = rankBoard;
         if (!rb) return;
@@ -3930,6 +4283,8 @@
         tabA.classList.toggle("active", rb.period === "all");
         tabA.setAttribute("aria-selected", rb.period === "all" ? "true" : "false");
         var body = $("rank-body");
+        renderRankLegend();
+        renderRankMePin();
         if (rb.failed) {
           body.innerHTML = '<div class="rank-error" role="alert"><p class="t">' + T("ランキングを読み込めませんでした") + "</p>" +
             '<p class="d">' + T("通信環境を確認して、もう一度試してください。") + "</p>" +
@@ -3941,8 +4296,10 @@
         } else if (!rb.data) {
           body.innerHTML = '<p class="rank-msg">' + T("読み込み中…") + "</p>";
         } else {
+          var entries = rb.data.entries;
+          var topMs = entries.length ? entries[0].timeMs : undefined;
           var html = "";
-          if (rb.data.entries.length === 0) {
+          if (entries.length === 0) {
             /* An empty board is an open throne, not a void:
                the copy dares the player to take it (design
                refresh, synced from the main build, 2026-11-29). */
@@ -3951,26 +4308,43 @@
               '<p class="sub">' + (rb.period === "week"
                 ? T("今週はまだ誰も記録していない。最初の記録が、そのまま今週の1位になる。")
                 : T("まだ誰も記録していない。最初の記録が、そのまま永遠の1位候補になる。")) + "</p></div>";
-          } else {
-            html += '<ol class="rank-list">';
-            rb.data.entries.forEach(function (e) {
-              /* podium bands for the top 3 (gold / silver /
-                 bronze), the player's own row inverting over
-                 them; 1st place also wears the crown */
-              var cls = "rank-row" + (e.rank <= 3 ? " r" + e.rank + " top3" : "") + (e.me ? " me" : "");
-              html += '<li class="' + cls + '"><span class="no">' +
-                (e.rank === 1 ? '<span class="crown" style="color:' + (e.me ? "#f2c14e" : "#a97b1e") + '">' + rankCrownSvg(15) + "</span>" : "") +
-                T("{rank}位", { rank: e.rank }) + "</span>" +
-                '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</span>" +
-                '<span class="tm">' + fmtTimeMs(e.timeMs) + "</span></li>";
-            });
+            /* The provisional par row (UI refresh, 2026-12-01):
+               with no time on the board yet, the boss's par
+               stands in as the first target — labelled 目安タイム
+               and marked provisional, so it never reads as
+               someone's record. */
+            var parSec = rankBoardParSec(rb.board);
+            if (parSec !== undefined) {
+              html += '<div class="rank-par-row"><span class="chip">' + T("目安タイム") + '</span>' +
+                '<span class="prov">' + T("暫定") + '</span>' +
+                '<span class="tm">' + fmtTime(parSec) + "</span></div>";
+            }
+          } else if (rb.view === "focus") {
+            /* The focus view leads with the champion as a
+               dedicated card — hall-of-fame gold, crown, name
+               and time — before the neighbourhood window below
+               it. */
+            var champ = entries[0];
+            html += '<div class="rank-champ"><div class="top"><span class="crown">' + rankCrownSvg(16) + '</span>' +
+              '<span class="lbl">' + T("王者") + '</span>' +
+              '<span class="tm"><span class="medal" aria-hidden="true">' + rankMedalSvg("gold", 15) + "</span>" + fmtTimeMs(champ.timeMs) + "</span></div>" +
+              '<p class="nm">' + escHtml(champ.name) + (champ.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</p></div>";
+            var shownRows = rankFocusRows(rb.data);
+            html += '<ol class="rank-list rank-list-wrap">';
+            if (shownRows.length && shownRows[0].rank > 1) {
+              html += '<li class="rank-gap" aria-hidden="true">⋮</li>';
+            }
+            shownRows.forEach(function (e) { html += rankRowHtml(e, topMs); });
+            if (shownRows.length && shownRows[shownRows.length - 1].rank < entries[entries.length - 1].rank) {
+              html += '<li class="rank-gap last" aria-hidden="true">⋮</li>';
+            }
             html += "</ol>";
-          }
-          var myInList = rb.data.entries.some(function (e) { return e.me; });
-          if (rb.data.me && !myInList) {
-            html += '<p class="rank-me-line" role="status">' +
-              (rb.data.me.rank === 1 ? '<span class="crown">' + rankCrownSvg(15) + "</span>" : "") +
-              "<span>" + T("あなたは {rank}位 ／ {time}", { rank: rb.data.me.rank, time: fmtTimeMs(rb.data.me.timeMs) }) + "</span></p>";
+          } else {
+            /* The full view is the plain top-50 list, whose
+               first row already wears the gold podium band. */
+            html += '<ol class="rank-list">';
+            entries.forEach(function (e) { html += rankRowHtml(e, topMs); });
+            html += "</ol>";
           }
           if (!rb.data.me && rankGetOptIn() === "in") {
             html += '<p class="rank-note">' + T("あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）") + "</p>";
@@ -4038,6 +4412,7 @@
         if (rankBoard && rankBoard.period !== "week") {
           RA.unlockAudio(); RA.sfx.click();
           rankBoard.period = "week";
+          rankBoard.view = "focus";
           loadRankingBoard();
         }
       });
@@ -4045,6 +4420,7 @@
         if (rankBoard && rankBoard.period !== "all") {
           RA.unlockAudio(); RA.sfx.click();
           rankBoard.period = "all";
+          rankBoard.view = "focus";
           loadRankingBoard();
         }
       });
@@ -4373,7 +4749,7 @@
          re-renders the hub when it lands, and any failure
          leaves its sections quietly empty, as before. */
       function openBossHub(tab) {
-        rankHome = { tab: tab === "ranking" ? "ranking" : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this" };
+        rankHome = { tab: tab === "ranking" ? "ranking" : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null };
         bossWeekRanks = null;
         renderBossGallery();
         renderBossHub();
@@ -4388,6 +4764,44 @@
         });
         rankFetchLeaders().then(function (d) {
           if (rankHome === rh && d) { rh.leaders = d.leaders; rh.leadersWeek = d.week; renderBossHub(); }
+        });
+        /* This device's own week at a glance, for the summary
+           strip under the kings bands (UI refresh, synced from
+           the main build, 2026-12-01): how many boards hold a
+           record of mine this week, the threshold medals those
+           records earn (gold/silver/bronze counts, against each
+           board's current No.1), and my best rank of the week.
+           One weekly read per board — the same reads the
+           gallery's tile badges already make — and a total
+           failure (every read null) leaves the strip
+           unrendered, in the hub's quiet-failure convention. */
+        var weekBoards = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); })
+          .map(function (s) { return rankBossBoardId(s.id); })
+          .concat(RUSH_COURSES.map(function (c) { return rankRushBoardId(c.id); }));
+        Promise.all(weekBoards.map(function (b) { return rankFetchBoard(b, "week"); })).then(function (results) {
+          if (rankHome !== rh) return;
+          var answered = 0;
+          var entered = 0;
+          var gold = 0;
+          var silver = 0;
+          var bronze = 0;
+          var bestRank = null;
+          results.forEach(function (d) {
+            if (!d) return;
+            answered++;
+            if (!d.me) return;
+            entered++;
+            bestRank = bestRank === null ? d.me.rank : Math.min(bestRank, d.me.rank);
+            if (!d.entries.length) return;
+            var m = rankMedalStanding(d.entries[0].timeMs, d.me.timeMs).medal;
+            if (m === "gold") gold++;
+            else if (m === "silver") silver++;
+            else if (m === "bronze") bronze++;
+          });
+          if (answered > 0) {
+            rh.myWeek = { boards: entered, gold: gold, silver: silver, bronze: bronze, bestRank: bestRank };
+            renderBossHub();
+          }
         });
       }
       function closeBossHub() {
@@ -4416,7 +4830,29 @@
         $("hub-pane-gallery").classList.toggle("hidden", rh.tab !== "gallery");
         $("hub-pane-ranking").classList.toggle("hidden", rh.tab !== "ranking");
         renderHubKings();
+        renderHubMyWeek();
         renderRankingHome();
+      }
+      /* My week at a glance (UI refresh, synced from the main
+         build, 2026-12-01): the personal summary strip under
+         the shared header — boards entered this week, this
+         week's threshold medals by tier, and the week's best
+         rank. It renders only once at least one board read has
+         answered (openBossHub fills rankHome.myWeek). */
+      function renderHubMyWeek() {
+        var rh = rankHome;
+        var box = $("hub-myweek");
+        if (!box) return;
+        if (!rh || !rh.myWeek) { box.innerHTML = ""; return; }
+        var mw = rh.myWeek;
+        box.innerHTML = '<div class="hub-myweek" role="status" aria-label="' + T("あなたの今週") + '">' +
+          '<span class="lbl">' + T("あなたの今週") + "</span>" +
+          '<span class="item">' + T("参加ボード") + " <b>" + mw.boards + "</b></span>" +
+          '<span class="item medals"><span class="cap">' + T("メダル") + "</span>" +
+          '<span class="cnt">' + rankMedalSvg("gold", 13) + "×" + mw.gold + "</span>" +
+          '<span class="cnt">' + rankMedalSvg("silver", 13) + "×" + mw.silver + "</span>" +
+          '<span class="cnt">' + rankMedalSvg("bronze", 13) + "×" + mw.bronze + "</span></span>" +
+          '<span class="item">' + T("ベスト順位") + " <b>" + (mw.bestRank !== null ? T("{rank}位", { rank: mw.bestRank }) : "—") + "</b></span></div>";
       }
       /* A board opened from inside the hub (either tab, or the
          kings bands): the board screen carries the challenge
@@ -4520,15 +4956,21 @@
                show the bare course name plus the gold chip. */
             var hallBoss = rh.champions.champions.filter(function (c) { return !rankIsRushBoard(c.board); });
             var hallRush = rh.champions.champions.filter(function (c) { return rankIsRushBoard(c.board); });
+            /* Since the UI refresh (2026-12-01) each champion
+               stands on its own card inside the band (the
+               kings band's promotion to dedicated cards:
+               champion name, boss and time, plus the 連覇
+               streak wherever the champions data carries
+               one). */
             var champRowHtml = function (c) {
               var rush = rankIsRushBoard(c.board);
               var title = rush ? rankRushRowTitle(c.board, rankBoardTitle(c.board)) : rankBoardTitle(c.board);
-              return '<li class="champ-row"><span class="champ-crown">' + RANK_CROWN_SVG + '</span>' +
+              return '<li class="champ-row"><div class="champ-card"><span class="champ-crown">' + RANK_CROWN_SVG + '</span>' +
                 '<span class="champ-main"><span class="champ-board' + (rush ? " rushline" : "") + '">' +
                 (rush ? '<span class="t">' + escHtml(title) + "</span>" + rankRushChip("gold") : escHtml(title)) + "</span>" +
                 '<span class="champ-sub"><span class="nm">' + escHtml(c.name) + "</span>" +
                 (c.streak >= 2 ? '<span class="streak-chip">' + T("{n}連覇中", { n: c.streak }) + "</span>" : "") + "</span></span>" +
-                '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></li>";
+                '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></div></li>";
             };
             if (hallBoss.length > 0) {
               html += '<h4 class="rh-sec-h">' + T("ボス単体") + '</h4><ol class="champ-list">';
@@ -6350,6 +6792,9 @@
         var ranksEl = $("cb-ranks");
         ranksEl.textContent = "";
         ranksEl.classList.add("hidden");
+        var medalsEl = $("cb-medals");
+        medalsEl.innerHTML = "";
+        medalsEl.classList.add("hidden");
         cbRanksSeq++;
         if (isBeaten && rec) {
           recEl.innerHTML = starsSvg(rec.bestStars, 13) +
@@ -6373,6 +6818,24 @@
             if (parts.length) {
               ranksEl.textContent = T("ランキング {parts}", { parts: parts.join(" ／ ") });
               ranksEl.classList.remove("hidden");
+            }
+            /* Own threshold-medal standing on this boss's
+               board, per period: the medal held against the
+               board's current No.1 and the seconds to the next
+               one (UI refresh, synced from the main build,
+               2026-12-01), computed from the same reads. */
+            function standingOf(d) {
+              if (!d || !d.me) return null;
+              var top = d.entries.length ? d.entries[0].timeMs : undefined;
+              return top === undefined ? null : rankMedalStanding(top, d.me.timeMs);
+            }
+            var weekSt = standingOf(rs[0]);
+            var allSt = standingOf(rs[1]);
+            if (weekSt || allSt) {
+              medalsEl.innerHTML =
+                (weekSt ? '<span class="grp"><span class="per">' + T("今週") + "</span>" + rankMedalNoteHtml(weekSt) + "</span>" : "") +
+                (allSt ? '<span class="grp"><span class="per">' + T("通算") + "</span>" + rankMedalNoteHtml(allSt) + "</span>" : "");
+              medalsEl.classList.remove("hidden");
             }
           });
           $("cb-q").classList.remove("hidden");
