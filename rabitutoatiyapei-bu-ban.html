@@ -132,7 +132,7 @@
          is the SINGLE entrance to the boss hub (the old
          ボス図鑑 / ランキング chips are gone): inside, the
          kings bands head the screen and the ボス図鑑 /
-         ランキング tabs switch the content — the title carries
+         ボスラッシュ / ランキング tabs switch the content — the title carries
          no champions or medals, only this入口. This shell's
          データ chip merges what used to be
          two separate entrances — save-slot switching and the
@@ -1058,9 +1058,10 @@
       }
       /* ---------- boss rush （ボスラッシュ, synced from the main
          build, 2026-11-24) ----------
-         Four course cards below the gallery roster (layout
-         pass, 2026-11-29: the roster leads the screen), and the
-         recovery-room screen the run returns to between fights.
+         Four course cards in the hub's own ボスラッシュ tab
+         (they sat below the gallery roster until the tab
+         split), and the recovery-room screen the run returns
+         to between fights.
          The golden carrot is the sheet carrot recolored to gold
          (assets/339ee3d2c36ad636.png), wearing the main build's
          pulsing gold glow and twinkling sparkles so it reads as
@@ -1534,9 +1535,10 @@
          ランキング screens: the kings bands （先週の王者 /
          今週の暫定王者） head it as a shared header, visible
          whichever tab is active, and below them the ボス図鑑 /
-         ランキング tabs switch between the gallery (tiles +
-         boss rush courses) and the ranking content (board list,
-         medals, certificate pickup). Boards open over the hub
+         ボスラッシュ / ランキング tabs switch between the
+         gallery (tiles only), the boss rush courses and the
+         ranking content (board list, medals, certificate
+         pickup). Boards open over the hub
          in the board overlay (z-index 70) and closing a board
          returns here; the certificate viewer (z-index 80) tops
          both. Champions / honors are read from the ranking API
@@ -1551,7 +1553,7 @@
          its 40–48px height, so a whole board screen (through
          the challenge button and the join box) fits one
          landscape screen. */
-      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
       .hub-tab {
         display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -2292,11 +2294,11 @@
          hub unification, synced from the main build, 2026-11-30):
          the kings bands head it as a shared header (#hub-kings,
          visible whichever tab is active), and below them the
-         ボス図鑑 / ランキング tabs switch between the gallery
-         (tiles + boss rush courses) and the ranking content
-         (board list, medals, certificate pickup — rendered into
-         #rank-home-body by the ranking module). Boards open
-         over the hub in #ov-ranking. -->
+         ボス図鑑 / ボスラッシュ / ランキング tabs switch
+         between the gallery (tiles only), the boss rush courses
+         and the ranking content (board list, medals, certificate
+         pickup — rendered into #rank-home-body by the ranking
+         module). Boards open over the hub in #ov-ranking. -->
     <div id="screen-bosses" class="page hidden">
       <main class="wrap">
         <div style="display:flex;align-items:center;gap:0.75rem">
@@ -2317,11 +2319,15 @@
         <div id="hub-myweek"></div>
         <div class="hub-tabs" role="tablist" aria-label="ボスバトルのタブ">
           <button type="button" id="hub-tab-gallery" class="hub-tab active" role="tab" aria-selected="true">ボス図鑑</button>
+          <button type="button" id="hub-tab-rush" class="hub-tab" role="tab" aria-selected="false">ボスラッシュ</button>
           <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
         </div>
         <div id="hub-pane-gallery">
           <p id="boss-gallery-sub" style="margin:0.75rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
           <div id="boss-gallery"></div>
+        </div>
+        <div id="hub-pane-rush" class="hidden">
+          <div id="boss-rush"></div>
         </div>
         <div id="hub-pane-ranking" class="hidden">
           <div id="rank-home-body"></div>
@@ -2934,6 +2940,8 @@
         "会話をおわる": "End the conversation",
         "次のセリフへ": "Next line",
         "ボスラッシュ「{name}」": "Boss Rush “{name}”",
+        "ボスラッシュ": "Boss Rush",
+        "ボスラッシュへもどる": "Back to the boss rush",
         "制覇！": "Conquered!",
         "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。": "Opening in a browser shows bars at the top and bottom. To play full-screen, use the share button's “Add to Home Screen” and open it from the home-screen icon. If bars still appear after adding, try deleting the icon and adding it again. Note: on iPhone, the browser and the home-screen app may keep records in different places. Making a transfer code under Data → Transfer Code first lets you carry your records straight into the home-screen version."
       };
@@ -4432,9 +4440,10 @@
          ボス図鑑 and ランキング screens — the kings bands head
          it as a shared header (renderHubKings, into #hub-kings),
          visible whichever tab is active, and below them the
-         ボス図鑑 / ランキング tabs switch between the gallery
-         and the ranking content (renderRankingHome, into
-         #rank-home-body). The hub's state object below still
+         ボス図鑑 / ボスラッシュ / ランキング tabs switch
+         between the gallery, the rush courses and the ranking
+         content (renderRankingHome, into #rank-home-body).
+         The hub's state object below still
          answers to rankHome — the leaders / honors helpers read
          it. (a) last week's
          confirmed champions on top, (b) then every board (the
@@ -4749,9 +4758,10 @@
          re-renders the hub when it lands, and any failure
          leaves its sections quietly empty, as before. */
       function openBossHub(tab) {
-        rankHome = { tab: tab === "ranking" ? "ranking" : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null };
+        rankHome = { tab: tab === "ranking" || tab === "rush" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null };
         bossWeekRanks = null;
         renderBossGallery();
+        renderBossRush();
         renderBossHub();
         showScreen("bosses");
         fetchBossWeekRanks();
@@ -4811,7 +4821,7 @@
       }
       function setHubTab(tab) {
         if (!rankHome) return;
-        rankHome.tab = tab === "ranking" ? "ranking" : "gallery";
+        rankHome.tab = tab === "ranking" || tab === "rush" ? tab : "gallery";
         renderBossHub();
       }
       /* The hub's shared frame: tab states, pane visibility,
@@ -4820,14 +4830,18 @@
         var rh = rankHome;
         if (!rh) return;
         var gTab = $("hub-tab-gallery");
+        var uTab = $("hub-tab-rush");
         var rTab = $("hub-tab-ranking");
-        if (gTab && rTab) {
+        if (gTab && uTab && rTab) {
           gTab.classList.toggle("active", rh.tab === "gallery");
           gTab.setAttribute("aria-selected", rh.tab === "gallery" ? "true" : "false");
+          uTab.classList.toggle("active", rh.tab === "rush");
+          uTab.setAttribute("aria-selected", rh.tab === "rush" ? "true" : "false");
           rTab.classList.toggle("active", rh.tab === "ranking");
           rTab.setAttribute("aria-selected", rh.tab === "ranking" ? "true" : "false");
         }
         $("hub-pane-gallery").classList.toggle("hidden", rh.tab !== "gallery");
+        $("hub-pane-rush").classList.toggle("hidden", rh.tab !== "rush");
         $("hub-pane-ranking").classList.toggle("hidden", rh.tab !== "ranking");
         renderHubKings();
         renderHubMyWeek();
@@ -5140,11 +5154,16 @@
         if (rankHome) rankHome.certIndex = null;
         $("ov-cert").classList.add("hidden");
       }
-      /* the hub's two tabs: 図鑑 (gallery + rush) and
-         ランキング (boards / medals / certificates) */
+      /* the hub's three tabs: 図鑑 (gallery tiles),
+         ボスラッシュ (the rush courses) and ランキング
+         (boards / medals / certificates) */
       $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("gallery");
+      });
+      $("hub-tab-rush").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        setHubTab("rush");
       });
       $("hub-tab-ranking").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -6691,13 +6710,14 @@
         setTText($("boss-gallery-sub"), "撃破 {beaten}/{total} —— 皇帝ボスとダークKの一覧。出会うと姿を現し、倒したボスはタップで再戦できる", { beaten: beaten, total: bosses.length });
         /* Layout pass (synced from the main build, 2026-11-29):
            the boss tiles lead the screen — the roster is the
-           gallery's main purpose — and the emperor note and the
-           boss rush (a secondary mode) follow them. */
+           gallery's main purpose — and the emperor note follows
+           them. The boss rush courses live in their own hub
+           tab now (renderBossRush below), no longer under the
+           roster. */
         var html = '<div class="boss-grid">';
         bosses.forEach(function (s) { html += bossTileHtml(s); });
         html += "</div>";
         html += '<p class="boss-gallery-note jp-wrap">' + tjp("皇帝ボスは、各ワールドの10番目で帰ってくる強化再戦。初戦で逃げたボスが、フェーズ2の技を最初から使ってくる。") + "</p>";
-        html += rushSectionHtml();
         $("boss-gallery").innerHTML = html;
         $("boss-gallery").querySelectorAll("[data-boss-info]").forEach(function (el) {
           el.addEventListener("click", function () {
@@ -6705,17 +6725,28 @@
             showConfirmBoss(Number(el.getAttribute("data-boss-info")));
           });
         });
-        $("boss-gallery").querySelectorAll("[data-rush-start]").forEach(function (el) {
+      }
+      /* The hub's ボスラッシュ tab: the four course cards,
+         exactly as they rendered under the gallery roster
+         before the tab split — same cards, same buttons. A
+         run started here returns to THIS tab (startRush's
+         default return), and a course's ranking board opened
+         here carries the rush tab as its hub return too. */
+      function renderBossRush() {
+        var box = $("boss-rush");
+        if (!box) return;
+        box.innerHTML = rushSectionHtml();
+        box.querySelectorAll("[data-rush-start]").forEach(function (el) {
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             startRush(el.getAttribute("data-rush-start"));
           });
         });
-        $("boss-gallery").querySelectorAll("[data-rush-board]").forEach(function (el) {
+        box.querySelectorAll("[data-rush-board]").forEach(function (el) {
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             var c = rushCourseById(el.getAttribute("data-rush-board"));
-            if (c) openRankingBoard(rankRushBoardId(c.id), T("{name}（ボスラッシュ）", { name: courseName(c) }), { hubTab: "gallery" });
+            if (c) openRankingBoard(rankRushBoardId(c.id), T("{name}（ボスラッシュ）", { name: courseName(c) }), { hubTab: "rush" });
           });
         });
       }
@@ -6875,8 +6906,8 @@
       /* ---------- boss rush （ボスラッシュ, synced from the main
          build, 2026-11-24) ----------
          Four courses of back-to-back emperor fights, entered from
-         inside this gallery (the gallery keeps its name and its
-         roster — the rush is one mode within it). Display order
+         the hub's own ボスラッシュ tab (the gallery tab keeps
+         only the roster). Display order
          is first → second → all → extra: the "all" course can
          open the moment Dark K falls, while "extra" needs the
          EXTRA worlds — which only open after Dark K — played
@@ -6976,8 +7007,8 @@
       var rushRun = null;
       /* Where this rush run returns to inside the boss hub
          (its HubReturn: the tab — and the board — it was
-         started from). Set by startRush; the gallery's course
-         cards start with the gallery tab, a board screen's
+         started from). Set by startRush; the rush tab's course
+         cards start with the rush tab, a board screen's
          challenge with that board. */
       var rushReturn = null;
       function recordRushClear(cid, totalTime) {
@@ -6994,7 +7025,7 @@
       function startRush(cid, ret) {
         var course = rushCourseById(cid);
         if (!course) return;
-        rushReturn = ret || { tab: "gallery" };
+        rushReturn = ret || { tab: "rush" };
         rushRun = { course: course, index: 0, hp: 3, carrots: course.carrots, totalTime: 0, totalMs: 0, lastResult: null, recordFired: false, rankRanks: null, rankFired: false };
         startGame(course.stages[0], { rush: true });
       }
@@ -7030,7 +7061,7 @@
         showScreen("rush");
       }
       function exitRush() {
-        var ret = rushReturn || { tab: "gallery" };
+        var ret = rushReturn || { tab: "rush" };
         rushRun = null;
         rushReturn = null;
         rushMode = false;
@@ -7154,7 +7185,7 @@
           html += '<div id="rush-ranking"></div>';
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">' + T("もう一度挑戦") + "</button>" +
             '<a id="rush-share" class="rush-btn" target="_blank" rel="noreferrer" aria-label="' + T("クリア結果をシェア") + '" href="' + xShareHref(rushClearShareText(courseName(course), rushRun.totalTime, rushRun.rankRanks ? rushRun.rankRanks.week : null)) + '">' + SHARE_SVG + T("シェア") + "</a>" +
-            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
+            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "rush" }) + "</button></div>";
         } else {
           html += '<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.3em;color:var(--dim)">BOSS RUSH</p>';
           html += '<h1 class="screen-title" style="margin-top:0.25rem">' + T("力尽きた…") + "</h1>";
@@ -7163,7 +7194,7 @@
           html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">' +
             T("{course} ／ 経過タイム {time} ／ 金の人参 あと{c}個残っていた", { course: courseName(course), time: fmtTime(rushRun.totalTime), c: rushRun.carrots }) + "</p>";
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">' + T("もう一度挑戦") + "</button>" +
-            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "gallery" }) + "</button></div>";
+            '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "rush" }) + "</button></div>";
         }
         $("rush-room").innerHTML = html;
         var retryBtn = $("rush-retry");
@@ -7825,6 +7856,7 @@
         setText(document.querySelector("#screen-bosses .screen-title"), "ボスバトル");
         setAria(document.querySelector(".hub-tabs"), "ボスバトルのタブ");
         setText($("hub-tab-gallery"), "ボス図鑑");
+        setText($("hub-tab-rush"), "ボスラッシュ");
         setText($("hub-tab-ranking"), "ランキング");
         setAria($("screen-rush"), "ボスラッシュ");
         /* stage select */
@@ -8016,11 +8048,13 @@
       var hubReturn = null;
       /* The exit-button label for a hub-started run: it names
          the exact place inside the hub the run returns to —
-         the board it came from, the ranking tab, or the
-         gallery tab. */
+         the board it came from, the ranking tab, the rush
+         tab, or the gallery tab. */
       function hubReturnLabel(ret) {
         if (ret && ret.board) return T("順位表へもどる");
-        return ret && ret.tab === "ranking" ? T("ランキングへもどる") : T("ボス図鑑へもどる");
+        if (ret && ret.tab === "ranking") return T("ランキングへもどる");
+        if (ret && ret.tab === "rush") return T("ボスラッシュへもどる");
+        return T("ボス図鑑へもどる");
       }
       /* True while the current run is one fight of a boss rush:
          the pause menu's exit then abandons the whole run, and
