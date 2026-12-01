@@ -1597,13 +1597,24 @@
          its 40–48px height, so a whole board screen (through
          the challenge button and the join box) fits one
          landscape screen. */
-      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
       .hub-tab {
+        position: relative;
         display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
         font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer;
       }
       .hub-tab.active { background: var(--accent); border-color: var(--accent); color: #fbf8ef; }
+      /* the medals tab's red dot (synced from the main build,
+         2026-12-01): shown while a certificate from last week
+         is waiting to be picked up, gone once the viewer has
+         been opened. Drawn by CSS rather than a child element,
+         so the locale pass rewriting the tab's text label can
+         never disturb it. */
+      .hub-tab.cert-waiting::after {
+        content: ""; position: absolute; right: 6px; top: 6px; width: 10px; height: 10px;
+        border-radius: 999px; background: #d43a2f; box-shadow: 0 0 0 2px var(--bg);
+      }
       .rh-section { margin-top: 1rem; }
       .rh-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; }
       .rh-h { margin: 0; font-size: 1rem; font-weight: 900; }
@@ -1703,6 +1714,26 @@
       .rh-fold-btn.gold:active { background: rgba(255, 255, 255, 0.3); }
       .rh-fold-btn.steel { border-top: 1px solid rgba(125, 147, 168, 0.35); color: #47617a; }
       .rh-fold-btn.steel:active { background: rgba(255, 255, 255, 0.4); }
+      /* fold ergonomics (synced from the main build,
+         2026-12-01): a foldable band's whole heading row is
+         the toggle too — a real button wearing the head's own
+         layout, so folding never means scrolling to the foot
+         of the expanded list first. The chevron rides at the
+         right, beside the band's HALL OF FAME / LIVE
+         STANDINGS tag. The body below glides through the
+         height animation renderHubKings drives on the
+         .rh-band-fold wrapper instead of jumping. */
+      button.rh-champ-head, button.rh-prov-head {
+        width: 100%; box-sizing: border-box; font: inherit; color: inherit; text-align: left;
+        background: transparent; border-top: none; border-left: none; border-right: none; cursor: pointer;
+      }
+      button.rh-champ-head:active { background: rgba(255, 255, 255, 0.25); }
+      button.rh-prov-head:active { background: rgba(255, 255, 255, 0.3); }
+      .rh-head-right { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+      .rh-head-right .rh-hof, .rh-head-right .rh-live { margin-left: 0; }
+      .rh-chev { font-size: 11px; font-weight: 900; }
+      .rh-champ-head .rh-chev { color: #8a6410; }
+      .rh-prov-head .rh-chev { color: #47617a; }
       /* kings bands layout (synced from the main build): in
          landscape the two bands sit side by side in two
          columns — last week's gold hall of fame on the left,
@@ -2251,7 +2282,7 @@
           <div class="hero-rabbit">
             <div class="rabbit-stand">
               <div class="rabbit-shadow" aria-hidden="true"></div>
-              <img src="assets/0ea60a2706f41409.png" alt="弓と矢筒を背負ったウサギの弓使い" />
+              <img src="assets/8492fb6070939b00.png" alt="弓と矢筒を背負ったウサギの弓使い" />
             </div>
             <div class="hero-shard">
               <span id="story-crystal"></span>
@@ -2387,6 +2418,7 @@
           <button type="button" id="hub-tab-rush" class="hub-tab active" role="tab" aria-selected="true">ボスラッシュ</button>
           <button type="button" id="hub-tab-gallery" class="hub-tab" role="tab" aria-selected="false">一騎打ち</button>
           <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
+          <button type="button" id="hub-tab-medals" class="hub-tab" role="tab" aria-selected="false">勲章</button>
         </div>
         <div id="hub-pane-rush">
           <div id="boss-rush"></div>
@@ -2397,6 +2429,9 @@
         </div>
         <div id="hub-pane-ranking" class="hidden">
           <div id="rank-home-body"></div>
+        </div>
+        <div id="hub-pane-medals" class="hidden">
+          <div id="medals-home-body"></div>
         </div>
       </main>
     </div>
@@ -4870,13 +4905,22 @@
         } catch (e) { /* storage unavailable — the choice just doesn't persist */ }
       }
       var rankHome = null;
+      /* A kings-band fold animation waiting to be applied by
+         the next renderHubKings: set by the fold toggles with
+         the height the band's body has right now, consumed
+         (once) by the render that swaps the content. Null
+         whenever the swap must be instant — data refreshes,
+         orientation changes, reduced motion. */
+      var kingsFoldAnim = null;
       /* Open the hub at a tab: fresh state, the gallery
          re-rendered for the current slot, and the three quiet
          fetches (champions / honors / leaders) fired — each
          re-renders the hub when it lands, and any failure
-         leaves its sections quietly empty, as before. */
+         leaves its sections quietly empty, as before. The
+         honors ride along from the start because the 勲章
+         tab's red dot needs them before the tab is opened. */
       function openBossHub(tab) {
-        rankHome = { tab: tab === "ranking" || tab === "rush" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, kingsTab: "this", myWeek: null, bandOpen: loadKingsBandOpen(), myKings: [] };
+        rankHome = { tab: tab === "ranking" || tab === "rush" || tab === "medals" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, certClaimed: false, kingsTab: "this", myWeek: null, bandOpen: loadKingsBandOpen(), myKings: [] };
         bossWeekRanks = null;
         renderBossGallery();
         renderBossRush();
@@ -4946,7 +4990,7 @@
       }
       function setHubTab(tab) {
         if (!rankHome) return;
-        rankHome.tab = tab === "ranking" || tab === "rush" ? tab : "gallery";
+        rankHome.tab = tab === "ranking" || tab === "rush" || tab === "medals" ? tab : "gallery";
         renderBossHub();
       }
       /* The hub's shared frame: tab states, pane visibility,
@@ -4957,20 +5001,35 @@
         var gTab = $("hub-tab-gallery");
         var uTab = $("hub-tab-rush");
         var rTab = $("hub-tab-ranking");
-        if (gTab && uTab && rTab) {
+        var mTab = $("hub-tab-medals");
+        if (gTab && uTab && rTab && mTab) {
           gTab.classList.toggle("active", rh.tab === "gallery");
           gTab.setAttribute("aria-selected", rh.tab === "gallery" ? "true" : "false");
           uTab.classList.toggle("active", rh.tab === "rush");
           uTab.setAttribute("aria-selected", rh.tab === "rush" ? "true" : "false");
           rTab.classList.toggle("active", rh.tab === "ranking");
           rTab.setAttribute("aria-selected", rh.tab === "ranking" ? "true" : "false");
+          mTab.classList.toggle("active", rh.tab === "medals");
+          mTab.setAttribute("aria-selected", rh.tab === "medals" ? "true" : "false");
+          /* The medals tab's red dot: a certificate from last
+             week is waiting and has not been picked up yet in
+             this hub visit (opening the viewer claims it —
+             see openCertificate). The dot itself is CSS
+             (.cert-waiting::after); only the class and the
+             aria-label change here. */
+          var certWaiting = !!rh.honors && !rh.certClaimed && rh.honors.certificates.length > 0;
+          mTab.classList.toggle("cert-waiting", certWaiting);
+          if (certWaiting) mTab.setAttribute("aria-label", T("勲章（受け取れる賞状あり）"));
+          else mTab.removeAttribute("aria-label");
         }
         $("hub-pane-gallery").classList.toggle("hidden", rh.tab !== "gallery");
         $("hub-pane-rush").classList.toggle("hidden", rh.tab !== "rush");
         $("hub-pane-ranking").classList.toggle("hidden", rh.tab !== "ranking");
+        $("hub-pane-medals").classList.toggle("hidden", rh.tab !== "medals");
         renderHubKings();
         renderHubMyWeek();
         renderRankingHome();
+        renderMedalsHome();
       }
       /* My week at a glance (UI refresh, synced from the main
          build, 2026-12-01): the personal summary strip under
@@ -5135,14 +5194,33 @@
           '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-last" data-kings-tab-btn="last" aria-selected="' + (kingsTab === "last") + '"><span class="tab-crown" aria-hidden="true">' + rankCrownSvg(14) + "</span>" + T("先週の王者") + "</button>" +
           '<button type="button" role="tab" class="rh-kings-tab rh-kings-tab-this" data-kings-tab-btn="this" aria-selected="' + (kingsTab === "this") + '"><span class="live-dot" aria-hidden="true"></span>' + T("今週の暫定王者") + "</button>" +
           "</div>";
-        html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><div class="rh-champ-head"><span class="rh-champ-crown">' + rankCrownSvg(18) + '</span><h3 class="rh-h">' + T("先週の王者") + "</h3>";
+        /* Fold ergonomics (synced from the main build,
+           2026-12-01): while the band can fold, its whole
+           heading row is the toggle — a button wearing the
+           head's layout, chevron and aria-expanded included —
+           so folding never means scrolling to the foot of the
+           expanded list first. The chevron follows bandOpen,
+           the state the tap changes. A band too short to fold
+           keeps the plain heading. The body (empty state /
+           lists / foot toggle) rides inside a .rh-band-fold
+           wrapper whose height the toggle animates, so the
+           content below glides instead of jumping. */
+        var hallFoldable = hallAll.length > foldLimit;
+        var hallHeadInner = '<span class="rh-champ-crown">' + rankCrownSvg(18) + '</span><h3 class="rh-h">' + T("先週の王者") + "</h3>";
         if (rh.champions && rankFmtWeekRange(rh.champions.week)) {
-          html += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
+          hallHeadInner += '<p class="rh-week">' + rankFmtWeekRange(rh.champions.week) + "</p>";
         }
-        html += '<span class="rh-hof" aria-hidden="true">HALL OF FAME</span></div>';
+        if (hallFoldable) {
+          hallHeadInner += '<span class="rh-head-right"><span class="rh-hof" aria-hidden="true">HALL OF FAME</span><span class="rh-chev" aria-hidden="true">' + (bandOpen.last ? "▴" : "▾") + "</span></span>";
+          html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><button type="button" class="rh-champ-head" data-kings-head="last" aria-expanded="' + bandOpen.last + '" aria-label="' + T(bandOpen.last ? "先週の王者をたたむ" : "先週の王者をひらく") + '">' + hallHeadInner + "</button>";
+        } else {
+          hallHeadInner += '<span class="rh-hof" aria-hidden="true">HALL OF FAME</span>';
+          html += '<section class="rh-section rh-champs" aria-label="' + T("先週の王者") + '"><div class="rh-champ-head">' + hallHeadInner + "</div>";
+        }
         if (rh.champions && hallMineCount > 0) {
           html += '<p class="rh-mine-line gold"><span class="rh-champ-crown">' + rankCrownSvg(13) + "</span>" + T("あなたは{n}ボードで先週の王者", { n: hallMineCount }) + "</p>";
         }
+        html += '<div class="rh-band-fold" data-band-fold="last"><div class="rh-band-fold-in">';
         if (rh.champions) {
           if (rh.champions.champions.length === 0) {
             html += '<p class="rh-empty">' + T("先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。") + "</p>";
@@ -5197,7 +5275,7 @@
             }
           }
         }
-        html += "</section>";
+        html += "</div></div></section>";
         /* (a2) This week's provisional kings — the live
            standings: every board that already has a record
            this week, with its current No.1, from the same
@@ -5210,15 +5288,23 @@
            same in dark mode (mirrors the main build). While
            the leaders fetch is in flight (or failed) the band
            shows its header only. */
-        html += '<section class="rh-prov" aria-label="' + T("今週の暫定王者") + '"><div class="rh-prov-head"><span class="live-dot" aria-hidden="true"></span><h3 class="rh-h">' + T("今週の暫定王者") + "</h3>" +
+        var provFoldable = provAll.length > foldLimit;
+        var provHeadInner = '<span class="live-dot" aria-hidden="true"></span><h3 class="rh-h">' + T("今週の暫定王者") + "</h3>" +
           '<span class="rh-prov-chip">' + T("暫定") + "</span>";
         if (rh.leadersWeek && rankFmtWeekRange(rh.leadersWeek)) {
-          html += '<p class="rh-week">' + rankFmtWeekRange(rh.leadersWeek) + "</p>";
+          provHeadInner += '<p class="rh-week">' + rankFmtWeekRange(rh.leadersWeek) + "</p>";
         }
-        html += '<span class="rh-live" aria-hidden="true">LIVE STANDINGS</span></div>';
+        if (provFoldable) {
+          provHeadInner += '<span class="rh-head-right"><span class="rh-live" aria-hidden="true">LIVE STANDINGS</span><span class="rh-chev" aria-hidden="true">' + (bandOpen.this ? "▴" : "▾") + "</span></span>";
+          html += '<section class="rh-prov" aria-label="' + T("今週の暫定王者") + '"><button type="button" class="rh-prov-head" data-kings-head="this" aria-expanded="' + bandOpen.this + '" aria-label="' + T(bandOpen.this ? "今週の暫定王者をたたむ" : "今週の暫定王者をひらく") + '">' + provHeadInner + "</button>";
+        } else {
+          provHeadInner += '<span class="rh-live" aria-hidden="true">LIVE STANDINGS</span>';
+          html += '<section class="rh-prov" aria-label="' + T("今週の暫定王者") + '"><div class="rh-prov-head">' + provHeadInner + "</div>";
+        }
         if (rh.leaders && provMineCount > 0) {
           html += '<p class="rh-mine-line steel"><span class="rh-mine-dot" aria-hidden="true"></span>' + T("あなたは{n}ボードで暫定1位", { n: provMineCount }) + "</p>";
         }
+        html += '<div class="rh-band-fold" data-band-fold="this"><div class="rh-band-fold-in">';
         if (rh.leaders) {
           var provisional = provisionalAll;
           if (provisional.length === 0) {
@@ -5274,7 +5360,7 @@
             }
           }
         }
-        html += "</section></div>";
+        html += "</div></div></section></div>";
         body.innerHTML = html;
         body.querySelectorAll("[data-rh-board]").forEach(function (el) {
           el.addEventListener("click", function () {
@@ -5289,11 +5375,11 @@
             renderHubKings();
           });
         });
-        body.querySelectorAll("[data-kings-fold]").forEach(function (el) {
+        body.querySelectorAll("[data-kings-fold], [data-kings-head]").forEach(function (el) {
           el.addEventListener("click", function () {
             RA.unlockAudio(); RA.sfx.click();
             if (!rankHome) return;
-            var band = el.getAttribute("data-kings-fold");
+            var band = el.getAttribute("data-kings-fold") || el.getAttribute("data-kings-head");
             var next = {
               last: !!(rankHome.bandOpen && rankHome.bandOpen.last),
               this: !!(rankHome.bandOpen && rankHome.bandOpen.this)
@@ -5301,9 +5387,53 @@
             if (band === "last") next.last = !next.last; else next.this = !next.this;
             rankHome.bandOpen = next;
             saveKingsBandOpen(next);
+            /* The height glide (mirrors the main build's
+               BandFold): remember the height the band's body
+               has right now; the render below swaps the
+               content, and renderHubKings' tail pins the new
+               body at this height and transitions it to the
+               new natural height, so what sits below the band
+               glides instead of jumping. Reduced motion — or a
+               band whose body is not on screen (the portrait
+               kings tab shows one band at a time) — swaps
+               instantly. */
+            kingsFoldAnim = null;
+            var foldEl = body.querySelector('[data-band-fold="' + band + '"]');
+            var reduced = false;
+            try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* no matchMedia — animate */ }
+            if (foldEl && !reduced && foldEl.offsetHeight > 0) {
+              kingsFoldAnim = { band: band, from: foldEl.offsetHeight };
+            }
             renderHubKings();
           });
         });
+        /* Consume a pending fold animation: pin the freshly
+           rendered body at the height the old content had,
+           then glide to the new content's natural height and
+           release back to auto, so later data changes reflow
+           freely. */
+        if (kingsFoldAnim) {
+          var anim = kingsFoldAnim;
+          kingsFoldAnim = null;
+          var wrap = body.querySelector('[data-band-fold="' + anim.band + '"]');
+          var inner = wrap ? wrap.firstElementChild : null;
+          if (wrap && inner) {
+            var targetH = inner.offsetHeight;
+            if (targetH !== anim.from) {
+              wrap.style.transition = "none";
+              wrap.style.height = anim.from + "px";
+              wrap.style.overflow = "hidden";
+              void wrap.offsetHeight;
+              wrap.style.transition = "height 0.38s cubic-bezier(0.4, 0, 0.2, 1)";
+              wrap.style.height = targetH + "px";
+              setTimeout(function () {
+                wrap.style.height = "";
+                wrap.style.overflow = "";
+                wrap.style.transition = "";
+              }, 420);
+            }
+          }
+        }
       }
       /* The fold limit follows the orientation (4 portrait /
          2 landscape): rotating the device re-renders the bands
@@ -5315,8 +5445,11 @@
         if (kingsMq.addEventListener) kingsMq.addEventListener("change", kingsMqChange);
         else if (kingsMq.addListener) kingsMq.addListener(kingsMqChange);
       } catch (e) { /* no matchMedia — the limit is read at render time anyway */ }
-      /* The hub's ランキング tab: every board, this device's
-         medals, and the certificate pickup. */
+      /* The hub's ランキング tab: every board — boards only.
+         This device's medals and the certificate pickup used
+         to sit below the boards here; they moved to their own
+         勲章 tab (renderMedalsHome below) on 2026-12-01,
+         synced from the main build. */
       function renderRankingHome() {
         var rh = rankHome;
         var body = $("rank-home-body");
@@ -5331,10 +5464,31 @@
         html += '<section class="rh-section" aria-label="' + T("ボード一覧") + '"><h3 class="rh-h">' + T("ボード一覧") + "</h3>" +
           '<p class="rh-note jp-wrap">' + tjp("ボスラッシュと一騎打ちの記録。今週と通算の順位が見られます。") + "</p>" +
           rankHomeBoardsHtml() + "</section>";
-        /* (c) This device's medals — the four kinds, stacked as
+        body.innerHTML = html;
+        body.querySelectorAll("[data-rh-board]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            openHubBoard(el.getAttribute("data-rh-board"));
+          });
+        });
+      }
+      /* The hub's 勲章 tab: this device's medals — the four
+         kinds, stacked as ×n — and, when last week left a
+         first place in this device's name, the certificate
+         pickup. The honors are fetched once by the hub (so
+         the tab button can wear its red dot while a
+         certificate waits) and nothing here is persisted
+         locally; a failed fetch leaves the tab quietly empty
+         instead of raising an error, in the hub's convention. */
+      function renderMedalsHome() {
+        var rh = rankHome;
+        var body = $("medals-home-body");
+        if (!rh || !body) return;
+        var html = "";
+        /* This device's medals — the four kinds, stacked as
            ×n. A kind not yet earned stays dimmed with a ×0, so
            the collection's shape is visible from the start.
-           (d) The certificate pickup sits with the medals: it
+           The certificate pickup sits with the medals: it
            exists only when last week left a first place in this
            device's name. The whole section waits for the honors
            answer — a failure leaves it quietly absent. */
@@ -5356,12 +5510,6 @@
           html += "</section>";
         }
         body.innerHTML = html;
-        body.querySelectorAll("[data-rh-board]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            RA.unlockAudio(); RA.sfx.click();
-            openHubBoard(el.getAttribute("data-rh-board"));
-          });
-        });
         var certBtn = $("rh-cert-open");
         if (certBtn) certBtn.addEventListener("click", function () {
           RA.unlockAudio(); RA.sfx.click();
@@ -5375,6 +5523,13 @@
         if (!rankHome || !rankHome.honors) return;
         var certs = rankHome.honors.certificates;
         if (!certs.length) return;
+        /* Opening the viewer IS the claim (there is no
+           server-side claim): the 勲章 tab's red dot drops
+           for the rest of this hub visit. */
+        if (!rankHome.certClaimed) {
+          rankHome.certClaimed = true;
+          renderBossHub();
+        }
         rankHome.certIndex = ((index % certs.length) + certs.length) % certs.length;
         var cert = certs[rankHome.certIndex];
         var title = rankBoardTitle(cert.board, true);
@@ -5395,10 +5550,11 @@
         if (rankHome) rankHome.certIndex = null;
         $("ov-cert").classList.add("hidden");
       }
-      /* the hub's three tabs, in display order:
+      /* the hub's four tabs, in display order:
          ボスラッシュ (the rush courses), 一騎打ち (the
-         gallery tiles; internal id "gallery") and ランキング
-         (boards / medals / certificates) */
+         gallery tiles; internal id "gallery"), ランキング
+         (boards only) and 勲章 (this device's medals and the
+         certificate pickup) */
       $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("gallery");
@@ -5410,6 +5566,10 @@
       $("hub-tab-ranking").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("ranking");
+      });
+      $("hub-tab-medals").addEventListener("click", function () {
+        RA.unlockAudio(); RA.sfx.click();
+        setHubTab("medals");
       });
       $("cert-close").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -8111,6 +8271,7 @@
         setText($("hub-tab-gallery"), "一騎打ち");
         setText($("hub-tab-rush"), "ボスラッシュ");
         setText($("hub-tab-ranking"), "ランキング");
+        setText($("hub-tab-medals"), "勲章");
         setAria($("screen-rush"), "ボスラッシュ");
         /* stage select */
         setText(document.querySelector("#screen-select .screen-title"), "ステージ選択");
