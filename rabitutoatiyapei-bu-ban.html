@@ -5659,13 +5659,13 @@
          story is not over, so it never gets one) ---------- */
       function openCredits() {
         var bossNames = [];
-        STAGES.forEach(function (s) { if (s.boss && bossNames.indexOf(s.boss.name) < 0) bossNames.push(s.boss.name); });
+        STAGES.forEach(function (s) { if (s.world <= 10 && s.boss && bossNames.indexOf(s.boss.name) < 0) bossNames.push(s.boss.name); });
         var stars = STAGES.reduce(function (sum, s) { var r = recOf(s.id); return sum + (r ? r.bestStars : 0); }, 0);
         var html = '<p class="c-kicker">TRUE ENDING</p><h2 class="jp-wrap">' + jpStr(RA.endingTitle()) + "</h2>" +
           '<div style="margin-top:1rem;display:flex;justify-content:center">' + carrotCrystalHtml(new Set(STAGES.map(function (s) { return s.id; })), { heart: true, height: 118 }) + "</div>" +
           '<div class="c-lines">' + RA.endingLines().map(function (l) { return '<p class="jp-wrap">' + jpStr(l) + "</p>"; }).join("") + "</div>" +
           "<h3>" + T("— 旅の記録 —") + "</h3>" +
-          RA.WORLD_DEFS.map(function (w) {
+          RA.WORLD_DEFS.filter(function (w) { return w.world <= 10; }).map(function (w) {
             return '<div class="c-world"><p class="t jp-wrap">' + jpStr(worldTab(w.world) + "　" + worldName(w)) + '<span class="jp-wrap">' + jpStr(worldSub(w)) + '</span></p><p class="d jp-wrap">' + jpStr(RA.worldStoryOf(w.world) || "") + "</p></div>";
           }).join("") +
           "<h3>" + T("— たたかったボスたち —") + "</h3>" +
