@@ -754,8 +754,10 @@
          column stacks under it in portrait and stands on the
          right in landscape, where the hero is exactly one
          screen tall so every control fits with no scrolling.
-         The sound toggle stands free in the hero's top-right
-         corner in both orientations. */
+         The ? / language / sound cluster stands at the hero's
+         top-right in landscape; in portrait it moves down into
+         the cream band below the hero (see the portrait block
+         under .cover-help). */
       .cover-sound { position: absolute; right: 1.25rem; top: 1.5rem; z-index: 2; }
       /* language toggle next to the sound toggle on the title
          cover (mirrors the main build's LocaleToggle): a small
@@ -763,13 +765,40 @@
       .locale-toggle { position: absolute; right: calc(1.25rem + 2.75rem + 0.5rem); top: 1.5rem; z-index: 2; display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid rgba(251, 248, 239, 0.35); background: rgba(26, 32, 24, 0.45); }
       .locale-toggle button { border: 0; background: transparent; color: #fbf8ef; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
       .locale-toggle button.on { background: var(--accent); color: #fff; }
-      /* title top-right control cluster: the small ? button, the
-         language toggle and the sound toggle share one row at the
-         cover's top-right corner (the ? opens the save-notes popup,
-         #ov-save-help — the notes no longer hang below the hero) */
-      .cover-top-controls { position: absolute; right: 1.25rem; top: 1.5rem; z-index: 3; display: flex; align-items: center; gap: 0.5rem; }
+      /* title control cluster: the small ? button, the language
+         toggle and the sound toggle share one row (the ? opens
+         the save-notes popup, #ov-save-help — the notes no longer
+         hang below the hero). The cluster's element lives BELOW
+         the hero in the DOM, as the first thing in the cream band
+         under it: in landscape it is lifted back over the hero's
+         top-right corner by the absolute rule here (anchored to
+         #screen-title), and in portrait it simply stays in flow
+         in the band — see the portrait block below. */
+      #screen-title { position: relative; }
+      .cover-top-controls { position: absolute; right: max(1.25rem, calc((100% - 48rem) / 2 + 1.25rem)); top: 1.5rem; z-index: 3; display: flex; align-items: center; gap: 0.5rem; }
       .cover-top-controls .cover-sound, .cover-top-controls .locale-toggle { position: static; }
       .cover-help { width: 32px; height: 32px; min-height: 32px; font-size: 16px; font-weight: 900; line-height: 1; }
+      /* portrait title (synced from the main build, 2026-12-02):
+         the whole composition starts a step lower (the taller top
+         padding), and the control cluster leaves the hero art —
+         on the art it crowded the title and overlapped its first
+         line — for the cream band below the hero, right-aligned
+         in the band's own width, wearing its light styling (the
+         main build's portrait LocaleToggle / SoundToggle) with
+         the ? button riding along in the same row. Landscape is
+         untouched: the cluster stays at the hero's top-right and
+         the hero stays exactly one screen tall, no scrolling. */
+      @media (orientation: portrait) {
+        .cover-inner { padding-top: 2.5rem; }
+        .cover-top-controls {
+          position: static; justify-content: flex-end;
+          width: 100%; max-width: 28rem; margin: 0 auto; padding: 0.875rem 1.25rem 0;
+        }
+        .cover-top-controls .icon-btn.dark { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+        .cover-top-controls .locale-toggle { border-color: var(--border); background: var(--surface); }
+        .cover-top-controls .locale-toggle button { color: var(--text); }
+        .cover-top-controls .locale-toggle button.on { color: #fff; }
+      }
       /* save-notes popup (opened from the title's ? button): the
          dialog pattern of the other confirm overlays, left-aligned
          short lines so the three points read at a glance */
@@ -2265,14 +2294,6 @@
         <img class="cover-bg" src="assets/8524f399e57641cd.jpg" alt="" aria-hidden="true" />
         <div class="cover-veil" aria-hidden="true"></div>
         <div class="cover-inner">
-          <div class="cover-top-controls">
-          <button type="button" id="btn-save-help" class="icon-btn dark cover-help" aria-label="セーブについての説明を開く">?</button>
-          <div class="locale-toggle" role="group" aria-label="Language">
-            <button type="button" id="locale-ja" aria-pressed="true">JA</button>
-            <button type="button" id="locale-en" aria-pressed="false">EN</button>
-          </div>
-          <button type="button" class="icon-btn dark sound-toggle cover-sound" aria-label="サウンドをオフにする"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
-          </div>
           <div class="cover-left">
             <div>
               <p class="kicker light">RABBIT ARCHER — 横スクロールアクション</p>
@@ -2310,12 +2331,26 @@
           </section>
         </div>
       </header>
+      <!-- The title's control cluster lives here, below the hero:
+           in portrait it renders in flow in this cream band,
+           right-aligned; in landscape CSS lifts it back over the
+           hero's top-right corner (see .cover-top-controls). -->
+      <div class="cover-top-controls">
+        <button type="button" id="btn-save-help" class="icon-btn dark cover-help" aria-label="セーブについての説明を開く">?</button>
+        <div class="locale-toggle" role="group" aria-label="Language">
+          <button type="button" id="locale-ja" aria-pressed="true">JA</button>
+          <button type="button" id="locale-en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn dark sound-toggle cover-sound" aria-label="サウンドをオフにする"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+      </div>
 
-      <!-- Nothing hangs below the hero any more: the save notes
-           that used to sit here as an always-visible paragraph
-           moved into the ? popup at the cover's top-right
-           (#ov-save-help), so the title screen is exactly the
-           hero — one viewport tall, no vertical scroll. -->
+      <!-- No explanatory text hangs below the hero any more: the
+           save notes that used to sit here as an always-visible
+           paragraph moved into the ? popup (#ov-save-help). Only
+           the control cluster rides in the band below the hero,
+           and only in portrait — in landscape it sits over the
+           hero's top-right and the title stays exactly one
+           viewport tall, no vertical scroll. -->
     </div>
 
     <!-- ============ SAVE SLOTS ============ -->
