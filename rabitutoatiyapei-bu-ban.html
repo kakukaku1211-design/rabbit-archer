@@ -1554,11 +1554,12 @@
          #screen-bosses page) that unifies the old ボス図鑑 and
          ランキング screens: the kings bands （先週の王者 /
          今週の暫定王者） head it as a shared header, visible
-         whichever tab is active, and below them the ボス図鑑 /
-         ボスラッシュ / ランキング tabs switch between the
-         gallery (tiles only), the boss rush courses and the
-         ranking content (board list, medals, certificate
-         pickup). Boards open over the hub
+         whichever tab is active, and below them the
+         ボスラッシュ / 一騎打ち / ランキング tabs switch
+         between the boss rush courses, the gallery (tiles
+         only — the duel tab, renamed from ボス図鑑 on
+         2026-12-01) and the ranking content (board list,
+         medals, certificate pickup). Boards open over the hub
          in the board overlay (z-index 70) and closing a board
          returns here; the certificate viewer (z-index 80) tops
          both. Champions / honors are read from the ranking API
@@ -1758,14 +1759,15 @@
          from the main build). The ranking surfaces — the two
          kings bands and the board list — never mix the two
          kinds of board into one run of rows: each splits into
-         a 「ボス単体」 section and a 「ボスラッシュ」 section
-         under its own small heading (same screen, headings
-         only, no tabs). A rush row wears the short course name
+         a 「ボスラッシュ」 section and a 「一騎打ち」 section
+         under its own small heading — rush first, matching
+         the hub's tab order (same screen, headings only, no
+         tabs). A rush row wears the short course name
          alone (never the truncating 「（ボスラッシュ）」 suffix)
          plus a chip beside it, so the kind is readable at a
          glance. The band headings wear their band's ink; the
-         rush heading of a band also rules a hairline above
-         itself when a boss section precedes it. */
+         duel heading of a band also rules a hairline above
+         itself when a rush section precedes it. */
       .rh-sec-h { margin: 0; padding: 0.5rem 0.75rem 0.125rem; font-size: 10px; font-weight: 900; letter-spacing: 0.18em; }
       .rh-champs .rh-sec-h { color: #8a6410; }
       .rh-prov .rh-sec-h { color: #47617a; }
@@ -2217,7 +2219,7 @@
             </div>
             <div class="cover-chips">
               <button type="button" id="btn-story" class="cover-chip" aria-label="ものがたりを見る（オープニングとエンディングを選ぶ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M12 7l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 11.8l-1.85 1-.35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg>ものがたり</button>
-              <button type="button" id="btn-boss-battle" class="cover-chip" aria-label="ボスバトル —— ボス図鑑とランキングのハブを開く"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l10 10"/><path d="M14.5 14.5l-1.8 1.8a2.1 2.1 0 0 1-3-3l1.8-1.8"/><path d="M19.5 4.5l-10 10"/><path d="M9.5 14.5l1.8 1.8a2.1 2.1 0 0 0 3-3l-1.8-1.8"/><path d="M3 21l2.2-2.2M21 21l-2.2-2.2"/></svg>ボスバトル</button>
+              <button type="button" id="btn-boss-battle" class="cover-chip" aria-label="ボスバトル —— ボスラッシュと一騎打ちとランキングのハブを開く"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l10 10"/><path d="M14.5 14.5l-1.8 1.8a2.1 2.1 0 0 1-3-3l1.8-1.8"/><path d="M19.5 4.5l-10 10"/><path d="M9.5 14.5l1.8 1.8a2.1 2.1 0 0 0 3-3l-1.8-1.8"/><path d="M3 21l2.2-2.2M21 21l-2.2-2.2"/></svg>ボスバトル</button>
               <button type="button" id="btn-slots" class="cover-chip" aria-label="データ —— セーブデータ1 で あそんでいます（切替・引き継ぎ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.4" rx="7" ry="2.7"/><path d="M5 5.4v13.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.4"/><path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg>データ</button>
             </div>
             <p id="story-extra-note" class="cover-extra-note hidden"></p>
@@ -2314,11 +2316,14 @@
          hub unification, synced from the main build, 2026-11-30):
          the kings bands head it as a shared header (#hub-kings,
          visible whichever tab is active), and below them the
-         ボス図鑑 / ボスラッシュ / ランキング tabs switch
-         between the gallery (tiles only), the boss rush courses
-         and the ranking content (board list, medals, certificate
-         pickup — rendered into #rank-home-body by the ranking
-         module). Boards open over the hub in #ov-ranking. -->
+         ボスラッシュ / 一騎打ち / ランキング tabs switch
+         between the boss rush courses, the gallery (tiles
+         only — the duel tab, the old ボス図鑑 tab renamed
+         一騎打ち on 2026-12-01) and the ranking content
+         (board list, medals, certificate pickup — rendered
+         into #rank-home-body by the ranking module). The rush
+         tab is the opening view. Boards open over the hub in
+         #ov-ranking. -->
     <div id="screen-bosses" class="page hidden">
       <main class="wrap">
         <div style="display:flex;align-items:center;gap:0.75rem">
@@ -2338,16 +2343,16 @@
              then -->
         <div id="hub-myweek"></div>
         <div class="hub-tabs" role="tablist" aria-label="ボスバトルのタブ">
-          <button type="button" id="hub-tab-gallery" class="hub-tab active" role="tab" aria-selected="true">ボス図鑑</button>
-          <button type="button" id="hub-tab-rush" class="hub-tab" role="tab" aria-selected="false">ボスラッシュ</button>
+          <button type="button" id="hub-tab-rush" class="hub-tab active" role="tab" aria-selected="true">ボスラッシュ</button>
+          <button type="button" id="hub-tab-gallery" class="hub-tab" role="tab" aria-selected="false">一騎打ち</button>
           <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
         </div>
-        <div id="hub-pane-gallery">
+        <div id="hub-pane-rush">
+          <div id="boss-rush"></div>
+        </div>
+        <div id="hub-pane-gallery" class="hidden">
           <p id="boss-gallery-sub" style="margin:0.75rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
           <div id="boss-gallery"></div>
-        </div>
-        <div id="hub-pane-rush" class="hidden">
-          <div id="boss-rush"></div>
         </div>
         <div id="hub-pane-ranking" class="hidden">
           <div id="rank-home-body"></div>
@@ -2975,6 +2980,10 @@
       function stageName(s) { return RA.stageNameOf(s); }
       function stageSubText(s) { return isEn() ? "" : s.sub; }
       function bossName(jp) { return RA.bossNameOf(jp); }
+      /* the single-boss division's section heading (kings
+         bands / ranking board list): JA 「一騎打ち」, EN the
+         plural "Duels" via the name helper in game.js */
+      function duelSection() { return RA.duelSectionOf(); }
       function tierLabel(jp) { return RA.tierLabelOf(jp); }
       function stageDesc(s) { return RA.stageDescOf(s); }
       function worldTab(id) { return id > 10 ? T("エクストラ{n}", { n: id - 10 }) : T("ワールド{n}", { n: id }); }
@@ -4460,9 +4469,13 @@
          ボス図鑑 and ランキング screens — the kings bands head
          it as a shared header (renderHubKings, into #hub-kings),
          visible whichever tab is active, and below them the
-         ボス図鑑 / ボスラッシュ / ランキング tabs switch
-         between the gallery, the rush courses and the ranking
-         content (renderRankingHome, into #rank-home-body).
+         ボスラッシュ / 一騎打ち / ランキング tabs switch
+         between the rush courses, the gallery (the duel tab —
+         the old ボス図鑑 tab renamed 一騎打ち on 2026-12-01,
+         content unchanged, internal id still "gallery") and
+         the ranking content (renderRankingHome, into
+         #rank-home-body). The rush tab is the hub's opening
+         view (the reorder of 2026-12-01).
          The hub's state object below still
          answers to rankHome — the leaders / honors helpers read
          it. (a) last week's
@@ -4604,9 +4617,10 @@
          kinds of board into one run of rows: single-boss
          boards and boss-rush courses are different competitions
          (a sprint against one boss vs a back-to-back gauntlet),
-         so each surface splits into a 「ボス単体」 section and a
-         「ボスラッシュ」 section under its own small heading —
-         same screen, headings only, no tabs hiding either kind.
+         so each surface splits into a 「ボスラッシュ」 section and a
+         「一騎打ち」 section under its own small heading —
+         rush first, matching the hub's tab order; same screen,
+         headings only, no tabs hiding either kind.
          A rush row wears the short course name alone (never the
          truncating 「（ボスラッシュ）」 suffix) plus this chip
          beside it, so the kind is readable at a glance. The
@@ -4897,7 +4911,10 @@
       }
       function rankHomeBoardsHtml() {
         var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
-        var html = '<h4 class="rh-board-h">' + T("ボス単体") + '</h4><div class="rh-board-grid">';
+        /* The rush courses first, then the duel boards —
+           the hub's rush-first order, matching the tabs
+           (the two grids are built apart and joined). */
+        var bossHtml = '<h4 class="rh-board-h rush">' + duelSection() + '</h4><div class="rh-board-grid">';
         bosses.forEach(function (s) {
           var isMet = bossMet(s);
           var board = rankBossBoardId(s.id);
@@ -4910,7 +4927,7 @@
               ? '<img src="' + icon + '" alt="" draggable="false"' + (isMet ? "" : ' class="silhouette"') + " />"
               : '<span class="unknown">?</span>') +
             "</span>";
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' +
+          bossHtml += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' +
             (isMet ? escHtml(T("{name}のランキングを開く", { name: bossName(s.boss.name) })) : T("まだ出会っていないボスのランキングを開く")) + '">' +
             face +
             '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(bossName(s.boss.name)) : "？？？") + "</span>" +
@@ -4918,7 +4935,8 @@
             rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
-        html += '</div><h4 class="rh-board-h rush">' + T("ボスラッシュ") + '</h4><div class="rh-board-grid">';
+        bossHtml += "</div>";
+        var html = '<h4 class="rh-board-h">' + T("ボスラッシュ") + '</h4><div class="rh-board-grid">';
         RUSH_COURSES.forEach(function (c) {
           var unlocked = c.stages.every(function (id) { return isCleared(id); });
           var board = rankRushBoardId(c.id);
@@ -4942,7 +4960,7 @@
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
         html += "</div>";
-        return html;
+        return html + bossHtml;
       }
       /* The hub's shared header: the kings bands, rendered
          above the tabs so they stay on screen whichever tab is
@@ -4981,9 +4999,10 @@
           if (rh.champions.champions.length === 0) {
             html += '<p class="rh-empty">' + T("先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。") + "</p>";
           } else {
-            /* The band's two sections: single-boss boards
-               first, then the rush courses — never interleaved
-               (see the section note at rankRushChip). A section
+            /* The band's two sections: the rush courses
+               first, then the single-boss (duel) boards — never
+               interleaved (see the section note at
+               rankRushChip). A section
                renders only when it has rows; the empty state
                above still covers "nothing at all". One row
                builder is shared by both sections; rush rows
@@ -5006,14 +5025,14 @@
                 (c.streak >= 2 ? '<span class="streak-chip">' + T("{n}連覇中", { n: c.streak }) + "</span>" : "") + "</span></span>" +
                 '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></div></li>";
             };
-            if (hallBoss.length > 0) {
-              html += '<h4 class="rh-sec-h">' + T("ボス単体") + '</h4><ol class="champ-list">';
-              hallBoss.forEach(function (c) { html += champRowHtml(c); });
+            if (hallRush.length > 0) {
+              html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="champ-list">';
+              hallRush.forEach(function (c) { html += champRowHtml(c); });
               html += "</ol>";
             }
-            if (hallRush.length > 0) {
-              html += '<h4 class="rh-sec-h' + (hallBoss.length > 0 ? " sep" : "") + '">' + T("ボスラッシュ") + '</h4><ol class="champ-list">';
-              hallRush.forEach(function (c) { html += champRowHtml(c); });
+            if (hallBoss.length > 0) {
+              html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
+              hallBoss.forEach(function (c) { html += champRowHtml(c); });
               html += "</ol>";
             }
           }
@@ -5044,8 +5063,9 @@
           } else {
             /* The band's two sections, split exactly like the
                hall of fame's (see the section note at
-               rankRushChip): single-boss boards first, then
-               the rush courses, each under its own heading.
+               rankRushChip): the rush courses first, then
+               the single-boss (duel) boards, each under its
+               own heading.
                One row builder is shared; rush rows show the
                bare course name plus the steel chip, while the
                aria label keeps the full board title. */
@@ -5067,14 +5087,14 @@
                 '<span class="prov-time">' + fmtTimeMs(p.timeMs) + "</span>" +
                 '<span class="prov-arrow" aria-hidden="true">›</span></button></li>';
             };
-            if (provBoss.length > 0) {
-              html += '<h4 class="rh-sec-h">' + T("ボス単体") + '</h4><ol class="prov-list">';
-              provBoss.forEach(function (p) { html += provRowHtml(p); });
+            if (provRush.length > 0) {
+              html += '<h4 class="rh-sec-h">' + T("ボスラッシュ") + '</h4><ol class="prov-list">';
+              provRush.forEach(function (p) { html += provRowHtml(p); });
               html += "</ol>";
             }
-            if (provRush.length > 0) {
-              html += '<h4 class="rh-sec-h' + (provBoss.length > 0 ? " sep" : "") + '">' + T("ボスラッシュ") + '</h4><ol class="prov-list">';
-              provRush.forEach(function (p) { html += provRowHtml(p); });
+            if (provBoss.length > 0) {
+              html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
+              provBoss.forEach(function (p) { html += provRowHtml(p); });
               html += "</ol>";
             }
           }
@@ -5102,13 +5122,14 @@
         var body = $("rank-home-body");
         if (!rh || !body) return;
         var html = "";
-        /* (b) Every board: the 13 boss boards (emperor bosses +
-           Dark K, the gallery's roster) and the 4 rush courses.
+        /* (b) Every board: the 4 rush courses first, then
+           the 13 boss boards (emperor bosses + Dark K, the
+           duel tab's roster) — the hub's rush-first order.
            Each row opens that board's existing board screen; an
            unmet boss's name stays ？？？ — the row still opens,
            showing only nicknames and times. */
         html += '<section class="rh-section" aria-label="' + T("ボード一覧") + '"><h3 class="rh-h">' + T("ボード一覧") + "</h3>" +
-          '<p class="rh-note jp-wrap">' + tjp("ボス単体とボスラッシュの記録。今週と通算の順位が見られます。") + "</p>" +
+          '<p class="rh-note jp-wrap">' + tjp("ボスラッシュと一騎打ちの記録。今週と通算の順位が見られます。") + "</p>" +
           rankHomeBoardsHtml() + "</section>";
         /* (c) This device's medals — the four kinds, stacked as
            ×n. A kind not yet earned stays dimmed with a ×0, so
@@ -5174,8 +5195,9 @@
         if (rankHome) rankHome.certIndex = null;
         $("ov-cert").classList.add("hidden");
       }
-      /* the hub's three tabs: 図鑑 (gallery tiles),
-         ボスラッシュ (the rush courses) and ランキング
+      /* the hub's three tabs, in display order:
+         ボスラッシュ (the rush courses), 一騎打ち (the
+         gallery tiles; internal id "gallery") and ランキング
          (boards / medals / certificates) */
       $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -7753,7 +7775,7 @@
       $("btn-slots-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
 
       $("btn-select").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSelect(); });
-      $("btn-boss-battle").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossHub("gallery"); });
+      $("btn-boss-battle").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossHub("rush"); });
       $("btn-bosses-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeBossHub(); });
       $("btn-back-title").addEventListener("click", function () { renderTitle(); showScreen("title"); });
       $("btn-story").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openStoryMenu(); });
@@ -7822,7 +7844,7 @@
         setText($("all-clear"), "全ステージ制覇！ おつかれさま——タイムとコインの記録更新に挑もう。");
         setAria($("btn-story"), "ものがたりを見る（オープニングとエンディングを選ぶ）");
         setBtnLabel($("btn-story"), T("ものがたり"));
-        setAria($("btn-boss-battle"), "ボスバトル —— ボス図鑑とランキングのハブを開く");
+        setAria($("btn-boss-battle"), "ボスバトル —— ボスラッシュと一騎打ちとランキングのハブを開く");
         setBtnLabel($("btn-boss-battle"), T("ボスバトル"));
         setBtnLabel($("btn-slots"), T("データ"));
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
@@ -7875,7 +7897,7 @@
         /* boss hub */
         setText(document.querySelector("#screen-bosses .screen-title"), "ボスバトル");
         setAria(document.querySelector(".hub-tabs"), "ボスバトルのタブ");
-        setText($("hub-tab-gallery"), "ボス図鑑");
+        setText($("hub-tab-gallery"), "一騎打ち");
         setText($("hub-tab-rush"), "ボスラッシュ");
         setText($("hub-tab-ranking"), "ランキング");
         setAria($("screen-rush"), "ボスラッシュ");
@@ -8074,7 +8096,7 @@
         if (ret && ret.board) return T("順位表へもどる");
         if (ret && ret.tab === "ranking") return T("ランキングへもどる");
         if (ret && ret.tab === "rush") return T("ボスラッシュへもどる");
-        return T("ボス図鑑へもどる");
+        return T("一騎打ちへもどる");
       }
       /* True while the current run is one fight of a boss rush:
          the pause menu's exit then abandons the whole run, and
@@ -8518,7 +8540,7 @@
         if (game) { game.destroy(); game = null; }
         var ret = hubReturn;
         hubReturn = null;
-        openBossHub(ret ? ret.tab : "gallery");
+        openBossHub(ret ? ret.tab : "rush");
         if (ret && ret.board) openRankingBoard(ret.board.board, ret.board.title, { hubTab: ret.tab });
       }
       /* pause / game over: back to the map of the world just
