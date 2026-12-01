@@ -31,7 +31,7 @@
          audio and story changes belong in the main build. This shell
          owns the per-device saves and the transfer codes, and talks
          to the game only through window.RabbitArcher. -->
-    <title>ラビットアーチャー配布版</title>
+    <title>ラビットアーチャー</title>
     <!-- OGP / Twitter card: a shared link (the clear screen's
          share button, or any SNS post carrying the URL) renders
          as a large card with the cover-art icon -->
@@ -735,6 +735,14 @@
 
       /* ---------- title cover (green key visual) ---------- */
       .cover { position: relative; overflow: hidden; background: #79bfe0; }
+      /* the title screen is the hero alone: in landscape it is
+         locked to exactly one viewport tall so the page never
+         scrolls vertically on the title */
+      @media (orientation: landscape) {
+        #screen-title { height: 100vh; height: 100svh; height: 100dvh; overflow: hidden; }
+        #screen-title .cover, #screen-title .cover-inner { height: 100%; }
+        #screen-title .cover-inner { min-height: 0; }
+      }
       .cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
       .cover-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(22, 36, 15, 0.60), rgba(22, 36, 15, 0.05), rgba(22, 36, 15, 0.65)); }
       .cover-inner { position: relative; margin: 0 auto; width: 100%; max-width: 28rem; min-height: 618px; display: flex; flex-direction: column; padding: 1.5rem 1.25rem 1.25rem; }
@@ -755,6 +763,21 @@
       .locale-toggle { position: absolute; right: calc(1.25rem + 2.75rem + 0.5rem); top: 1.5rem; z-index: 2; display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid rgba(251, 248, 239, 0.35); background: rgba(26, 32, 24, 0.45); }
       .locale-toggle button { border: 0; background: transparent; color: #fbf8ef; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
       .locale-toggle button.on { background: var(--accent); color: #fff; }
+      /* title top-right control cluster: the small ? button, the
+         language toggle and the sound toggle share one row at the
+         cover's top-right corner (the ? opens the save-notes popup,
+         #ov-save-help — the notes no longer hang below the hero) */
+      .cover-top-controls { position: absolute; right: 1.25rem; top: 1.5rem; z-index: 3; display: flex; align-items: center; gap: 0.5rem; }
+      .cover-top-controls .cover-sound, .cover-top-controls .locale-toggle { position: static; }
+      .cover-help { width: 32px; height: 32px; min-height: 32px; font-size: 16px; font-weight: 900; line-height: 1; }
+      /* save-notes popup (opened from the title's ? button): the
+         dialog pattern of the other confirm overlays, left-aligned
+         short lines so the three points read at a glance */
+      .save-help-dialog { text-align: left; }
+      .save-help-dialog h2 { font-size: 1.25rem; }
+      .save-help-lines { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+      .save-help-lines p { margin: 0; font-size: 0.875rem; line-height: 1.75; }
+      .save-help-close { margin-top: 1rem; }
       /* English prose wraps on word boundaries: the Japanese
          bunsetsu wrapping applies only in Japanese mode */
       body.locale-en .jp-wrap { word-break: normal; line-break: auto; overflow-wrap: break-word; }
@@ -1929,6 +1952,7 @@
         .cover-actions { margin-top: 0; flex: 1; }
         .cover-sound { top: 1rem; }
         .locale-toggle { top: 1rem; }
+        .cover-top-controls { top: 1rem; }
         /* the subtitle and the title stay on ONE line each even
            on narrow landscape phones, where the left column is
            only ~44% of a short screen */
@@ -2210,11 +2234,14 @@
         <img class="cover-bg" src="assets/8524f399e57641cd.jpg" alt="" aria-hidden="true" />
         <div class="cover-veil" aria-hidden="true"></div>
         <div class="cover-inner">
+          <div class="cover-top-controls">
+          <button type="button" id="btn-save-help" class="icon-btn dark cover-help" aria-label="セーブについての説明を開く">?</button>
           <div class="locale-toggle" role="group" aria-label="Language">
             <button type="button" id="locale-ja" aria-pressed="true">JA</button>
             <button type="button" id="locale-en" aria-pressed="false">EN</button>
           </div>
           <button type="button" class="icon-btn dark sound-toggle cover-sound" aria-label="サウンドをオフにする"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+          </div>
           <div class="cover-left">
             <div>
               <p class="kicker light">RABBIT ARCHER — 横スクロールアクション</p>
@@ -2253,22 +2280,11 @@
         </div>
       </header>
 
-      <main class="wrap cover-below">
-        <!-- The story section that used to sit here is gone: its
-             one-line setup, the carrot crystal and the two story
-             re-watch buttons all moved up into the hero (synced
-             from the main build, 2026-11-24 — the story-view
-             button became the ものがたり chip in the chip row,
-             and the whole title screen now fits one landscape
-             screen). The ending has no chip of its own any more:
-             it is picked from inside ものがたり's chooser, like
-             the main build. The how-to-play section that used
-             to sit below the hero is gone too (removed from the
-             main build's home screen, synced 2026-11-25) — only
-             the share note remains below the hero now. -->
-
-        <p class="share-note jp">このページは友達に配るための配布版です。記録（クリア状況・ベストスコア）はこの端末のブラウザに、セーブデータ1・2・3として保存されます。iPhoneでは開き方（Safari／ホーム画面）ごとに保存場所が分かれることがあるため、ホーム画面へ移すときや機種変更のときは「データ」画面の「引き継ぎコード」でコードを作って移してください。</p>
-      </main>
+      <!-- Nothing hangs below the hero any more: the save notes
+           that used to sit here as an always-visible paragraph
+           moved into the ? popup at the cover's top-right
+           (#ov-save-help), so the title screen is exactly the
+           hero — one viewport tall, no vertical scroll. -->
     </div>
 
     <!-- ============ SAVE SLOTS ============ -->
@@ -2814,6 +2830,20 @@
       </div>
     </div>
 
+    <!-- ============ SAVE HELP (title ? popup: where saves live
+         and how the transfer code moves them) ============ -->
+    <div id="ov-save-help" class="confirm-overlay hidden" role="dialog" aria-modal="true" aria-label="セーブについて">
+      <div class="dialog save-help-dialog">
+        <h2 id="save-help-title">セーブについて</h2>
+        <div class="save-help-lines">
+          <p class="jp" id="save-help-line1">記録はこの端末のブラウザに、セーブデータ1・2・3として保存されます。</p>
+          <p class="jp" id="save-help-line2">iPhoneでは、Safariとホーム画面のアイコンで保存場所が分かれることがあります。</p>
+          <p class="jp" id="save-help-line3">ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。</p>
+        </div>
+        <button type="button" id="btn-save-help-close" class="btn primary save-help-close">とじる</button>
+      </div>
+    </div>
+
     <!-- ============ STORY MENU （ものがたり chooser: the opening
          and the ending are both picked from inside here) ============ -->
     <div id="ov-story-menu" class="opening-overlay hidden" role="dialog" aria-modal="true" aria-label="ものがたり">
@@ -2993,7 +3023,12 @@
         "ボスラッシュ": "Boss Rush",
         "ボスラッシュへもどる": "Back to the boss rush",
         "制覇！": "Conquered!",
-        "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。": "Opening in a browser shows bars at the top and bottom. To play full-screen, use the share button's “Add to Home Screen” and open it from the home-screen icon. If bars still appear after adding, try deleting the icon and adding it again. Note: on iPhone, the browser and the home-screen app may keep records in different places. Making a transfer code under Data → Transfer Code first lets you carry your records straight into the home-screen version."
+        "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。": "Opening in a browser shows bars at the top and bottom. To play full-screen, use the share button's “Add to Home Screen” and open it from the home-screen icon. If bars still appear after adding, try deleting the icon and adding it again. Note: on iPhone, the browser and the home-screen app may keep records in different places. Making a transfer code under Data → Transfer Code first lets you carry your records straight into the home-screen version.",
+        "セーブについて": "About Saving",
+        "セーブについての説明を開く": "Open the note about saving",
+        "記録はこの端末のブラウザに、セーブデータ1・2・3として保存されます。": "Your records are saved in this device's browser as Save Data 1, 2 and 3.",
+        "iPhoneでは、Safariとホーム画面のアイコンで保存場所が分かれることがあります。": "On iPhone, Safari and the home-screen icon may keep saves in different places.",
+        "ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。": "When moving to the home screen or to a new device, carry your records over with the transfer code on the Data screen."
       };
       function T(jp, vars) {
         if (isEn() && Object.prototype.hasOwnProperty.call(SHELL_EN, jp)) return interpVars(SHELL_EN[jp], vars);
@@ -7935,6 +7970,9 @@
       });
 
       $("btn-slots").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSlots(); });
+      $("btn-save-help").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); $("ov-save-help").classList.remove("hidden"); });
+      $("btn-save-help-close").addEventListener("click", function () { RA.sfx.click(); $("ov-save-help").classList.add("hidden"); });
+      $("ov-save-help").addEventListener("click", function (e) { if (e.target === this) this.classList.add("hidden"); });
       $("locale-ja").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); setLocale("ja"); });
       $("locale-en").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); setLocale("en"); });
       $("btn-slots-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
@@ -8013,6 +8051,14 @@
         setBtnLabel($("btn-boss-battle"), T("ボスバトル"));
         setBtnLabel($("btn-slots"), T("データ"));
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
+        /* save-notes popup (title ? button) */
+        setAria($("btn-save-help"), "セーブについての説明を開く");
+        setAria($("ov-save-help"), "セーブについて");
+        setText($("save-help-title"), "セーブについて");
+        setTText($("save-help-line1"), "記録はこの端末のブラウザに、セーブデータ1・2・3として保存されます。");
+        setTText($("save-help-line2"), "iPhoneでは、Safariとホーム画面のアイコンで保存場所が分かれることがあります。");
+        setTText($("save-help-line3"), "ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。");
+        setText($("btn-save-help-close"), "とじる");
         /* back buttons */
         ["btn-slots-back", "btn-bosses-back", "btn-back-title"].forEach(function (id) { setAria($(id), "タイトルへ戻る"); });
         /* data (slots) screen */
