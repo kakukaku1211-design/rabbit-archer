@@ -72,8 +72,23 @@
         }
       }
       * { box-sizing: border-box; }
+      /* Cold-start top-band guard (distribution shell, 2026-12-01):
+         opened landscape-first on a phone, the browser can paint
+         one frame — or hold a stale layout until the first
+         rotation — with the page shifted down and the viewport
+         canvas showing above the cover: that canvas takes the
+         HTML element's background, so it is painted the game's
+         sky colour (#79bfe0, the cover's and the game screen's
+         own ground) instead of the cream page colour, and any
+         transient gap reads as sky, never as a cream band.
+         overscroll-behavior stops iOS rubber-banding from
+         pulling the cream body ground into view at the top the
+         same way. The body's own cream ground is unchanged for
+         the normal flow below the cover. */
+      html { background: #79bfe0; overscroll-behavior: none; }
       html, body { margin: 0; padding: 0; }
       body {
+        overscroll-behavior: none;
         background: var(--bg);
         color: var(--text);
         font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
@@ -88,7 +103,12 @@
       .jp-wrap { line-break: strict; overflow-wrap: anywhere; word-break: keep-all; }
 
       /* ---------- title / select shared ---------- */
-      .page { min-height: 100dvh; }
+      /* viewport-height fallback chain: vh for engines without
+         the newer units, svh (the small, chrome-visible viewport
+         — the size a cold landscape launch actually settles at)
+         next, and dvh last so supporting browsers keep the live
+         dynamic size exactly as before */
+      .page { min-height: 100vh; min-height: 100svh; min-height: 100dvh; }
       .wrap { margin: 0 auto; width: 100%; max-width: 28rem; padding: 1.5rem 1.25rem 2.5rem; }
       .wrap-wide { max-width: 42rem; }
       .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--dim); margin: 0; }
@@ -1877,7 +1897,7 @@
            2026-11-24): two columns sharing exactly one screen of
            height — left: subtitle / title / rabbit / records,
            right: the buttons — so nothing scrolls */
-        .cover-inner { max-width: 48rem; min-height: 100dvh; flex-direction: row; gap: 1.5rem; padding: 1rem 1.25rem; }
+        .cover-inner { max-width: 48rem; min-height: 100vh; min-height: 100svh; min-height: 100dvh; flex-direction: row; gap: 1.5rem; padding: 1rem 1.25rem; }
         .cover-left { width: 44%; flex: none; }
         .cover-actions { margin-top: 0; flex: 1; }
         .cover-sound { top: 1rem; }
@@ -2081,7 +2101,7 @@
            needs to decide the next tap (position, progress,
            records, the play action); story and flavor text live on
            the entry confirmation dialogs. */
-        #screen-select { height: 100dvh; overflow: hidden; }
+        #screen-select { height: 100vh; height: 100svh; height: 100dvh; overflow: hidden; }
         #screen-select .wrap { height: 100%; display: flex; flex-direction: column; }
         #screen-select #view-world, #screen-select #view-map, #screen-select #view-list { flex: 1 1 auto; min-height: 0; }
         /* the list view drops the full-width world card; the world
@@ -8883,6 +8903,47 @@
       } else {
         __raBoot();
       }
+    </script>
+    <script>
+      /* Cold-start landscape settle (distribution shell,
+         2026-12-01): a phone opened landscape-first can hold a
+         stale first layout — page shifted down, a band of page
+         ground at the top — until a rotation forces a resize
+         (the user's 「一回縦にして戻すと直る」). Do that recalc
+         automatically instead: on load, on pageshow (back /
+         forward cache and home-screen relaunch) and on the
+         visualViewport's first resizes, re-pin the scroll to
+         the top while a non-game screen is up and read the
+         layout once so the browser re-resolves the viewport
+         units right away. The game screen is left alone — its
+         canvas already tracks its parent with a
+         ResizeObserver, and pinning scroll mid-play would be
+         wrong. Runs a handful of times in the first second,
+         then the viewport listener removes itself. */
+      (function () {
+        var vvTries = 0;
+        function settle() {
+          var game = document.getElementById("screen-game");
+          if (game && !game.classList.contains("hidden")) return;
+          if (window.scrollY !== 0) window.scrollTo(0, 0);
+          void document.body.offsetHeight;
+        }
+        window.addEventListener("load", function () {
+          settle();
+          setTimeout(settle, 300);
+        });
+        window.addEventListener("pageshow", settle);
+        window.addEventListener("orientationchange", function () {
+          setTimeout(settle, 60);
+        });
+        if (window.visualViewport) {
+          var onVv = function () {
+            settle();
+            if (++vvTries >= 4) window.visualViewport.removeEventListener("resize", onVv);
+          };
+          window.visualViewport.addEventListener("resize", onVv);
+        }
+      })();
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ae5804a2ab444bb9b594f27fd2a59b7"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
