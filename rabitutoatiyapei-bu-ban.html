@@ -2285,6 +2285,162 @@
       }
       .hud { padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); }
       .controls { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+
+      /* ---------- coin wallet + mini games (game center,
+         synced from the main build, 2026-12-02) ---------- */
+      .title-wallet { margin: 0.3rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; }
+      .title-wallet-coin { width: 20px; height: 20px; object-fit: contain; }
+      .clear-wallet { margin: 0.6rem 0 0; text-align: center; font-size: 0.8125rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      @media (prefers-color-scheme: dark) { .clear-wallet { color: #f2c14e; } }
+      .mini-wallet-line { margin: 0.6rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      @media (prefers-color-scheme: dark) { .mini-wallet-line { color: #f2c14e; } }
+      .mini-wallet-line img { width: 20px; height: 20px; object-fit: contain; }
+      .mini-cards { margin-top: 0.9rem; display: grid; gap: 0.75rem; }
+      @media (min-width: 640px) { .mini-cards { grid-template-columns: 1fr 1fr; } }
+      .mini-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.9rem 1rem; box-shadow: 0 1px 2px rgba(38,35,28,0.06); }
+      .mini-card .mc-top { display: flex; align-items: flex-start; gap: 0.8rem; }
+      .mini-card .mc-face { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .mini-card .mc-face img { max-width: 88%; max-height: 88%; object-fit: contain; }
+      .mini-card .mc-name { margin: 0; font-size: 1rem; font-weight: 900; line-height: 1.3; }
+      .mini-card .mc-desc { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      .mini-card .mc-rec { margin: 0.6rem 0 0; font-size: 0.75rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; }
+      @media (prefers-color-scheme: dark) { .mini-card .mc-rec { color: #f2c14e; } }
+      .mini-card .mc-btns { margin-top: 0.7rem; display: flex; gap: 0.5rem; }
+      .mini-card .mc-btns .btn { flex: 1; }
+      /* the game shells: fixed full-screen, above the pages,
+         below the ranking board overlay (z 70) */
+      .mini-shell { position: fixed; inset: 0; z-index: 55; overflow: hidden; overscroll-behavior: contain; background: var(--bg); color: var(--text); display: flex; }
+      .mini-shell.hidden { display: none; }
+      .mini-col { margin: 0 auto; display: flex; height: 100%; width: 100%; max-width: 28rem; flex-direction: column; padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(0.75rem, env(safe-area-inset-bottom)); }
+      @media (orientation: landscape) { .mini-col { max-width: 48rem; } }
+      .mini-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      .mini-head-text { min-width: 0; }
+      .mini-kicker { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; color: var(--dim); }
+      .mini-kicker.light { color: rgba(251,248,239,0.6); }
+      .mini-h { margin: 0.15rem 0 0; font-size: 1.25rem; font-weight: 900; line-height: 1.25; }
+      .mini-h.light { color: #fbf8ef; }
+      .mini-quit { flex: none; display: flex; min-height: 44px; align-items: center; justify-content: center; white-space: nowrap; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); padding: 0 0.9rem; font-size: 0.875rem; font-weight: 900; color: var(--text); font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.08); }
+      .mini-body { margin-top: 0.5rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+      .mini-panel { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); padding: 1rem; box-shadow: 0 1px 3px rgba(38,35,28,0.08); }
+      .mini-panel .mp-lead { margin: 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; }
+      .mini-panel .mp-sub { margin: 0.5rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
+      .mini-best-line { margin: 0.75rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; }
+      @media (prefers-color-scheme: dark) { .mini-best-line { color: #f2c14e; } }
+      .mini-big-btn { margin-top: 0.75rem; display: flex; min-height: 52px; width: 100%; align-items: center; justify-content: center; border: none; border-radius: 12px; background: var(--accent); color: #fbf8ef; font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.15); }
+      .mini-big-btn:disabled { opacity: 0.55; }
+      .mini-btn-row { margin: 1rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 24rem; }
+      .mini-btn-row .btn { min-height: 48px; }
+      .mini-fail { margin: 0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 900; color: var(--accent); }
+      .mini-newbest { display: inline-block; margin-top: 0.5rem; border-radius: 999px; background: #f2c14e; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 900; color: #2b2413; }
+      /* samurai duel stage */
+      .sam-stage { position: relative; margin-top: 0.5rem; display: flex; min-height: 46dvh; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(to bottom, #a8d3e8, #cfe3c0 78%, #8a9a5b 78.2%, #77854c); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      .sam-round { position: absolute; top: 0.6rem; left: 0.75rem; margin: 0; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em; color: rgba(38,35,28,0.65); }
+      .sam-cue { position: absolute; top: 12%; left: 0; right: 0; margin: 0; text-align: center; font-size: 2rem; font-weight: 900; color: #26231c; text-shadow: 0 2px 0 rgba(251,248,239,0.6); }
+      .sam-cue.bang { font-size: 4.5rem; color: #b5443c; }
+      .sam-fighters { display: flex; width: 100%; align-items: flex-end; justify-content: space-between; padding: 0 9% 7%; }
+      .sam-fighter { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+      .sam-fighter .nm { font-size: 0.6875rem; font-weight: 900; color: rgba(38,35,28,0.75); background: rgba(251,248,239,0.75); border-radius: 999px; padding: 0.1rem 0.5rem; }
+      .sam-k { height: 104px; width: auto; }
+      .sam-foe { height: 84px; width: auto; }
+      .sam-foe.fallen { transform: rotate(72deg) translateY(10px); opacity: 0.85; transition: transform 0.25s ease; }
+      .sam-verdict { position: absolute; left: 0; right: 0; bottom: 34%; margin: 0; text-align: center; }
+      .sam-verdict .ms { font-size: 1.875rem; font-weight: 900; color: #26231c; text-shadow: 0 2px 0 rgba(251,248,239,0.7); font-variant-numeric: tabular-nums; }
+      .sam-verdict .pen { font-size: 1.25rem; font-weight: 900; color: #b5443c; text-shadow: 0 2px 0 rgba(251,248,239,0.7); }
+      .sam-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .sam-total { margin: 0.25rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .sam-rounds { margin: 0.75rem auto 0; max-width: 22rem; display: flex; flex-direction: column; gap: 0.3rem; padding: 0; list-style: none; }
+      .sam-rounds li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-radius: 8px; background: var(--bg); padding: 0.4rem 0.7rem; font-size: 0.8125rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .sam-rounds li .who { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
+      .sam-rounds li img { width: 28px; height: 28px; object-fit: contain; }
+      .sam-rounds li .bad { color: var(--accent); }
+      /* golden arrow range */
+      .range-shell { background: #79bfe0; }
+      .range-shell .mini-quit { background: rgba(251,248,239,0.9); }
+      .range-col { max-width: 28rem; }
+      @media (orientation: landscape) { .range-col { max-width: 48rem; } }
+      .rng-hud { margin-top: 0.4rem; display: flex; align-items: stretch; gap: 0.5rem; }
+      .rng-hud-box { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; padding: 0.35rem 0.85rem; box-shadow: 0 1px 2px rgba(38,35,28,0.12); }
+      .rng-hud-box .k { font-size: 10px; font-weight: 900; letter-spacing: 0.2em; opacity: 0.7; }
+      .rng-hud-box b { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rng-hud-box.score { flex: 1; background: rgba(38,35,28,0.78); color: #fbf8ef; }
+      .rng-hud-box.best { display: none; flex: 1; background: rgba(251,248,239,0.7); }
+      @media (orientation: landscape) { .rng-hud-box.best { display: flex; } }
+      .rng-hud-box.low { background: #b5443c; color: #fbf8ef; }
+      .rng-stage { position: relative; margin-top: 0.5rem; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(38,35,28,0.2); outline: 1px solid rgba(38,35,28,0.15); }
+      .rng-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .rng-panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: rgba(38,35,28,0.25); display: flex; align-items: center; justify-content: center; padding: 0.75rem; }
+      .rng-panel.hidden { display: none; }
+      .rng-panel .mini-panel { width: 100%; max-width: 28rem; background: rgba(251,248,239,0.96); }
+      .rng-intro-faces { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; }
+      .rng-intro-faces img { height: 96px; width: auto; object-fit: contain; }
+      .rng-disc { position: relative; margin-bottom: 0.5rem; display: block; width: 80px; height: 80px; flex: none; border-radius: 50%; border: 2px solid #7a6a45; background: #f7f1de; }
+      .rng-disc .mid { position: absolute; inset: 16%; border-radius: 50%; border: 1px solid rgba(38,35,28,0.3); background: #d84a35; }
+      .rng-disc .core { position: absolute; inset: 32%; border-radius: 50%; border: 1px solid rgba(38,35,28,0.3); background: #f2c14e; }
+      .rng-disc .dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%,-50%); border-radius: 50%; background: #a92c1e; }
+      .rng-score-big { margin: 0.15rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rng-score-big small { font-size: 1.25rem; }
+      .rng-pad { margin-top: 0.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.15rem; }
+      .rng-pad.hidden { display: none; }
+      .rng-pad-group { display: flex; gap: 0.5rem; }
+      .rng-btn { display: flex; height: 56px; width: 56px; align-items: center; justify-content: center; border: none; border-radius: 16px; background: rgba(251,248,239,0.88); color: #26231c; font-size: 1.25rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 2px 5px rgba(38,35,28,0.25); touch-action: none; user-select: none; -webkit-user-select: none; }
+      .rng-btn.wide { width: auto; min-width: 72px; padding: 0 0.75rem; font-size: 0.875rem; }
+      .rng-btn.jump { background: rgba(102,112,76,0.92); color: #fbf8ef; }
+      .rng-btn.bow { background: #b5443c; color: #fbf8ef; }
+      /* carrot slot */
+      .slot-shell { background: linear-gradient(to bottom, #6d5a30, #54452a 55%, #38301f); }
+      .slot-shell .mini-quit { background: rgba(251,248,239,0.92); }
+      .slt-machine { margin: 0.25rem auto 0; max-width: 26rem; border-radius: 20px; border: 4px solid #7a4a21; background: linear-gradient(to bottom, #fdf3d0, #f7e3ac); padding: 0.9rem 0.9rem 1rem; box-shadow: 0 4px 14px rgba(38,35,28,0.25); }
+      .slt-machine.shake { animation: slt-shake 0.45s ease; }
+      @keyframes slt-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+      @media (prefers-reduced-motion: reduce) { .slt-machine.shake { animation: none; } }
+      .slt-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .slt-reel { position: relative; height: 118px; overflow: hidden; border-radius: 12px; border: 2px solid rgba(122,74,33,0.55); background: #fffdf4; }
+      .slt-reel .cell { position: absolute; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: center; }
+      .slt-reel .cell img { max-width: 76%; max-height: 76%; object-fit: contain; }
+      .slt-reel .cell.side { opacity: 0.35; }
+      .slt-reel .cell.main { top: 32px; }
+      .slt-reel .cell.above { top: -22px; }
+      .slt-reel .cell.below { top: 86px; }
+      .slt-reel.win { border-color: #f2c14e; box-shadow: 0 0 0 3px rgba(242,193,78,0.55), 0 0 18px rgba(242,193,78,0.5); }
+      .slt-stop-row { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .slt-stop { display: flex; min-height: 48px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #b5443c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
+      .slt-stop:disabled { background: #a89a7d; cursor: default; }
+      .slt-result { margin: 0.7rem 0 0; min-height: 1.6em; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .slt-result .jackpot { font-size: 1.35rem; color: #8a6410; }
+      .slt-result .win { font-size: 1.15rem; color: #8a6410; }
+      .slt-result .lose { font-size: 0.95rem; color: #7a7261; }
+      .slt-balance { margin: 0.35rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .slt-newbest { margin: 0.4rem 0 0; text-align: center; }
+      .slt-paytable { margin: 0.9rem auto 0; max-width: 26rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 0.8rem 1rem; }
+      .slt-paytable h3 { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 900; }
+      .slt-paytable ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+      .slt-paytable li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .slt-paytable li img { width: 22px; height: 22px; object-fit: contain; }
+      .slt-paytable li b { margin-left: auto; font-weight: 900; }
+      .slt-nocoin { margin-top: 0.75rem; border-radius: 12px; background: rgba(242,193,78,0.4); padding: 0.6rem 0.75rem; text-align: center; font-size: 0.875rem; font-weight: 900; color: #8a6410; }
+      @media (prefers-color-scheme: dark) { .slt-nocoin { color: #f2c14e; } }
+      /* carrot pinball */
+      .pin-shell { background: linear-gradient(to bottom, #4a3a1c, #33270f 55%, #1d1608); justify-content: center; }
+      .pin-shell .mini-quit { background: rgba(251,248,239,0.92); }
+      .pin-side { display: none; flex: 1; align-items: center; justify-content: center; }
+      .pin-side img { width: 64px; opacity: 0.25; }
+      @media (orientation: landscape) { .pin-side { display: flex; } }
+      .pin-col { margin: 0; }
+      @media (orientation: landscape) { .pin-col { margin: 0; flex: none; width: min(28rem, 92vw); } }
+      .pin-scroll { margin-top: 0.4rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+      .pin-hud { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
+      .pin-hud .coins { display: inline-flex; align-items: center; gap: 0.35rem; color: #f2c14e; }
+      .pin-hud .coins img { width: 20px; height: 20px; object-fit: contain; }
+      .pin-stage { position: relative; margin: 0.5rem auto 0; width: min(92vw, 400px, max(240px, calc((100dvh - 215px) * 0.625))); overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .pin-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 400 / 640; }
+      .pin-btns { margin: 0.5rem auto 0; display: flex; max-width: 400px; gap: 0.5rem; }
+      .pin-flip, .pin-launch { display: flex; min-height: 56px; flex: 1; align-items: center; justify-content: center; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); touch-action: none; user-select: none; -webkit-user-select: none; }
+      .pin-flip { background: #b5443c; color: #fbf8ef; }
+      .pin-flip:active { background: #93352f; }
+      .pin-launch { background: #c19a5b; color: #2b2413; }
+      .pin-launch:disabled { opacity: 0.4; }
+      .pin-panel-card { margin: 0.75rem auto 0; max-width: 400px; border-radius: var(--radius); background: rgba(251,248,239,0.96); padding: 0.85rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+      .pin-panel-card .mp-lead { margin: 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: #7a7261; }
     </style>
   </head>
   <body>
@@ -2314,6 +2470,7 @@
             </div>
           </div>
             <p id="title-totals" class="totals light">クリア 0 ／ 星 0 ／ 通算 0 回クリア</p>
+            <p id="title-wallet" class="title-wallet hidden"><img src="assets/30d00cf2496af518.png" alt="" class="title-wallet-coin" draggable="false" /><span id="title-wallet-text"></span></p>
           </div>
           <section class="cover-actions" aria-label="はじめる">
             <p id="all-clear" class="all-clear-banner hidden jp">全ステージ制覇！ おつかれさま——タイムとコインの記録更新に挑もう。</p>
@@ -2324,6 +2481,7 @@
             <div class="cover-chips">
               <button type="button" id="btn-story" class="cover-chip" aria-label="ものがたりを見る（オープニングとエンディングを選ぶ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M12 7l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 11.8l-1.85 1-.35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg>ものがたり</button>
               <button type="button" id="btn-boss-battle" class="cover-chip" aria-label="ボスバトル —— ボスラッシュと一騎打ちとランキングのハブを開く"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l10 10"/><path d="M14.5 14.5l-1.8 1.8a2.1 2.1 0 0 1-3-3l1.8-1.8"/><path d="M19.5 4.5l-10 10"/><path d="M9.5 14.5l1.8 1.8a2.1 2.1 0 0 0 3-3l-1.8-1.8"/><path d="M3 21l2.2-2.2M21 21l-2.2-2.2"/></svg>ボスバトル</button>
+              <button type="button" id="btn-mini" class="cover-chip" aria-label="ミニゲームを開く"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>ミニゲーム</button>
               <button type="button" id="btn-slots" class="cover-chip" aria-label="データ —— セーブデータ1 で あそんでいます（切替・引き継ぎ）"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.4" rx="7" ry="2.7"/><path d="M5 5.4v13.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.4"/><path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg>データ</button>
             </div>
             <p id="story-extra-note" class="cover-extra-note hidden"></p>
@@ -2431,6 +2589,30 @@
          into #rank-home-body by the ranking module). The rush
          tab is the opening view. Boards open over the hub in
          #ov-ranking. -->
+    <!-- ============ MINI GAMES （ミニゲーム) ============
+         The game center (synced from the main build, 2026-12-02):
+         a registry-driven card menu rendered by the mini module
+         in the script. The four games themselves live in the
+         fixed overlays below (#ov-mini-*); the wallet and the
+         personal records ride inside the save slots. -->
+    <div id="screen-mini" class="page hidden">
+      <main class="wrap">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <button type="button" id="btn-mini-back" class="icon-btn" aria-label="タイトルへ戻る">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="head-text" style="flex:1;min-width:0">
+            <p class="rank-kicker">MINI-GAME</p>
+            <h1 class="screen-title" id="mini-title">ミニゲーム</h1>
+          </div>
+          <button type="button" class="icon-btn sound-toggle" aria-label="サウンドをオフにする"></button>
+        </div>
+        <p id="mini-lead" style="margin:0.75rem 0 0;font-size:0.8125rem;font-weight:700;line-height:1.7;color:var(--dim)"></p>
+        <p id="mini-wallet" class="mini-wallet-line"></p>
+        <div id="mini-cards" class="mini-cards"></div>
+      </main>
+    </div>
+
     <div id="screen-bosses" class="page hidden">
       <main class="wrap">
         <div style="display:flex;align-items:center;gap:0.75rem">
@@ -2675,6 +2857,7 @@
                into this slot by renderClearRanking — story clears
                leave it empty -->
           <div id="clear-ranking"></div>
+          <p id="clear-wallet" class="clear-wallet hidden"></p>
           <div class="stack">
             <button type="button" id="btn-exit-c" class="btn primary">マップへもどる</button>
             <a id="btn-share-c" class="btn btn-share" href="https://twitter.com/intent/tweet" target="_blank" rel="noreferrer" aria-label="クリア結果をシェア"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 13.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5.5"/></svg>シェア</a>
@@ -2847,6 +3030,83 @@
         <div id="rank-challenge"></div>
         <div id="rank-join" class="rank-join"></div>
       </div>
+    </div>
+
+    <!-- ============ MINI GAME OVERLAYS （ミニゲーム) ============
+         The four game-center machines (synced from the main
+         build, 2026-12-02), each a fixed full-screen shell
+         driven by the mini module in the script. z-index sits
+         below the ranking board (70) so a board opened from a
+         result screen covers the game, like the main build. -->
+    <div id="ov-mini-samurai" class="mini-shell hidden" role="dialog" aria-modal="true" aria-label="さむらいラビット">
+      <div class="mini-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker">MINI-GAME</p><h2 class="mini-h" id="sam-title">さむらいラビット</h2></div>
+          <button type="button" class="mini-quit" id="sam-quit">やめる</button>
+        </div>
+        <div id="sam-body" class="mini-body"></div>
+      </div>
+    </div>
+
+    <div id="ov-mini-range" class="mini-shell range-shell hidden" role="dialog" aria-modal="true" aria-label="ゴールデンアロー射的">
+      <div class="mini-col range-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker">MINI-GAME</p><h2 class="mini-h" id="rng-title">ゴールデンアロー射的</h2></div>
+          <button type="button" class="mini-quit" id="rng-quit">やめる</button>
+        </div>
+        <div class="rng-hud">
+          <div class="rng-hud-box score"><span class="k">SCORE</span><b id="rng-score">0</b></div>
+          <div class="rng-hud-box" id="rng-timebox"><span class="k">TIME</span><b id="rng-time">60</b></div>
+          <div class="rng-hud-box best"><span class="k">BEST</span><b id="rng-best">—</b></div>
+        </div>
+        <div class="rng-stage" id="rng-stage">
+          <canvas id="rng-canvas" width="960" height="540" aria-hidden="true"></canvas>
+          <div id="rng-panel" class="rng-panel hidden"></div>
+        </div>
+        <div class="rng-pad hidden" id="rng-pad">
+          <div class="rng-pad-group">
+            <button type="button" class="rng-btn" data-rng="left" aria-label="左へ移動">◀</button>
+            <button type="button" class="rng-btn" data-rng="right" aria-label="右へ移動">▶</button>
+          </div>
+          <div class="rng-pad-group">
+            <button type="button" class="rng-btn wide jump" data-rng="jump">ジャンプ</button>
+            <button type="button" class="rng-btn wide bow" data-rng="bow">弓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ov-mini-slot" class="mini-shell slot-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんスロット">
+      <div class="mini-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="slt-title">にんじんスロット</h2></div>
+          <button type="button" class="mini-quit" id="slt-quit">やめる</button>
+        </div>
+        <div id="slt-body" class="mini-body"></div>
+      </div>
+    </div>
+
+    <div id="ov-mini-pinball" class="mini-shell pin-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんピンボール">
+      <div class="pin-side" aria-hidden="true"><img src="assets/62d83c3c8bd31b24.png" alt="" draggable="false" /></div>
+      <div class="mini-col pin-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="pin-title">にんじんピンボール</h2></div>
+          <button type="button" class="mini-quit" id="pin-quit">やめる</button>
+        </div>
+        <div class="pin-scroll">
+          <div class="pin-hud" id="pin-hud"></div>
+          <div class="pin-stage" id="pin-stage">
+            <canvas id="pin-canvas" width="800" height="1280" aria-label="にんじんピンボール"></canvas>
+          </div>
+          <div class="pin-btns">
+            <button type="button" class="pin-flip" id="pin-flip-l">左フリッパー</button>
+            <button type="button" class="pin-launch" id="pin-launch">発射</button>
+            <button type="button" class="pin-flip" id="pin-flip-r">右フリッパー</button>
+          </div>
+          <div id="pin-panel"></div>
+        </div>
+      </div>
+      <div class="pin-side" aria-hidden="true"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" /></div>
     </div>
 
     <!-- ============ CERTIFICATE VIEWER （賞状) ============
@@ -3098,7 +3358,118 @@
         "セーブについての説明を開く": "Open the note about saving",
         "記録はこの端末のブラウザに、セーブデータ1・2・3として保存されます。": "Your records are saved in this device's browser as Save Data 1, 2 and 3.",
         "iPhoneでは、Safariとホーム画面のアイコンで保存場所が分かれることがあります。": "On iPhone, Safari and the home-screen icon may keep saves in different places.",
-        "ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。": "When moving to the home screen or to a new device, carry your records over with the transfer code on the Data screen."
+        "ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。": "When moving to the home screen or to a new device, carry your records over with the transfer code on the Data screen.",
+        /* mini-games + coin wallet (synced from the main build,
+           2026-12-02): the distribution bundle predates the
+           mini-games, so their English lives here — copied from
+           the main build's dictionary where it has the string. */
+        "ミニゲーム": "Mini-Games",
+        "ミニゲームを開く": "Open mini-games",
+        "反応勝負・3ラウンド合計": "Reaction duel — 3-round total",
+        "射的・60秒スコアアタック": "Target range — 60-second score attack",
+        "ミニゲームにもどる": "Back to mini-games",
+        "短い勝負で記録を競おう。スロットとピンボールは所持コインで遊べます。": "Short games to chase records in — the slot machine and pinball play with the coins you hold.",
+        "まだ遊んでいません": "Not played yet",
+        "あそぶ": "Play",
+        "順位表": "Leaderboard",
+        "所持コイン {n} 枚": "Coins held: {n}",
+        "所持コインに +{n} 枚（合計 {total} 枚）": "+{n} coins banked (total: {total})",
+        "コインボーナス +{n} 枚（所持コイン {total} 枚）": "Coin bonus +{n} (coins held: {total})",
+        "さむらいラビット": "Samurai Rabbit",
+        "さむらいラビットをはじめる": "Start Samurai Rabbit",
+        "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。": "Shoot the instant the “!” appears! A 3-round reaction duel, face to face with an enemy.",
+        "敵と向かい合う一騎打ち。「よーい…」のあと、合図の「！」が出た瞬間に撃とう。合図より先に撃つとフライングで、そのラウンドは2000msのペナルティ。3ラウンドの合計反応タイム（小さいほど良い）で競います。": "A face-to-face duel. After “Ready…”, shoot the instant the “!” signal appears. Shoot early and it's a false start — a 2,000 ms penalty for that round. You compete on your total reaction time over 3 rounds (lower is better).",
+        "撃ち方は、画面タップか弓ボタン。合図から遅れすぎてもペナルティになります。": "Shoot by tapping the screen or the bow button. Dawdle too long after the signal and that's a penalty too.",
+        "勝負をはじめる": "Start the duel",
+        "よーい…": "Ready…",
+        "{n}回戦": "Round {n}",
+        "フライング！": "False start!",
+        "遅すぎ…！": "Too slow…!",
+        "ペナルティ {n}ms": "Penalty: {n} ms",
+        "フライング {n}ms": "False start — {n} ms",
+        "遅すぎ {n}ms": "Too slow — {n} ms",
+        "撃つ！": "Shoot!",
+        "画面タップでも撃てます": "You can also tap anywhere to shoot",
+        "3ラウンド合計": "3-round total",
+        "自己ベスト更新！": "New personal best!",
+        "自己ベスト 合計{n}ms": "Personal best: {n} ms total",
+        "自己ベスト まだなし": "No personal best yet",
+        "記録を保存中…": "Saving your record…",
+        "もう一度勝負する": "Duel again",
+        "もう一度": "Play again",
+        "スライム": "Slime",
+        "イノシシ": "Boar",
+        "ハリネズミ": "Hedgehog",
+        "ハチ": "Bee",
+        "コウモリ": "Bat",
+        "とり": "Bird",
+        "ゴールデンアロー射的": "Golden Arrow Range",
+        "ゴールデンアロー射的をはじめる": "Start Golden Arrow Range",
+        "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。": "A 60-second shooting range! Score by the rings you hit, and pierce a whole row with a light arrow for bonuses.",
+        "自己ベスト {n}点": "Personal best: {n} pts",
+        "右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。": "A 60-second score attack: shoot the targets that appear on the range to the right. Rings score (center 100 / middle 60 / outer 30), and a gold target's center is worth 300. The bow is the main game's two-stage charge: the stage-2 light arrow flies straight and pierces, and every target past the first on one arrow earns a +50 bonus. Arrows are unlimited.",
+        "操作は本編と同じ：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン長押しでチャージ、離して発射。Kは右の的を狙います。": "Controls match the main game: move and jump with the buttons or keys (hold jump to leap higher), hold the bow button to charge, release to loose. K always aims at the range on the right.",
+        "射的をはじめる": "Start shooting",
+        "60秒のスコア": "60-second score",
+        "当てた的：{n}": "Targets hit: {n}",
+        "最大貫通：{n}つ": "Best pierce: {n} targets",
+        "もう一度撃つ": "Shoot again",
+        "スタート！": "Start!",
+        "終了！": "Time up!",
+        "貫通+{n}": "Pierce +{n}",
+        "光の矢 チャージ完了！": "Light Arrow ready!",
+        "次のメダルまで あと{gap}点": "{gap} pts to the next medal",
+        "メダルの目安（1位のスコア比）": "Medal guide (ratio to the No. 1 score)",
+        "左へ移動": "Move left",
+        "ジャンプ": "Jump",
+        "弓": "Bow",
+        "ジャンプ（長押しで高く跳ぶ）": "Jump (hold for a higher leap)",
+        "弓（長押しでチャージ、離して発射）": "Bow (hold to charge, release to loose)",
+        "あなたの記録はまだありません（ミニゲームで遊ぶと送信されます）": "No record of yours yet (play the mini-game and it will be sent)",
+        "このミニゲームで遊ぶ": "Play this mini-game",
+        "にんじんスロット": "Carrot Slot",
+        "にんじんスロットをはじめる": "Start Carrot Slot",
+        "1プレイ10コインの運試し！ リールを止めて絵柄を揃えよう。かけら×3はジャックポット300コイン。": "A 10-coin game of luck! Stop the reels and line up the pictures — three crystal shards is the 300-coin jackpot.",
+        "プレイ {n}回 ・ 最大当選 {m} コイン": "Plays: {n} · Biggest win: {m} coins",
+        "1プレイ10コイン。スピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。": "10 coins a play. Press Spin and the three reels turn. Stop them one at a time — tap a reel or its button — and line up the pictures. When you stop them is the skill in it — and if you just wait, they stop on their own.",
+        "配当表": "Payouts",
+        "どれか2つ揃い": "Any pair",
+        "クリスタルのかけら": "Crystal shard",
+        "星": "Star",
+        "にんじん": "Carrot",
+        "コイン": "Coin",
+        "ハート": "Heart",
+        "スピン（{n}コイン）": "Spin ({n} coins)",
+        "スピン中…": "Spinning…",
+        "とめる": "Stop",
+        "リール{n}を止める": "Stop reel {n}",
+        "リール{n}": "Reel {n}",
+        "コインが足りません。ステージでコインを集めよう！": "Not enough coins — go gather coins in the stages!",
+        "ジャックポット！": "JACKPOT!",
+        "当選 {n} コイン！": "You won {n} coins!",
+        "はずれ…": "No match…",
+        "所持コイン {a} 枚 → {b} 枚": "Coins held: {a} → {b}",
+        "最大当選更新！": "New biggest win!",
+        "もう一度スピン": "Spin again",
+        "にんじんピンボール": "Carrot Pinball",
+        "にんじんピンボールをはじめる": "Start Carrot Pinball",
+        "1プレイ10コイン、ボール3球！ フリッパーではじいて きのこバンパーで得点を稼ごう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。": "10 coins a play, 3 balls! Flip the ball into the mushroom bumpers to score. Every 200 points earns 1 coin back (up to 50).",
+        "プレイ {n}回 ・ 自己ベスト {m} 点": "Plays: {n} · Personal best: {m} pts",
+        "ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー。発射はボタンを長押しして力をため、離して発射！ きのこバンパー80点、ドロップターゲット150点（4つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。": "3 balls, 10 coins a play. Tap the left half of the screen for the left flipper, the right half for the right flipper. Hold the launch button to charge power, release to launch! Mushroom bumpers score 80, drop targets 150 (all four earns a 500 bonus), passing a lane 50. When the game ends, every 200 points returns 1 coin (up to 50).",
+        "左フリッパー": "Left flipper",
+        "右フリッパー": "Right flipper",
+        "発射": "Launch",
+        "ボールを発射（長押しで力をためる）": "Launch the ball (hold to charge power)",
+        "のこりボール {n} 球": "Balls left: {n}",
+        "スコア {n}": "Score {n}",
+        "プレイ（{n}コイン）": "Play ({n} coins)",
+        "還元 {n} コイン！": "{n} coins back!",
+        "還元なし…": "No coins back…",
+        "もう一度プレイ": "Play again",
+        "準備中…": "Getting ready…",
+        "結果を保存中…": "Saving the result…",
+        "もう一度送る": "Send again",
+        "やめる": "Quit"
       };
       function T(jp, vars) {
         if (isEn() && Object.prototype.hasOwnProperty.call(SHELL_EN, jp)) return interpVars(SHELL_EN[jp], vars);
@@ -3259,7 +3630,29 @@
       var PKEY = "rabbit-archer-share-progress-v1";
       var PKEY2 = "rabbit-archer-share-progress-v2";
       var SLOTKEY = "rabbit-archer-save-slot";
-      function emptyProgress() { return { stages: {}, totalClears: 0, extrasUnlocked: false, encountered: [], rush: {} }; }
+      function emptyProgress() { return { stages: {}, totalClears: 0, extrasUnlocked: false, encountered: [], rush: {}, wallet: 0, mini: emptyMini() }; }
+      /* The coin wallet + mini-game records (synced from the
+         main build, 2026-12-02): wallet is this slot's held-coin
+         balance; mini holds the game center's personal records —
+         samurai/range bests (null until played) and the two
+         coin machines' personal stats. All of it lives inside
+         the slot like every other record, so the transfer code
+         and slot switching treat it the same way. */
+      function emptyMini() { return { samurai: null, range: null, slotPlays: 0, slotBest: 0, pinPlays: 0, pinBest: 0 }; }
+      function migrateWalletMini(all) {
+        [1, 2, 3].forEach(function (n) {
+          var s = all.slots[n];
+          if (!s) return;
+          if (typeof s.wallet !== "number" || !(s.wallet >= 0)) s.wallet = 0;
+          if (!s.mini || typeof s.mini !== "object" || Array.isArray(s.mini)) s.mini = emptyMini();
+          var m = s.mini;
+          if (typeof m.samurai !== "number") m.samurai = null;
+          if (typeof m.range !== "number") m.range = null;
+          ["slotPlays", "slotBest", "pinPlays", "pinBest"].forEach(function (k) {
+            if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
+          });
+        });
+      }
       /* Grandfathering for the EXTRA-world rule change (2026-11-22,
          mirrors the main build's server flag): worlds 11/12 used to
          open on the stage-100 clear alone; they now open on Dark K's
@@ -3314,6 +3707,7 @@
               migrateExtras(out);
               migrateEncountered(out);
               migrateRush(out);
+              migrateWalletMini(out);
               return out;
             }
           }
@@ -3332,6 +3726,7 @@
         migrateExtras(all);
         migrateEncountered(all);
         migrateRush(all);
+        migrateWalletMini(all);
         try { localStorage.setItem(PKEY2, JSON.stringify(all)); } catch (e) { /* session-only */ }
         return all;
       }
@@ -3402,8 +3797,14 @@
            alongside the grandfathered slots (mirrors the main
            build's server-side flag). */
         if (s.stage === 121) progress.extrasUnlocked = true;
+        /* Coin wallet (2026-12-02, mirrors the main build): a
+           clear banks the run's whole coin haul into this slot's
+           wallet, in the same save as the stage record. A game
+           over never reaches recordClear, so it banks nothing. */
+        if (typeof progress.wallet !== "number" || !(progress.wallet >= 0)) progress.wallet = 0;
+        progress.wallet += Math.max(0, Math.floor(s.coins || 0));
         var saved = saveProgress();
-        return { isFirst: isFirst, isBestTime: isBestTime, isBestScore: isBestScore, saved: saved };
+        return { isFirst: isFirst, isBestTime: isBestTime, isBestScore: isBestScore, saved: saved, walletCoins: progress.wallet };
       }
 
       /* ---------- helpers ---------- */
@@ -3860,6 +4261,23 @@
         if (course === "second") return "rush:back";
         return "rush:" + course;
       }
+      /* Mini-game boards (2026-12-02, mirrors the main build's
+         ranking.ts): mini:samurai is a reaction-time board
+         (lower wins, the value is a millisecond total);
+         mini:range is the one POINTS board — higher wins, its
+         values read as points, and its medal lines invert. */
+      function rankMiniBoardId(game) { return "mini:" + game; }
+      function rankIsMiniBoard(board) { return typeof board === "string" && board.indexOf("mini:") === 0; }
+      function rankIsScoreBoard(board) { return board === "mini:range"; }
+      /* One board value, formatted for that board: points on a
+         score board, a millisecond time everywhere else. */
+      function rankFmtBoardValue(board, value) {
+        if (rankIsScoreBoard(board)) {
+          var n = Math.round(value || 0).toLocaleString(isEn() ? "en-US" : "ja-JP");
+          return isEn() ? n + " pts" : n + "点";
+        }
+        return fmtTimeMs(value);
+      }
       /* Millisecond-precision time for the boards and result
          lines: 1:23.456 — the sub-second part is the whole point
          of a time ranking, so it is always shown. */
@@ -3973,6 +4391,33 @@
           next: { tier: bronze.tier, gapMs: Math.max(1, Math.ceil(myMs - topMs * bronze.ratio)) }
         };
       }
+      /* The standing on ANY board (mirrors the main build's
+         medalStandingFor): on a points board the lines invert —
+         gold at 1/1.05 of the top score, silver at 1/1.15,
+         bronze at 1/1.30 — and the gap to the next medal is
+         spoken in points (gapMs carries points there). Time
+         boards keep rankMedalStanding exactly as before. */
+      function rankMedalStandingFor(board, top, mine) {
+        if (!rankIsScoreBoard(board)) return rankMedalStanding(top, mine);
+        if (!(top > 0)) return { medal: null, next: null };
+        for (var i = 0; i < RANK_MEDAL_LINES.length; i++) {
+          var line = RANK_MEDAL_LINES[i];
+          var lineScore = top / line.ratio;
+          if (mine >= lineScore) {
+            if (i === 0) return { medal: line.tier, next: null };
+            var aboveScore = top / RANK_MEDAL_LINES[i - 1].ratio;
+            return {
+              medal: line.tier,
+              next: { tier: RANK_MEDAL_LINES[i - 1].tier, gapMs: Math.max(1, Math.ceil(aboveScore - mine)) }
+            };
+          }
+        }
+        var bronzeScore = top / RANK_MEDAL_LINES[RANK_MEDAL_LINES.length - 1].ratio;
+        return {
+          medal: null,
+          next: { tier: "bronze", gapMs: Math.max(1, Math.ceil(bronzeScore - mine)) }
+        };
+      }
       /* A gap to the next medal, spoken in seconds: "0.842",
          "1.23", "65" — millisecond precision under ten seconds
          (that is where medals are won), trailing zeroes trimmed
@@ -3996,14 +4441,16 @@
          seconds (whenever a next medal exists — including from
          outside the medal zone, where the next medal is
          bronze). */
-      function rankMedalNoteHtml(standing) {
+      function rankMedalNoteHtml(standing, board) {
         var html = '<span class="medal-note">';
         if (standing.medal) {
           html += '<span class="medal" aria-hidden="true">' + rankMedalSvg(standing.medal, 14) + '</span>' +
             '<span class="mn">' + rankMedalName(standing.medal) + "</span>";
         }
         if (standing.next) {
-          html += '<span class="gap">' + T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(standing.next.gapMs) }) + "</span>";
+          html += '<span class="gap">' + (rankIsScoreBoard(board)
+            ? T("次のメダルまで あと{gap}点", { gap: Math.ceil(standing.next.gapMs).toLocaleString(isEn() ? "en-US" : "ja-JP") })
+            : T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(standing.next.gapMs) })) + "</span>";
         }
         return html + "</span>";
       }
@@ -4024,7 +4471,7 @@
             function standingOf(d) {
               if (!d || !d.me) return null;
               var top = d.entries.length ? d.entries[0].timeMs : undefined;
-              return top === undefined ? null : rankMedalStanding(top, d.me.timeMs);
+              return top === undefined ? null : rankMedalStandingFor(board, top, d.me.timeMs);
             }
             return {
               submitted: submitted,
@@ -4077,7 +4524,7 @@
          submission shows the read-back ranks, or a plain
          sent-confirmation when the ranks themselves could not
          be read back (the time is on the board either way). */
-      function rankResultLineHtml(ranks) {
+      function rankResultLineHtml(ranks, board) {
         if (!ranks) return "";
         if (!ranks.submitted) {
           return '<p class="rank-fail" role="alert">' + T("ランキングへの記録送信に失敗しました（通信状態を確認してもう一度挑戦すると送られます）") + "</p>";
@@ -4094,8 +4541,8 @@
         var medalsHtml = "";
         if (ranks.weekMedal || ranks.allMedal) {
           medalsHtml = '<span class="rank-medals-line">' +
-            (ranks.weekMedal ? '<span class="grp"><span class="per">' + T("今週") + "</span>" + rankMedalNoteHtml(ranks.weekMedal) + "</span>" : "") +
-            (ranks.allMedal ? '<span class="grp"><span class="per">' + T("通算") + "</span>" + rankMedalNoteHtml(ranks.allMedal) + "</span>" : "") +
+            (ranks.weekMedal ? '<span class="grp"><span class="per">' + T("今週") + "</span>" + rankMedalNoteHtml(ranks.weekMedal, board) + "</span>" : "") +
+            (ranks.allMedal ? '<span class="grp"><span class="per">' + T("通算") + "</span>" + rankMedalNoteHtml(ranks.allMedal, board) + "</span>" : "") +
             "</span>";
         }
         return '<div class="rank-line" role="status"><span class="txt">' +
@@ -4235,6 +4682,9 @@
          member beaten). Anything else yields no button — just
          the hint naming the condition. */
       function boardChallengeFor(board) {
+        if (rankIsMiniBoard(board)) {
+          return { challenge: { label: T("このミニゲームで遊ぶ"), mini: board.slice(5) }, challengeHint: null };
+        }
         if (board.indexOf("boss:") === 0) {
           var id = Number(board.slice(5));
           if (isCleared(id)) {
@@ -4308,7 +4758,8 @@
             var ret = { tab: rb.hubTab || "gallery", board: { board: rb.board, title: rb.title } };
             closeRankingBoard();
             hideConfirmBoss();
-            if (ch.stage !== undefined && ch.stage !== null) startGame(ch.stage, { fromHub: ret });
+            if (ch.mini) startMiniGame(ch.mini);
+            else if (ch.stage !== undefined && ch.stage !== null) startGame(ch.stage, { fromHub: ret });
             else if (ch.course) startRush(ch.course, ret);
           });
           box.appendChild(btn);
@@ -4369,10 +4820,15 @@
           return;
         }
         var focusRows = rankFocusRows(rb.data);
-        var html = '<span class="guide" aria-label="' + T("メダルの目安（1位のタイム比）") + '">' +
-          '<span class="g">' + rankMedalSvg("gold", 12) + "×1.05</span>" +
-          '<span class="g">' + rankMedalSvg("silver", 12) + "×1.15</span>" +
-          '<span class="g">' + rankMedalSvg("bronze", 12) + "×1.30</span></span>";
+        var scoreBoard = rankIsScoreBoard(rb.board);
+        var html = '<span class="guide" aria-label="' + T(scoreBoard ? "メダルの目安（1位のスコア比）" : "メダルの目安（1位のタイム比）") + '">' +
+          (scoreBoard
+            ? '<span class="g">' + rankMedalSvg("gold", 12) + "95%</span>" +
+              '<span class="g">' + rankMedalSvg("silver", 12) + "87%</span>" +
+              '<span class="g">' + rankMedalSvg("bronze", 12) + "77%</span></span>"
+            : '<span class="g">' + rankMedalSvg("gold", 12) + "×1.05</span>" +
+              '<span class="g">' + rankMedalSvg("silver", 12) + "×1.15</span>" +
+              '<span class="g">' + rankMedalSvg("bronze", 12) + "×1.30</span></span>");
         if (entries.length > focusRows.length) {
           var toAll = rb.view === "focus";
           html += '<button type="button" class="rank-view-btn" id="rank-view-toggle" aria-label="' +
@@ -4403,15 +4859,15 @@
          bronze), the player's own row inverting over them, 1st
          place wearing the crown, and the threshold-medal mark
          the row's time earns against the board's current No.1. */
-      function rankRowHtml(e, topMs) {
-        var st = topMs !== undefined ? rankMedalStanding(topMs, e.timeMs) : null;
+      function rankRowHtml(e, topMs, board) {
+        var st = topMs !== undefined ? rankMedalStandingFor(board, topMs, e.timeMs) : null;
         var cls = "rank-row" + (e.rank <= 3 ? " r" + e.rank + " top3" : "") + (e.me ? " me" : "");
         return '<li class="' + cls + '"><span class="no">' +
           (e.rank === 1 ? '<span class="crown" style="color:' + (e.me ? "#f2c14e" : "#a97b1e") + '">' + rankCrownSvg(15) + "</span>" : "") +
           T("{rank}位", { rank: e.rank }) + "</span>" +
           '<span class="nm">' + escHtml(e.name) + (e.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</span>" +
           (st && st.medal ? '<span class="medal" aria-hidden="true">' + rankMedalSvg(st.medal, 15) + "</span>" : "") +
-          '<span class="tm">' + fmtTimeMs(e.timeMs) + "</span></li>";
+          '<span class="tm">' + rankFmtBoardValue(board, e.timeMs) + "</span></li>";
       }
       /* The player's own row, pinned under the list at ALL
          times (not only outside the top 50 as before): rank,
@@ -4426,7 +4882,7 @@
         var me = rb.data.me;
         var entries = rb.data.entries;
         var topMs = entries.length ? entries[0].timeMs : undefined;
-        var st = topMs !== undefined ? rankMedalStanding(topMs, me.timeMs) : null;
+        var st = topMs !== undefined ? rankMedalStandingFor(rb.board, topMs, me.timeMs) : null;
         var myEntry = null;
         entries.forEach(function (e) { if (e.me) myEntry = e; });
         var myName = myEntry ? myEntry.name : (rankGetName().trim() || "ななし");
@@ -4435,8 +4891,10 @@
           T("{rank}位", { rank: me.rank }) + "</span>" +
           '<span class="nm">' + escHtml(myName) + '<span class="you">' + T("あなた") + "</span></span>" +
           (st && st.medal ? '<span class="medal" aria-hidden="true">' + rankMedalSvg(st.medal, 15) + "</span>" : "") +
-          '<span class="tm">' + fmtTimeMs(me.timeMs) + "</span></div>" +
-          (st && st.next ? '<p class="next">' + T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(st.next.gapMs) }) + "</p>" : "") +
+          '<span class="tm">' + rankFmtBoardValue(rb.board, me.timeMs) + "</span></div>" +
+          (st && st.next ? '<p class="next">' + (rankIsScoreBoard(rb.board)
+            ? T("次のメダルまで あと{gap}点", { gap: Math.ceil(st.next.gapMs).toLocaleString(isEn() ? "en-US" : "ja-JP") })
+            : T("次のメダルまで あと{gap}秒", { gap: rankFmtGapSec(st.next.gapMs) })) + "</p>" : "") +
           "</div>";
         box.innerHTML = html;
       }
@@ -4494,14 +4952,14 @@
             var champ = entries[0];
             html += '<div class="rank-champ"><div class="top"><span class="crown">' + rankCrownSvg(16) + '</span>' +
               '<span class="lbl">' + T("王者") + '</span>' +
-              '<span class="tm"><span class="medal" aria-hidden="true">' + rankMedalSvg("gold", 15) + "</span>" + fmtTimeMs(champ.timeMs) + "</span></div>" +
+              '<span class="tm"><span class="medal" aria-hidden="true">' + rankMedalSvg("gold", 15) + "</span>" + rankFmtBoardValue(rb.board, champ.timeMs) + "</span></div>" +
               '<p class="nm">' + escHtml(champ.name) + (champ.me ? '<span class="you">' + T("あなた") + "</span>" : "") + "</p></div>";
             var shownRows = rankFocusRows(rb.data);
             html += '<ol class="rank-list rank-list-wrap">';
             if (shownRows.length && shownRows[0].rank > 1) {
               html += '<li class="rank-gap" aria-hidden="true">⋮</li>';
             }
-            shownRows.forEach(function (e) { html += rankRowHtml(e, topMs); });
+            shownRows.forEach(function (e) { html += rankRowHtml(e, topMs, rb.board); });
             if (shownRows.length && shownRows[shownRows.length - 1].rank < entries[entries.length - 1].rank) {
               html += '<li class="rank-gap last" aria-hidden="true">⋮</li>';
             }
@@ -4510,11 +4968,13 @@
             /* The full view is the plain top-50 list, whose
                first row already wears the gold podium band. */
             html += '<ol class="rank-list">';
-            entries.forEach(function (e) { html += rankRowHtml(e, topMs); });
+            entries.forEach(function (e) { html += rankRowHtml(e, topMs, rb.board); });
             html += "</ol>";
           }
           if (!rb.data.me && rankGetOptIn() === "in") {
-            html += '<p class="rank-note">' + T("あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）") + "</p>";
+            html += '<p class="rank-note">' + (rankIsMiniBoard(rb.board)
+              ? T("あなたの記録はまだありません（ミニゲームで遊ぶと送信されます）")
+              : T("あなたの記録はまだありません（ボス再戦・ボスラッシュをクリアすると送信されます）")) + "</p>";
           }
           body.innerHTML = html;
         }
@@ -4703,6 +5163,8 @@
           var s = STAGES[Number(board.slice(5)) - 1];
           return (s && s.boss && BOSS_ICON[s.boss.kind]) || null;
         }
+        if (board === "mini:samurai") return "assets/e459c6d6bf84590d.png";
+        if (board === "mini:range") return "assets/f8696dc139c276f5.png";
         var icon = null;
         RUSH_COURSES.forEach(function (c) {
           if (rankRushBoardId(c.id) === board) {
@@ -4735,6 +5197,8 @@
           if (!s || !s.boss) return "？？？";
           return (reveal || bossMet(s)) ? bossName(s.boss.name) : "？？？";
         }
+        if (board === "mini:samurai") return T("さむらいラビット");
+        if (board === "mini:range") return T("ゴールデンアロー射的");
         var title = board;
         RUSH_COURSES.forEach(function (c) {
           if (rankRushBoardId(c.id) === board) title = T("{name}（ボスラッシュ）", { name: courseName(c) });
@@ -4817,15 +5281,20 @@
           /* The citation. */
           g.font = "700 35px " + SANS;
           var range = rankFmtWeekRange(cert.week);
+          var scoreCert = rankIsScoreBoard(cert.board);
           var lines = isEn() ? [
             "In the Rabbit Archer ranking",
             "\"" + boardTitle + "\",",
-            "you placed 1st with a time of " + fmtTimeMs(cert.timeMs) + ".",
+            scoreCert
+              ? "you placed 1st with a score of " + rankFmtBoardValue(cert.board, cert.timeMs) + "."
+              : "you placed 1st with a time of " + fmtTimeMs(cert.timeMs) + ".",
             "We proudly present this award in honor of your achievement."
           ] : [
             "あなたは ラビットアーチャーのランキング",
             "「" + boardTitle + "」において",
-            "タイム " + fmtTimeMs(cert.timeMs) + " で 第1位になりました",
+            scoreCert
+              ? "スコア " + rankFmtBoardValue(cert.board, cert.timeMs) + " で 第1位になりました"
+              : "タイム " + fmtTimeMs(cert.timeMs) + " で 第1位になりました",
             "その健闘をたたえ ここに表彰します"
           ];
           lines.forEach(function (line, i) { g.fillText(line, W / 2, 448 + i * 58); });
@@ -4887,7 +5356,7 @@
           return '<span class="rh-leader empty"><span class="crown">' + rankCrownSvg(11) + "</span>" + T("今週はまだ1位が空いてる") + "</span>";
         }
         return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">' + T("今週1位：") + "</span>" +
-          '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + fmtTimeMs(l.timeMs) + "</span></span>";
+          '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + rankFmtBoardValue(board, l.timeMs) + "</span></span>";
       }
       /* This week's provisional kings: every board that
          already has a record this week, in board-list order
@@ -4910,6 +5379,11 @@
         });
         RUSH_COURSES.forEach(function (c) {
           var board = rankRushBoardId(c.id);
+          var l = rh.leaders[board];
+          if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: rankBoardIcon(board), met: true });
+        });
+        ["samurai", "range"].forEach(function (g) {
+          var board = rankMiniBoardId(g);
           var l = rh.leaders[board];
           if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: rankBoardIcon(board), met: true });
         });
@@ -4984,7 +5458,8 @@
            unrendered, in the hub's quiet-failure convention. */
         var weekBoards = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); })
           .map(function (s) { return rankBossBoardId(s.id); })
-          .concat(RUSH_COURSES.map(function (c) { return rankRushBoardId(c.id); }));
+          .concat(RUSH_COURSES.map(function (c) { return rankRushBoardId(c.id); }))
+          .concat([rankMiniBoardId("samurai"), rankMiniBoardId("range")]);
         Promise.all(weekBoards.map(function (b) { return rankFetchBoard(b, "week"); })).then(function (results) {
           if (rankHome !== rh) return;
           var answered = 0;
@@ -5006,7 +5481,7 @@
             if (d.me.rank === 1) kings.push(weekBoards[bi]);
             bestRank = bestRank === null ? d.me.rank : Math.min(bestRank, d.me.rank);
             if (!d.entries.length) return;
-            var m = rankMedalStanding(d.entries[0].timeMs, d.me.timeMs).medal;
+            var m = rankMedalStandingFor(weekBoards[bi], d.entries[0].timeMs, d.me.timeMs).medal;
             if (m === "gold") gold++;
             else if (m === "silver") silver++;
             else if (m === "bronze") bronze++;
@@ -5145,6 +5620,25 @@
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
         html += "</div>";
+        /* The mini-game boards (2026-12-02): their own section
+           between the rush courses and the duels, like the main
+           build — the face is K himself, the sub names the
+           contest (reaction total / 60-second score). */
+        html += '<h4 class="rh-board-h">' + T("ミニゲーム") + '</h4><div class="rh-board-grid">';
+        [["samurai", T("反応勝負・3ラウンド合計")], ["range", T("射的・60秒スコアアタック")]].forEach(function (g) {
+          var board = rankMiniBoardId(g[0]);
+          var icon = rankBoardIcon(board);
+          var name = rankBoardTitle(board);
+          var face = '<span class="rh-board-face" aria-hidden="true">' +
+            (icon ? '<img src="' + icon + '" alt="" draggable="false" />' : '<span class="unknown">?</span>') + "</span>";
+          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: name })) + '">' +
+            face +
+            '<span class="rh-board-main"><span class="rh-board-name">' + escHtml(name) + "</span>" +
+            '<span class="rh-board-sub">' + g[1] + "</span>" +
+            rankLeaderLineHtml(board) + "</span>" +
+            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
+        });
+        html += "</div>";
         return html + bossHtml;
       }
       /* The hub's shared header: the kings bands, rendered
@@ -5181,18 +5675,20 @@
         var myKings = rh.myKings || [];
         var provMine = function (p) { return myKings.indexOf(p.board) >= 0; };
         var championsList = rh.champions ? rh.champions.champions : [];
-        var hallBossAll = championsList.filter(function (c) { return !rankIsRushBoard(c.board); });
+        var hallBossAll = championsList.filter(function (c) { return c.board.indexOf("boss:") === 0; });
         var hallRushAll = championsList.filter(function (c) { return rankIsRushBoard(c.board); });
-        var hallAll = hallRushAll.concat(hallBossAll);
+        var hallMiniAll = championsList.filter(function (c) { return rankIsMiniBoard(c.board); });
+        var hallAll = hallRushAll.concat(hallMiniAll, hallBossAll);
         var hallMineCount = hallAll.filter(hallMine).length;
         var provisionalAll = rh.leaders ? rankProvisionalList() : [];
-        var provBossAll = provisionalAll.filter(function (p) { return !rankIsRushBoard(p.board); });
+        var provBossAll = provisionalAll.filter(function (p) { return p.board.indexOf("boss:") === 0; });
         var provRushAll = provisionalAll.filter(function (p) { return rankIsRushBoard(p.board); });
+        var provMiniAll = provisionalAll.filter(function (p) { return rankIsMiniBoard(p.board); });
         /* The provisional list is generated boss boards
            first, but the band displays rush before duels (its
            section order) — the folded list follows the same
            display order. */
-        var provAll = provRushAll.concat(provBossAll);
+        var provAll = provRushAll.concat(provMiniAll, provBossAll);
         var provMineCount = provAll.filter(provMine).length;
         var bandOpen = rh.bandOpen || { last: false, this: false };
         var hallFolded = !bandOpen.last && hallAll.length > foldLimit;
@@ -5268,8 +5764,9 @@
                above still covers "nothing at all". One row
                builder is shared by both sections; rush rows
                show the bare course name plus the gold chip. */
-            var hallBoss = rh.champions.champions.filter(function (c) { return !rankIsRushBoard(c.board); });
+            var hallBoss = rh.champions.champions.filter(function (c) { return c.board.indexOf("boss:") === 0; });
             var hallRush = rh.champions.champions.filter(function (c) { return rankIsRushBoard(c.board); });
+            var hallMini = rh.champions.champions.filter(function (c) { return rankIsMiniBoard(c.board); });
             /* Since the UI refresh (2026-12-01) each champion
                stands on its own card inside the band (the
                kings band's promotion to dedicated cards:
@@ -5284,7 +5781,7 @@
                 (rush ? '<span class="t">' + escHtml(title) + "</span>" + rankRushChip("gold") : escHtml(title)) + "</span>" +
                 '<span class="champ-sub"><span class="nm">' + escHtml(c.name) + "</span>" +
                 (c.streak >= 2 ? '<span class="streak-chip">' + T("{n}連覇中", { n: c.streak }) + "</span>" : "") + "</span></span>" +
-                '<span class="champ-time">' + fmtTimeMs(c.timeMs) + "</span></div></li>";
+                '<span class="champ-time">' + rankFmtBoardValue(c.board, c.timeMs) + "</span></div></li>";
             };
             if (hallShown) {
               /* Folded: one flat list — own crowns first,
@@ -5301,8 +5798,13 @@
                 hallRush.forEach(function (c) { html += champRowHtml(c); });
                 html += "</ol>";
               }
+              if (hallMini.length > 0) {
+                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + T("ミニゲーム") + '</h4><ol class="champ-list">';
+                hallMini.forEach(function (c) { html += champRowHtml(c); });
+                html += "</ol>";
+              }
               if (hallBoss.length > 0) {
-                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
+                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 || hallMini.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
                 hallBoss.forEach(function (c) { html += champRowHtml(c); });
                 html += "</ol>";
               }
@@ -5353,8 +5855,9 @@
                One row builder is shared; rush rows show the
                bare course name plus the steel chip, while the
                aria label keeps the full board title. */
-            var provBoss = provisional.filter(function (p) { return !rankIsRushBoard(p.board); });
+            var provBoss = provisional.filter(function (p) { return p.board.indexOf("boss:") === 0; });
             var provRush = provisional.filter(function (p) { return rankIsRushBoard(p.board); });
+            var provMini = provisional.filter(function (p) { return rankIsMiniBoard(p.board); });
             var provRowHtml = function (p) {
               var rush = rankIsRushBoard(p.board);
               var title = rankBoardTitle(p.board);
@@ -5368,7 +5871,7 @@
                 '<span class="prov-main"><span class="prov-board' + (p.met ? "" : " unmet") + (rush ? " rushline" : "") + '">' +
                 (rush ? '<span class="t">' + escHtml(rankRushRowTitle(p.board, title)) + "</span>" + rankRushChip("steel") : escHtml(title)) + "</span>" +
                 '<span class="prov-name">' + escHtml(p.name) + "</span></span>" +
-                '<span class="prov-time">' + fmtTimeMs(p.timeMs) + "</span>" +
+                '<span class="prov-time">' + rankFmtBoardValue(p.board, p.timeMs) + "</span>" +
                 '<span class="prov-arrow" aria-hidden="true">›</span></button></li>';
             };
             if (provShown) {
@@ -5386,8 +5889,13 @@
                 provRush.forEach(function (p) { html += provRowHtml(p); });
                 html += "</ol>";
               }
+              if (provMini.length > 0) {
+                html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + T("ミニゲーム") + '</h4><ol class="prov-list">';
+                provMini.forEach(function (p) { html += provRowHtml(p); });
+                html += "</ol>";
+              }
               if (provBoss.length > 0) {
-                html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
+                html += '<h4 class="rh-sec-h' + (provRush.length > 0 || provMini.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
                 provBoss.forEach(function (p) { html += provRowHtml(p); });
                 html += "</ol>";
               }
@@ -5658,6 +6166,7 @@
       function showScreen(name) {
         $("screen-title").classList.toggle("hidden", name !== "title");
         $("screen-slots").classList.toggle("hidden", name !== "slots");
+        $("screen-mini").classList.toggle("hidden", name !== "mini");
         $("screen-bosses").classList.toggle("hidden", name !== "bosses");
         $("screen-rush").classList.toggle("hidden", name !== "rush");
         $("screen-select").classList.toggle("hidden", name !== "select");
@@ -6140,6 +6649,17 @@
           btn.onclick = null;
         }
         $("title-totals").textContent = totalsText();
+        /* The wallet balance under the totals (2026-12-02,
+           mirrors the main build): shown once this slot holds
+           any coins. */
+        var twEl = $("title-wallet");
+        if (twEl) {
+          var twBal = typeof progress.wallet === "number" && progress.wallet > 0 ? progress.wallet : 0;
+          twEl.classList.toggle("hidden", !(currentSlot && twBal > 0));
+          if (currentSlot && twBal > 0) {
+            $("title-wallet-text").textContent = T("所持コイン {n} 枚", { n: twBal.toLocaleString(isEn() ? "en-US" : "ja-JP") });
+          }
+        }
         /* the stage-select button no longer prints the total
            stage count (synced from the main build, 2026-11-24:
            the total is a spoiler kept out of player-facing text) */
@@ -7448,6 +7968,10 @@
          cards start with the rush tab, a board screen's
          challenge with that board. */
       var rushReturn = null;
+      /* Boss rush coin bonus (2026-12-02, mirrors the main
+         build's RUSH_COURSE_COIN_BONUS): a fixed wallet bonus
+         per course conquest, banked with the course record. */
+      var RUSH_COIN_BONUS = { first: 30, second: 50, all: 100, extra: 80 };
       function recordRushClear(cid, totalTime) {
         if (!progress.rush) progress.rush = {};
         var prev = progress.rush[cid] || null;
@@ -7456,8 +7980,11 @@
           bestTimeSec: isBest ? Math.floor(totalTime) : prev.bestTimeSec,
           clears: (prev ? prev.clears : 0) + 1
         };
+        if (typeof progress.wallet !== "number" || !(progress.wallet >= 0)) progress.wallet = 0;
+        var bonus = RUSH_COIN_BONUS[cid] || 0;
+        progress.wallet += bonus;
         var saved = saveProgress();
-        return { isBestTime: isBest, clears: progress.rush[cid].clears, saved: saved };
+        return { isBestTime: isBest, clears: progress.rush[cid].clears, saved: saved, coinBonus: bonus, walletCoins: progress.wallet };
       }
       function startRush(cid, ret) {
         var course = rushCourseById(cid);
@@ -7606,6 +8133,9 @@
           if (res && res.saved) {
             html += '<p class="rush-record-note">' + (res.isBestTime ? '<span class="best">' + T("ベストタイム更新！") + "</span>" : T("記録しました")) +
               '<span class="count">' + T("{n}回目の制覇", { n: res.clears }) + "</span></p>";
+            if (res.coinBonus) {
+              html += '<p class="rush-record-note" style="color:#8a6410">' + T("コインボーナス +{n} 枚（所持コイン {total} 枚）", { n: res.coinBonus, total: (res.walletCoins || 0).toLocaleString(isEn() ? "en-US" : "ja-JP") }) + "</p>";
+            }
           } else {
             html += '<div class="save-fail" role="alert" style="margin:0;max-width:none"><p class="t">' + T("記録を保存できませんでした") + "</p>" +
               '<p class="d">' + T("保存先（この端末のブラウザ）に書き込めなかったため、この制覇はまだ記録されていません。") + "</p>" +
@@ -7774,7 +8304,7 @@
           reached: reached,
           totalClears: p.totalClears || 0,
           shards: RA.shardCount(slotClearedSet(n)),
-          empty: cleared === 0 && (p.totalClears || 0) === 0
+          empty: cleared === 0 && (p.totalClears || 0) === 0 && !(p.wallet > 0)
         };
       }
       var eraseConfirmSlot = null;
@@ -7808,6 +8338,7 @@
             html += '<div class="slot-stats"><span>' + T("クリア {n}", { n: sum.cleared }) + "</span>" +
               '<span style="display:inline-flex;align-items:center;gap:0.4rem">' + starsSvg(Math.min(3, sum.stars), 12) + " " + T("星 {n}", { n: sum.stars }) + "</span>" +
               shardHtml +
+              '<span style="display:inline-flex;align-items:center;gap:0.35rem"><img src="assets/30d00cf2496af518.png" alt="" style="width:14px;height:14px;object-fit:contain" />' + T("所持コイン {n} 枚", { n: (allSlots.slots[n].wallet || 0).toLocaleString(isEn() ? "en-US" : "ja-JP") }) + "</span>" +
               (sum.cleared === STAGES.length ? '<span class="badge gold" style="font-size:10px;padding:0.1rem 0.5rem">' + T("全ステージ制覇！") + "</span>" : "") +
               "</div>";
           }
@@ -7892,7 +8423,7 @@
         return parts.join(" ／ ");
       }
       function transferHasData(slotsObj) {
-        return [1, 2, 3].some(function (n) { var p = slotsObj[n]; return p && (transferCountCleared(p) > 0 || (p.totalClears || 0) > 0 || (p.encountered && p.encountered.length > 0)); });
+        return [1, 2, 3].some(function (n) { var p = slotsObj[n]; return p && (transferCountCleared(p) > 0 || (p.totalClears || 0) > 0 || (p.encountered && p.encountered.length > 0) || (p.wallet || 0) > 0); });
       }
       /* Boss rush records travel with the code too (r): a compact
          per-course [bestTimeSec, clears] map. Codes written by
@@ -7930,7 +8461,7 @@
             if (r) arr.push([Number(k), r.bestTimeSec, r.bestCoins, r.bestCoinsTotal, r.bestScore, r.bestStars, r.clears]);
           });
           arr.sort(function (a, b) { return a[0] - b[0]; });
-          payload.slots[n] = { t: p.totalClears || 0, s: arr, x: slotExtrasOpen(p) ? 1 : 0, e: (p.encountered || []).slice(), r: rushTransferOf(p) };
+          payload.slots[n] = { t: p.totalClears || 0, s: arr, x: slotExtrasOpen(p) ? 1 : 0, e: (p.encountered || []).slice(), r: rushTransferOf(p), w: p.wallet || 0 };
         });
         var json = JSON.stringify(payload);
         var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -8013,6 +8544,11 @@
             };
           });
         }
+        /* The coin wallet balance (w, 2026-12-02): codes from
+           older builds carry none and import as 0; codes written
+           by this build stay readable by older builds, whose
+           parsers read only named fields and ignore w. */
+        if (raw && raw.w !== undefined && raw.w !== null) out.wallet = num(raw.w, 0, 100000000);
         return out;
       }
       function parseTransferCode(text) {
@@ -8174,6 +8710,8 @@
 
       $("btn-select").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openSelect(); });
       $("btn-boss-battle").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openBossHub("rush"); });
+      $("btn-mini").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openMiniMenu(); });
+      $("btn-mini-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); renderTitle(); showScreen("title"); });
       $("btn-bosses-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeBossHub(); });
       $("btn-back-title").addEventListener("click", function () { renderTitle(); showScreen("title"); });
       $("btn-story").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openStoryMenu(); });
@@ -8244,7 +8782,26 @@
         setBtnLabel($("btn-story"), T("ものがたり"));
         setAria($("btn-boss-battle"), "ボスバトル —— ボスラッシュと一騎打ちとランキングのハブを開く");
         setBtnLabel($("btn-boss-battle"), T("ボスバトル"));
+        setAria($("btn-mini"), "ミニゲームを開く");
+        setBtnLabel($("btn-mini"), T("ミニゲーム"));
         setBtnLabel($("btn-slots"), T("データ"));
+        /* the mini-game shells' static labels (their bodies are
+           re-rendered by the mini module on open) */
+        $("mini-title").textContent = T("ミニゲーム");
+        $("sam-title").textContent = T("さむらいラビット");
+        $("rng-title").textContent = T("ゴールデンアロー射的");
+        $("slt-title").textContent = T("にんじんスロット");
+        $("pin-title").textContent = T("にんじんピンボール");
+        ["sam-quit", "rng-quit", "slt-quit", "pin-quit"].forEach(function (id) {
+          var q = $(id); if (q) { q.textContent = T("やめる"); q.setAttribute("aria-label", T("ミニゲームにもどる")); }
+        });
+        $("pin-flip-l").textContent = T("左フリッパー");
+        $("pin-flip-r").textContent = T("右フリッパー");
+        $("pin-launch").textContent = T("発射");
+        $("pin-launch").setAttribute("aria-label", T("ボールを発射（長押しで力をためる）"));
+        document.querySelectorAll(".rng-btn[data-rng='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
+        document.querySelectorAll(".rng-btn[data-rng='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
+        document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
         /* save-notes popup (title ? button) */
         setAria($("btn-save-help"), "セーブについての説明を開く");
@@ -8255,7 +8812,7 @@
         setTText($("save-help-line3"), "ホーム画面へ移すときや機種変更のときは、「データ」画面の「引き継ぎコード」で移してください。");
         setText($("btn-save-help-close"), "とじる");
         /* back buttons */
-        ["btn-slots-back", "btn-bosses-back", "btn-back-title"].forEach(function (id) { setAria($(id), "タイトルへ戻る"); });
+        ["btn-slots-back", "btn-bosses-back", "btn-back-title", "btn-mini-back"].forEach(function (id) { setAria($(id), "タイトルへ戻る"); });
         /* data (slots) screen */
         setText(document.querySelector("#screen-slots .screen-title"), "データ");
         setText(document.querySelector("#screen-slots .head-text p"), "あそぶデータの切替と、引き継ぎコードの画面です");
@@ -8721,6 +9278,18 @@
            shard panel. */
         rankMaybeSubmitClear();
         renderClearRanking();
+        /* The wallet line (2026-12-02, mirrors the main build):
+           this run's coins were banked by recordClear — shown
+           only when the record actually saved, like the main
+           build's saved-gated line. */
+        var cwEl = $("clear-wallet");
+        if (res && res.saved && typeof res.walletCoins === "number" && stats.coins > 0) {
+          cwEl.textContent = T("所持コインに +{n} 枚（合計 {total} 枚）", { n: Math.floor(stats.coins), total: res.walletCoins.toLocaleString(isEn() ? "en-US" : "ja-JP") });
+          cwEl.classList.remove("hidden");
+        } else {
+          cwEl.textContent = "";
+          cwEl.classList.add("hidden");
+        }
         $("controls").classList.add("hidden");
         $("ov-clear").classList.remove("hidden");
       }
@@ -9304,6 +9873,1649 @@
           if (game && !ended && !paused && !dlgActive()) setPaused(true);
         }
       });
+
+      /* ---------- mini games (the game center, synced from
+         the main build, 2026-12-02) ----------
+         Four machines behind the title's ミニゲーム chip: two
+         free skill games with ranking boards (さむらいラビット
+         on reaction ms, ゴールデンアロー射的 on points) and two
+         coin machines (にんじんスロット / にんじんピンボール)
+         that spend the slot's coin wallet. Records live in the
+         slot's progress (progress.mini / progress.wallet), so
+         they persist and switch with the save data exactly
+         like stage records. */
+      var MINI_GAMES = [
+        { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
+        { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
+        { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて絵柄を揃えよう。かけら×3はジャックポット300コイン。" },
+        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ フリッパーではじいて きのこバンパーで得点を稼ごう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
+      ];
+      function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
+      function miniOf() {
+        if (!progress.mini || typeof progress.mini !== "object") progress.mini = emptyMini();
+        return progress.mini;
+      }
+      function walletBalance() {
+        return typeof progress.wallet === "number" && progress.wallet > 0 ? Math.floor(progress.wallet) : 0;
+      }
+      /* A coin machine's play token: the fee is deducted and
+         saved BEFORE the play starts; settle() then lands the
+         payout exactly once — calling it again (a retry after a
+         failed save) only re-saves, never re-pays. This is the
+         distribution mirror of the main build's server-side
+         pending-settle guard, kept in the slot's own save. */
+      function walletBeginPlay(fee) {
+        if (walletBalance() < fee) return null;
+        var before = walletBalance();
+        progress.wallet = before - fee;
+        if (!saveProgress()) { progress.wallet = before; return null; }
+        return { fee: fee, before: before, added: false };
+      }
+      function walletSettlePlay(token, payout) {
+        if (!token) return null;
+        if (!token.added) {
+          token.added = true;
+          progress.wallet = walletBalance() + Math.max(0, Math.floor(payout || 0));
+        }
+        var saved = saveProgress();
+        return { walletAfter: walletBalance(), saved: saved };
+      }
+      function recordMiniBest(game, value) {
+        var m = miniOf();
+        var prev = m[game];
+        var isBest = prev === null || prev === undefined || (game === "samurai" ? value < prev : value > prev);
+        if (isBest) m[game] = value;
+        var saved = saveProgress();
+        return { best: m[game], isBest: isBest, saved: saved };
+      }
+      function miniRecordLine(g) {
+        var m = miniOf();
+        if (g.id === "samurai") return m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("まだ遊んでいません");
+        if (g.id === "range") return m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("まだ遊んでいません");
+        if (g.id === "slot") return m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
+        return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
+      }
+      function openMiniMenu() {
+        renderMiniMenu();
+        showScreen("mini");
+      }
+      function renderMiniMenu() {
+        $("mini-lead").textContent = T("短い勝負で記録を競おう。スロットとピンボールは所持コインで遊べます。");
+        $("mini-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
+        var box = $("mini-cards");
+        box.innerHTML = "";
+        MINI_GAMES.forEach(function (g) {
+          var card = document.createElement("section");
+          card.className = "mini-card";
+          var ranked = g.id === "samurai" || g.id === "range";
+          card.innerHTML =
+            '<div class="mc-top"><span class="mc-face" aria-hidden="true"><img src="' + g.img + '" alt="" draggable="false" /></span>' +
+            '<div style="flex:1;min-width:0"><h3 class="mc-name">' + escHtml(T(g.nameKey)) + '</h3>' +
+            '<p class="mc-desc">' + escHtml(T(g.descKey)) + "</p></div></div>" +
+            '<p class="mc-rec">' + escHtml(miniRecordLine(g)) + "</p>" +
+            '<div class="mc-btns"><button type="button" class="btn primary" data-mini-play="' + g.id + '" aria-label="' + escHtml(T("{name}で遊ぶ", { name: T(g.nameKey) })) + '">' + escHtml(T("あそぶ")) + "</button>" +
+            (ranked ? '<button type="button" class="btn" data-mini-board="' + g.id + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: T(g.nameKey) })) + '">' + escHtml(T("順位表")) + "</button>" : "") +
+            "</div>";
+          box.appendChild(card);
+        });
+        box.querySelectorAll("[data-mini-play]").forEach(function (b) {
+          b.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); startMiniGame(b.getAttribute("data-mini-play")); });
+        });
+        box.querySelectorAll("[data-mini-board]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            var id = b.getAttribute("data-mini-board");
+            openRankingBoard(rankMiniBoardId(id), rankBoardTitle(rankMiniBoardId(id)), { hubTab: "ranking" });
+          });
+        });
+      }
+      function startMiniGame(id) {
+        if (id === "samurai") openSamurai();
+        else if (id === "range") openRange();
+        else if (id === "slot") openSlot();
+        else if (id === "pinball") openPinball();
+      }
+      function exitMiniToMenu() {
+        closeSamurai();
+        closeRange();
+        closeSlot();
+        closePinball();
+        openMiniMenu();
+      }
+      /* The ranking strip on a mini result screen: the same
+         one-time join prompt / read-back rank line the boss
+         results use, submitted once per finished play and only
+         when the player has opted in (the main build's rule). */
+      var miniRankState = {};
+      function miniRankOnResult(game, value) {
+        if (rankGetOptIn() === "in" && !(miniRankState[game] && miniRankState[game].fired)) {
+          miniRankState[game] = { fired: true, ranks: null };
+          rankSubmitAndFetchRanks(rankMiniBoardId(game), value).then(function (ranks) {
+            miniRankState[game] = { fired: true, ranks: ranks };
+            var box = document.querySelector('[data-mini-rank="' + game + '"]');
+            if (box) renderMiniRankBox(box, game, value);
+          });
+        }
+      }
+      function renderMiniRankBox(box, game, value) {
+        if (!box) return;
+        box.setAttribute("data-mini-rank", game);
+        var board = rankMiniBoardId(game);
+        var opt = rankGetOptIn();
+        if (opt === null) {
+          box.innerHTML = rankJoinPromptHtml();
+          wireRankJoinPrompt(box,
+            function () { miniRankOnResult(game, value); renderMiniRankBox(box, game, value); },
+            function () { renderMiniRankBox(box, game, value); });
+          return;
+        }
+        if (opt !== "in") { box.innerHTML = ""; return; }
+        var st = miniRankState[game];
+        box.innerHTML = st && st.ranks ? rankResultLineHtml(st.ranks, board) : "";
+        var btn = box.querySelector(".rank-open-board");
+        if (btn) btn.addEventListener("click", function () {
+          RA.unlockAudio(); RA.sfx.click();
+          openRankingBoard(board, rankBoardTitle(board));
+        });
+      }
+
+      /* ----- さむらいラビット (reaction duel) ----- */
+      var SAM_OPPONENTS = [
+        { kind: "slime", img: "assets/36bf98feaaf408d3.png", nameKey: "スライム" },
+        { kind: "boar", img: "assets/29faca5bdd9afbc1.png", nameKey: "イノシシ" },
+        { kind: "hedgehog", img: "assets/75db426c778d198e.png", nameKey: "ハリネズミ" },
+        { kind: "bee", img: "assets/f4f6fc83d7292928.png", nameKey: "ハチ" },
+        { kind: "bat", img: "assets/4cdee9377e75ca44.png", nameKey: "コウモリ" },
+        { kind: "bird", img: "assets/c5748cdb3187b643.png", nameKey: "とり" }
+      ];
+      var SAMURAI_ROUNDS = 3;
+      var SAMURAI_PENALTY_MS = 2000;
+      var SAMURAI_LIMIT_MS = 1200;
+      var sam = null;
+      function samLater(fn, ms) {
+        var id = setTimeout(fn, ms);
+        if (sam) sam.timers.push(id);
+        return id;
+      }
+      function samClearTimers() {
+        if (!sam) return;
+        sam.timers.forEach(function (t) { clearTimeout(t); });
+        sam.timers = [];
+      }
+      function openSamurai() {
+        closeRange(); closeSlot(); closePinball();
+        sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null };
+        $("ov-mini-samurai").classList.remove("hidden");
+        document.addEventListener("keydown", samKeyDown);
+        renderSamurai();
+      }
+      function closeSamurai() {
+        if (sam) { samClearTimers(); sam = null; }
+        document.removeEventListener("keydown", samKeyDown);
+        $("ov-mini-samurai").classList.add("hidden");
+      }
+      function samKeyDown(e) {
+        if (!sam) return;
+        if (e.repeat) return;
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          samShoot();
+        }
+      }
+      function samFoe() { return sam.foes[sam.round]; }
+      function renderSamurai() {
+        if (!sam) return;
+        var body = $("sam-body");
+        if (sam.phase === "intro") {
+          var m = miniOf();
+          body.innerHTML =
+            '<div class="mini-panel"><div style="display:flex;justify-content:center" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" style="height:96px;width:auto;object-fit:contain" /></div>' +
+            '<p class="mp-lead">' + escHtml(T("敵と向かい合う一騎打ち。「よーい…」のあと、合図の「！」が出た瞬間に撃とう。合図より先に撃つとフライングで、そのラウンドは2000msのペナルティ。3ラウンドの合計反応タイム（小さいほど良い）で競います。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("撃ち方は、画面タップか弓ボタン。合図から遅れすぎてもペナルティになります。")) + "</p>" +
+            '<p class="mini-best-line">' + escHtml(m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("自己ベスト まだなし")) + "</p>" +
+            '<button type="button" class="mini-big-btn" id="sam-start" aria-label="' + escHtml(T("さむらいラビットをはじめる")) + '">' + escHtml(T("勝負をはじめる")) + "</button></div>";
+          $("sam-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); samStartDuel(); });
+          return;
+        }
+        if (sam.phase === "result") {
+          var rows = sam.results.map(function (r, i) {
+            var right = r.kind === "hit"
+              ? "<span>" + fmtNum(r.ms) + " ms</span>"
+              : '<span class="bad">' + escHtml(T(r.kind === "foul" ? "フライング {n}ms" : "遅すぎ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</span>";
+            return '<li><span class="who"><img src="' + r.foe.img + '" alt="" draggable="false" /><span>' + escHtml(T(r.foe.nameKey)) + "</span></span>" + right + "</li>";
+          }).join("");
+          body.innerHTML =
+            '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
+            '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("3ラウンド合計")) + "</p>" +
+            '<p class="sam-total">' + fmtNum(sam.total) + '<span style="font-size:1.25rem"> ms</span></p>' +
+            (sam.savedBest && sam.savedBest.isBest ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<ul class="sam-rounds">' + rows + "</ul>" +
+            '<p class="mini-best-line">' + escHtml(sam.savedBest ? T("自己ベスト 合計{n}ms", { n: fmtNum(sam.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
+            '<div data-mini-rank-slot="samurai"></div>' +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="sam-again" aria-label="' + escHtml(T("もう一度勝負する")) + '">' + escHtml(T("もう一度")) + "</button>" +
+            '<button type="button" class="btn" id="sam-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+          $("sam-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); samStartDuel(); });
+          $("sam-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+          renderMiniRankBox(body.querySelector('[data-mini-rank-slot="samurai"]'), "samurai", sam.total);
+          return;
+        }
+        /* duel phases: wait / signal / resolved */
+        var foe = samFoe();
+        var cue = sam.phase === "signal" ? "！" : (sam.phase === "wait" ? T("よーい…") : "");
+        var verdict = "";
+        if (sam.phase === "resolved") {
+          var r = sam.results[sam.results.length - 1];
+          if (r.kind === "hit") verdict = '<p class="ms">' + fmtNum(r.ms) + " ms</p>";
+          else verdict = '<p class="pen">' + escHtml(T(r.kind === "foul" ? "フライング！" : "遅すぎ…！")) + '</p><p class="pen" style="font-size:0.95rem">' + escHtml(T("ペナルティ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</p>";
+        }
+        var shot = sam.phase === "resolved" && sam.results[sam.results.length - 1].kind === "hit";
+        body.innerHTML =
+          '<div class="sam-stage" id="sam-stage" role="button" aria-label="' + escHtml(T("撃つ！")) + '">' +
+          '<p class="sam-round">' + escHtml(T("{n}回戦", { n: sam.round + 1 })) + " / " + SAMURAI_ROUNDS + "</p>" +
+          (cue ? '<p class="sam-cue' + (sam.phase === "signal" ? " bang" : "") + '">' + escHtml(cue) + "</p>" : "") +
+          (verdict ? '<div class="sam-verdict">' + verdict + "</div>" : "") +
+          '<div class="sam-fighters"><span class="sam-fighter"><img class="sam-k" src="' + (shot ? "assets/e459c6d6bf84590d.png" : "assets/f8696dc139c276f5.png") + '" alt="" draggable="false" /><span class="nm">K</span></span>' +
+          '<span class="sam-fighter"><img class="sam-foe' + (shot ? " fallen" : "") + '" src="' + foe.img + '" alt="" draggable="false" /><span class="nm">' + escHtml(T(foe.nameKey)) + "</span></span></div></div>" +
+          (sam.phase !== "resolved"
+            ? '<button type="button" class="mini-big-btn" id="sam-shoot" style="background:#b5443c" aria-label="' + escHtml(T("撃つ！")) + '">' + escHtml(T("撃つ！")) + "</button>" +
+              '<p class="sam-note">' + escHtml(T("画面タップでも撃てます")) + "</p>"
+            : "");
+        var stage = $("sam-stage");
+        stage.addEventListener("pointerdown", function (e) { e.preventDefault(); samShoot(); });
+        var shootBtn = $("sam-shoot");
+        if (shootBtn) shootBtn.addEventListener("click", function () { samShoot(); });
+      }
+      function samStartDuel() {
+        if (!sam) return;
+        samClearTimers();
+        var pool = SAM_OPPONENTS.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        sam.foes = pool.slice(0, SAMURAI_ROUNDS);
+        sam.results = [];
+        sam.round = 0;
+        sam.savedBest = null;
+        miniRankState.samurai = { fired: false, ranks: null };
+        samBeginRound();
+      }
+      function samBeginRound() {
+        sam.phase = "wait";
+        sam.signalAt = 0;
+        renderSamurai();
+        var waitMs = 1000 + Math.random() * 3000;
+        samLater(function () {
+          if (!sam || sam.phase !== "wait") return;
+          sam.phase = "signal";
+          sam.signalAt = performance.now();
+          renderSamurai();
+          samLater(function () {
+            if (!sam || sam.phase !== "signal") return;
+            samResolve("slow");
+          }, SAMURAI_LIMIT_MS);
+        }, waitMs);
+      }
+      function samShoot() {
+        if (!sam) return;
+        if (sam.phase === "wait") {
+          RA.sfx.hurt();
+          samResolve("foul");
+        } else if (sam.phase === "signal") {
+          var ms = Math.max(1, Math.round(performance.now() - sam.signalAt));
+          if (ms > SAMURAI_LIMIT_MS) { samResolve("slow"); return; }
+          RA.sfx.shootBow();
+          samResolve("hit", ms);
+        }
+      }
+      function samResolve(kind, ms) {
+        samClearTimers();
+        sam.results.push({ foe: samFoe(), kind: kind, ms: kind === "hit" ? ms : SAMURAI_PENALTY_MS });
+        sam.phase = "resolved";
+        renderSamurai();
+        samLater(function () {
+          if (!sam) return;
+          if (sam.round + 1 < SAMURAI_ROUNDS) {
+            sam.round += 1;
+            samBeginRound();
+          } else {
+            sam.total = sam.results.reduce(function (sum, r) { return sum + r.ms; }, 0);
+            sam.savedBest = recordMiniBest("samurai", sam.total);
+            sam.phase = "result";
+            renderSamurai();
+            miniRankOnResult("samurai", sam.total);
+          }
+        }, 1250);
+      }
+      $("sam-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+
+      /* ----- ゴールデンアロー射的 (60-second range) ----- */
+      var RANGE_TIME_SEC = 60;
+      var RANGE_W = 960, RANGE_H = 540, RANGE_GY = 468;
+      var RANGE_CHARGE_1 = 0.55, RANGE_CHARGE_2 = 1.1, RANGE_PIERCE_BONUS = 50;
+      var RANGE_SANS = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+      var rngSprites = null;
+      function rngSpr(name) {
+        if (!rngSprites) {
+          rngSprites = {};
+          var defs = { idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png", run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png", jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png", draw: "assets/f8696dc139c276f5.png", aim: "assets/29fd783442a361d7.png", shoot: "assets/e459c6d6bf84590d.png", light: "assets/aa9e3225598d7a79.png" };
+          Object.keys(defs).forEach(function (k) { var img = new Image(); img.src = defs[k]; rngSprites[k] = img; });
+        }
+        return rngSprites[name];
+      }
+      function rngFreshSim() {
+        return { kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0, chargeT: 0, chargeStage: 0, fireCd: 0, shootAnim: 0, chargeFlashT: 0,
+          arrows: [], targets: [], popups: [], particles: [], nextId: 1, spawnT: 0.45, goldCd: 5, elapsed: 0,
+          score: 0, hits: 0, bestPierce: 0, banner: null, bannerT: 0, over: false, overT: 0, finished: false };
+      }
+      var rng = null;
+      function openRange() {
+        closeSamurai(); closeSlot(); closePinball();
+        rngSpr("idle0");
+        rng = { phase: "intro", sim: rngFreshSim(), input: { left: false, right: false, jump: false, bow: false }, raf: 0, last: 0, hudScore: -1, hudTime: -1, stats: null, savedBest: null };
+        miniRankState.range = { fired: false, ranks: null };
+        $("ov-mini-range").classList.remove("hidden");
+        document.addEventListener("keydown", rngKeyDown);
+        document.addEventListener("keyup", rngKeyUp);
+        rngRenderPanel();
+        rngUpdateHud(true);
+        rng.last = performance.now();
+        var loop = function (t) {
+          if (!rng) return;
+          rng.raf = requestAnimationFrame(loop);
+          var dt = Math.min(0.033, Math.max(0, (t - rng.last) / 1000));
+          rng.last = t;
+          if (rng.phase === "play" || rng.phase === "result") rngStep(dt);
+          rngDraw(t / 1000);
+          rngUpdateHud(false);
+        };
+        rng.raf = requestAnimationFrame(loop);
+      }
+      function closeRange() {
+        if (rng) { cancelAnimationFrame(rng.raf); rng = null; }
+        document.removeEventListener("keydown", rngKeyDown);
+        document.removeEventListener("keyup", rngKeyUp);
+        $("ov-mini-range").classList.add("hidden");
+      }
+      function rngKeyDown(e) {
+        if (!rng || rng.phase !== "play") return;
+        var i = rng.input;
+        if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
+        else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
+        else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
+        else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
+      }
+      function rngKeyUp(e) {
+        if (!rng) return;
+        var i = rng.input;
+        if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
+        else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
+        else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
+        else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
+      }
+      function rngUpdateHud(force) {
+        if (!rng) return;
+        var score = rng.sim.score;
+        var timeLeft = Math.max(0, Math.ceil(RANGE_TIME_SEC - rng.sim.elapsed));
+        if (force || score !== rng.hudScore) { rng.hudScore = score; $("rng-score").textContent = fmtNum(score); }
+        if (force || timeLeft !== rng.hudTime) {
+          rng.hudTime = timeLeft;
+          $("rng-time").textContent = String(timeLeft);
+          $("rng-timebox").classList.toggle("low", timeLeft <= 10 && rng.phase === "play");
+          var m = miniOf();
+          $("rng-best").textContent = m.range !== null && m.range !== undefined ? rankFmtBoardValue("mini:range", m.range) : "—";
+        }
+      }
+      function rngRenderPanel() {
+        var panel = $("rng-panel");
+        var pad = $("rng-pad");
+        if (rng.phase === "play") {
+          panel.classList.add("hidden");
+          panel.innerHTML = "";
+          pad.classList.remove("hidden");
+          return;
+        }
+        pad.classList.add("hidden");
+        panel.classList.remove("hidden");
+        if (rng.phase === "intro") {
+          var m = miniOf();
+          panel.innerHTML =
+            '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/f8696dc139c276f5.png" alt="" draggable="false" />' +
+            '<span class="rng-disc"><span class="mid"></span><span class="core"></span><span class="dot"></span></span></div>' +
+            '<p class="mp-lead">' + escHtml(T("右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("操作は本編と同じ：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン長押しでチャージ、離して発射。Kは右の的を狙います。")) + "</p>" +
+            '<p class="mini-best-line">' + escHtml(m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("自己ベスト まだなし")) + "</p>" +
+            '<button type="button" class="mini-big-btn" id="rng-start" aria-label="' + escHtml(T("ゴールデンアロー射的をはじめる")) + '">' + escHtml(T("射的をはじめる")) + "</button></div>";
+          $("rng-start").addEventListener("click", function () { rngStartRun(); });
+          return;
+        }
+        /* result */
+        var st = rng.stats;
+        panel.innerHTML =
+          '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
+          '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("60秒のスコア")) + "</p>" +
+          '<p class="rng-score-big">' + fmtNum(st.score) + "<small>" + (isEn() ? " pts" : "点") + "</small></p>" +
+          (rng.savedBest && rng.savedBest.isBest && st.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+          '<p style="margin:0.6rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0.25rem 1rem;font-size:0.75rem;font-weight:900;color:var(--dim)"><span>' + escHtml(T("当てた的：{n}", { n: st.hits })) + "</span><span>" + escHtml(T("最大貫通：{n}つ", { n: st.bestPierce })) + "</span></p>" +
+          '<p class="mini-best-line">' + escHtml(rng.savedBest ? T("自己ベスト {n}点", { n: fmtNum(rng.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
+          '<div data-mini-rank-slot="range"></div>' +
+          '<div class="mini-btn-row"><button type="button" class="btn primary" id="rng-again" aria-label="' + escHtml(T("もう一度撃つ")) + '">' + escHtml(T("もう一度")) + "</button>" +
+          '<button type="button" class="btn" id="rng-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+        $("rng-again").addEventListener("click", function () { rngStartRun(); });
+        $("rng-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        renderMiniRankBox(panel.querySelector('[data-mini-rank-slot="range"]'), "range", st.score);
+      }
+      function rngStartRun() {
+        if (!rng) return;
+        RA.unlockAudio(); RA.sfx.click();
+        rng.sim = rngFreshSim();
+        rng.sim.banner = T("スタート！");
+        rng.sim.bannerT = 0.75;
+        rng.stats = null;
+        rng.savedBest = null;
+        rng.phase = "play";
+        miniRankState.range = { fired: false, ranks: null };
+        rngRenderPanel();
+        rngUpdateHud(true);
+      }
+      function rngFinishRun() {
+        var sim = rng.sim;
+        if (sim.finished) return;
+        sim.finished = true;
+        rng.stats = { score: sim.score, hits: sim.hits, bestPierce: sim.bestPierce };
+        rng.savedBest = recordMiniBest("range", rng.stats.score);
+        rng.phase = "result";
+        rngRenderPanel();
+        rngUpdateHud(true);
+        miniRankOnResult("range", rng.stats.score);
+      }
+      function rngSpawnTarget(sim, init) {
+        var t = { id: sim.nextId++, x: init.bx, y: init.by, bx: init.bx, by: init.by,
+          r: init.gold ? 32 : 34, gold: !!init.gold, kind: init.kind || "still",
+          phase: Math.random() * Math.PI * 2, speed: 1.4 + Math.random() * 0.9,
+          amp: init.amp || 0, age: 0, life: init.life || 6 };
+        sim.targets.push(t);
+      }
+      function rngDirector(sim, dt) {
+        sim.spawnT -= dt;
+        sim.goldCd -= dt;
+        if (sim.spawnT > 0) return;
+        var pace = 1.25 - 0.3 * Math.min(1, sim.elapsed / RANGE_TIME_SEC);
+        sim.spawnT = pace * (0.85 + Math.random() * 0.4);
+        if (sim.targets.length >= 7) { sim.spawnT = 0.3; return; }
+        var roll = Math.random();
+        if (sim.goldCd <= 0 && roll < 0.1) {
+          sim.goldCd = 9 + Math.random() * 5;
+          rngSpawnTarget(sim, { bx: 560 + Math.random() * 320, by: 120 + Math.random() * 260, gold: true, kind: Math.random() < 0.5 ? "vert" : "still", amp: 40, life: 3.4 });
+          return;
+        }
+        if (roll < 0.32) {
+          var n = 3 + Math.floor(Math.random() * 2);
+          var y = [150, 225, 300, 375][Math.floor(Math.random() * 4)];
+          var slope = Math.random() < 0.4 ? (Math.random() < 0.5 ? -18 : 18) : 0;
+          var x0 = 520 + Math.random() * 50;
+          for (var i = 0; i < n; i++) rngSpawnTarget(sim, { bx: x0 + i * 84, by: y + slope * i, life: 6.5 });
+          return;
+        }
+        var kindRoll = Math.random();
+        var kind = kindRoll < 0.45 ? "still" : kindRoll < 0.73 ? "vert" : "horiz";
+        rngSpawnTarget(sim, {
+          bx: kind === "horiz" ? 580 + Math.random() * 260 : 545 + Math.random() * 345,
+          by: kind === "vert" ? 150 + Math.random() * 240 : 115 + Math.random() * 295,
+          kind: kind, amp: kind === "vert" ? 48 : kind === "horiz" ? 62 : 0, life: 5.5 + Math.random() * 1.5
+        });
+      }
+      function rngFireArrow(sim, level) {
+        var x = sim.kx + 26;
+        var y = RANGE_GY - sim.ky - 52;
+        if (level === 2) { RA.sfx.shootLight(); sim.arrows.push({ x: x, y: y, vx: 928, vy: 0, grav: 0, level: level, pierce: true, spawnX: x, life: 3, hits: {}, trail: [] }); }
+        else if (level === 1) { RA.sfx.shootCharged(); sim.arrows.push({ x: x, y: y, vx: 720, vy: -50, grav: 380, level: level, pierce: false, spawnX: x, life: 10, hits: {}, trail: [] }); }
+        else { RA.sfx.shootBow(); sim.arrows.push({ x: x, y: y, vx: 640, vy: 0, grav: 620, level: level, pierce: false, spawnX: x, life: 6, hits: {}, trail: [] }); }
+        sim.fireCd = 0.27;
+        sim.shootAnim = 0.18;
+      }
+      function rngBurst(sim, x, y, colors, n, power) {
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = (40 + Math.random() * 130) * power;
+          sim.particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, t: 0, life: 0.35 + Math.random() * 0.3, color: colors[i % colors.length], r: 2 + Math.random() * 3 });
+        }
+      }
+      function rngStep(dt) {
+        var sim = rng.sim;
+        var input = rng.input;
+        var playing = rng.phase === "play" && !sim.over;
+        if (rng.phase === "play") {
+          sim.elapsed += dt;
+          if (sim.elapsed >= RANGE_TIME_SEC && !sim.over) {
+            sim.over = true;
+            sim.overT = 0.9;
+            sim.banner = T("終了！");
+            sim.bannerT = 0.9;
+            rng.input = { left: false, right: false, jump: false, bow: false };
+            input = rng.input;
+          }
+        }
+        if (sim.over) {
+          sim.overT -= dt;
+          if (sim.overT <= 0) { rngFinishRun(); return; }
+        }
+        if (sim.bannerT > 0) sim.bannerT -= dt;
+        if (sim.chargeFlashT > 0) sim.chargeFlashT -= dt;
+        if (sim.shootAnim > 0) sim.shootAnim -= dt;
+        if (sim.fireCd > 0) sim.fireCd -= dt;
+        if (playing) {
+          rngDirector(sim, dt);
+          var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+          sim.kx = Math.max(36, Math.min(430, sim.kx + move * 246 * dt));
+          if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
+          if (input.jump && sim.onGround) { sim.vy = 782; sim.onGround = false; RA.sfx.jump(); }
+          if (!sim.onGround) {
+            if (!input.jump && sim.vy > 270) sim.vy = 270;
+            sim.vy -= 1950 * dt;
+            sim.ky += sim.vy * dt;
+            if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
+          }
+          if (input.bow) {
+            sim.chargeT += dt;
+            var stage = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+            if (stage > sim.chargeStage) {
+              sim.chargeStage = stage;
+              if (stage === 1) RA.sfx.charge();
+              if (stage === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
+            }
+          } else if (sim.chargeT > 0) {
+            var level = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+            if (sim.fireCd <= 0) rngFireArrow(sim, level);
+            sim.chargeT = 0;
+            sim.chargeStage = 0;
+          }
+        }
+        sim.targets.forEach(function (t) {
+          t.age += dt;
+          if (t.kind === "vert") t.y = t.by + Math.sin(t.phase + t.age * t.speed) * t.amp;
+          else if (t.kind === "horiz") t.x = t.bx + Math.sin(t.phase + t.age * t.speed) * t.amp;
+        });
+        sim.targets = sim.targets.filter(function (t) { return t.age < t.life; });
+        var deadArrows = [];
+        sim.arrows.forEach(function (a) {
+          var px = a.x, py = a.y;
+          a.vy += a.grav * dt;
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
+          a.life -= dt;
+          if (a.level >= 1) { a.trail.push({ x: a.x, y: a.y }); if (a.trail.length > 14) a.trail.shift(); }
+          var dead = a.life <= 0 || a.x > RANGE_W + 30 || a.y > RANGE_GY + 6;
+          if (a.level === 2 && a.x - a.spawnX > RANGE_W / 2) dead = true;
+          for (var ti = 0; ti < sim.targets.length; ti++) {
+            var t = sim.targets[ti];
+            if (a.hits[t.id]) continue;
+            var d = Math.min(Math.hypot(px - t.x, py - t.y), Math.hypot(a.x - t.x, a.y - t.y));
+            if (d > t.r) continue;
+            a.hits[t.id] = true;
+            var hitCount = Object.keys(a.hits).length;
+            var ring = d <= t.r * 0.36 ? 0 : d <= t.r * 0.68 ? 1 : 2;
+            var pts = t.gold ? [300, 150, 80][ring] : [100, 60, 30][ring];
+            var bonus = a.pierce && hitCount > 1 ? RANGE_PIERCE_BONUS : 0;
+            sim.score += pts + bonus;
+            sim.hits += 1;
+            sim.bestPierce = Math.max(sim.bestPierce, hitCount);
+            sim.popups.push({ x: t.x, y: t.y - t.r - 6, t: 0, pts: pts + bonus, bonus: bonus, gold: t.gold });
+            rngBurst(sim, t.x, t.y, t.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            RA.sfx.coin();
+            sim.targets.splice(ti, 1);
+            ti--;
+            if (!a.pierce) { dead = true; break; }
+          }
+          if (dead) deadArrows.push(a);
+        });
+        if (deadArrows.length) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
+        sim.popups.forEach(function (p) { p.t += dt; });
+        sim.popups = sim.popups.filter(function (p) { return p.t < 0.85; });
+        sim.particles.forEach(function (p) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; });
+        sim.particles = sim.particles.filter(function (p) { return p.t < p.life; });
+      }
+      function rngDrawTarget(c, t, now) {
+        var pop = t.age < 0.18 ? 0.55 + (t.age / 0.18) * 0.45 : 1;
+        var fade = t.age > t.life - 0.6 ? Math.max(0, (t.life - t.age) / 0.6) : 1;
+        c.save();
+        c.globalAlpha = fade;
+        c.translate(t.x, t.y);
+        c.scale(pop, pop);
+        c.fillStyle = "rgba(24,32,14,0.16)";
+        c.beginPath();
+        c.ellipse(0, RANGE_GY - t.y + 10, t.r * 0.85, 5, 0, 0, Math.PI * 2);
+        c.fill();
+        if (t.gold) { c.shadowColor = "rgba(242, 193, 78, 0.9)"; c.shadowBlur = 16 + Math.sin(now * 6) * 5; }
+        var rings = t.gold ? [[1, "#ffe9a8"], [0.68, "#f2c14e"], [0.36, "#fff6d8"]] : [[1, "#f7f1de"], [0.68, "#d84a35"], [0.36, "#f2c14e"]];
+        rings.forEach(function (rk) {
+          c.beginPath();
+          c.arc(0, 0, t.r * rk[0], 0, Math.PI * 2);
+          c.fillStyle = rk[1];
+          c.fill();
+          c.shadowBlur = 0;
+          c.lineWidth = 2;
+          c.strokeStyle = t.gold ? "#a97b1e" : "rgba(38,35,28,0.5)";
+          c.stroke();
+        });
+        c.beginPath();
+        c.arc(0, 0, 3.2, 0, Math.PI * 2);
+        c.fillStyle = t.gold ? "#d9a441" : "#a92c1e";
+        c.fill();
+        if (t.gold) {
+          for (var i = 0; i < 2; i++) {
+            var ph = (now * 1.4 + i * 0.5) % 1;
+            var ang = i * 2.2 + 0.6;
+            c.save();
+            c.translate(Math.cos(ang) * t.r * 1.05, Math.sin(ang) * t.r * 1.05);
+            c.rotate(ph * 1.2);
+            c.globalAlpha = fade * Math.sin(ph * Math.PI) * 0.95;
+            c.fillStyle = "#fff3cf";
+            var s = 5 + ph * 3;
+            c.beginPath();
+            c.moveTo(0, -s); c.lineTo(s * 0.28, -s * 0.28); c.lineTo(s, 0); c.lineTo(s * 0.28, s * 0.28);
+            c.lineTo(0, s); c.lineTo(-s * 0.28, s * 0.28); c.lineTo(-s, 0); c.lineTo(-s * 0.28, -s * 0.28);
+            c.closePath();
+            c.fill();
+            c.restore();
+          }
+        }
+        c.restore();
+      }
+      function rngDraw(now) {
+        if (!rng) return;
+        var canvas = $("rng-canvas");
+        var wrap = $("rng-stage");
+        if (!canvas || !wrap) return;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        var cw = wrap.clientWidth, ch = wrap.clientHeight;
+        if (cw === 0 || ch === 0) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var bw = Math.round(cw * dpr), bh = Math.round(ch * dpr);
+        if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+        var c = ctx;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        var sky = c.createLinearGradient(0, 0, 0, bh);
+        sky.addColorStop(0, "#79bfe0"); sky.addColorStop(0.7, "#a8d3e8"); sky.addColorStop(1, "#cfe3c0");
+        c.fillStyle = sky;
+        c.fillRect(0, 0, bw, bh);
+        var scale = Math.min(cw / RANGE_W, ch / RANGE_H);
+        c.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (cw - RANGE_W * scale) / 2, dpr * (ch - RANGE_H * scale) / 2);
+        var sim = rng.sim;
+        c.fillStyle = "rgba(102, 112, 76, 0.35)";
+        c.beginPath();
+        c.ellipse(240, RANGE_GY + 6, 330, 92, 0, Math.PI, Math.PI * 2);
+        c.ellipse(760, RANGE_GY + 6, 380, 120, 0, Math.PI, Math.PI * 2);
+        c.fill();
+        var ground = c.createLinearGradient(0, RANGE_GY, 0, RANGE_H + 160);
+        ground.addColorStop(0, "#8fae62"); ground.addColorStop(1, "#66704c");
+        c.fillStyle = ground;
+        c.fillRect(-80, RANGE_GY, RANGE_W + 160, RANGE_H - RANGE_GY + 200);
+        c.fillStyle = "rgba(38,35,28,0.18)";
+        c.fillRect(-80, RANGE_GY, RANGE_W + 160, 3);
+        c.fillStyle = "rgba(90, 66, 38, 0.5)";
+        for (var fx = 492; fx <= 940; fx += 64) c.fillRect(fx, RANGE_GY - 8, 5, 10);
+        sim.targets.forEach(function (t) { rngDrawTarget(c, t, now); });
+        sim.arrows.forEach(function (a) {
+          var ang = Math.atan2(a.vy, a.vx);
+          if (a.level >= 1 && a.trail.length > 1) {
+            c.save();
+            c.lineCap = "round";
+            for (var i = a.trail.length - 1; i > 0; i--) {
+              var p0 = a.trail[i], p1 = a.trail[i - 1];
+              var k = 1 - i / a.trail.length;
+              c.globalAlpha = (a.level === 2 ? 0.05 + k * 0.4 : 0.04 + k * 0.3);
+              c.strokeStyle = a.level === 2 ? "#f2c14e" : "#ffd97a";
+              c.lineWidth = a.level === 2 ? 1.2 + k * 8 : 0.9 + k * 4;
+              c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.stroke();
+            }
+            c.restore();
+          }
+          c.save();
+          c.translate(a.x, a.y);
+          c.rotate(ang);
+          if (a.level === 2) {
+            var img = rngSpr("light");
+            c.shadowColor = "rgba(242, 193, 78, 0.95)";
+            c.shadowBlur = 14;
+            if (img && img.complete && img.naturalWidth > 0) {
+              var w = 54, h = (w * img.naturalHeight) / img.naturalWidth;
+              c.drawImage(img, -w / 2, -h / 2, w, h);
+            } else {
+              c.fillStyle = "#f2c14e";
+              c.beginPath(); c.moveTo(14, 0); c.lineTo(-8, -4); c.lineTo(-8, 4); c.closePath(); c.fill();
+            }
+          } else {
+            c.strokeStyle = a.level === 1 ? "#8a5a22" : "#5d4a2a";
+            c.lineWidth = a.level === 1 ? 3.4 : 2.6;
+            c.beginPath(); c.moveTo(-13, 0); c.lineTo(9, 0); c.stroke();
+            c.fillStyle = a.level === 1 ? "#ffe9a8" : "#e8e2d0";
+            c.beginPath(); c.moveTo(16, 0); c.lineTo(6, -4.4); c.lineTo(6, 4.4); c.closePath(); c.fill();
+            c.fillStyle = a.level === 1 ? "#ffd97a" : "#c8402f";
+            c.beginPath(); c.moveTo(-13, 0); c.lineTo(-19, -5); c.lineTo(-17, 0); c.lineTo(-19, 5); c.closePath(); c.fill();
+          }
+          c.restore();
+        });
+        var feetY = RANGE_GY - sim.ky;
+        var input = rng.input;
+        var moving = sim.onGround && (input.left || input.right) && rng.phase === "play";
+        var poseName = "idle0";
+        if (sim.shootAnim > 0) poseName = "shoot";
+        else if (sim.chargeT > 0.04 && !moving) poseName = sim.chargeT >= RANGE_CHARGE_1 ? "aim" : "draw";
+        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
+        else if (moving) poseName = ["run0", "run1", "run2", "run1"][Math.floor(sim.walkPhase / (Math.PI / 2)) % 4];
+        else poseName = Math.floor(now / 0.55) % 2 === 0 ? "idle0" : "idle1";
+        c.fillStyle = "rgba(24,32,14,0.28)";
+        c.beginPath();
+        c.ellipse(sim.kx, RANGE_GY + 4, 15, 4.5, 0, 0, Math.PI * 2);
+        c.fill();
+        var kImg = rngSpr(poseName);
+        if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+          var kh = 92, kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
+          c.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
+        }
+        if (sim.chargeT > 0.02) {
+          var stage2 = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+          c.save();
+          c.beginPath();
+          c.arc(sim.kx, feetY - 48, 27, 0, Math.PI * 2);
+          c.strokeStyle = "rgba(251,248,239,0.5)";
+          c.lineWidth = 3.5;
+          c.stroke();
+          c.beginPath();
+          c.arc(sim.kx, feetY - 48, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, sim.chargeT / RANGE_CHARGE_2));
+          c.strokeStyle = stage2 === 2 ? "#f2c14e" : stage2 === 1 ? "#ffd97a" : "#fbf8ef";
+          if (stage2 === 2) { c.shadowColor = "rgba(242, 193, 78, 0.95)"; c.shadowBlur = 10; }
+          c.lineWidth = 3.5;
+          c.stroke();
+          c.restore();
+        }
+        if (sim.chargeFlashT > 0) {
+          c.save();
+          c.globalAlpha = Math.min(1, sim.chargeFlashT / 0.4);
+          c.font = "900 17px " + RANGE_SANS;
+          c.textAlign = "center";
+          c.lineWidth = 4;
+          c.strokeStyle = "rgba(251,248,239,0.85)";
+          var label = T("光の矢 チャージ完了！");
+          c.strokeText(label, sim.kx + 30, feetY - 116);
+          c.fillStyle = "#a97b1e";
+          c.fillText(label, sim.kx + 30, feetY - 116);
+          c.restore();
+        }
+        sim.particles.forEach(function (p) {
+          c.save();
+          c.globalAlpha = Math.max(0, 1 - p.t / p.life);
+          c.fillStyle = p.color;
+          c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+          c.restore();
+        });
+        sim.popups.forEach(function (p) {
+          var k = p.t / 0.85;
+          c.save();
+          c.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+          c.font = "900 22px " + RANGE_SANS;
+          c.textAlign = "center";
+          var y = p.y - k * 36;
+          c.lineWidth = 5;
+          c.strokeStyle = "rgba(251,248,239,0.9)";
+          c.strokeText("+" + p.pts, p.x, y);
+          c.fillStyle = p.gold ? "#a97b1e" : "#26231c";
+          c.fillText("+" + p.pts, p.x, y);
+          if (p.bonus > 0) {
+            c.font = "900 14px " + RANGE_SANS;
+            c.lineWidth = 4;
+            var bl = T("貫通+{n}", { n: p.bonus });
+            c.strokeText(bl, p.x, y + 19);
+            c.fillStyle = "#b5443c";
+            c.fillText(bl, p.x, y + 19);
+          }
+          c.restore();
+        });
+        if (sim.bannerT > 0 && sim.banner) {
+          var bk = sim.bannerT / 0.75;
+          c.save();
+          c.globalAlpha = Math.min(1, bk * 1.6);
+          c.font = "900 54px " + RANGE_SANS;
+          c.textAlign = "center";
+          var bs = 1 + Math.max(0, bk - 0.8) * 1.4;
+          c.translate(RANGE_W / 2, 190);
+          c.scale(bs, bs);
+          c.lineWidth = 9;
+          c.strokeStyle = "rgba(251,248,239,0.9)";
+          c.strokeText(sim.banner, 0, 0);
+          c.fillStyle = "#26231c";
+          c.fillText(sim.banner, 0, 0);
+          c.restore();
+        }
+      }
+      document.querySelectorAll(".rng-btn").forEach(function (btn) {
+        var key = btn.getAttribute("data-rng");
+        var set = function (v) { return function (e) { if (e) e.preventDefault(); if (rng) rng.input[key] = v; }; };
+        btn.addEventListener("pointerdown", set(true));
+        btn.addEventListener("pointerup", set(false));
+        btn.addEventListener("pointerleave", set(false));
+        btn.addEventListener("pointercancel", set(false));
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+      $("rng-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+
+      /* ----- にんじんスロット (coin slot machine) ----- */
+      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "carrot", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "carrot", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
+      var SLOT_BET = 10;
+      var SLOT_IMG = { shard: "assets/f38a69197fc4e14e.png", star: "assets/f520ea2503d0c871.png", carrot: "assets/62d83c3c8bd31b24.png", coin: "assets/30d00cf2496af518.png", heart: "assets/2758cc5287e84a00.png", slime: "assets/36bf98feaaf408d3.png" };
+      var SLOT_LABEL = { shard: "クリスタルのかけら", star: "星", carrot: "にんじん", coin: "コイン", heart: "ハート", slime: "スライム" };
+      var SLOT_TRIPLE = { shard: 300, star: 100, carrot: 50, coin: 40, heart: 35, slime: 30 };
+      var SLOT_PAIR = 5;
+      var SLOT_TICK_MS = [55, 48, 42];
+      var SLOT_DECEL_MS = [85, 130, 195, 285];
+      var slt = null;
+      function sltLater(fn, ms) { var id = setTimeout(fn, ms); if (slt) slt.timers.push(id); return id; }
+      function sltClearTimers() {
+        if (!slt) return;
+        slt.timers.forEach(function (t) { clearTimeout(t); });
+        slt.timers = [];
+        slt.spinTimers.forEach(function (t) { if (t !== null) clearTimeout(t); });
+        slt.spinTimers = [null, null, null];
+      }
+      function openSlot() {
+        closeSamurai(); closeRange(); closePinball();
+        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null };
+        $("ov-mini-slot").classList.remove("hidden");
+        sltRender();
+      }
+      function closeSlot() {
+        if (slt) {
+          /* Leaving mid-spin settles the paid play as a loss —
+             the fee was already banked out, so the play is
+             counted and closed exactly once (never re-priced). */
+          if (slt.phase === "spinning" && slt.token && !slt.token.added) {
+            miniOf().slotPlays += 1;
+            walletSettlePlay(slt.token, 0);
+          }
+          sltClearTimers();
+          slt = null;
+        }
+        $("ov-mini-slot").classList.add("hidden");
+      }
+      function sltStatsLine() {
+        var m = miniOf();
+        if (slt && slt.outcome) return T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) });
+        return m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
+      }
+      function sltPaintReel(i) {
+        var reel = $("slt-body").querySelector('[data-reel="' + i + '"]');
+        if (!reel || !slt) return;
+        var idx = slt.idx[i];
+        var cur = SLOT_STRIP[idx % SLOT_STRIP.length];
+        var prev = SLOT_STRIP[(idx + SLOT_STRIP.length - 1) % SLOT_STRIP.length];
+        var next = SLOT_STRIP[(idx + 1) % SLOT_STRIP.length];
+        var imgs = reel.querySelectorAll("img");
+        if (imgs[0]) imgs[0].src = SLOT_IMG[prev];
+        if (imgs[1]) { imgs[1].src = SLOT_IMG[cur]; imgs[1].alt = T(SLOT_LABEL[cur]); }
+        if (imgs[2]) imgs[2].src = SLOT_IMG[next];
+        var btn = $("slt-body").querySelector('[data-stop="' + i + '"]');
+        if (btn) btn.disabled = slt.state[i] !== "spin";
+      }
+      function sltRender() {
+        if (!slt) return;
+        var body = $("slt-body");
+        var bal = walletBalance();
+        var reelsHtml = "";
+        for (var i = 0; i < 3; i++) {
+          reelsHtml += '<div class="slt-reel" data-reel="' + i + '" role="button" aria-label="' + escHtml(T("リール{n}を止める", { n: i + 1 })) + '">' +
+            '<span class="cell above side"><img alt="" draggable="false" /></span>' +
+            '<span class="cell main"><img alt="" draggable="false" /></span>' +
+            '<span class="cell below side"><img alt="" draggable="false" /></span></div>';
+        }
+        var stopsHtml = "";
+        for (var j = 0; j < 3; j++) {
+          stopsHtml += '<button type="button" class="slt-stop" data-stop="' + j + '" aria-label="' + escHtml(T("リール{n}を止める", { n: j + 1 })) + '" disabled>' + escHtml(T("とめる")) + "</button>";
+        }
+        var under = "";
+        if (slt.phase === "ready") {
+          under = '<p class="mp-sub" style="margin-top:0.75rem">' + escHtml(T("1プレイ10コイン。スピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>" +
+            (bal >= SLOT_BET
+              ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(T("スピン（{n}コイン）", { n: SLOT_BET })) + "</button>"
+              : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
+            '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
+            (slt.failure ? '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>" : "");
+        } else if (slt.phase === "spinning") {
+          under = '<p class="sam-note" aria-live="polite">' + escHtml(T("スピン中…")) + "</p>";
+        } else {
+          var o = slt.outcome;
+          if (o) {
+            under = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-again" ' + (o.walletAfter < SLOT_BET ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度スピン")) + '">' + escHtml(T("もう一度スピン")) + "</button>" +
+              '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
+              (o.walletAfter < SLOT_BET ? '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>" : "");
+          } else if (slt.failure) {
+            under = '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>" +
+              '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-retry">' + escHtml(T("もう一度送る")) + "</button>" +
+              '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>";
+          }
+        }
+        var payRows = ["shard", "star", "carrot", "coin", "heart", "slime"].map(function (sym) {
+          return '<li><img src="' + SLOT_IMG[sym] + '" alt="" draggable="false" /><span>' + escHtml(T(SLOT_LABEL[sym])) + " ×3</span><b>" + SLOT_TRIPLE[sym] + "</b></li>";
+        }).join("");
+        body.innerHTML =
+          '<div class="mini-panel"><div style="display:flex;align-items:center;justify-content:center;gap:0.5rem" aria-live="polite"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" style="width:20px;height:20px;object-fit:contain" />' +
+          '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#8a6410;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p></div>" +
+          '<div class="slt-machine" id="slt-machine"><div class="slt-reels">' + reelsHtml + '</div><div class="slt-stop-row">' + stopsHtml + "</div>" +
+          '<p class="slt-result" id="slt-result" aria-live="polite"></p><p class="slt-balance" id="slt-balance"></p><p class="slt-newbest" id="slt-newbest"></p></div>' +
+          '<div id="slt-under">' + under + "</div></div>" +
+          '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + "</h3><ul>" + payRows +
+          '<li><span style="width:22px;text-align:center" aria-hidden="true">✦</span><span>' + escHtml(T("どれか2つ揃い")) + "</span><b>" + SLOT_PAIR + "</b></li></ul></div>";
+        for (var k = 0; k < 3; k++) sltPaintReel(k);
+        body.querySelectorAll("[data-stop]").forEach(function (b) {
+          b.addEventListener("click", function () { sltBeginStop(Number(b.getAttribute("data-stop"))); });
+        });
+        body.querySelectorAll("[data-reel]").forEach(function (r) {
+          r.addEventListener("click", function () { sltBeginStop(Number(r.getAttribute("data-reel"))); });
+        });
+        var spinBtn = $("slt-spin");
+        if (spinBtn) spinBtn.addEventListener("click", function () { sltStart(); });
+        var againBtn = $("slt-again");
+        if (againBtn) againBtn.addEventListener("click", function () { sltStart(); });
+        var retryBtn = $("slt-retry");
+        if (retryBtn) retryBtn.addEventListener("click", function () { sltRetrySettle(); });
+        var backBtn = $("slt-back");
+        if (backBtn) backBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        if (slt.phase === "result" && slt.outcome) sltPaintResult();
+      }
+      function sltPaintResult() {
+        var o = slt.outcome;
+        var resEl = $("slt-result");
+        if (!resEl) return;
+        if (o.payout >= 300) resEl.innerHTML = '<span class="jackpot">' + escHtml(T("ジャックポット！")) + "</span>";
+        else if (o.payout > 0) resEl.innerHTML = '<span class="win">' + escHtml(T("当選 {n} コイン！", { n: fmtNum(o.payout) })) + "</span>";
+        else resEl.innerHTML = '<span class="lose">' + escHtml(T("はずれ…")) + "</span>";
+        $("slt-balance").textContent = T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(slt.token ? slt.token.before : 0), b: fmtNum(o.walletAfter) });
+        if (o.isBest && o.payout > 0) $("slt-newbest").innerHTML = '<span class="mini-newbest">' + escHtml(T("最大当選更新！")) + "</span>";
+        var statsEl = $("slt-under");
+        if (o.triple) {
+          $("slt-body").querySelectorAll(".slt-reel").forEach(function (r) { r.classList.add("win"); });
+        }
+        if (o.payout >= 300) {
+          var machine = $("slt-machine");
+          if (machine) machine.classList.add("shake");
+        }
+        void statsEl;
+      }
+      function sltPrice(symbols) {
+        if (symbols[0] === symbols[1] && symbols[1] === symbols[2]) return { payout: SLOT_TRIPLE[symbols[0]], triple: true };
+        if (symbols[0] === symbols[1] || symbols[1] === symbols[2] || symbols[0] === symbols[2]) return { payout: SLOT_PAIR, triple: false };
+        return { payout: 0, triple: false };
+      }
+      function sltStart() {
+        if (!slt || slt.phase === "spinning") return;
+        RA.unlockAudio(); RA.sfx.click();
+        slt.failure = null;
+        slt.outcome = null;
+        if (walletBalance() < SLOT_BET) { sltRender(); return; }
+        var token = walletBeginPlay(SLOT_BET);
+        if (!token) { slt.failure = T("記録を保存できませんでした"); sltRender(); return; }
+        slt.token = token;
+        RA.sfx.coin();
+        sltBeginReels();
+      }
+      function sltBeginReels() {
+        slt.stopped = 0;
+        slt.idx = slt.idx.map(function () { return Math.floor(Math.random() * SLOT_STRIP.length); });
+        slt.state = ["spin", "spin", "spin"];
+        slt.phase = "spinning";
+        sltRender();
+        for (var i = 0; i < 3; i++) {
+          (function (reel) {
+            var loop = function () {
+              if (!slt || slt.state[reel] !== "spin") return;
+              slt.idx[reel] = (slt.idx[reel] + 1) % SLOT_STRIP.length;
+              sltPaintReel(reel);
+              slt.spinTimers[reel] = setTimeout(loop, SLOT_TICK_MS[reel]);
+            };
+            slt.spinTimers[reel] = setTimeout(loop, SLOT_TICK_MS[reel]);
+            sltLater(function () { sltBeginStop(reel); }, 2400 + reel * 900);
+          })(i);
+        }
+      }
+      function sltBeginStop(i) {
+        if (!slt || slt.state[i] !== "spin") return;
+        RA.sfx.click();
+        slt.state[i] = "stopping";
+        if (slt.spinTimers[i] !== null) { clearTimeout(slt.spinTimers[i]); slt.spinTimers[i] = null; }
+        sltPaintReel(i);
+        var delay = 0;
+        SLOT_DECEL_MS.forEach(function (step, k) {
+          delay += step;
+          sltLater(function () {
+            if (!slt) return;
+            slt.idx[i] = (slt.idx[i] + 1) % SLOT_STRIP.length;
+            sltPaintReel(i);
+            if (k === SLOT_DECEL_MS.length - 1) {
+              slt.state[i] = "stopped";
+              sltPaintReel(i);
+              slt.stopped += 1;
+              if (slt.stopped >= 3) sltFinishSpin();
+            }
+          }, delay);
+        });
+      }
+      function sltFinishSpin() {
+        var symbols = slt.idx.map(function (idx) { return SLOT_STRIP[idx % SLOT_STRIP.length]; });
+        var priced = sltPrice(symbols);
+        var m = miniOf();
+        m.slotPlays += 1;
+        var isBest = priced.payout > m.slotBest;
+        if (isBest) m.slotBest = priced.payout;
+        var res = walletSettlePlay(slt.token, priced.payout);
+        slt.phase = "result";
+        if (res && res.saved) {
+          slt.outcome = { payout: priced.payout, walletAfter: res.walletAfter, isBest: isBest, triple: priced.triple };
+          slt.failure = null;
+          if (priced.payout >= 300) { RA.sfx.shard(); RA.sfx.clear(); }
+          else if (priced.payout > 0) RA.sfx.coin();
+        } else {
+          slt.outcome = null;
+          slt.failure = T("記録を保存できませんでした");
+        }
+        sltRender();
+      }
+      function sltRetrySettle() {
+        if (!slt || !slt.token) return;
+        var res = walletSettlePlay(slt.token, 0);
+        if (res && res.saved) {
+          /* the payout was already added by the first settle
+             attempt (the token guard kept it single); just
+             re-present the outcome */
+          var symbols = slt.idx.map(function (idx) { return SLOT_STRIP[idx % SLOT_STRIP.length]; });
+          var priced = sltPrice(symbols);
+          var m = miniOf();
+          slt.outcome = { payout: priced.payout, walletAfter: res.walletAfter, isBest: priced.payout > 0 && priced.payout >= m.slotBest, triple: priced.triple };
+          slt.failure = null;
+        }
+        sltRender();
+      }
+      $("slt-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+
+      /* ----- にんじんピンボール (coin pinball) ----- */
+      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1250, PB_MAXV = 1500, PB_FEE = 10;
+      var PB_SERVE_X = 375, PB_SERVE_Y = 617;
+      var PB_WALLS = (function () {
+        var segs = [];
+        var cx = 200, cy = 208, r = 192, steps = 16;
+        for (var i = 0; i < steps; i++) {
+          var a0 = (Math.PI * i) / steps, a1 = (Math.PI * (i + 1)) / steps;
+          segs.push({ ax: cx + r * Math.cos(a0), ay: cy - r * Math.sin(a0), bx: cx + r * Math.cos(a1), by: cy - r * Math.sin(a1) });
+        }
+        segs.push(
+          { ax: 392, ay: 208, bx: 392, by: 626 },
+          { ax: 8, ay: 208, bx: 8, by: 500 },
+          { ax: 8, ay: 500, bx: 120, by: 588 },
+          { ax: 358, ay: 500, bx: 280, by: 588 },
+          { ax: 358, ay: 140, bx: 358, by: 500 },
+          { ax: 356, ay: 626, bx: 394, by: 626 }
+        );
+        return segs;
+      })();
+      var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }];
+      var PB_BUMPERS = [{ x: 105, y: 258, r: 27 }, { x: 256, y: 218, r: 27 }, { x: 180, y: 332, r: 27 }];
+      var PB_TARGETS = [{ x: 70, y: 418, r: 12 }, { x: 140, y: 434, r: 12 }, { x: 232, y: 434, r: 12 }, { x: 302, y: 418, r: 12 }];
+      var PB_LANES = [{ x: 86, y: 150, r: 14 }, { x: 170, y: 150, r: 14 }, { x: 254, y: 150, r: 14 }];
+      function pbFreshSim() {
+        function mkFlipper(px, leftSide) {
+          return leftSide
+            ? { px: px, py: 600, len: 54, rest: 0.55, up: -0.55, dir: -1, angle: 0.55, omega: 0 }
+            : { px: px, py: 600, len: 54, rest: Math.PI - 0.55, up: Math.PI + 0.55, dir: 1, angle: Math.PI - 0.55, omega: 0 };
+        }
+        return {
+          ball: { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: "serve" },
+          score: 0, ballsLeft: 3,
+          targetsDown: PB_TARGETS.map(function () { return false; }), targetsResetT: 0,
+          bumperFlash: PB_BUMPERS.map(function () { return 0; }),
+          laneFlash: PB_LANES.map(function () { return 0; }), laneCd: PB_LANES.map(function () { return 0; }),
+          popups: [], left: mkFlipper(140, true), right: mkFlipper(260, false), charge: 0, stuckT: 0, over: false
+        };
+      }
+      var pin = null;
+      var pinKinoko = null;
+      function openPinball() {
+        closeSamurai(); closeRange(); closeSlot();
+        if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
+        pin = { phase: "ready", sim: pbFreshSim(), input: { left: 0, right: 0, launchHeld: false }, pointers: {}, raf: 0, last: 0, acc: 0, token: null, outcome: null, failure: null, finalScore: 0, hudKey: "" };
+        $("ov-mini-pinball").classList.remove("hidden");
+        document.addEventListener("keydown", pinKeyDown);
+        document.addEventListener("keyup", pinKeyUp);
+        pinRenderPanel();
+        pinUpdateHud(true);
+        pin.last = performance.now();
+        var loop = function (now) {
+          if (!pin) return;
+          pin.raf = requestAnimationFrame(loop);
+          var frame = Math.min(0.05, (now - pin.last) / 1000);
+          pin.last = now;
+          pin.acc += frame;
+          var h = 1 / 240;
+          var guard = 0;
+          while (pin.acc >= h && guard < 16) { pbStep(h); pin.acc -= h; guard++; }
+          if (guard >= 16) pin.acc = 0;
+          pbDraw();
+          pinUpdateHud(false);
+        };
+        pin.raf = requestAnimationFrame(loop);
+      }
+      function closePinball() {
+        if (pin) {
+          /* Leaving mid-game settles the paid game on the
+             current score — counted and closed exactly once,
+             like the slot machine's abandoned spin. */
+          if (pin.phase === "play" && pin.token && !pin.token.added) pinSettle();
+          cancelAnimationFrame(pin.raf);
+          pin = null;
+        }
+        document.removeEventListener("keydown", pinKeyDown);
+        document.removeEventListener("keyup", pinKeyUp);
+        $("ov-mini-pinball").classList.add("hidden");
+      }
+      function pinUpdateHud(force) {
+        if (!pin) return;
+        var sim = pin.sim;
+        var serving = sim.ball.state === "serve";
+        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance();
+        if (!force && key === pin.hudKey) return;
+        pin.hudKey = key;
+        $("pin-hud").innerHTML =
+          '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) })) + "</span>" +
+          "<span>" + escHtml(T("スコア {n}", { n: fmtNum(sim.score) })) + "</span>" +
+          "<span style=\"opacity:0.85\">" + escHtml(T("のこりボール {n} 球", { n: sim.ballsLeft })) + "</span>";
+        $("pin-launch").disabled = !(pin.phase === "play" && serving);
+      }
+      function pinStatsLine() {
+        var m = miniOf();
+        return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
+      }
+      function pinRenderPanel() {
+        if (!pin) return;
+        var box = $("pin-panel");
+        if (pin.phase === "play") { box.innerHTML = ""; return; }
+        if (pin.phase === "ready") {
+          var bal = walletBalance();
+          box.innerHTML =
+            '<div class="pin-panel-card"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー。発射はボタンを長押しして力をため、離して発射！ きのこバンパー80点、ドロップターゲット150点（4つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
+            (bal >= PB_FEE
+              ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
+              : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
+            (pin.failure ? '<p class="mini-fail" role="alert">' + escHtml(pin.failure) + "</p>" : "") +
+            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p></div>";
+          var st = $("pin-start");
+          if (st) st.addEventListener("click", function () { pinStart(); });
+          return;
+        }
+        /* result */
+        var o = pin.outcome;
+        if (o) {
+          box.innerHTML =
+            '<div class="pin-panel-card" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("スコア {n}", { n: fmtNum(o.score) })) + "</p>" +
+            (o.refund > 0
+              ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("還元 {n} コイン！", { n: o.refund })) + "</p>"
+              : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("還元なし…")) + "</p>") +
+            '<p style="margin:0.25rem 0 0;font-size:0.875rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(pin.token ? pin.token.before : 0), b: fmtNum(o.walletAfter) })) + "</p>" +
+            (o.isBest && o.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p>" +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-again" ' + (o.walletAfter < PB_FEE ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度プレイ")) + '">' + escHtml(T("もう一度プレイ")) + "</button>" +
+            '<button type="button" class="btn" id="pin-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
+            (o.walletAfter < PB_FEE ? '<p style="margin:0.5rem 0 0;font-size:0.75rem;font-weight:900;color:#8a6410">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>" : "") +
+            "</div>";
+          $("pin-again").addEventListener("click", function () { pinStart(); });
+          $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        } else if (pin.failure) {
+          box.innerHTML =
+            '<div class="pin-panel-card" style="text-align:center"><p class="mini-fail" role="alert" style="margin:0">' + escHtml(pin.failure) + "</p>" +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-retry">' + escHtml(T("もう一度送る")) + "</button>" +
+            '<button type="button" class="btn" id="pin-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+          $("pin-retry").addEventListener("click", function () { pinRetrySettle(); });
+          $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        } else {
+          box.innerHTML = '<div class="pin-panel-card"><p class="sam-note" style="margin:0">' + escHtml(T("結果を保存中…")) + "</p></div>";
+        }
+      }
+      function pinStart() {
+        if (!pin || pin.phase === "play") return;
+        RA.unlockAudio(); RA.sfx.click();
+        pin.failure = null;
+        pin.outcome = null;
+        if (walletBalance() < PB_FEE) { pinRenderPanel(); pinUpdateHud(true); return; }
+        var token = walletBeginPlay(PB_FEE);
+        if (!token) { pin.failure = T("記録を保存できませんでした"); pinRenderPanel(); return; }
+        pin.token = token;
+        pin.sim = pbFreshSim();
+        pin.phase = "play";
+        RA.sfx.coin();
+        pinRenderPanel();
+        pinUpdateHud(true);
+      }
+      function pinSettle() {
+        var score = pin.sim.score;
+        pin.finalScore = score;
+        var refund = Math.min(50, Math.floor(score / 200));
+        var m = miniOf();
+        m.pinPlays += 1;
+        var isBest = score > m.pinBest;
+        if (isBest) m.pinBest = score;
+        var res = walletSettlePlay(pin.token, refund);
+        if (res && res.saved) {
+          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: isBest };
+          pin.failure = null;
+          if (isBest && score > 0) RA.sfx.clear(); else RA.sfx.gameOver();
+        } else {
+          pin.outcome = null;
+          pin.failure = T("記録を保存できませんでした");
+        }
+      }
+      function pinFinish() {
+        if (!pin || pin.phase !== "play") return;
+        pin.sim.over = true;
+        pin.phase = "result";
+        pinSettle();
+        pinRenderPanel();
+        pinUpdateHud(true);
+      }
+      function pinRetrySettle() {
+        if (!pin || !pin.token) return;
+        var score = pin.finalScore;
+        var refund = Math.min(50, Math.floor(score / 200));
+        var res = walletSettlePlay(pin.token, refund);
+        if (res && res.saved) {
+          var m = miniOf();
+          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: score > 0 && score >= m.pinBest };
+          pin.failure = null;
+        }
+        pinRenderPanel();
+        pinUpdateHud(true);
+      }
+      function pbAddScore(sim, n, x, y) {
+        sim.score += n;
+        sim.popups.push({ x: x, y: y, text: "+" + n, t: 0.9 });
+      }
+      function pbCollideSeg(sim, s, rest) {
+        var b = sim.ball;
+        var abx = s.bx - s.ax, aby = s.by - s.ay;
+        var lenSq = abx * abx + aby * aby;
+        var t = lenSq > 0 ? Math.max(0, Math.min(1, ((b.x - s.ax) * abx + (b.y - s.ay) * aby) / lenSq)) : 0;
+        var cx = s.ax + abx * t, cy = s.ay + aby * t;
+        var dx = b.x - cx, dy = b.y - cy;
+        var d = Math.hypot(dx, dy);
+        if (d >= PB_BALL_R) return;
+        if (d < 0.001) {
+          var len = Math.hypot(abx, aby) || 1;
+          dx = -aby / len; dy = abx / len;
+          if (dx * b.vx + dy * b.vy > 0) { dx = -dx; dy = -dy; }
+          d = 0;
+        } else { dx /= d; dy /= d; }
+        b.x = cx + dx * PB_BALL_R;
+        b.y = cy + dy * PB_BALL_R;
+        var vn = b.vx * dx + b.vy * dy;
+        if (vn < 0) {
+          b.vx -= (1 + rest) * vn * dx;
+          b.vy -= (1 + rest) * vn * dy;
+          b.vx *= 0.995; b.vy *= 0.995;
+        }
+      }
+      function pbCollideCircle(sim, c, rest) {
+        var b = sim.ball;
+        var dx = b.x - c.x, dy = b.y - c.y;
+        var rr = PB_BALL_R + c.r;
+        var d = Math.hypot(dx, dy);
+        if (d >= rr) return false;
+        if (d < 0.001) { dx = 0; dy = -1; d = 0; } else { dx /= d; dy /= d; }
+        b.x = c.x + dx * rr;
+        b.y = c.y + dy * rr;
+        var vn = b.vx * dx + b.vy * dy;
+        if (vn < 0) {
+          b.vx -= (1 + rest) * vn * dx;
+          b.vy -= (1 + rest) * vn * dy;
+        }
+        return true;
+      }
+      function pbCollideFlipper(sim, f) {
+        var b = sim.ball;
+        var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
+        var s = Math.max(0, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
+        var cx = f.px + ux * s, cy = f.py + uy * s;
+        var dx = b.x - cx, dy = b.y - cy;
+        var rr = PB_BALL_R + 5;
+        var d = Math.hypot(dx, dy);
+        if (d >= rr) return;
+        if (d < 0.001) { dx = uy; dy = -ux; if (dy > 0) { dx = -dx; dy = -dy; } d = 0; }
+        else { dx /= d; dy /= d; }
+        b.x = cx + dx * rr;
+        b.y = cy + dy * rr;
+        var vn = b.vx * dx + b.vy * dy;
+        if (vn < 0) {
+          b.vx -= 1.3 * vn * dx;
+          b.vy -= 1.3 * vn * dy;
+        }
+        var pvx = f.omega * s * -uy, pvy = f.omega * s * ux;
+        b.vx += pvx;
+        b.vy += pvy;
+        if (f.omega * f.dir > 0.5) {
+          var out = b.vx * dx + b.vy * dy;
+          if (out < 640) { b.vx += dx * (640 - out); b.vy += dy * (640 - out); }
+        }
+        var sp = Math.hypot(b.vx, b.vy);
+        if (sp > PB_MAXV) { b.vx = (b.vx / sp) * PB_MAXV; b.vy = (b.vy / sp) * PB_MAXV; }
+      }
+      function pbStepFlipper(f, pressed, dt) {
+        var target = pressed ? f.up : f.rest;
+        var speed = pressed ? 17 : 11;
+        var prev = f.angle;
+        var diff = target - f.angle;
+        var move = Math.max(-speed * dt, Math.min(speed * dt, diff));
+        f.angle += move;
+        f.omega = dt > 0 ? (f.angle - prev) / dt : 0;
+      }
+      function pbLaunch(sim) {
+        if (sim.ball.state !== "serve") return;
+        sim.ball.vy = -(780 + 640 * sim.charge);
+        sim.ball.vx = 0;
+        sim.ball.state = "play";
+        sim.charge = 0;
+        sim.stuckT = 0;
+        RA.sfx.jump();
+      }
+      function pbStep(dt) {
+        if (!pin) return;
+        var sim = pin.sim;
+        var input = pin.input;
+        pbStepFlipper(sim.left, input.left > 0, dt);
+        pbStepFlipper(sim.right, input.right > 0, dt);
+        var i;
+        for (i = 0; i < sim.bumperFlash.length; i++) sim.bumperFlash[i] = Math.max(0, sim.bumperFlash[i] - dt);
+        for (i = 0; i < sim.laneFlash.length; i++) {
+          sim.laneFlash[i] = Math.max(0, sim.laneFlash[i] - dt);
+          sim.laneCd[i] = Math.max(0, sim.laneCd[i] - dt);
+        }
+        sim.popups = sim.popups.filter(function (p) { return (p.t -= dt) > 0; });
+        if (sim.targetsResetT > 0) {
+          sim.targetsResetT -= dt;
+          if (sim.targetsResetT <= 0) sim.targetsDown = PB_TARGETS.map(function () { return false; });
+        }
+        if (pin.phase !== "play" || sim.over) return;
+        var b = sim.ball;
+        if (b.state === "serve") {
+          b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
+          if (input.launchHeld) sim.charge = Math.min(1, sim.charge + dt / 1.05);
+          return;
+        }
+        b.vy += PB_GRAV * dt;
+        var sp0 = Math.hypot(b.vx, b.vy);
+        if (sp0 > PB_MAXV) { b.vx = (b.vx / sp0) * PB_MAXV; b.vy = (b.vy / sp0) * PB_MAXV; }
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(sim, PB_WALLS[wi], 0.42);
+        PB_POSTS.forEach(function (p) { pbCollideCircle(sim, p, 0.5); });
+        PB_BUMPERS.forEach(function (bp, bi) {
+          var before = Math.hypot(b.vx, b.vy);
+          if (pbCollideCircle(sim, bp, 0.9)) {
+            var dx = b.x - bp.x, dy = b.y - bp.y;
+            var d = Math.hypot(dx, dy) || 1;
+            dx /= d; dy /= d;
+            var kick = Math.max(560, before * 0.95);
+            b.vx = dx * kick + (Math.random() * 60 - 30);
+            b.vy = dy * kick + (Math.random() * 60 - 30);
+            if (sim.bumperFlash[bi] <= 0.05) { pbAddScore(sim, 80, bp.x, bp.y - bp.r - 6); RA.sfx.spring(); }
+            sim.bumperFlash[bi] = 0.25;
+          }
+        });
+        PB_TARGETS.forEach(function (tg, ti) {
+          if (sim.targetsDown[ti]) return;
+          if (pbCollideCircle(sim, tg, 0.55)) {
+            sim.targetsDown[ti] = true;
+            pbAddScore(sim, 150, tg.x, tg.y - 18);
+            RA.sfx.coin();
+            if (sim.targetsDown.every(function (v) { return v; })) {
+              pbAddScore(sim, 500, 186, 396);
+              sim.targetsResetT = 0.8;
+              RA.sfx.shard();
+            }
+          }
+        });
+        pbCollideFlipper(sim, sim.left);
+        pbCollideFlipper(sim, sim.right);
+        PB_LANES.forEach(function (ln, li) {
+          if (sim.laneCd[li] > 0) return;
+          var d = Math.hypot(b.x - ln.x, b.y - ln.y);
+          if (d < ln.r + PB_BALL_R * 0.4) {
+            sim.laneCd[li] = 0.8;
+            sim.laneFlash[li] = 0.4;
+            pbAddScore(sim, 50, ln.x, ln.y - 20);
+            RA.sfx.click();
+          }
+        });
+        if (b.x > 362 && b.y > 596 && Math.hypot(b.vx, b.vy) < 140) {
+          b.state = "serve";
+          sim.charge = 0;
+          return;
+        }
+        var speed = Math.hypot(b.vx, b.vy);
+        if (speed < 30) {
+          sim.stuckT += dt;
+          if (sim.stuckT > 1.1) {
+            b.vx += Math.random() * 180 - 90;
+            b.vy -= 320;
+            sim.stuckT = 0;
+          }
+        } else sim.stuckT = 0;
+        if (b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30) {
+          RA.sfx.hurt();
+          if (sim.ballsLeft > 1) {
+            sim.ballsLeft -= 1;
+            b.state = "serve";
+            b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
+            sim.charge = 0;
+          } else {
+            pinFinish();
+          }
+        }
+      }
+      function pbDraw() {
+        if (!pin) return;
+        var canvas = $("pin-canvas");
+        if (!canvas) return;
+        var c = canvas.getContext("2d");
+        if (!c) return;
+        var sim = pin.sim;
+        c.setTransform(2, 0, 0, 2, 0, 0);
+        c.clearRect(0, 0, PB_W, PB_H);
+        c.fillStyle = "#2f6b3c";
+        c.fillRect(0, 0, PB_W, PB_H);
+        c.fillStyle = "rgba(255,255,255,0.05)";
+        c.fillRect(0, 0, PB_W, PB_H / 2);
+        c.strokeStyle = "#7a4a21";
+        c.lineWidth = 11;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        c.beginPath();
+        PB_WALLS.forEach(function (w) { c.moveTo(w.ax, w.ay); c.lineTo(w.bx, w.by); });
+        c.stroke();
+        PB_LANES.forEach(function (ln, i) {
+          var lit = sim.laneFlash[i] > 0;
+          c.beginPath();
+          c.arc(ln.x, ln.y, ln.r, 0, Math.PI * 2);
+          c.fillStyle = lit ? "#f2c14e" : "rgba(251,248,239,0.16)";
+          c.fill();
+          c.strokeStyle = lit ? "#ffe9a8" : "rgba(251,248,239,0.55)";
+          c.lineWidth = 2;
+          c.stroke();
+        });
+        PB_POSTS.forEach(function (p) {
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fillStyle = "#cfd4d8";
+          c.fill();
+          c.strokeStyle = "#7d8489";
+          c.lineWidth = 1.5;
+          c.stroke();
+        });
+        PB_TARGETS.forEach(function (tg, i) {
+          var down = sim.targetsDown[i];
+          c.beginPath();
+          c.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2);
+          c.fillStyle = down ? "rgba(232,118,44,0.25)" : "#e8762c";
+          c.fill();
+          c.strokeStyle = down ? "rgba(251,248,239,0.4)" : "#a34d12";
+          c.lineWidth = 2;
+          c.stroke();
+          if (!down) {
+            c.beginPath();
+            c.moveTo(tg.x - 3, tg.y - tg.r + 1);
+            c.lineTo(tg.x, tg.y - tg.r - 5);
+            c.lineTo(tg.x + 3, tg.y - tg.r + 1);
+            c.strokeStyle = "#3f9e4d";
+            c.lineWidth = 2.5;
+            c.stroke();
+          }
+        });
+        PB_BUMPERS.forEach(function (bp, i) {
+          var flash = sim.bumperFlash[i];
+          c.beginPath();
+          c.arc(bp.x, bp.y, bp.r + 3, 0, Math.PI * 2);
+          c.fillStyle = flash > 0 ? "#ffe9a8" : "#f5efe0";
+          c.fill();
+          c.strokeStyle = "#b5443c";
+          c.lineWidth = 2.5;
+          c.stroke();
+          if (pinKinoko && pinKinoko.complete && pinKinoko.naturalWidth > 0) {
+            var s = bp.r * 2.05;
+            c.drawImage(pinKinoko, bp.x - s / 2, bp.y - s / 2, s, s);
+          } else {
+            c.beginPath();
+            c.arc(bp.x, bp.y, bp.r * 0.62, Math.PI, Math.PI * 2);
+            c.fillStyle = "#d8402e";
+            c.fill();
+          }
+          if (flash > 0) {
+            c.beginPath();
+            c.arc(bp.x, bp.y, bp.r + 6 + (0.25 - flash) * 40, 0, Math.PI * 2);
+            c.strokeStyle = "rgba(242,193,78," + flash * 3 + ")";
+            c.lineWidth = 3;
+            c.stroke();
+          }
+        });
+        [sim.left, sim.right].forEach(function (f) {
+          c.save();
+          c.translate(f.px, f.py);
+          c.rotate(f.angle);
+          c.beginPath();
+          if (c.roundRect) c.roundRect(0, -6, f.len, 12, 6); else c.rect(0, -6, f.len, 12);
+          c.fillStyle = "#fdf6d8";
+          c.fill();
+          c.strokeStyle = "#b5443c";
+          c.lineWidth = 2;
+          c.stroke();
+          c.restore();
+          c.beginPath();
+          c.arc(f.px, f.py, 6, 0, Math.PI * 2);
+          c.fillStyle = "#b5443c";
+          c.fill();
+        });
+        var charge = sim.charge;
+        c.fillStyle = "#8a8f94";
+        c.fillRect(368, 626, 14, 10);
+        c.strokeStyle = "#5c6064";
+        c.lineWidth = 2;
+        c.beginPath();
+        for (var ci = 0; ci <= 4; ci++) {
+          var yy = 636 - ci * (2.5 + charge * 0.9);
+          var xx = ci % 2 === 0 ? 368 : 382;
+          if (ci === 0) c.moveTo(375, 636);
+          c.lineTo(xx, yy);
+        }
+        c.stroke();
+        if (sim.ball.state === "serve" && pin.phase === "play") {
+          c.fillStyle = "rgba(38,35,28,0.45)";
+          c.fillRect(360, 470, 8, 140);
+          c.fillStyle = charge >= 1 ? "#f2c14e" : "#e8762c";
+          c.fillRect(360, 470 + 140 * (1 - charge), 8, 140 * charge);
+        }
+        var b = sim.ball;
+        var grad = c.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, PB_BALL_R + 1);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.55, "#dfe3e6");
+        grad.addColorStop(1, "#9aa1a6");
+        c.beginPath();
+        c.arc(b.x, b.y, PB_BALL_R, 0, Math.PI * 2);
+        c.fillStyle = grad;
+        c.fill();
+        c.strokeStyle = "rgba(38,35,28,0.35)";
+        c.lineWidth = 1;
+        c.stroke();
+        c.font = "900 15px sans-serif";
+        c.textAlign = "center";
+        sim.popups.forEach(function (p) {
+          c.fillStyle = "rgba(255,233,168," + Math.min(1, p.t / 0.5) + ")";
+          c.fillText(p.text, p.x, p.y - (0.9 - p.t) * 34);
+        });
+      }
+      function pinPressSide(side, down) {
+        if (!pin) return;
+        if (side === "l") pin.input.left = Math.max(0, pin.input.left + (down ? 1 : -1));
+        else pin.input.right = Math.max(0, pin.input.right + (down ? 1 : -1));
+      }
+      function pinSetLaunchHeld(held) {
+        if (!pin) return;
+        var was = pin.input.launchHeld;
+        pin.input.launchHeld = held;
+        if (was && !held && pin.phase === "play") pbLaunch(pin.sim);
+      }
+      function pinKeyDown(e) {
+        if (!pin || e.repeat) return;
+        if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", true);
+        else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", true);
+        else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); pin.input.launchHeld = true; }
+      }
+      function pinKeyUp(e) {
+        if (!pin) return;
+        if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", false);
+        else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", false);
+        else if (e.key === " " || e.key === "ArrowDown") {
+          var was = pin.input.launchHeld;
+          pin.input.launchHeld = false;
+          if (was && pin.phase === "play") pbLaunch(pin.sim);
+        }
+      }
+      (function () {
+        var stage = $("pin-stage");
+        stage.addEventListener("pointerdown", function (e) {
+          if (!pin || pin.phase !== "play") return;
+          var rect = stage.getBoundingClientRect();
+          var side = e.clientX - rect.left < rect.width / 2 ? "l" : "r";
+          pin.pointers[e.pointerId] = side;
+          pinPressSide(side, true);
+        });
+        var release = function (e) {
+          if (!pin) return;
+          var side = pin.pointers[e.pointerId];
+          if (side) { delete pin.pointers[e.pointerId]; pinPressSide(side, false); }
+        };
+        stage.addEventListener("pointerup", release);
+        stage.addEventListener("pointercancel", release);
+        stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        [["pin-flip-l", "l"], ["pin-flip-r", "r"]].forEach(function (pair) {
+          var btn = $(pair[0]);
+          btn.addEventListener("pointerdown", function (e) { e.preventDefault(); pinPressSide(pair[1], true); });
+          btn.addEventListener("pointerup", function () { pinPressSide(pair[1], false); });
+          btn.addEventListener("pointerleave", function () { pinPressSide(pair[1], false); });
+          btn.addEventListener("pointercancel", function () { pinPressSide(pair[1], false); });
+          btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        });
+        var launch = $("pin-launch");
+        launch.addEventListener("pointerdown", function (e) { e.preventDefault(); if (pin && pin.phase === "play") pinSetLaunchHeld(true); });
+        launch.addEventListener("pointerup", function () { pinSetLaunchHeld(false); });
+        launch.addEventListener("pointerleave", function () { pinSetLaunchHeld(false); });
+        launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
+        launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      })();
+      $("pin-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       try { renderTitle(); } catch (e) { /* static fallback label stays */ }
       if (currentSlot) showScreen("title");
