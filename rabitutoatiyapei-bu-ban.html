@@ -2368,25 +2368,67 @@
       #screen-mini { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--bg); }
       #screen-mini .wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 0; }
       #screen-mini .wrap > *:not(.mini-cards) { flex: none; }
-      #screen-mini .mini-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+      #screen-mini .mini-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: max(1rem, env(safe-area-inset-bottom)); background: var(--bg); }
       @media (orientation: landscape) { #screen-mini .wrap { max-width: 36rem; } }
       .mr-lead { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       #mr-body { min-height: 0; overflow-y: auto; padding-bottom: 0.25rem; }
-      .mini-cards { margin-top: 0.9rem; display: grid; gap: 0.75rem; }
-      @media (min-width: 640px) { .mini-cards { grid-template-columns: 1fr 1fr; } }
-      .mini-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.9rem 1rem; box-shadow: 0 1px 2px rgba(38,35,28,0.06); }
-      .mini-card .mc-top { display: flex; align-items: flex-start; gap: 0.8rem; }
+      /* the menu cards (rebuilt, 2026-12-02): portrait is
+         ALWAYS one full-width column — icon left, title and
+         description right, the record line and the
+         あそぶ／順位表 buttons below — whatever the viewport
+         width (the old min-width:640px switch flipped wide
+         portrait phones into two cramped columns and the
+         text spilled out of the cards). Two columns are a
+         landscape-only layout. Columns and cards alike are
+         minmax(0, …) / min-width: 0, the card background is
+         the opaque surface colour and heights are set by
+         the content alone, so nothing can overflow, overlap
+         or show through while the list scrolls. */
+      .mini-cards { margin-top: 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-content: start; }
+      @media (orientation: landscape) and (min-width: 640px) { .mini-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .mini-card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.9rem 1rem; box-shadow: 0 1px 2px rgba(38,35,28,0.06); }
+      .mini-card .mc-top { display: flex; align-items: flex-start; gap: 0.8rem; min-width: 0; }
       .mini-card .mc-face { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
       .mini-card .mc-face img { max-width: 88%; max-height: 88%; object-fit: contain; }
-      .mini-card .mc-name { margin: 0; font-size: 1rem; font-weight: 900; line-height: 1.3; }
-      .mini-card .mc-desc { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
-      .mini-card .mc-rec { margin: 0.6rem 0 0; font-size: 0.75rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; }
+      .mini-card .mc-name { margin: 0; font-size: 1rem; font-weight: 900; line-height: 1.3; overflow-wrap: break-word; }
+      .mini-card .mc-desc { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); overflow-wrap: break-word; }
+      .mini-card .mc-rec { margin: 0.6rem 0 0; font-size: 0.75rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
       .mini-card .mc-btns { margin-top: 0.7rem; display: flex; gap: 0.5rem; }
-      .mini-card .mc-btns .btn { flex: 1; }
+      .mini-card .mc-btns .btn { flex: 1 1 0; min-width: 0; display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.875rem; font-weight: 700; font-family: inherit; }
+      .mini-card .mc-btns .btn.primary { background: var(--accent); border-color: var(--accent); color: #fbf8ef; font-weight: 900; }
+      .mini-card .mc-btns .btn:active { transform: scale(0.99); }
       /* the game shells: fixed full-screen, above the pages,
          below the ranking board overlay (z 70) */
       .mini-shell { position: fixed; inset: 0; z-index: 55; overflow: hidden; overscroll-behavior: contain; background: var(--bg); color: var(--text); display: flex; }
       .mini-shell.hidden { display: none; }
+      /* Mini-game input hardening (iOS, synced from the main
+         build, 2026-12-02): inside the mini-game screens
+         nothing is text-selectable and the long-press
+         callout never appears, and the hold-down control
+         buttons additionally carry touch-action: none — the
+         combination that stops a long press on the bow / pad
+         buttons from raising the iOS コピー／調べる selection
+         popup mid-game (the user's bug report: the popup
+         appeared over the bow button while playing). The
+         main game's own pad buttons (.pad-btn) and the
+         mini-game menu screen get the same lock. The
+         certificate viewer stays outside on purpose: its
+         long-press save menu must keep working. */
+      .mini-shell, .mini-shell *, #screen-mini, #screen-mini *, .pad-btn {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mini-shell button, .mini-shell [role="button"], .mini-shell canvas, .mini-shell img {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mini-shell .rng-btn, .mini-shell .pin-flip, .mini-shell .pin-launch, .mini-shell .slt-stop, .pad-btn {
+        touch-action: none;
+      }
       .mini-col { margin: 0 auto; display: flex; height: 100%; width: 100%; max-width: 28rem; flex-direction: column; padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(0.75rem, env(safe-area-inset-bottom)); }
       @media (orientation: landscape) { .mini-col { max-width: 48rem; } }
       .mini-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
@@ -3585,9 +3627,10 @@
     <!-- モンスター大量発生 (the split, 2026-12-02): the old
          enemy-target range, promoted to its own mini-game —
          run-and-gun with no charge, against monsters that
-         fight back. Its chrome reuses the range shell's
-         classes; the pad is the movement game's: ◀ ▶ on the
-         left, 弓・ジャンプ on the right in the shell's order. -->
+         never fight back. Its chrome reuses the range shell's
+         classes; the pad is the movement game's: ◀ ▶ ▼ on
+         the left (▼ is the fast fall), 弓・ジャンプ on the
+         right in the shell's order. -->
     <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
       <div class="mini-col range-col">
         <div class="mini-head">
@@ -3607,6 +3650,7 @@
           <div class="rng-pad-group">
             <button type="button" class="rng-btn" data-mon="left" aria-label="左へ移動">◀</button>
             <button type="button" class="rng-btn" data-mon="right" aria-label="右へ移動">▶</button>
+            <button type="button" class="rng-btn" data-mon="down" aria-label="下へ急降下">▼</button>
           </div>
           <div class="rng-pad-group">
             <button type="button" class="rng-btn wide bow" data-mon="bow">弓</button>
@@ -4005,6 +4049,8 @@
         "右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。": "A 60-second hunting score attack: monsters pour in from the right, one after another. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: every tap looses at once, and you can rapid-fire. Arrows are unlimited.",
         "敵も反撃してくる！ 赤い「！」の予備動作のあと、地上の敵は突進、ハチは針、コウモリと鳥は急降下で攻撃してくる。当たると-100点で、コンボも途切れます。予備動作のあいだに撃ち倒すか、ジャンプと移動で避けよう。": "The monsters fight back! After a red “!” wind-up, ground monsters charge, the bee fires a stinger, and the bat and bird dive at you. A hit costs you 100 points and breaks your combo. Shoot them down during the wind-up, or dodge with jumps and movement.",
         "操作：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move and jump with the buttons or keys (hold jump to leap higher), and loose with the bow button (Space). Keep hitting without a miss to build your combo.",
+        "操作：ボタンかキーで左右移動、ジャンプは押しているあいだ上昇し続け、▼（キー↓/S）で急降下。弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; keep holding jump to keep rising, and press ▼ (or ↓/S) for a fast fall. Loose with the bow button (Space). Keep hitting without a miss to build your combo.",
+        "下へ急降下": "Fast fall",
         "退治をはじめる": "Start the hunt",
         "倒した敵：{n}": "Monsters down: {n}",
         "もう一度退治する": "Hunt again",
@@ -9533,6 +9579,7 @@
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-mon='right']").forEach(function (b) { b.setAttribute("aria-label", T("右へ移動")); });
+        document.querySelectorAll(".rng-btn[data-mon='down']").forEach(function (b) { b.setAttribute("aria-label", T("下へ急降下")); });
         document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
         document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（押して発射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
@@ -12060,32 +12107,58 @@
          game's own enemies pouring in from the right. Ground
          monsters (slime / boar / hedgehog / kinoko) score 100,
          flyers (bee / bat / bird) 150, and the rare golden
-         slime king 300. K's physics are the MAIN GAME's stage
-         numbers: run 246, gravity 1950, the variable jump
-         (782, cut to 270 on release), and the plain arrow
-         exactly as the engine looses it (640 under 620).
-         THE MONSTERS FIGHT BACK: an enemy that reaches K
-         body-slams him, and each kind has one light
-         telegraphed attack in the game's own 「赤い警告 →
-         攻撃」 grammar — ground monsters stop, shake and flash
-         a red ！ for 0.45s, then charge; the bee fires a
-         stinger; the bat and bird dive, their line locked when
-         the telegraph ENDS, so moving after the warning
-         dodges it. A hit costs 100 points (never below zero)
-         and breaks the combo, and K blinks invulnerable for a
-         second so one crowd can never chain-hit him. The
-         field is a real stage, not a bare range: a forest
-         drawn in the stage's own greens behind a readable
-         ground band. The world is the shell's 960×480 at
-         GY 415, the main build's 960×540 field folded onto
-         the fitted 2:1 stage (heights shifted up 53px). */
+         slime king 300.
+         OLD-BUILD FEEL RESTORED (the user's call, 2026-12-02,
+         synced from the main build): an interim build gave K
+         the main game's stage physics and let the monsters
+         fight back (telegraphed charges, stingers and dives,
+         -100 and a broken combo on a hit) — the user played
+         both and asked for the ORIGINAL distribution-build
+         feel back, so that layer is gone again. What stands
+         now is the old spec, exactly:
+           - K: run 380; the jump re-sets vy to 560 for as
+             long as it is held (gravity 1500 once released);
+             ▼ is a fast fall. NOT the stage numbers
+             (246 / 782 / 1950, variable jump) — those stay in
+             the stages and the ring range only.
+           - Spawns: one column of 3 of a kind, 118px apart,
+             every 1.25s at first, the interval shrinking
+             linearly to 0.62s by the end of the minute, with
+             NO cap on how many monsters share the field. The
+             golden slime king is a flat 6% lottery on each
+             spawn instead of a column, and lives only 7s.
+           - Movement: still / vert / horiz / drift rails
+             with a 24–44px amplitude, like the old targets.
+           - The monsters never attack and touching one costs
+             nothing. The combo is the old one: it breaks
+             only when an arrow leaves play having hit
+             nothing.
+         The plain arrow is unchanged (640 speed under 620
+         gravity), as are the scores, the 60 seconds and the
+         rapid fire. The field is a real stage, not a bare
+         range: a forest drawn in the stage's own greens
+         behind a readable ground band. The world is the
+         shell's 960×480 at GY 415, the main build's 960×540
+         field folded onto the fitted 2:1 stage (heights
+         shifted up 53px). */
       var MONSTER_SECONDS = 60;
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
       var MONSTER_FIRE_CD = 0.22; /* rapid-fire pace (no charge) */
-      var MONSTER_HIT_PENALTY = 100;
-      var MONSTER_TELE_SEC = 0.45; /* every attack's red telegraph */
+      /* K's old-build physics (see the note above). */
+      var MONSTER_K_SPEED = 380;
+      var MONSTER_K_JUMP_VY = 560; /* re-set every frame while held */
+      var MONSTER_K_GRAVITY = 1500;
+      var MONSTER_K_FALL_VY = -1250; /* the ▼ fast fall */
+      var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
+      /* Spawning, old-build numbers. */
+      var MONSTER_SPAWN_FIRST = 1.25; /* seconds between columns at t=0 */
+      var MONSTER_SPAWN_LAST = 0.62; /* …and at t=60 (linear between) */
+      var MONSTER_COLUMN_N = 3; /* monsters per column */
+      var MONSTER_COLUMN_GAP = 118; /* px between column members */
+      var MONSTER_KING_CHANCE = 0.06; /* lottery per spawn */
+      var MONSTER_KING_LIFE = 7; /* seconds before the king slips away */
       var MONSTER_DEFS = {
         slime: { pts: 100, h: 52, r: 24, fly: false, speed: 52 },
         boar: { pts: 100, h: 56, r: 27, fly: false, speed: 88 },
@@ -12112,9 +12185,9 @@
       function monFreshSim() {
         return {
           kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
-          fireCd: 0, shootAnim: 0, kHurtT: 0, kInvulnT: 0,
-          arrows: [], monsters: [], shots: [], popups: [], particles: [],
-          nextId: 1, spawnT: 0.5, kingCd: 7, atkCd: 1.2,
+          fireCd: 0, shootAnim: 0,
+          arrows: [], monsters: [], popups: [], particles: [],
+          nextId: 1, spawnT: 0.5,
           elapsed: 0, score: 0, kills: 0,
           combo: 0, bestCombo: 0, comboPopT: 0,
           banner: null, bannerT: 0,
@@ -12153,49 +12226,58 @@
           monImgs[k] = im;
         });
       }
+      /* The drawn / hit centre of a monster: its march
+         position plus the rail sway. Ground kinds ride the
+         same rails but hop (the vertical sway only ever
+         lifts them) so they never sink into the soil. */
+      function monX(m) {
+        return m.move === "horiz" || m.move === "drift" ? m.x + Math.sin(m.phase + m.age * m.speed) * m.amp : m.x;
+      }
       function monCenterY(m) {
         var def = MONSTER_DEFS[m.kind];
-        return def.fly ? m.y : MONSTER_GY - def.h / 2 + 4;
+        var sway = m.move === "vert" || m.move === "drift" ? Math.sin(m.phase + m.age * m.speed) * m.amp : 0;
+        if (def.fly) return m.baseY + sway;
+        return MONSTER_GY - def.h / 2 + 4 - Math.abs(sway);
       }
       function monSpawn(sim, kind, xOff) {
         var def = MONSTER_DEFS[kind];
         var fly = def.fly;
         var y = fly ? 122 + Math.random() * 150 : 0;
+        var moveRoll = Math.random();
+        var move = kind === "king" ? "still" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
         sim.monsters.push({
           id: sim.nextId++, kind: kind,
           x: MONSTER_W + 50 + (xOff || 0),
           y: y, baseY: y,
-          vx: -def.speed * (0.9 + Math.random() * 0.25), vy: 0,
-          bobPhase: Math.random() * Math.PI * 2,
-          bobAmp: fly ? 14 + Math.random() * 16 : 0,
-          bobSpeed: 2.2 + Math.random() * 1.2,
-          age: 0, mode: "roam", teleT: 0, atkT: 0,
-          attacked: false, spent: false
+          vx: -def.speed * (0.9 + Math.random() * 0.25),
+          move: move,
+          phase: Math.random() * Math.PI * 2,
+          amp: 24 + Math.random() * 20,
+          speed: 1.5 + Math.random() * 1.1,
+          age: 0,
+          life: kind === "king" ? MONSTER_KING_LIFE : Infinity
         });
       }
       function monDirector(sim, dt) {
         sim.spawnT -= dt;
-        sim.kingCd -= dt;
         if (sim.spawnT > 0) return;
-        /* The outbreak thickens as the minute runs down. */
-        var pace = 1.05 - 0.43 * Math.min(1, sim.elapsed / MONSTER_SECONDS);
-        sim.spawnT = pace * (0.85 + Math.random() * 0.4);
-        if (sim.kingCd <= 0) {
-          /* The golden slime king: rare, slow, huge, 300
-             points — and it charges like the ground crew. */
-          sim.kingCd = 10 + Math.random() * 5;
+        /* The old outbreak pace: the interval between columns
+           shrinks in a straight line from 1.25s to 0.62s
+           across the minute, and nothing caps how full the
+           field gets. */
+        var pace = MONSTER_SPAWN_FIRST - (MONSTER_SPAWN_FIRST - MONSTER_SPAWN_LAST) * Math.min(1, sim.elapsed / MONSTER_SECONDS);
+        sim.spawnT = pace;
+        if (Math.random() < MONSTER_KING_CHANCE) {
+          /* The golden slime king: a flat 6% lottery on every
+             spawn — rare, slow, huge, 300 points, gone in 7s. */
           monSpawn(sim, "king");
           return;
         }
-        if (sim.monsters.length >= 8) { sim.spawnT = 0.3; return; }
-        if (Math.random() < 0.45) {
-          monSpawn(sim, MONSTER_FLY_KINDS[Math.floor(Math.random() * MONSTER_FLY_KINDS.length)]);
-        } else {
-          monSpawn(sim, MONSTER_GROUND_KINDS[Math.floor(Math.random() * MONSTER_GROUND_KINDS.length)]);
-          /* Now and then a second ground monster tags along. */
-          if (Math.random() < 0.22 && sim.monsters.length < 8) {
-            monSpawn(sim, MONSTER_GROUND_KINDS[Math.floor(Math.random() * MONSTER_GROUND_KINDS.length)], 56);
-          }
+        /* A column: three of a kind, 118px apart, marching in. */
+        var kinds = Math.random() < 0.45 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS;
+        var kind = kinds[Math.floor(Math.random() * kinds.length)];
+        for (var i = 0; i < MONSTER_COLUMN_N; i++) {
+          monSpawn(sim, kind, i * MONSTER_COLUMN_GAP);
         }
       }
       function monBurst(sim, x, y, colors, n, power) {
@@ -12210,16 +12292,6 @@
           });
         }
       }
-      /* K takes a hit: the penalty, the broken combo, the blink. */
-      function monHurtK(sim) {
-        if (sim.kInvulnT > 0 || sim.over) return;
-        sim.score = Math.max(0, sim.score - MONSTER_HIT_PENALTY);
-        sim.combo = 0;
-        sim.kHurtT = 0.4;
-        sim.kInvulnT = 1.0;
-        sim.popups.push({ x: sim.kx, y: MONSTER_GY - sim.ky - 118, t: 0, pts: -MONSTER_HIT_PENALTY, gold: false, combo: 0 });
-        RA.sfx.hurt();
-      }
       function monStep(sim, dt) {
         var input = mon.input;
         var playing = mon.phase === "playing" && !sim.over;
@@ -12230,7 +12302,7 @@
             sim.overT = 0.9;
             sim.banner = T("終了！");
             sim.bannerT = 0.9;
-            mon.input = { left: false, right: false, jump: false, bow: false };
+            mon.input = { left: false, right: false, jump: false, down: false, bow: false };
             input = mon.input;
           }
         }
@@ -12242,25 +12314,32 @@
         if (sim.comboPopT > 0) sim.comboPopT -= dt;
         if (sim.shootAnim > 0) sim.shootAnim -= dt;
         if (sim.fireCd > 0) sim.fireCd -= dt;
-        if (sim.kHurtT > 0) sim.kHurtT -= dt;
-        if (sim.kInvulnT > 0) sim.kInvulnT -= dt;
-        if (sim.atkCd > 0) sim.atkCd -= dt;
 
         if (playing) {
           monDirector(sim, dt);
-          /* --- K: run and variable jump, the main game's numbers --- */
+          /* --- K: the old build's physics — run 380; while
+             the jump is held vy is re-set to 560 every frame
+             (a steady powered rise, capped at the world's
+             ceiling), gravity 1500 takes over the moment it
+             is released, and ▼ slams him back down in a
+             fast fall --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          sim.kx = Math.max(36, Math.min(880, sim.kx + move * 246 * dt));
+          sim.kx = Math.max(36, Math.min(880, sim.kx + move * MONSTER_K_SPEED * dt));
           if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
           if (input.jump && sim.onGround) {
-            sim.vy = 782;
+            sim.vy = MONSTER_K_JUMP_VY;
             sim.onGround = false;
             RA.sfx.jump();
           }
           if (!sim.onGround) {
-            if (!input.jump && sim.vy > 270) sim.vy = 270; /* release cuts the rise */
-            sim.vy -= 1950 * dt;
+            if (input.down) sim.vy = MONSTER_K_FALL_VY; /* the fast fall wins over everything */
+            else if (input.jump) sim.vy = MONSTER_K_JUMP_VY; /* held: rise at a steady 560 */
+            else sim.vy -= MONSTER_K_GRAVITY * dt;
             sim.ky += sim.vy * dt;
+            if (sim.ky >= MONSTER_K_MAX_RISE) {
+              sim.ky = MONSTER_K_MAX_RISE;
+              if (sim.vy > 0) sim.vy = 0;
+            }
             if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
           }
           /* --- the bow: NO charge — a tap looses at once, and
@@ -12276,103 +12355,16 @@
           }
         }
 
-        var kCx = sim.kx;
-        var kCy = MONSTER_GY - sim.ky - 44;
-
-        /* --- monsters: roam, telegraph, attack --- */
+        /* --- monsters: march left along their rails. They
+           never attack and brushing past K costs nothing
+           (the old build had no counterattack at all); one
+           whose life runs out — only the king has one —
+           slips away --- */
         sim.monsters.forEach(function (m) {
-          var def = MONSTER_DEFS[m.kind];
           m.age += dt;
-          if (m.mode === "tele") {
-            m.teleT -= dt;
-            if (m.teleT <= 0) {
-              m.mode = "attack";
-              m.atkT = 0;
-              m.attacked = true;
-              if (m.kind === "bee") {
-                /* The stinger: aimed at where K stands as the
-                   telegraph ends — step aside and it whistles past. */
-                var cy0 = monCenterY(m);
-                var dx0 = kCx - m.x, dy0 = kCy - cy0;
-                var len0 = Math.hypot(dx0, dy0) || 1;
-                sim.shots.push({ x: m.x - 10, y: cy0, vx: (dx0 / len0) * 360, vy: (dy0 / len0) * 360, life: 2.5 });
-                RA.sfx.shootBow();
-                m.mode = "roam"; /* the bee itself never dives */
-              } else if (def.fly) {
-                /* The dive: its line locks NOW, at K's position
-                   in this instant — move and it misses. */
-                var cy1 = monCenterY(m);
-                var dx1 = kCx - m.x, dy1 = kCy - cy1;
-                var len1 = Math.hypot(dx1, dy1) || 1;
-                m.vx = (dx1 / len1) * 335;
-                m.vy = (dy1 / len1) * 335;
-              } else {
-                /* The charge: flat out toward K's side. */
-                m.vx = (kCx < m.x ? -1 : 1) * 460;
-                m.vy = 0;
-              }
-            }
-          } else if (m.mode === "attack") {
-            m.atkT += dt;
-            m.x += m.vx * dt;
-            if (def.fly) {
-              m.y += m.vy * dt;
-              if (m.atkT > 0.85 || m.y > MONSTER_GY - 20 || m.x < -60) {
-                m.mode = "roam";
-                m.baseY = Math.max(97, Math.min(287, m.y));
-                m.vx = -def.speed;
-                m.vy = 0;
-              }
-            } else if (m.atkT > 0.8) {
-              m.mode = "roam";
-              m.vx = -def.speed * (0.9 + Math.random() * 0.25);
-            }
-          } else {
-            /* roam: walk / fly left, bobbing if airborne */
-            m.x += m.vx * dt;
-            if (def.fly) m.y = m.baseY + Math.sin(m.bobPhase + m.age * m.bobSpeed) * m.bobAmp;
-            /* --- decide to attack: only with K ahead, on
-               screen, and the field's shared pacing gap
-               respected, so two monsters never wind up on the
-               same breath --- */
-            if (
-              playing && !m.attacked && sim.atkCd <= 0 &&
-              m.x < MONSTER_W + 10 && m.x > kCx + 30 &&
-              (def.fly ? m.x - kCx < 380 : m.x - kCx < 300)
-            ) {
-              m.mode = "tele";
-              m.teleT = MONSTER_TELE_SEC;
-              sim.atkCd = 1.1;
-            }
-          }
-          /* --- body contact, in EVERY mode (a walking monster
-             that reaches K, a charging one, a diving one): the
-             monster slams him and is spent doing it --- */
-          if (playing && !m.spent && sim.kInvulnT <= 0) {
-            var cy2 = monCenterY(m);
-            if (Math.hypot(m.x - kCx, cy2 - kCy) < def.r + 24) {
-              m.spent = true;
-              monHurtK(sim);
-              if (!def.fly) {
-                monBurst(sim, m.x, cy2, ["#d84a35", "#f7f1de", "#f2c14e"], 8, 0.8);
-                m.x = -9999; /* the slam carries it off the field */
-              }
-            }
-          }
+          m.x += m.vx * dt;
         });
-        sim.monsters = sim.monsters.filter(function (m) { return m.x > -70 && m.x < MONSTER_W + 140; });
-
-        /* --- enemy shots --- */
-        sim.shots.forEach(function (s) {
-          s.x += s.vx * dt;
-          s.y += s.vy * dt;
-          s.life -= dt;
-          if (playing && sim.kInvulnT <= 0 && Math.hypot(s.x - kCx, s.y - kCy) < 26) {
-            s.life = 0;
-            monHurtK(sim);
-          }
-        });
-        sim.shots = sim.shots.filter(function (s) { return s.life > 0 && s.y < MONSTER_GY + 4 && s.x > -30 && s.x < MONSTER_W + 30; });
+        sim.monsters = sim.monsters.filter(function (m) { return m.age < m.life && monX(m) > -70 && m.x < MONSTER_W + 320; });
 
         /* --- arrows: fly and hunt --- */
         var deadArrows = [];
@@ -12386,8 +12378,9 @@
           for (var mi = 0; mi < sim.monsters.length; mi++) {
             var m = sim.monsters[mi];
             var def = MONSTER_DEFS[m.kind];
+            var mx = monX(m);
             var cy = monCenterY(m);
-            var d = Math.min(Math.hypot(px - m.x, py - cy), Math.hypot(a.x - m.x, a.y - cy));
+            var d = Math.min(Math.hypot(px - mx, py - cy), Math.hypot(a.x - mx, a.y - cy));
             if (d > def.r) continue;
             a.hitAny = true;
             sim.score += def.pts;
@@ -12395,8 +12388,8 @@
             sim.combo += 1;
             if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
             sim.comboPopT = 0.3;
-            sim.popups.push({ x: m.x, y: cy - def.r - 8, t: 0, pts: def.pts, gold: m.kind === "king", combo: sim.combo });
-            monBurst(sim, m.x, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            sim.popups.push({ x: mx, y: cy - def.r - 8, t: 0, pts: def.pts, gold: m.kind === "king", combo: sim.combo });
+            monBurst(sim, mx, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
             RA.sfx.coin();
             sim.monsters.splice(mi, 1);
             dead = true;
@@ -12404,8 +12397,9 @@
           }
           if (dead) deadArrows.push(a);
         });
-        /* An arrow that leaves play having hit nothing breaks
-           the combo — the streak is consecutive clean shooting. */
+        /* The old combo rule, unchanged: an arrow that leaves
+           play having hit nothing breaks the streak — and
+           nothing else does. */
         deadArrows.forEach(function (a) { if (!a.hitAny) sim.combo = 0; });
         if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
 
@@ -12460,44 +12454,30 @@
         ctx.fillStyle = "rgba(38,35,28,0.22)";
         ctx.fillRect(0, MONSTER_GY, MONSTER_W, 3);
 
-        /* --- enemy shots (the bee's stingers) --- */
-        sim.shots.forEach(function (s) {
-          var ang = Math.atan2(s.vy, s.vx);
-          ctx.save();
-          ctx.translate(s.x, s.y);
-          ctx.rotate(ang);
-          ctx.fillStyle = "#8a5a22";
-          ctx.beginPath();
-          ctx.moveTo(9, 0);
-          ctx.lineTo(-6, -2.6);
-          ctx.lineTo(-6, 2.6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        });
-
         /* --- monsters (the shell's sprites are single-frame:
            a two-beat squash stands in for the second frame) --- */
         sim.monsters.forEach(function (m) {
           var def = MONSTER_DEFS[m.kind];
+          var mx = monX(m);
           var cy = monCenterY(m);
           var frame = Math.floor(m.age * (def.fly ? 10 : 6)) % 2;
           var img = monImgs[m.kind];
           if (!def.fly) {
             ctx.fillStyle = "rgba(24,32,14,0.25)";
             ctx.beginPath();
-            ctx.ellipse(m.x, MONSTER_GY + 4, def.r * 0.95, 4.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(mx, MONSTER_GY + 4, def.r * 0.95, 4.5, 0, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.save();
-          ctx.translate(m.x + (m.mode === "tele" ? (Math.random() - 0.5) * 5 : 0), cy);
+          ctx.translate(mx, cy);
           ctx.scale(-1, def.fly ? 1 : (frame ? 0.95 : 1)); /* the sprites face right; the horde comes from the right */
-          if (m.mode === "tele") {
-            ctx.shadowColor = "rgba(216, 74, 53, 0.95)";
-            ctx.shadowBlur = 18;
-          } else if (m.kind === "king") {
+          if (m.kind === "king") {
             ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
             ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
+            /* The king's 7 seconds are short: in its last two
+               seconds it starts to blink away, so the deadline
+               reads before it vanishes. */
+            if (m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
           }
           if (img && img.complete && img.naturalWidth > 0) {
             var mh = def.h;
@@ -12505,22 +12485,6 @@
             ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
           }
           ctx.restore();
-          if (m.mode === "tele") {
-            /* The red warning, in the game's grammar: a red
-               ！ snapping in over the monster about to attack. */
-            var ts = 1 + Math.max(0, MONSTER_TELE_SEC - m.teleT) * 0.4;
-            ctx.save();
-            ctx.translate(m.x, cy - def.r - 26);
-            ctx.scale(ts, ts);
-            ctx.font = "900 30px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
-            ctx.textAlign = "center";
-            ctx.lineWidth = 6;
-            ctx.strokeStyle = "rgba(251,248,239,0.92)";
-            ctx.strokeText("！", 0, 0);
-            ctx.fillStyle = "#d84a35";
-            ctx.fillText("！", 0, 0);
-            ctx.restore();
-          }
         });
 
         /* --- arrows --- */
@@ -12553,7 +12517,7 @@
           ctx.restore();
         });
 
-        /* --- K (blinking while his post-hit invulnerability lasts) --- */
+        /* --- K --- */
         var feetY = MONSTER_GY - sim.ky;
         var input = mon.input;
         var moving = sim.onGround && (input.left || input.right) && mon.phase === "playing";
@@ -12566,25 +12530,15 @@
         } else {
           poseName = Math.floor(now / 0.55) % 2 === 0 ? "idle0" : "idle1";
         }
-        var blinkOff = sim.kInvulnT > 0 && Math.floor(now / 0.08) % 2 === 0;
         ctx.fillStyle = "rgba(24,32,14,0.28)";
         ctx.beginPath();
         ctx.ellipse(sim.kx, MONSTER_GY + 4, 15, 4.5, 0, 0, Math.PI * 2);
         ctx.fill();
-        if (!blinkOff) {
-          var kImg = monImgs[poseName];
-          if (kImg && kImg.complete && kImg.naturalWidth > 0) {
-            var kh = 92;
-            var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
-            ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
-          }
-        }
-        if (sim.kHurtT > 0) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(0.32, sim.kHurtT * 0.8);
-          ctx.fillStyle = "#d84a35";
-          ctx.fillRect(0, 0, MONSTER_W, MONSTER_H);
-          ctx.restore();
+        var kImg = monImgs[poseName];
+        if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+          var kh = 92;
+          var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
+          ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
         }
 
         /* --- particles & score popups --- */
@@ -12660,7 +12614,7 @@
       }
       function openMonster() {
         closeSamurai(); closeRange(); closeSlot(); closePinball();
-        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
+        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, down: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
         document.addEventListener("keydown", monKeyDown);
@@ -12685,14 +12639,16 @@
         monFitW = 0; monFitH = 0;
         $("ov-mini-monster").classList.add("hidden");
       }
-      /* Keyboard: arrows / WASD to move and jump, Space (or
-         J) for the bow — tap or hold, it just keeps loosing. */
+      /* Keyboard: arrows / WASD to move, jump and fast-fall,
+         Space (or J) for the bow — tap or hold, it just keeps
+         loosing. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
         var i = mon.input;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
         else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
         else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
+        else if (e.code === "ArrowDown" || e.code === "KeyS") { i.down = true; e.preventDefault(); }
         else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
       }
       function monKeyUp(e) {
@@ -12701,6 +12657,7 @@
         if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
         else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
         else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
+        else if (e.code === "ArrowDown" || e.code === "KeyS") i.down = false;
         else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
       }
       function monUpdateHud(sim) {
@@ -12734,7 +12691,7 @@
         mon.sim = monFreshSim();
         mon.sim.banner = T("スタート！");
         mon.sim.bannerT = 0.75;
-        mon.input = { left: false, right: false, jump: false, bow: false };
+        mon.input = { left: false, right: false, jump: false, down: false, bow: false };
         mon.savedBest = null;
         mon.phase = "playing";
         miniRankState.monster = { fired: false, ranks: null };
@@ -12771,8 +12728,7 @@
             '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" />' +
             '<img src="assets/36bf98feaaf408d3.png" alt="" draggable="false" style="height:64px;transform:scaleX(-1)" /></div>' +
             '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。")) + "</p>" +
-            '<p class="mp-sub" style="color:#b5443c">' + escHtml(T("敵も反撃してくる！ 赤い「！」の予備動作のあと、地上の敵は突進、ハチは針、コウモリと鳥は急降下で攻撃してくる。当たると-100点で、コンボも途切れます。予備動作のあいだに撃ち倒すか、ジャンプと移動で避けよう。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプは押しているあいだ上昇し続け、▼（キー↓/S）で急降下。弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("自己ベスト まだなし")) + "</p>" +
             '<button type="button" class="mini-big-btn" id="mon-start" style="background:#b5443c" aria-label="' + escHtml(T("モンスター大量発生をはじめる")) + '">' + escHtml(T("退治をはじめる")) + "</button></div>";
           $("mon-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
@@ -12806,10 +12762,11 @@
         if (mon.sim) { monDraw(mon.sim, performance.now() / 1000); monUpdateHud(mon.sim); }
       }
       $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-      /* The shell's touch pad, wired once: ◀ ▶ hold to run on
-         the left, 弓 (tap to loose, hold to rapid-fire) and
-         ジャンプ (hold for a higher leap) on the right — the
-         same gestures the keyboard drives. */
+      /* The shell's touch pad, wired once: ◀ ▶ hold to run
+         and ▼ to fast-fall on the left, 弓 (tap to loose,
+         hold to rapid-fire) and ジャンプ (hold to keep
+         rising) on the right — the same gestures the
+         keyboard drives. */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
         btn.addEventListener("pointerdown", function (e) {
