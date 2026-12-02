@@ -2354,6 +2354,26 @@
       .mini-wallet-line { margin: 0.6rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       @media (prefers-color-scheme: dark) { .mini-wallet-line { color: #f2c14e; } }
       .mini-wallet-line img { width: 20px; height: 20px; object-fit: contain; }
+      /* the mini-game menu's ランキング entrance and its
+         dedicated ranking screen (2026-12-02): one gold-edged
+         button above the cards opens the two boarded
+         mini-games' own ranking screen (#ov-mini-ranking,
+         wearing the ranking board's overlay frame at a lower
+         z-index so the board screen itself — z-index 70 —
+         still opens over it) */
+      .mini-rank-btn {
+        margin-top: 0.9rem; display: flex; min-height: 48px; width: 100%; align-items: center; gap: 0.625rem;
+        border-radius: var(--radius); border: 2px solid rgba(193, 154, 91, 0.6); background: var(--surface);
+        padding: 0 1rem; font-size: 15px; font-weight: 900; color: var(--text);
+        box-shadow: 0 1px 2px rgba(60, 50, 20, 0.08); font-family: inherit; cursor: pointer; text-align: left;
+      }
+      .mini-rank-btn:active { transform: scale(0.99); }
+      .mini-rank-btn .crown { display: flex; flex-shrink: 0; color: #d9a441; }
+      .mini-rank-btn .sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 11px; font-weight: 700; color: var(--dim); }
+      .mini-rank-btn .arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: var(--dim); }
+      .mini-rank-overlay { z-index: 65; }
+      .mr-lead { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      #mr-body { min-height: 0; overflow-y: auto; padding-bottom: 0.25rem; }
       .mini-cards { margin-top: 0.9rem; display: grid; gap: 0.75rem; }
       @media (min-width: 640px) { .mini-cards { grid-template-columns: 1fr 1fr; } }
       .mini-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.9rem 1rem; box-shadow: 0 1px 2px rgba(38,35,28,0.06); }
@@ -2481,11 +2501,56 @@
       .rng-hud-box.best { display: none; flex: 1; background: rgba(251,248,239,0.7); }
       @media (orientation: landscape) { .rng-hud-box.best { display: flex; } }
       .rng-hud-box.low { background: #b5443c; color: #fbf8ef; }
-      .rng-stage { position: relative; margin-top: 0.5rem; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(38,35,28,0.2); outline: 1px solid rgba(38,35,28,0.15); }
-      .rng-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .rng-panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: rgba(38,35,28,0.25); display: flex; align-items: center; justify-content: center; padding: 0.75rem; }
+      /* The range world is a fixed 960×480 (2:1) field. The
+         stage is only a centering stage now: the canvas keeps
+         the world's own 2:1 shape and is fitted INSIDE the
+         stage by rngFitCanvas (JS), letterboxed on the shell's
+         sky colour — never stretched to the stage box. (The
+         old rule stretched the canvas to 100%×100% of whatever
+         box the flex column produced, so portrait squeezed the
+         world into a tall strip — slimes and bees drawn as
+         tall ovals, targets piled on top of each other — and
+         landscape squashed it flat, K and the mushrooms
+         smeared wide and low.) The canvas carries the screen
+         frame (radius / shadow / outline) the stage used to. */
+      .rng-stage { position: relative; margin-top: 0.5rem; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+      .rng-stage canvas { position: relative; flex: none; display: block; aspect-ratio: 2 / 1; max-width: 100%; max-height: 100%; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(38,35,28,0.2); outline: 1px solid rgba(38,35,28,0.15); background: #bfe3f2; }
+      /* The intro / result panel centres via auto margins, not
+         flex centering: a panel taller than the stage (the
+         intro on a short landscape screen) used to push its
+         top above the scroll origin, where it could never be
+         scrolled back into view — the first lines of the
+         rules were simply cut off. Auto margins centre it
+         when it fits and top-align it, fully scrollable, when
+         it does not (the same fix the game overlays use). */
+      .rng-panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: rgba(38,35,28,0.25); display: flex; padding: 0.75rem; }
       .rng-panel.hidden { display: none; }
-      .rng-panel .mini-panel { width: 100%; max-width: 28rem; background: rgba(251,248,239,0.96); }
+      .rng-panel .mini-panel { margin: auto; width: 100%; max-width: 28rem; background: rgba(251,248,239,0.96); }
+      .rng-panel .mp-art { display: block; height: 56px; width: auto; margin: 0 auto 0.5rem; }
+      .rng-panel .mini-ctl-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.72rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
+      /* landscape compaction for the range shell: slimmer
+         chrome (head, HUD, pad) leaves the stage — and so the
+         fitted 2:1 field inside it — as tall as the short
+         screen allows, and the intro panel's type and art step
+         down so its whole text fits with far less scrolling */
+      @media (orientation: landscape) {
+        .range-col { padding-top: max(0.45rem, env(safe-area-inset-top)); padding-bottom: max(0.45rem, env(safe-area-inset-bottom)); }
+        .range-shell .mini-h { font-size: 1.05rem; }
+        .range-shell .mini-quit { min-height: 38px; }
+        .rng-hud { margin-top: 0.3rem; }
+        .rng-hud-box { padding: 0.2rem 0.7rem; }
+        .rng-hud-box b { font-size: 1.05rem; }
+        .rng-stage { margin-top: 0.35rem; }
+        .rng-pad { margin-top: 0.35rem; }
+        .rng-btn { height: 48px; width: 48px; }
+        .rng-btn.wide { width: auto; }
+        .rng-panel .mini-panel { padding: 0.75rem; }
+        .rng-panel .mp-art { height: 36px; margin-bottom: 0.35rem; }
+        .rng-panel .mini-panel .mp-lead { font-size: 0.8rem; line-height: 1.6; }
+        .rng-panel .mini-panel .mp-sub { margin-top: 0.35rem; line-height: 1.55; }
+        .rng-panel .mini-big-btn { margin-top: 0.5rem; min-height: 46px; }
+        .rng-panel .mini-best-line { margin-top: 0.5rem; }
+      }
       .rng-intro-faces { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; }
       .rng-intro-faces img { height: 96px; width: auto; object-fit: contain; }
       .rng-disc { position: relative; margin-bottom: 0.5rem; display: block; width: 80px; height: 80px; flex: none; border-radius: 50%; border: 2px solid #7a6a45; background: #f7f1de; }
@@ -2521,6 +2586,55 @@
       .slt-reel.st-stopping .slt-cell img { filter: blur(0.7px); }
       .slt-reel.shaking { animation: slot-reel-shake 0.24s ease; }
       @keyframes slot-reel-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 55% { transform: translateX(2px); } 80% { transform: translateX(-1px); } }
+      /* the stop's overshoot (polish pass, synced from the main
+         build): the symbol column lands a few px past its rest
+         and settles back, under the shake — the "I stopped it"
+         weight in the eye. The animation rides the inner column
+         so it never fights the reel's own shake transform. */
+      .slt-reel-inner { display: flex; flex-direction: column; }
+      .slt-reel.overshoot .slt-reel-inner { animation: slot-reel-overshoot 0.38s cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+      @keyframes slot-reel-overshoot { 0% { transform: translateY(-9px); } 42% { transform: translateY(5px); } 68% { transform: translateY(-2.5px); } 100% { transform: translateY(0); } }
+      /* the status region under the reels (polish pass, synced
+         from the main build): ONE fixed-height block — the
+         message area flexes in the middle, the record line and
+         the button row are pinned at the bottom — so exactly
+         one status shows at a time and a result landing never
+         shoves the buttons or the paytable, and status words
+         never overlap. */
+      .slt-status { margin-top: 0.7rem; height: 17.5rem; display: flex; flex-direction: column; }
+      .slt-status-msg { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .slt-status-msg .slt-msg { margin-top: 0.15rem; }
+      .slt-status-msg .slt-msg:first-child { margin-top: 0; }
+      .slt-status .mini-best-line { margin-top: 0.25rem; }
+      .slt-status-btns { margin-top: 0.5rem; }
+      .slt-status-btns .mini-btn-row { margin-top: 0; }
+      .slt-status-btns .mini-big-btn { margin-top: 0; }
+      /* Landscape two-column layout (the user's report,
+         2026-12-02): held sideways, the paytable used to fall
+         below the fold and out of sight. In landscape the
+         machine column and the paytable stand side by side
+         and the whole screen fits without scrolling: the body
+         stops scrolling, the status region flexes into
+         whatever height is left (compressed), the reel cells
+         and the lever shrink a step, and the paytable's rows
+         tighten so the whole table is on screen at once.
+         Portrait keeps the stacked layout untouched. */
+      @media (orientation: landscape) {
+        #ov-mini-slot .mini-body { display: flex; flex-direction: column; overflow: hidden; }
+        .slt-cols { flex: 1; min-height: 0; display: flex; gap: 0.75rem; align-items: stretch; }
+        .slt-col-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .slt-status { flex: 1; min-height: 0; height: auto; margin-top: 0.5rem; }
+        .slt-status .mini-big-btn { min-height: 44px; }
+        .slt-status-btns .btn { min-height: 44px; }
+        .slt-cell { height: 38px; }
+        .slt-stop { min-height: 40px; }
+        .slt-lever { height: 7.6rem; }
+        .slt-lever-arm { height: 5.1rem; }
+        .slt-paytable { margin: 0; flex: 0 0 15.5rem; align-self: flex-start; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0.6rem 0.75rem; }
+        .slt-paytable ul { gap: 0.2rem; }
+        .slt-paytable li { font-size: 0.75rem; }
+        .slt-paytable li img { width: 18px; height: 18px; }
+      }
       .slt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
       .slt-lines polyline { fill: none; stroke: #f2c14e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,0.8)); animation: slot-line-pulse 0.8s ease-in-out infinite alternate; }
       @keyframes slot-line-pulse { from { opacity: 0.55; } to { opacity: 1; } }
@@ -2562,7 +2676,7 @@
       .slt-nocoin { margin-top: 0.75rem; border-radius: 12px; background: rgba(242,193,78,0.4); padding: 0.6rem 0.75rem; text-align: center; font-size: 0.875rem; font-weight: 900; color: #8a6410; }
       @media (prefers-color-scheme: dark) { .slt-nocoin { color: #f2c14e; } .slt-paytable li.gold { color: #f2c14e; } }
       @media (prefers-reduced-motion: reduce) {
-        .slt-reel.shaking, .slt-lines polyline, .slt-msg.reach { animation: none; }
+        .slt-reel.shaking, .slt-reel.overshoot .slt-reel-inner, .slt-lines polyline, .slt-msg.reach { animation: none; }
         .slt-lever-knob { transition: none; }
         .slt-shower { display: none; }
       }
@@ -2573,23 +2687,44 @@
       @media (orientation: landscape) { .pin-side { display: flex; } }
       .pin-col { margin: 0; }
       @media (orientation: landscape) { .pin-col { margin: 0; flex: none; width: min(28rem, 92vw); } }
-      .pin-scroll { margin-top: 0.4rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-      .pin-hud { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
+      /* Fixed one-screen layout (synced from the main build,
+         2026-12-02): no scrolling anywhere on this screen. The
+         header, the one-line HUD and the CARROT chips are
+         flex-none; the .pin-main region takes whatever height
+         is left and the table sizes itself to it at the
+         400:640 aspect; the flipper / launch row is pinned at
+         the bottom of .pin-main, so it can never be pushed
+         off-screen — not even mid-play, when the saver chip
+         appears and the HUD is full (the user's real-device
+         report: the old scrolling column grew past the screen
+         the moment a game started). In portrait the ready /
+         result panels stay in flow under the buttons and
+         simply shrink the table region while they are up. In
+         landscape the panels leave the flow and overlay
+         .pin-main instead: only the description scrolls
+         inside the card, and the play button and the record
+         line stay on screen at all times. */
+      .pin-hud { margin-top: 0.375rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem; flex-wrap: nowrap; white-space: nowrap; font-size: 0.75rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; flex: none; }
+      .pin-hud > span { white-space: nowrap; }
       .pin-hud .coins { display: inline-flex; align-items: center; gap: 0.35rem; color: #f2c14e; }
-      .pin-hud .coins img { width: 20px; height: 20px; object-fit: contain; }
-      /* CARROT letters + rush / saver / tilt state (2026-12-02) */
-      .pin-letters { margin-top: 0.35rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 24px; }
-      .pin-letters-word { display: inline-flex; gap: 0.25rem; }
-      .pin-letter { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 6px; background: rgba(251,248,239,0.15); color: rgba(251,248,239,0.5); font-size: 13px; font-weight: 900; }
+      .pin-hud .coins img { width: 16px; height: 16px; object-fit: contain; }
+      /* CARROT letters + rush / saver / tilt state (2026-12-02):
+         one fixed-height row — a status chip appearing or
+         changing can never grow the column */
+      .pin-letters { margin-top: 0.25rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem; height: 22px; flex: none; }
+      .pin-letters-word { display: inline-flex; gap: 2px; }
+      .pin-letter { display: flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 5px; background: rgba(251,248,239,0.15); color: rgba(251,248,239,0.5); font-size: 11px; font-weight: 900; }
       .pin-letter.lit { background: #f2c14e; color: #5a3d08; }
-      .pin-status { border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .pin-status { border-radius: 999px; padding: 0.1rem 0.5rem; font-size: 10px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .pin-status.rush { background: #e8762c; color: #fff7ea; }
       .pin-status.saver { background: rgba(242,193,78,0.85); color: #5a3d08; }
       .pin-status.tilt { background: #b5443c; color: #fbf8ef; }
-      .pin-stage { position: relative; margin: 0.5rem auto 0; width: min(92vw, 400px, max(240px, calc((100dvh - 215px) * 0.625))); overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
-      .pin-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 400 / 640; }
-      .pin-btns { margin: 0.5rem auto 0; display: flex; max-width: 400px; gap: 0.5rem; }
-      .pin-flip, .pin-launch { display: flex; min-height: 56px; flex: 1; align-items: center; justify-content: center; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); touch-action: none; user-select: none; -webkit-user-select: none; }
+      .pin-main { position: relative; margin-top: 0.375rem; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      .pin-stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+      .pin-stage { position: relative; height: min(100%, calc(min(92vw, 400px, max(120px, calc((100dvh - 168px) * 0.625))) * 1.6)); aspect-ratio: 400 / 640; max-width: 100%; overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .pin-stage canvas { display: block; width: 100%; height: 100%; }
+      .pin-btns { margin: 0.375rem auto 0; display: flex; width: 100%; max-width: 400px; gap: 0.5rem; flex: none; }
+      .pin-flip, .pin-launch { display: flex; min-height: 50px; flex: 1; align-items: center; justify-content: center; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); touch-action: none; user-select: none; -webkit-user-select: none; }
       .pin-flip { background: #b5443c; color: #fbf8ef; }
       .pin-flip:active { background: #93352f; }
       /* The launch button wears the flippers' full-strength
@@ -2625,8 +2760,24 @@
       .pin-hint-sub { margin: 0.375rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.65; color: #7a7261; }
       .pin-hint-close { margin-top: 0.75rem; display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #66704c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
       .pin-hint-close:active { transform: scale(0.99); }
-      .pin-panel-card { margin: 0.75rem auto 0; max-width: 400px; border-radius: var(--radius); background: rgba(251,248,239,0.96); padding: 0.85rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+      #pin-panel { flex: none; }
+      .pin-panel-card { margin: 0.5rem auto 0; max-width: 400px; border-radius: var(--radius); background: rgba(251,248,239,0.96); padding: 0.85rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
       .pin-panel-card .mp-lead { margin: 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: #7a7261; }
+      /* Landscape: the ready / result panels overlay the
+         .pin-main region (the table keeps its full remaining
+         height and its 400:640 shape in every phase). The
+         ready card scrolls ONLY its description — the play
+         button and the record line are pinned visible; the
+         result card scrolls as a whole as a last resort. */
+      @media (orientation: landscape) {
+        #pin-panel { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        #pin-panel:empty { display: none; }
+        .pin-panel-card { pointer-events: auto; margin: 0; width: 100%; max-height: 100%; }
+        .pin-panel-card.ready { display: flex; flex-direction: column; overflow: hidden; }
+        .pin-panel-card.ready > * { flex: none; }
+        .pin-panel-card.ready .mp-lead { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+        .pin-panel-card.result { overflow-y: auto; overscroll-behavior: contain; }
+      }
     </style>
   </head>
   <body>
@@ -2795,6 +2946,11 @@
         </div>
         <p id="mini-lead" style="margin:0.75rem 0 0;font-size:0.8125rem;font-weight:700;line-height:1.7;color:var(--dim)"></p>
         <p id="mini-wallet" class="mini-wallet-line"></p>
+        <!-- the two boarded mini-games' ranking entrance
+             (2026-12-02): one ランキング button above the
+             cards, filled by renderMiniMenu, opening the
+             dedicated mini-game ranking screen below -->
+        <div id="mini-rank-entry"></div>
         <div id="mini-cards" class="mini-cards"></div>
       </main>
     </div>
@@ -3239,6 +3395,29 @@
       </div>
     </div>
 
+    <!-- ============ MINI-GAME RANKING （ミニゲームのランキング) ============
+         The two boarded mini-games' own ranking screen
+         (2026-12-02, synced from the main build): the
+         mini-game menu's ランキング button opens it over the
+         menu — one row per boarded game (face, name, rule
+         line, this week's No.1 preview), each opening the
+         existing ranking board screen above it. The boss
+         battle hub no longer carries these boards. Filled
+         and driven by the mini module in the script. -->
+    <div id="ov-mini-ranking" class="rank-overlay mini-rank-overlay hidden" role="dialog" aria-modal="true" aria-label="ミニゲームのランキング">
+      <div class="rank-inner">
+        <div class="rank-head">
+          <div style="min-width:0;flex:1">
+            <p class="rank-kicker">MINI-GAME RANKING</p>
+            <h2 class="rank-title" id="mr-title">ミニゲームのランキング</h2>
+            <p class="mr-lead" id="mr-lead"></p>
+          </div>
+          <button type="button" id="mr-close" class="rank-close-btn" aria-label="ランキングを閉じる">とじる</button>
+        </div>
+        <div id="mr-body"></div>
+      </div>
+    </div>
+
     <!-- ============ MINI GAME OVERLAYS （ミニゲーム) ============
          The four game-center machines (synced from the main
          build, 2026-12-02), each a fixed full-screen shell
@@ -3300,9 +3479,10 @@
           <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="pin-title">にんじんピンボール</h2></div>
           <button type="button" class="mini-quit" id="pin-quit">やめる</button>
         </div>
-        <div class="pin-scroll">
-          <div class="pin-hud" id="pin-hud"></div>
-          <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
+        <div class="pin-hud" id="pin-hud"></div>
+        <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
+        <div class="pin-main">
+          <div class="pin-stage-wrap">
           <div class="pin-stage" id="pin-stage">
             <canvas id="pin-canvas" width="800" height="1280" aria-label="にんじんピンボール"></canvas>
             <div id="pin-hint" class="pin-hint-veil hidden">
@@ -3320,6 +3500,7 @@
               </div>
             </div>
             <div id="pin-launch-pill" class="pin-launch-pill hidden" aria-hidden="true">長押しで発射！</div>
+          </div>
           </div>
           <div class="pin-btns">
             <button type="button" class="pin-flip" id="pin-flip-l">左フリッパー</button>
@@ -3588,6 +3769,10 @@
            the main build's dictionary where it has the string. */
         "ミニゲーム": "Mini-Games",
         "ミニゲームを開く": "Open mini-games",
+        "ミニゲームのランキング": "Mini-Game Rankings",
+        "ミニゲームのランキングを見る": "See the mini-game rankings",
+        "さむらい・射的の順位表": "Samurai & Range leaderboards",
+        "さむらいラビットとゴールデンアロー射的の順位表。今週と通算の順位が見られます。": "Leaderboards for Samurai Rabbit and Golden Arrow Range. See this week's and all-time standings.",
         "反応勝負・3ラウンド合計": "Reaction duel — 3-round total",
         "射的・60秒スコアアタック": "Target range — 60-second score attack",
         "ミニゲームにもどる": "Back to mini-games",
@@ -5037,6 +5222,11 @@
             var ret = { tab: rb.hubTab || "gallery", board: { board: rb.board, title: rb.title } };
             closeRankingBoard();
             hideConfirmBoss();
+            /* A mini board opened from the mini-games' own
+               ranking screen leaves that screen behind too —
+               its overlay would otherwise cover the game
+               shell it walks into. */
+            if (ch.mini) closeMiniRanking();
             if (ch.mini) startMiniGame(ch.mini);
             else if (ch.stage !== undefined && ch.stage !== null) startGame(ch.stage, { fromHub: ret });
             else if (ch.course) startRush(ch.course, ret);
@@ -5661,11 +5851,11 @@
           var l = rh.leaders[board];
           if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: rankBoardIcon(board), met: true });
         });
-        ["samurai", "range"].forEach(function (g) {
-          var board = rankMiniBoardId(g);
-          var l = rh.leaders[board];
-          if (l) out.push({ board: board, name: l.name, timeMs: l.timeMs, icon: rankBoardIcon(board), met: true });
-        });
+        /* The mini-game boards are NOT here: their rankings
+           live on the mini-game side (the menu's ランキング
+           screen) since 2026-12-02 — the boss hub's bands,
+           board list and weekly summary cover boss and rush
+           boards only. The boards themselves are unchanged. */
         return out;
       }
       /* ---------- kings bands folding (synced from the main
@@ -5735,10 +5925,14 @@
            gallery's tile badges already make — and a total
            failure (every read null) leaves the strip
            unrendered, in the hub's quiet-failure convention. */
+        /* Boss and rush boards only — the mini-game boards
+           left the hub's weekly summary with the rest of
+           their hub presence (2026-12-02), so their records
+           no longer count toward 参加ボード / メダル /
+           ベスト順位 here. */
         var weekBoards = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); })
           .map(function (s) { return rankBossBoardId(s.id); })
-          .concat(RUSH_COURSES.map(function (c) { return rankRushBoardId(c.id); }))
-          .concat([rankMiniBoardId("samurai"), rankMiniBoardId("range")]);
+          .concat(RUSH_COURSES.map(function (c) { return rankRushBoardId(c.id); }));
         Promise.all(weekBoards.map(function (b) { return rankFetchBoard(b, "week"); })).then(function (results) {
           if (rankHome !== rh) return;
           var answered = 0;
@@ -5901,25 +6095,10 @@
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
         html += "</div>";
-        /* The mini-game boards (2026-12-02): their own section
-           between the rush courses and the duels, like the main
-           build — the face is K himself, the sub names the
-           contest (reaction total / 60-second score). */
-        html += '<h4 class="rh-board-h">' + T("ミニゲーム") + '</h4><div class="rh-board-grid">';
-        [["samurai", T("反応勝負・3ラウンド合計")], ["range", T("射的・60秒スコアアタック")]].forEach(function (g) {
-          var board = rankMiniBoardId(g[0]);
-          var icon = rankBoardIcon(board);
-          var name = rankBoardTitle(board);
-          var face = '<span class="rh-board-face" aria-hidden="true">' +
-            (icon ? '<img src="' + icon + '" alt="" draggable="false" />' : '<span class="unknown">?</span>') + "</span>";
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: name })) + '">' +
-            face +
-            '<span class="rh-board-main"><span class="rh-board-name">' + escHtml(name) + "</span>" +
-            '<span class="rh-board-sub">' + g[1] + "</span>" +
-            rankLeaderLineHtml(board) + "</span>" +
-            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
-        });
-        html += "</div>";
+        /* The mini-game boards used to sit between the rush
+           courses and the duels here; they moved to the
+           mini-game menu's own ランキング screen on
+           2026-12-02 — this tab is boss boards only. */
         return html + bossHtml;
       }
       /* The hub's shared header: the kings bands, rendered
@@ -5958,18 +6137,20 @@
         var championsList = rh.champions ? rh.champions.champions : [];
         var hallBossAll = championsList.filter(function (c) { return c.board.indexOf("boss:") === 0; });
         var hallRushAll = championsList.filter(function (c) { return rankIsRushBoard(c.board); });
-        var hallMiniAll = championsList.filter(function (c) { return rankIsMiniBoard(c.board); });
-        var hallAll = hallRushAll.concat(hallMiniAll, hallBossAll);
+        /* Mini-game champions are filtered OUT of the hall:
+           the champions feed still carries them — the hub
+           just doesn't show them (2026-12-02; their rankings
+           live on the mini-game side now). */
+        var hallAll = hallRushAll.concat(hallBossAll);
         var hallMineCount = hallAll.filter(hallMine).length;
         var provisionalAll = rh.leaders ? rankProvisionalList() : [];
         var provBossAll = provisionalAll.filter(function (p) { return p.board.indexOf("boss:") === 0; });
         var provRushAll = provisionalAll.filter(function (p) { return rankIsRushBoard(p.board); });
-        var provMiniAll = provisionalAll.filter(function (p) { return rankIsMiniBoard(p.board); });
         /* The provisional list is generated boss boards
            first, but the band displays rush before duels (its
            section order) — the folded list follows the same
            display order. */
-        var provAll = provRushAll.concat(provMiniAll, provBossAll);
+        var provAll = provRushAll.concat(provBossAll);
         var provMineCount = provAll.filter(provMine).length;
         var bandOpen = rh.bandOpen || { last: false, this: false };
         var hallFolded = !bandOpen.last && hallAll.length > foldLimit;
@@ -6034,7 +6215,11 @@
         }
         html += '<div class="rh-band-fold" data-band-fold="last"><div class="rh-band-fold-in">';
         if (rh.champions) {
-          if (rh.champions.champions.length === 0) {
+          /* The empty state keys off the DISPLAYED boards: a
+             week whose only champions were mini-game boards
+             (no longer shown here) reads as an empty hall,
+             not a blank band. */
+          if (hallAll.length === 0) {
             html += '<p class="rh-empty">' + T("先週の優勝者はまだいません。——最初の王者は、来週ここに名を刻む。") + "</p>";
           } else {
             /* The band's two sections: the rush courses
@@ -6047,7 +6232,6 @@
                show the bare course name plus the gold chip. */
             var hallBoss = rh.champions.champions.filter(function (c) { return c.board.indexOf("boss:") === 0; });
             var hallRush = rh.champions.champions.filter(function (c) { return rankIsRushBoard(c.board); });
-            var hallMini = rh.champions.champions.filter(function (c) { return rankIsMiniBoard(c.board); });
             /* Since the UI refresh (2026-12-01) each champion
                stands on its own card inside the band (the
                kings band's promotion to dedicated cards:
@@ -6079,13 +6263,8 @@
                 hallRush.forEach(function (c) { html += champRowHtml(c); });
                 html += "</ol>";
               }
-              if (hallMini.length > 0) {
-                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + T("ミニゲーム") + '</h4><ol class="champ-list">';
-                hallMini.forEach(function (c) { html += champRowHtml(c); });
-                html += "</ol>";
-              }
               if (hallBoss.length > 0) {
-                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 || hallMini.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
+                html += '<h4 class="rh-sec-h' + (hallRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="champ-list">';
                 hallBoss.forEach(function (c) { html += champRowHtml(c); });
                 html += "</ol>";
               }
@@ -6138,7 +6317,6 @@
                aria label keeps the full board title. */
             var provBoss = provisional.filter(function (p) { return p.board.indexOf("boss:") === 0; });
             var provRush = provisional.filter(function (p) { return rankIsRushBoard(p.board); });
-            var provMini = provisional.filter(function (p) { return rankIsMiniBoard(p.board); });
             var provRowHtml = function (p) {
               var rush = rankIsRushBoard(p.board);
               var title = rankBoardTitle(p.board);
@@ -6170,13 +6348,8 @@
                 provRush.forEach(function (p) { html += provRowHtml(p); });
                 html += "</ol>";
               }
-              if (provMini.length > 0) {
-                html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + T("ミニゲーム") + '</h4><ol class="prov-list">';
-                provMini.forEach(function (p) { html += provRowHtml(p); });
-                html += "</ol>";
-              }
               if (provBoss.length > 0) {
-                html += '<h4 class="rh-sec-h' + (provRush.length > 0 || provMini.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
+                html += '<h4 class="rh-sec-h' + (provRush.length > 0 ? " sep" : "") + '">' + duelSection() + '</h4><ol class="prov-list">';
                 provBoss.forEach(function (p) { html += provRowHtml(p); });
                 html += "</ol>";
               }
@@ -9282,6 +9455,11 @@
         setText(document.querySelector(".rank-kicker"), "ランキング");
         setText($("rank-close"), "とじる");
         setAria($("rank-close"), "ランキングを閉じる");
+        /* mini-game ranking screen */
+        setAria($("ov-mini-ranking"), "ミニゲームのランキング");
+        setText($("mr-title"), "ミニゲームのランキング");
+        setText($("mr-close"), "とじる");
+        setAria($("mr-close"), "ランキングを閉じる");
         setAria(document.querySelector(".rank-tabs"), "ランキングの期間");
         setText($("rank-tab-week"), "今週");
         setText($("rank-tab-all"), "通算");
@@ -10286,6 +10464,17 @@
       function renderMiniMenu() {
         $("mini-lead").textContent = T("短い勝負で記録を競おう。スロットとピンボールは所持コインで遊べます。");
         $("mini-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
+        /* The boards' entrance (2026-12-02, synced from the
+           main build): one ランキング button for both boarded
+           mini-games above the cards, opening their dedicated
+           ranking screen (openMiniRanking below) — the
+           boards' home since they left the boss battle hub. */
+        var entry = $("mini-rank-entry");
+        entry.innerHTML = '<button type="button" class="mini-rank-btn" id="mini-rank-open" aria-label="' + escHtml(T("ミニゲームのランキングを見る")) + '">' +
+          '<span class="crown" aria-hidden="true">' + rankCrownSvg(18) + "</span>" + escHtml(T("ランキング")) +
+          '<span class="sub">' + escHtml(T("さむらい・射的の順位表")) + "</span>" +
+          '<span class="arrow" aria-hidden="true">›</span></button>';
+        $("mini-rank-open").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openMiniRanking(); });
         var box = $("mini-cards");
         box.innerHTML = "";
         MINI_GAMES.forEach(function (g) {
@@ -10313,6 +10502,76 @@
           });
         });
       }
+      /* ----- the mini-games' own ranking screen
+         （ミニゲームのランキング, 2026-12-02) -----
+         The two boarded mini-games' boards under one 入口 —
+         the menu's ランキング button — now that the boss
+         battle hub no longer carries them. The rows mirror
+         the hub board list's (face, name, rule line, this
+         week's No.1 preview from the same leaders fetch),
+         and each opens the existing ranking board screen
+         as-is: 今週／通算 toggle, threshold medals and this
+         device's own rank included, with the challenge
+         button walking straight into the game. The slot
+         machine and pinball keep no boards, so they are not
+         listed here. */
+      var miniRankLeaders = null;
+      function openMiniRanking() {
+        miniRankLeaders = null;
+        renderMiniRanking();
+        $("ov-mini-ranking").classList.remove("hidden");
+        rankFetchLeaders().then(function (d) {
+          if ($("ov-mini-ranking").classList.contains("hidden")) return;
+          if (d) { miniRankLeaders = d.leaders; renderMiniRanking(); }
+        });
+      }
+      function closeMiniRanking() {
+        $("ov-mini-ranking").classList.add("hidden");
+      }
+      /* The hub board rows' "今週1位" preview line, same
+         rules, read from this screen's own leaders fetch:
+         nothing while the fetch is pending or failed, an
+         open-throne note when a successful fetch proves the
+         board is still empty this week. */
+      function miniRankLeaderLineHtml(board) {
+        if (!miniRankLeaders) return "";
+        var l = miniRankLeaders[board];
+        if (!l) {
+          return '<span class="rh-leader empty"><span class="crown">' + rankCrownSvg(11) + "</span>" + T("今週はまだ1位が空いてる") + "</span>";
+        }
+        return '<span class="rh-leader"><span class="crown">' + rankCrownSvg(11) + '</span><span class="lead">' + T("今週1位：") + "</span>" +
+          '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + rankFmtBoardValue(board, l.timeMs) + "</span></span>";
+      }
+      function renderMiniRanking() {
+        $("mr-lead").textContent = T("さむらいラビットとゴールデンアロー射的の順位表。今週と通算の順位が見られます。");
+        var body = $("mr-body");
+        var html = '<div class="rh-board-grid">';
+        [["samurai", T("反応勝負・3ラウンド合計")], ["range", T("射的・60秒スコアアタック")]].forEach(function (g) {
+          var board = rankMiniBoardId(g[0]);
+          var icon = rankBoardIcon(board);
+          var name = rankBoardTitle(board);
+          /* The mini-game's face: K with his bow, the same
+             sprite its menu card wears. */
+          var face = '<span class="rh-board-face" aria-hidden="true">' +
+            (icon ? '<img src="' + icon + '" alt="" draggable="false" />' : '<span class="unknown">?</span>') + "</span>";
+          html += '<button type="button" class="rh-board-btn" data-mr-board="' + board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: name })) + '">' +
+            face +
+            '<span class="rh-board-main"><span class="rh-board-name">' + escHtml(name) + "</span>" +
+            '<span class="rh-board-sub">' + g[1] + "</span>" +
+            miniRankLeaderLineHtml(board) + "</span>" +
+            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
+        });
+        html += "</div>";
+        body.innerHTML = html;
+        body.querySelectorAll("[data-mr-board]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            RA.unlockAudio(); RA.sfx.click();
+            var board = el.getAttribute("data-mr-board");
+            openRankingBoard(board, rankBoardTitle(board), { hubTab: "ranking" });
+          });
+        });
+      }
+      $("mr-close").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); closeMiniRanking(); });
       function startMiniGame(id) {
         if (id === "samurai") openSamurai();
         else if (id === "range") openRange();
@@ -10751,6 +11010,26 @@
       var rng = null;
       var rngCanvas = null, rngCtx = null;
       var rngImgs = {};
+      /* Fit the canvas to the stage at the world's own 2:1 —
+         the largest 2:1 box that fits, centred by the stage's
+         flex. Called on open, on every render (the touch pad
+         appearing shrinks the stage), on resize / rotation,
+         and once per frame while playing (cheap: it writes
+         only when the stage size actually changed), so the
+         field is never distorted in either orientation. */
+      var rngFitW = 0, rngFitH = 0;
+      function rngFitCanvas() {
+        var stage = $("rng-stage");
+        var cv = rngCanvas || $("rng-canvas");
+        if (!stage || !cv) return;
+        var sw = stage.clientWidth, sh = stage.clientHeight;
+        if (!sw || !sh) return;
+        if (sw === rngFitW && sh === rngFitH) return;
+        rngFitW = sw; rngFitH = sh;
+        var w = Math.min(sw, sh * 2);
+        cv.style.width = Math.floor(w) + "px";
+        cv.style.height = Math.floor(w / 2) + "px";
+      }
       function rngLoadImages() {
         var defs = {
           slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
@@ -11061,7 +11340,11 @@
         document.addEventListener("keyup", rngKeyUp);
         rngCanvas = $("rng-canvas");
         rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null;
+        window.addEventListener("resize", rngFitCanvas);
+        window.addEventListener("orientationchange", rngFitCanvas);
         renderRange();
+        rngFitCanvas();
+        requestAnimationFrame(rngFitCanvas);
       }
       function closeRange() {
         if (rng) {
@@ -11070,6 +11353,9 @@
         }
         document.removeEventListener("keydown", rngKeyDown);
         document.removeEventListener("keyup", rngKeyUp);
+        window.removeEventListener("resize", rngFitCanvas);
+        window.removeEventListener("orientationchange", rngFitCanvas);
+        rngFitW = 0; rngFitH = 0;
         $("ov-mini-range").classList.add("hidden");
       }
       function rngKeyDown(e) {
@@ -11153,6 +11439,7 @@
         if (sim.ky <= 0) { sim.ky = 0; sim.kv = 0; }
         if (down && sim.ky > 0) sim.ky = Math.max(0, sim.ky - 700 * dt);
         if (sim.aiming) sim.chargeT = Math.min(1.15, sim.chargeT + dt);
+        rngFitCanvas();
         rngStep(sim, dt);
         rngDraw(sim);
         rngUpdateHud(sim);
@@ -11183,6 +11470,9 @@
       }
       function renderRange() {
         if (!rng) return;
+        /* the pad toggles with the phase and changes the
+           stage's height — refit after this render's layout */
+        requestAnimationFrame(rngFitCanvas);
         /* The shell owns the chrome: the HUD boxes, the stage
            and the touch pad are static markup, and the intro /
            result panels render INTO the stage overlay
@@ -11286,14 +11576,28 @@
          line are the BIG BONUS: fanfare, a coin shower, and
          three free spins that never count as plays. The reel
          strip and the per-line table are the main build's
-         exactly; the honest return is the same ≈88.1%
-         (computed over every stop combination and every line,
-         the free-spin chain included).
+         exactly; the honest return is 88.09% (computed over
+         every stop combination and every line, the free-spin
+         chain included).
+         Polish pass (synced from the main build, 2026-12-02):
+         everything under the reels lives in ONE fixed-height
+         status region showing exactly one status at a time,
+         so results never push the buttons or the paytable
+         around and status words never overlap; a reach slows
+         the last reel's spin itself and stretches its
+         deceleration over seven stops (≈2.85s) with rising
+         tick SE and small buzzes; and every stop lands with a
+         symbol-column overshoot bounce under the shake. In
+         landscape the paytable stands beside the machine in
+         a second column (the user's report: it used to fall
+         below the fold), compressed so the whole screen —
+         machine, status and paytable — fits without
+         scrolling; portrait keeps the stacked layout.
          Money still moves through the shell's wallet token:
          the fee is banked out before the spin, the payout
          lands exactly once at the settle. */
       var SLOT_BET = 10;
-      var SLOT_PAYOUTS = { shard: 300, star: 110, coin: 70, heart: 50, slime: 40, carrot: 9 };
+      var SLOT_PAYOUTS = { shard: 300, star: 110, coin: 55, heart: 40, slime: 30, carrot: 12 };
       var SLOT_PAIR_PAY = 5;
       var SLOT_PAIR_KINDS = { star: true, shard: true };
       /* the five paylines as (row, reel) triples */
@@ -11306,9 +11610,17 @@
       ];
       /* One physical strip, the same on all three reels (each
          reel starts at its own offset) — the main build's
-         strip exactly: carrot 16, coin 6, heart 4, slime 3,
-         star 2, shard 2 over 33 stops. */
-      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "carrot", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "carrot", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
+         strip exactly: carrot 14, coin 7, heart 4, slime 4,
+         star 2, shard 2 over 33 stops. Polish pass (synced
+         from the main build, 2026-12-02): carrot ×3 rose
+         9 → 12 so the commonest win beats the bet; two carrot
+         stops became a coin and a slime and the mid prizes
+         were trimmed to pay for it (coin 70 → 55, heart
+         50 → 40, slime 40 → 30; star 110 and shard 300
+         unchanged), and the re-enumeration over every stop
+         combination and line, the free-spin chain included,
+         lands on the same 88.09% return. */
+      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "coin", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "slime", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
       var SLOT_SYMBOLS = {
         carrot: { img: "assets/62d83c3c8bd31b24.png", labelKey: "にんじん" },
         slime: { img: "assets/36bf98feaaf408d3.png", labelKey: "スライム" },
@@ -11320,7 +11632,26 @@
       var SLOT_STEP_MS = 70;
       var SLOT_STOP_DELAYS = [1400, 2100, 2800];
       var SLOT_DECEL_MS = [85, 130, 195, 285];
-      var SLOT_DECEL_REACH_MS = [110, 165, 235, 325, 445, 600];
+      /* A stop TAP is pachislot-style （パチスロ寄り pass,
+         synced from the main build, 2026-12-02): the reel
+         keeps its full spin speed for two last stops and
+         locks ≈0.12s after the press — 「ガチャン」, no
+         easing drift — a fixed, learnable slip, so 目押し
+         (aiming a symbol by eye) actually bites. A reel left
+         ALONE still stops the old way, rolling a few extra
+         stops on a widening beat (SLOT_DECEL_MS), so an
+         unattended machine eases to a halt instead of
+         snapping. On a reach, the last reel rolls the
+         longer, slower sequence (SLOT_DECEL_REACH_MS)
+         however its stop was triggered: the reach finale
+         stays the reach's own special performance. */
+      var SLOT_DECEL_TAP_MS = [60, 60];
+      /* On a reach, the last reel rolls this longer, slower
+         staircase instead — polish pass (2026-12-02): seven
+         stops over ≈2.85s (was six over ≈1.88s), each stop
+         ticking higher (sfx.reachTick) with a small buzz in
+         the hand, so the wait itself builds the expectation. */
+      var SLOT_DECEL_REACH_MS = [120, 175, 250, 350, 480, 640, 830];
       /* The winning-line overlay's geometry, matched to this
          shell's window: three gapless reel columns (centres at
          50 / 150 / 250 of 300) and three 54px rows (centres at
@@ -11377,6 +11708,13 @@
         return false;
       }
       var slt = null;
+      /* A small vibration in the hand, where the device offers
+         one (the reach call, the reach's last stops, its
+         landing) — mirrors the main build's buzz. Always
+         best-effort: unsupported devices simply stay silent. */
+      function sltBuzz(pattern) {
+        try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* no vibrator — the sound and picture carry it alone */ }
+      }
       function sltLater(fn, ms) {
         var id = setTimeout(fn, ms);
         if (slt) slt.timers.push(id);
@@ -11393,7 +11731,7 @@
       }
       function openSlot() {
         closeSamurai(); closeRange(); closePinball();
-        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, leverPull: false, leverSnapping: false, shaking: [false, false, false] };
+        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false] };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
       }
@@ -11427,10 +11765,10 @@
         var freeAvail = miniOf().slotFree > 0;
         var reelsHtml = [0, 1, 2].map(function (r) {
           var rows = sltRowOf(r, slt.idx[r]);
-          var cls = "slt-reel st-" + slt.state[r] + (slt.shaking[r] ? " shaking" : "");
-          return '<div class="' + cls + '" data-reel="' + r + '" role="button" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '">' + rows.map(function (k, ri) {
+          var cls = "slt-reel st-" + slt.state[r] + (slt.shaking[r] ? " shaking" : "") + (slt.overshoot[r] ? " overshoot" : "");
+          return '<div class="' + cls + '" data-reel="' + r + '" role="button" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '"><span class="slt-reel-inner">' + rows.map(function (k, ri) {
             return '<span class="slt-cell' + (ri === 1 ? " mid" : "") + '"><img src="' + SLOT_SYMBOLS[k].img + '" alt="' + (ri === 1 ? escHtml(T(SLOT_SYMBOLS[k].labelKey)) : "") + '" draggable="false" /></span>';
-          }).join("") + "</div>";
+          }).join("") + "</span></div>";
         }).join("");
         var stopsHtml = [0, 1, 2].map(function (r) {
           return '<button type="button" class="slt-stop" data-slt-stop="' + r + '" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '" ' + (slt.state[r] === "spin" ? "" : "disabled") + ">" + escHtml(T("とめる")) + "</button>";
@@ -11450,7 +11788,7 @@
         } else if (slt.phase === "spinning") {
           msg = slt.reach
             ? '<p class="slt-msg reach" aria-live="polite">' + escHtml(T("リーチ！")) + "</p>"
-            : '<p class="slt-msg">' + escHtml(T("スピン中…")) + "</p>";
+            : '<p class="slt-msg">' + escHtml(T("リールをタップで止めよう！")) + "</p>";
         } else if (slt.phase === "result" && slt.outcome) {
           if (slt.outcome.jackpot) {
             msg = '<p class="slt-msg win big">BIG BONUS</p>' +
@@ -11468,14 +11806,20 @@
         } else if (slt.phase === "error") {
           msg = '<p class="mini-fail" role="alert" style="text-align:center">' + escHtml(T("記録を保存できませんでした")) + "</p>";
         }
+        /* The status region shows exactly ONE status at a
+           time (polish pass): a save failure on the ready
+           screen joins the message area here — it no longer
+           stacks under the button next to the lead text. */
+        if (slt.phase === "ready" && slt.failure) {
+          msg += '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>";
+        }
         var canSpin = (slt.phase === "ready" || slt.phase === "result") && (freeAvail || bal >= SLOT_BET);
         var leverCls = "slt-lever" + (slt.leverPull ? " pulled" : "") + (slt.leverSnapping ? " snapping" : "") + (canSpin ? "" : " off");
         var under = "";
         if (slt.phase === "ready") {
-          under = (canSpin
+          under = canSpin
             ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("スピン（{n}コイン）", { n: SLOT_BET })) + "</button>"
-            : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
-            (slt.failure ? '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>" : "");
+            : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>";
         } else if (slt.phase === "spinning") {
           under = '<button type="button" class="mini-big-btn" disabled style="opacity:0.55">' + escHtml(T("スピン中…")) + "</button>";
         } else if (slt.phase === "result" && slt.outcome) {
@@ -11491,21 +11835,22 @@
           return '<li><img src="' + SLOT_SYMBOLS[k].img + '" alt="" draggable="false" /><span>' + escHtml(T(SLOT_SYMBOLS[k].labelKey)) + " ×3</span><b>" + SLOT_PAYOUTS[k] + "</b></li>";
         }).join("");
         body.innerHTML =
+          '<div class="slt-cols"><div class="slt-col-main">' +
           '<div style="display:flex;align-items:center;justify-content:center;gap:0.5rem" aria-live="polite"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" style="width:20px;height:20px;object-fit:contain" />' +
           '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p></div>" +
           '<div class="slt-machine"><div class="slt-layout"><div class="slt-window-wrap"><div class="slt-window">' + reelsHtml + winOverlay + "</div>" +
           '<div class="slt-stop-row">' + stopsHtml + "</div></div>" +
           '<div class="slt-lever-col"><div class="' + leverCls + '" id="slt-lever" role="button" aria-label="' + escHtml(T("レバーを引く")) + '"><span class="slt-lever-knob"></span><span class="slt-lever-arm"></span><span class="slt-lever-base"></span></div>' +
           '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div>" +
-          msg +
-          '<div style="margin-top:0.6rem">' + under + "</div>" +
+          '<div class="slt-status"><div class="slt-status-msg">' + msg + "</div>" +
           '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
+          '<div class="slt-status-btns">' + under + "</div></div></div>" +
           '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + '</h3><ul>' +
           '<li class="gold"><img src="assets/f38a69197fc4e14e.png" alt="" draggable="false" /><span>' + escHtml(T("中段のかけら×3（BIG BONUS）")) + "</span><b>300＋" + escHtml(T("フリースピン3回")) + "</b></li>" +
           payRows +
           '<li><img src="assets/f520ea2503d0c871.png" alt="" draggable="false" /><span>' + escHtml(T("星・かけら 2つ揃い")) + "</span><b>" + SLOT_PAIR_PAY + "</b></li>" +
           "</ul>" +
-          '<p class="slt-pay-note">' + escHtml(T("5ライン判定（上・中・下・斜め2本）・1ラインあたり")) + "</p></div>";
+          '<p class="slt-pay-note">' + escHtml(T("5ライン判定（上・中・下・斜め2本）・1ラインあたり")) + "</p></div></div>";
         body.querySelectorAll("[data-slt-stop]").forEach(function (btn) {
           btn.addEventListener("click", function () { sltStopReel(Number(btn.getAttribute("data-slt-stop"))); });
         });
@@ -11624,45 +11969,66 @@
                 rows.forEach(function (k, i) { if (cells[i]) cells[i].src = SLOT_SYMBOLS[k].img; });
               }
             }, SLOT_STEP_MS);
-            var at = setTimeout(function () { sltStopReel(reel); }, SLOT_STOP_DELAYS[reel]);
+            var at = setTimeout(function () { sltStopReel(reel, true); }, SLOT_STOP_DELAYS[reel]);
             slt.autoTimers.push(at);
           })(r);
         }
         sltRender();
       }
-      function sltStopReel(r) {
+      function sltStopReel(r, auto) {
         if (!slt || slt.phase !== "spinning" || slt.state[r] !== "spin") return;
-        /* Stopping plays out as a short deceleration — a
-           staircase of slowing steps onto the symbol the reel
-           was already going to show: the outcome never changes,
-           only the landing softens. Under リーチ the last reel
-           stretches the staircase, holding the breath. */
+        /* `auto` marks the left-alone self-stop: it keeps the
+           old easing deceleration. A player's tap omits it and
+           gets the pachislot snap (SLOT_DECEL_TAP_MS) instead:
+           two last stops at full spin speed, ≈0.12s, onto the
+           symbol the reel was already going to show — the
+           outcome never changes, only the landing hardens.
+           Under リーチ the last reel stretches the staircase
+           either way, holding the breath. */
         slt.state[r] = "stopping";
         if (slt.spinTimers[r]) { clearInterval(slt.spinTimers[r]); slt.spinTimers[r] = null; }
-        var steps = slt.reach ? SLOT_DECEL_REACH_MS : SLOT_DECEL_MS;
+        var steps = slt.reach ? SLOT_DECEL_REACH_MS : auto ? SLOT_DECEL_MS : SLOT_DECEL_TAP_MS;
+        /* On a reach this stop is the finale: each of its
+           steps ticks higher than the last (sfx.reachTick) and,
+           near the end, buzzes in the hand; the landing itself
+           answers with a firmer double buzz under the clunk. */
+        var reachFinale = slt.reach;
         var finalIdx = slt.idx[r];
         var pos = -steps.length;
         var advance = function () {
           if (!slt) return;
           pos += 1;
+          var k = pos + steps.length - 1;
           if (pos >= 0) {
             slt.idx[r] = finalIdx;
             slt.state[r] = "stopped";
             slt.stopped += 1;
+            if (reachFinale && RA.sfx.reachTick) RA.sfx.reachTick(steps.length - 1);
             RA.sfx.reelStop();
+            if (reachFinale) sltBuzz([20, 30, 20]);
+            /* The stop lands: ガチャン clunk + a small shake,
+               and the symbol column overshoots a few px past
+               its rest and settles back — the "I stopped it"
+               weight in the eye. */
             slt.shaking[r] = true;
+            slt.overshoot[r] = true;
             sltRender();
             sltLater(function () {
               if (!slt) return;
               slt.shaking[r] = false;
+              slt.overshoot[r] = false;
               var el = document.querySelector('.slt-reel[data-reel="' + r + '"]');
-              if (el) el.classList.remove("shaking");
-            }, 240);
+              if (el) { el.classList.remove("shaking"); el.classList.remove("overshoot"); }
+            }, 420);
             if (slt.stopped === 2) sltCheckReach();
             if (slt.stopped === 3) sltFinishSpin();
             return;
           }
           slt.idx[r] = (finalIdx + pos + SLOT_STRIP.length * 2) % SLOT_STRIP.length;
+          if (reachFinale) {
+            if (RA.sfx.reachTick) RA.sfx.reachTick(k);
+            if (k >= steps.length - 3) sltBuzz(10);
+          }
           var el = document.querySelector('.slt-reel[data-reel="' + r + '"]');
           if (el) {
             el.classList.remove("st-spin");
@@ -11686,11 +12052,31 @@
         if (!sltReachCheck(stoppedIdx)) return;
         slt.reach = true;
         RA.sfx.reach();
+        sltBuzz(25);
         sltRender();
-        if (slt.state[2] === "spin") {
+        var last = -1;
+        for (var r2 = 0; r2 < 3; r2++) if (slt.state[r2] === "spin") last = r2;
+        if (last >= 0) {
           slt.autoTimers.forEach(function (t) { clearTimeout(t); });
-          slt.autoTimers = [setTimeout(function () { sltStopReel(2); }, 3000)];
-          slt.timers.push(slt.autoTimers[0]);
+          var at = setTimeout(function () { sltStopReel(last, true); }, 3000);
+          slt.autoTimers = [at];
+          slt.timers.push(at);
+          /* While a reach hangs, the last reel still turning
+             also slows its spin itself — the crawl begins
+             before the stop is ever pressed. */
+          if (slt.spinTimers[last]) {
+            clearInterval(slt.spinTimers[last]);
+            slt.spinTimers[last] = setInterval(function () {
+              if (!slt) return;
+              slt.idx[last] = (slt.idx[last] + 1) % SLOT_STRIP.length;
+              var el = document.querySelector('.slt-reel[data-reel="' + last + '"]');
+              if (el) {
+                var rows = sltRowOf(last, slt.idx[last]);
+                var cells = el.querySelectorAll(".slt-cell img");
+                rows.forEach(function (k, i) { if (cells[i]) cells[i].src = SLOT_SYMBOLS[k].img; });
+              }
+            }, 88);
+          }
         }
       }
       function sltFinishSpin() {
@@ -11766,8 +12152,8 @@
          with a pitch-climbing chime, the CARROT letters on the
          lanes and drop targets — all six lit starts a 20-second
          にんじんラッシュ (bumpers pay triple) — a right ramp
-         worth 150 that lights the ball saver, a saver that also
-         covers the first seconds after every launch, a gold
+         worth 150, a ball saver that covers the first 8 seconds
+         after a launch and rescues at most once per ball, a gold
          skill-shot zone on the plunger gauge (+300), and the
          nudge: tap the table's top to knock the cabinet, too
          often and the table TILTS (flippers dead until the next
@@ -11775,6 +12161,20 @@
          ball behaves the same at any refresh rate. Money moves
          through the shell's wallet token, exactly like the
          slot machine.
+         Feel pass (synced from the main build, 2026-12-02):
+         gravity 1250 → 1900 and the speed cap 1500 → 2000 so
+         the ball falls fast and heavy; walls / posts bounce
+         harder and bumpers kick at a 680 floor; flippers swing
+         up in ~32ms with a 920 strike floor and the plunger is
+         stronger to match. The saver no longer re-arms on the
+         ramp (the +150 is the ramp's whole reward), its clock
+         runs only while the ball is actually in play, and a
+         rescued ball's relaunch is not covered again. The
+         skill-shot zone halved to 0.64–0.72, the ramp mouth's
+         capture radius shrank 20 → 14 and a guard peg stands
+         left-below the mouth, so entry takes an aim. Bumper
+         hits shake the cabinet a touch, their hit rings spread
+         wider, and score popups scale with the prize.
          Launch-clarity + portrait-hint pass (synced from the
          main build, 2026-12-02): the launch button wears the
          flippers' full-strength red and is never disabled;
@@ -11792,7 +12192,7 @@
          — never in a save slot or the transfer code. (Same key
          as the main build: rabbit-archer-pinball-portrait-hint-v1.) */
       var PB_PORTRAIT_HINT_KEY = "rabbit-archer-pinball-portrait-hint-v1";
-      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1250, PB_MAXV = 1500, PB_FEE = 10;
+      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1900, PB_MAXV = 2000, PB_FEE = 10;
       var PB_SERVE_X = 375, PB_SERVE_Y = 617;
       var PB_WALLS = (function () {
         var segs = [];
@@ -11811,7 +12211,13 @@
         );
         return segs;
       })();
-      var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }];
+      /* Static posts: the slope ends by the flippers, the two
+         pegs that divide the three rollover lanes up top, and
+         (feel pass) a guard peg just left-below the ramp mouth:
+         it narrows the mouth's approach corridor, so a ball
+         merely falling down the right side no longer drops in
+         by itself — it has to be aimed past the peg. */
+      var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }, { x: 300, y: 470, r: 6 }];
       var PB_BUMPERS = [{ x: 105, y: 258, r: 27 }, { x: 256, y: 218, r: 27 }, { x: 180, y: 332, r: 27 }];
       var PB_BUMPER_SCORE = 80;
       var PB_LETTERS = ["C", "A", "R", "R", "O", "T"];
@@ -11822,9 +12228,16 @@
       var PB_TARGET_SET_BONUS = 500;
       var PB_LANES = [{ x: 86, y: 150, r: 14 }, { x: 170, y: 150, r: 14 }, { x: 254, y: 150, r: 14 }];
       var PB_LANE_SCORE = 50;
-      var PB_SAVER_GRACE_SEC = 6;
-      var PB_SKILL_MIN = 0.6;
-      var PB_SKILL_MAX = 0.76;
+      /* Ball saver: a launch is covered for this many seconds,
+         and each ball can be rescued at most once (feel pass:
+         the ramp no longer re-arms it). */
+      var PB_SAVER_GRACE_SEC = 8;
+      /* Skill shot: releasing the plunger with the charge
+         inside this band pays the bonus. Narrowed in the feel
+         pass (the video landed it twice in two minutes at
+         0.60–0.76). */
+      var PB_SKILL_MIN = 0.64;
+      var PB_SKILL_MAX = 0.72;
       var PB_SKILL_SCORE = 300;
       var PB_RAMP_MOUTH = { x: 322, y: 452 };
       var PB_RAMP_PATH = [
@@ -11849,7 +12262,7 @@
           laneFlash: PB_LANES.map(function () { return 0; }), laneCd: PB_LANES.map(function () { return 0; }),
           popups: [], left: mkFlipper(140, true), right: mkFlipper(260, false), charge: 0, stuckT: 0, over: false,
           letters: PB_LETTERS.map(function () { return false; }),
-          rushT: 0, saverGraceT: 0, saverArmed: false,
+          rushT: 0, saverGraceT: 0, saverUsed: false,
           bumperCombo: 0, bumperComboT: 0,
           rampT: -1, simT: 0, nudgeTimes: [], tilt: false, shakeT: 0,
           banner: null, trail: []
@@ -11921,7 +12334,7 @@
         var serving = sim.ball.state === "serve";
         var lettersMask = sim.letters.reduce(function (m, lit, i) { return lit ? m | (1 << i) : m; }, 0);
         var rush = Math.ceil(sim.rushT);
-        var saver = sim.saverGraceT > 0 || sim.saverArmed;
+        var saver = sim.saverGraceT > 0 && !sim.saverUsed;
         /* The charge enters the key rounded to 1/25 steps:
            fine enough for the launch label / power strip to
            track a hold without re-rendering every frame. */
@@ -11950,16 +12363,15 @@
            button itself is never disabled; the handlers and
            pbLaunch gate on the phase and the serve state. */
         var servingNow = pin.phase === "play" && serving;
-        /* Start-from-the-launch-button (2026-12-02 fix): the
-           ready panel with its プレイ button sits below the
-           fold inside .pin-scroll — the table fills the
-           screen, so players never reached it and the session
-           never started (fee never deducted, label stuck on
-           「発射」, no pill). The always-visible launch button
-           now wears the start label in the ready phase and
-           starts the session itself (see its pointerdown
-           handler); after a settled game it offers the
-           rematch the same way. */
+        /* Start-from-the-launch-button (2026-12-02 fix, kept
+           by the fixed-layout pass): the ready panel's own
+           プレイ button once sat below the fold where players
+           never reached it, so the session never started (fee
+           never deducted, label stuck on 「発射」, no pill).
+           The always-visible launch button wears the start
+           label in the ready phase and starts the session
+           itself (see its pointerdown handler); after a
+           settled game it offers the rematch the same way. */
         $("pin-launch-label").textContent = pin.phase === "ready"
           ? (walletBalance() >= PB_FEE ? T("プレイ（{n}コイン）", { n: PB_FEE }) : T("発射"))
           : pin.phase === "result" && pin.outcome && walletBalance() >= PB_FEE
@@ -11989,7 +12401,7 @@
         if (pin.phase === "ready") {
           var bal = walletBalance();
           box.innerHTML =
-            '<div class="pin-panel-card"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点！ レーンとターゲットで C・A・R・R・O・T を全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。右のランプを通ると+150点＆ボールセーバー点灯。発射直後の早い落下もセーバーが1回救ってくれます。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
+            '<div class="pin-panel-card ready"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点！ レーンとターゲットで C・A・R・R・O・T を全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。右のランプを通ると+150点。発射直後8秒以内の落下は、ボールセーバーが1ボールに1回だけ救ってくれます。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
             (bal >= PB_FEE
               ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
               : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
@@ -12003,7 +12415,7 @@
         var o = pin.outcome;
         if (o) {
           box.innerHTML =
-            '<div class="pin-panel-card" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("スコア {n}", { n: fmtNum(o.score) })) + "</p>" +
+            '<div class="pin-panel-card result" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("スコア {n}", { n: fmtNum(o.score) })) + "</p>" +
             (o.refund > 0
               ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("還元 {n} コイン！", { n: o.refund })) + "</p>"
               : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("還元なし…")) + "</p>") +
@@ -12018,13 +12430,13 @@
           $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
         } else if (pin.failure) {
           box.innerHTML =
-            '<div class="pin-panel-card" style="text-align:center"><p class="mini-fail" role="alert" style="margin:0">' + escHtml(pin.failure) + "</p>" +
+            '<div class="pin-panel-card result" style="text-align:center"><p class="mini-fail" role="alert" style="margin:0">' + escHtml(pin.failure) + "</p>" +
             '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-retry">' + escHtml(T("もう一度送る")) + "</button>" +
             '<button type="button" class="btn" id="pin-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
           $("pin-retry").addEventListener("click", function () { pinRetrySettle(); });
           $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
         } else {
-          box.innerHTML = '<div class="pin-panel-card"><p class="sam-note" style="margin:0">' + escHtml(T("結果を保存中…")) + "</p></div>";
+          box.innerHTML = '<div class="pin-panel-card result"><p class="sam-note" style="margin:0">' + escHtml(T("結果を保存中…")) + "</p></div>";
         }
       }
       function pinStart() {
@@ -12084,7 +12496,10 @@
       }
       function pbAddScore(sim, n, x, y) {
         sim.score += n;
-        sim.popups.push({ x: x, y: y, text: "+" + n, t: 0.9 });
+        /* Popup weight follows the prize: a lane's +50 whispers,
+           a set bonus or skill shot shouts. */
+        var size = n >= 300 ? 23 : n >= 150 ? 19 : 15;
+        sim.popups.push({ x: x, y: y, text: "+" + n, t: 0.9, size: size });
       }
       function pbCollideSeg(sim, s, rest) {
         var b = sim.ball;
@@ -12148,15 +12563,22 @@
         b.vx += pvx;
         b.vy += pvy;
         if (f.omega * f.dir > 0.5) {
+          /* A struck ball leaves at a healthy floor speed — the
+             "thock" of a real flipper hit (raised in the feel
+             pass to match the heavier gravity, so a clean hit
+             always feels struck, never dribbled). */
           var out = b.vx * dx + b.vy * dy;
-          if (out < 800) { b.vx += dx * (800 - out); b.vy += dy * (800 - out); }
+          if (out < 920) { b.vx += dx * (920 - out); b.vy += dy * (920 - out); }
         }
         var sp = Math.hypot(b.vx, b.vy);
         if (sp > PB_MAXV) { b.vx = (b.vx / sp) * PB_MAXV; b.vy = (b.vy / sp) * PB_MAXV; }
       }
       function pbStepFlipper(f, pressed, dt) {
         var target = pressed ? f.up : f.rest;
-        var speed = pressed ? 27 : 15;
+        /* Snappier swing (feel pass): the flipper reaches the
+           top of its arc in ~32ms, so a tap reads as a strike,
+           and the fall back is quick enough for repeat shots. */
+        var speed = pressed ? 34 : 20;
         var prev = f.angle;
         var diff = target - f.angle;
         var move = Math.max(-speed * dt, Math.min(speed * dt, diff));
@@ -12166,7 +12588,10 @@
       function pbLaunch(sim) {
         if (sim.ball.state !== "serve") return;
         var charge = sim.charge;
-        sim.ball.vy = -(860 + 700 * charge);
+        /* A stronger plunger (feel pass): scaled to the heavier
+           gravity, so even a mid charge rides the top arc with
+           conviction and a full charge clears it decisively. */
+        sim.ball.vy = -(1150 + 800 * charge);
         sim.ball.vx = 0;
         sim.ball.state = "play";
         sim.charge = 0;
@@ -12174,13 +12599,14 @@
         sim.trail = [];
         /* The serve's launch guidance has done its job. */
         if (pin) pin.hasLaunched = true;
-        /* The ball saver covers the opening seconds of every ball. */
-        sim.saverGraceT = PB_SAVER_GRACE_SEC;
+        /* The ball saver covers the opening seconds of every
+           ball — unless this ball already spent its one rescue. */
+        sim.saverGraceT = sim.saverUsed ? 0 : PB_SAVER_GRACE_SEC;
         RA.sfx.jump();
         /* Skill shot: the release landed in the gauge's gold zone. */
         if (charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
           pbAddScore(sim, PB_SKILL_SCORE, 200, 120);
-          sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2 });
+          sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2, size: 21 });
           RA.sfx.shard();
         }
       }
@@ -12266,7 +12692,10 @@
             sim.targetsResetT = 0;
           }
         }
-        if (sim.saverGraceT > 0) sim.saverGraceT = Math.max(0, sim.saverGraceT - dt);
+        /* The saver's clock runs only while the ball is actually
+           in play — holding a charge on the plunger must not burn
+           the 8 seconds before the ball even launches. */
+        if (sim.saverGraceT > 0 && b.state === "play") sim.saverGraceT = Math.max(0, sim.saverGraceT - dt);
         if (b.state === "serve") {
           b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
           if (input.launchHeld) sim.charge = Math.min(1, sim.charge + dt / 1.05);
@@ -12274,7 +12703,7 @@
         }
         /* On the ramp: the ball rides the chute on a fixed
            path — no physics, no drain — and drops out at the
-           top, paying the ramp bonus and lighting the saver. */
+           top, paying the ramp bonus. */
         if (sim.rampT >= 0) {
           sim.rampT += dt / PB_RAMP_SECONDS;
           if (sim.rampT >= 1) {
@@ -12283,10 +12712,9 @@
             b.vx = -170; b.vy = 30;
             sim.rampT = -1;
             pbAddScore(sim, PB_RAMP_SCORE, exit.x, exit.y - 18);
-            if (!sim.saverArmed && sim.saverGraceT <= 0) {
-              sim.saverArmed = true;
-              sim.popups.push({ x: 200, y: 84, text: "ボールセーバー点灯！", t: 1.1 });
-            }
+            /* Feel pass: completing the ramp no longer re-arms
+               the ball saver — the +150 is the ramp's whole
+               reward now. */
             RA.sfx.spring();
           } else {
             var totalSegs = PB_RAMP_PATH.length - 1;
@@ -12309,15 +12737,18 @@
         b.y += b.vy * dt;
         sim.trail.unshift({ x: b.x, y: b.y });
         if (sim.trail.length > 7) sim.trail.pop();
-        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(sim, PB_WALLS[wi], 0.42);
-        PB_POSTS.forEach(function (p) { pbCollideCircle(sim, p, 0.5); });
+        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(sim, PB_WALLS[wi], 0.5);
+        PB_POSTS.forEach(function (p) { pbCollideCircle(sim, p, 0.55); });
         PB_BUMPERS.forEach(function (bp, bi) {
           var before = Math.hypot(b.vx, b.vy);
           if (pbCollideCircle(sim, bp, 0.9)) {
             var dx = b.x - bp.x, dy = b.y - bp.y;
             var d = Math.hypot(dx, dy) || 1;
             dx /= d; dy /= d;
-            var kick = Math.max(560, before * 0.95);
+            /* A bumper hit nudges the whole cabinet a touch — a
+               small shake under the nudge's big one (feel pass). */
+            sim.shakeT = Math.max(sim.shakeT, 0.07);
+            var kick = Math.max(680, before * 1.02);
             b.vx = dx * kick + (Math.random() * 60 - 30);
             b.vy = dy * kick + (Math.random() * 60 - 30);
             if (sim.bumperFlash[bi] <= 0.05) {
@@ -12359,8 +12790,11 @@
             RA.sfx.click();
           }
         });
-        /* Ramp capture: a ball reaching the chute mouth rides it up. */
-        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 20) {
+        /* Ramp capture: a ball reaching the chute mouth rides
+           it up. The capture radius shrank in the feel pass
+           (20 → 14), together with the guard peg, so entry
+           takes an aim. */
+        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 14) {
           sim.rampT = 0;
           RA.sfx.click();
           return;
@@ -12384,10 +12818,11 @@
         } else sim.stuckT = 0;
         if (b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30) {
           /* Ball saver: a lit saver returns the ball to the
-             plunger once, without spending one of the 3 balls. */
-          if (sim.saverGraceT > 0 || sim.saverArmed) {
+             plunger without spending one of the 3 balls — once
+             per ball. */
+          if (sim.saverGraceT > 0 && !sim.saverUsed) {
             sim.saverGraceT = 0;
-            sim.saverArmed = false;
+            sim.saverUsed = true;
             sim.banner = { text: "ボールセーバー！", t: 1.4 };
             RA.sfx.shard();
             b.state = "serve";
@@ -12407,6 +12842,8 @@
             sim.tilt = false;
             sim.nudgeTimes = [];
             sim.trail = [];
+            /* A genuinely new ball earns a fresh saver rescue. */
+            sim.saverUsed = false;
           } else {
             pinFinish();
           }
@@ -12562,9 +12999,11 @@
           }
           if (flash > 0) {
             c.beginPath();
-            c.arc(bp.x, bp.y, bp.r + 6 + (0.25 - flash) * 40, 0, Math.PI * 2);
-            c.strokeStyle = "rgba(242,193,78," + flash * 3 + ")";
-            c.lineWidth = 3;
+            /* The hit ring spreads wider and brighter than it
+               did (feel pass) — the bumper's punctuation mark. */
+            c.arc(bp.x, bp.y, bp.r + 6 + (0.25 - flash) * 64, 0, Math.PI * 2);
+            c.strokeStyle = "rgba(242,193,78," + Math.min(1, flash * 4) + ")";
+            c.lineWidth = 3.5;
             c.stroke();
           }
         });
@@ -12588,7 +13027,7 @@
         });
         /* Ball saver lamp: a small carrot lamp over the
            drain, glowing while a saver is live. */
-        var saverOn = sim.saverGraceT > 0 || sim.saverArmed;
+        var saverOn = sim.saverGraceT > 0 && !sim.saverUsed;
         c.beginPath();
         c.arc(200, 626, 7, 0, Math.PI * 2);
         c.fillStyle = saverOn ? "#f2c14e" : "rgba(251,248,239,0.18)";
@@ -12684,12 +13123,15 @@
         c.strokeStyle = "rgba(38,35,28,0.35)";
         c.lineWidth = 1;
         c.stroke();
-        /* Score popups (JA source strings, localized here). */
-        c.font = "900 15px sans-serif";
+        /* Score popups (JA source strings, localized here).
+           Each popup draws at its own size — big scores pop
+           bigger — and rises a little faster the bigger it is. */
         c.textAlign = "center";
         sim.popups.forEach(function (p) {
+          var psize = p.size || 15;
+          c.font = "900 " + psize + "px sans-serif";
           c.fillStyle = "rgba(255,233,168," + Math.min(1, p.t / 0.5) + ")";
-          c.fillText(T(p.text), p.x, p.y - (0.9 - Math.min(0.9, p.t)) * 34);
+          c.fillText(T(p.text), p.x, p.y - (0.9 - Math.min(0.9, p.t)) * (26 + psize * 0.55));
         });
         /* Centre announcements. */
         if (sim.banner) {
