@@ -2463,6 +2463,12 @@
       .sam-verdict { position: absolute; left: 0; right: 0; bottom: 34%; margin: 0; text-align: center; }
       .sam-verdict .ms { font-size: 1.875rem; font-weight: 900; color: #26231c; text-shadow: 0 2px 0 rgba(251,248,239,0.7); font-variant-numeric: tabular-nums; }
       .sam-verdict .pen { font-size: 1.25rem; font-weight: 900; color: #b5443c; text-shadow: 0 2px 0 rgba(251,248,239,0.7); }
+      /* Samurai P0 (synced from the main build): the plain
+         band label under a hit's ms, its small twin in the
+         result rows, and the foul's cost note. */
+      .sam-band { margin-top: 0.15rem; font-size: 0.95rem; font-weight: 900; color: #66704c; text-shadow: 0 1px 0 rgba(251,248,239,0.7); }
+      .sam-band-sm { font-size: 0.72rem; font-weight: 700; color: #66704c; white-space: nowrap; }
+      .sam-foul-note { margin-top: 0.3rem; font-size: 0.8rem; font-weight: 700; color: #5d5648; text-shadow: 0 1px 0 rgba(251,248,239,0.7); }
       .sam-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
       .sam-total { margin: 0.25rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
       .sam-rounds { margin: 0.75rem auto 0; max-width: 22rem; display: flex; flex-direction: column; gap: 0.3rem; padding: 0; list-style: none; }
@@ -2550,6 +2556,11 @@
       .rng-hud-box.best { display: none; flex: 1; background: rgba(251,248,239,0.7); }
       @media (orientation: landscape) { .rng-hud-box.best { display: flex; } }
       .rng-hud-box.low { background: #b5443c; color: #fbf8ef; }
+      /* Range P0 (synced from the main build): the minute as
+         a gauge under the HUD, ticked at each phase change. */
+      .rng-gauge { position: relative; margin-top: 0.35rem; height: 8px; border-radius: 999px; background: rgba(38,35,28,0.18); overflow: hidden; }
+      .rng-gauge-fill { height: 100%; width: 100%; border-radius: 999px; background: #b5443c; transition: width 0.3s linear; }
+      .rng-gauge-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(251,248,239,0.85); }
       /* The range world is a fixed 960×480 (2:1) field. The
          stage is only a centering stage now: the canvas keeps
          the world's own 2:1 shape and is fitted INSIDE the
@@ -2791,6 +2802,27 @@
       }
       .slt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
       .slt-lines polyline { fill: none; stroke: #f2c14e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,0.8)); animation: slot-line-pulse 0.8s ease-in-out infinite alternate; }
+      /* Slot P0 (synced from the main build): lines the bet
+         did not buy draw dim and dashed under the winners. */
+      .slt-lines polyline.off { stroke: rgba(38,35,28,0.35); stroke-width: 3; stroke-dasharray: 7 6; filter: none; animation: none; }
+      /* Slot P0: the bet selector row, the pot chip, and the
+         reel-strip panel. */
+      .slt-bet-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+      .slt-bet-label { font-size: 0.75rem; font-weight: 900; color: var(--dim); }
+      .slt-bet-btn { border: 2px solid rgba(38,35,28,0.25); background: rgba(251,248,239,0.85); color: #26231c; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.8rem; font-weight: 900; cursor: pointer; }
+      .slt-bet-btn.on { background: #b5443c; border-color: #b5443c; color: #fbf8ef; }
+      .slt-bet-btn:disabled { opacity: 0.5; cursor: default; }
+      .slt-bet-note { font-size: 0.7rem; font-weight: 700; color: var(--dim); }
+      .slt-pot-chip { border-radius: 999px; background: #f2c14e; color: #2b2413; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .slt-strip-wrap { margin-top: 0.6rem; text-align: center; }
+      .slt-strip-toggle { font-size: 0.8rem; }
+      .slt-strip-note { margin: 0.5rem 0 0.4rem; font-size: 0.72rem; font-weight: 700; color: var(--dim); line-height: 1.5; }
+      .slt-strip-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+      .slt-strip-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 6px; background: rgba(251,248,239,0.65); padding: 3px 1px 2px; }
+      .slt-strip-cell img { width: 20px; height: 20px; object-fit: contain; }
+      .slt-strip-cell small { font-size: 8px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; line-height: 1.1; }
+      .slt-strip-cell.on { background: #f2c14e; outline: 2px solid #b5443c; }
+      .slt-strip-cell.on small { color: #2b2413; }
       @keyframes slot-line-pulse { from { opacity: 0.55; } to { opacity: 1; } }
       .slt-stop-row { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
       .slt-stop { display: flex; min-height: 48px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #b5443c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
@@ -2873,6 +2905,7 @@
       .pin-status.saver { background: rgba(242,193,78,0.85); color: #5a3d08; }
       .pin-status.tilt { background: #b5443c; color: #fbf8ef; }
       .pin-status.multi { background: #b5443c; color: #fbf8ef; }
+      .pin-status.refund { background: rgba(38,35,28,0.75); color: #f2c14e; }
       /* the one-line objective (design-research pass): what
          to shoot next, in one glance — the same target the
          table itself is flashing. The row keeps its height
@@ -3605,6 +3638,10 @@
           <div class="rng-hud-box" id="rng-timebox"><span class="k">TIME</span><b id="rng-time">60</b></div>
           <div class="rng-hud-box best"><span class="k">BEST</span><b id="rng-best">—</b></div>
         </div>
+        <!-- The minute as a gauge (P0 pass, synced from the
+             main build): drains with the clock, with a tick
+             at each phase boundary (15/30/45s). -->
+        <div class="rng-gauge" aria-hidden="true"><div class="rng-gauge-fill" id="rng-gauge-fill"></div><span class="rng-gauge-tick" style="left:25%"></span><span class="rng-gauge-tick" style="left:50%"></span><span class="rng-gauge-tick" style="left:75%"></span></div>
         <div class="rng-stage" id="rng-stage">
           <canvas id="rng-canvas" width="960" height="480" aria-hidden="true"></canvas>
           <div id="rng-panel" class="rng-panel hidden"></div>
@@ -3628,9 +3665,10 @@
          enemy-target range, promoted to its own mini-game —
          run-and-gun with no charge, against monsters that
          never fight back. Its chrome reuses the range shell's
-         classes; the pad is the movement game's: ◀ ▶ ▼ on
-         the left (▼ is the fast fall), 弓・ジャンプ on the
-         right in the shell's order. -->
+         classes; the pad is the movement game's: ◀ ▶ on
+         the left, 弓・ジャンプ on the right in the shell's
+         order (no ▼ fast fall — jump and bow are both one
+         press, one action). -->
     <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
       <div class="mini-col range-col">
         <div class="mini-head">
@@ -3640,6 +3678,7 @@
         <div class="rng-hud">
           <div class="rng-hud-box score"><span class="k">SCORE</span><b id="mon-score">0</b></div>
           <div class="rng-hud-box" id="mon-timebox"><span class="k">TIME</span><b id="mon-time">60</b></div>
+          <div class="rng-hud-box" id="mon-bonusbox" hidden><span class="k">BONUS</span><b id="mon-bonus">+0</b></div>
           <div class="rng-hud-box best"><span class="k">BEST</span><b id="mon-best">—</b></div>
         </div>
         <div class="rng-stage" id="mon-stage">
@@ -3650,7 +3689,6 @@
           <div class="rng-pad-group">
             <button type="button" class="rng-btn" data-mon="left" aria-label="左へ移動">◀</button>
             <button type="button" class="rng-btn" data-mon="right" aria-label="右へ移動">▶</button>
-            <button type="button" class="rng-btn" data-mon="down" aria-label="下へ急降下">▼</button>
           </div>
           <div class="rng-pad-group">
             <button type="button" class="rng-btn wide bow" data-mon="bow">弓</button>
@@ -4042,15 +4080,14 @@
         "Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。": "K stands his ground and fights with jumps and the bow alone (no sideways movement). Hold the jump button on the left (or ↑/W — hold for a higher leap) and the bow button on the right (or Space) to charge, release to loose. How long you charge and how high you jump decide how high your arrows reach.",
         "モンスター大量発生": "Monster Outbreak",
         "モンスター大量発生をはじめる": "Start Monster Outbreak",
-        "60秒のモンスター退治！ 次々現れる敵をタメなし連射で撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — no charging, just rapid-fire arrows.",
+        "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — loose one arrow per press, no charging.",
         "モンスター退治・60秒スコアアタック": "Monster hunt — 60-second score attack",
         "さむらいラビット、ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。": "Leaderboards for Samurai Rabbit, Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
         "さむらい・射的・モンスターの順位表": "Samurai, Range & Outbreak leaderboards",
-        "右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。": "A 60-second hunting score attack: monsters pour in from the right, one after another. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: every tap looses at once, and you can rapid-fire. Arrows are unlimited.",
+        "右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：1回押して1発だけ発射します。矢は無制限です。": "A 60-second hunting score attack: monsters pour in from the right, one after another. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: one press looses exactly one arrow. Arrows are unlimited.",
         "敵も反撃してくる！ 赤い「！」の予備動作のあと、地上の敵は突進、ハチは針、コウモリと鳥は急降下で攻撃してくる。当たると-100点で、コンボも途切れます。予備動作のあいだに撃ち倒すか、ジャンプと移動で避けよう。": "The monsters fight back! After a red “!” wind-up, ground monsters charge, the bee fires a stinger, and the bat and bird dive at you. A hit costs you 100 points and breaks your combo. Shoot them down during the wind-up, or dodge with jumps and movement.",
         "操作：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move and jump with the buttons or keys (hold jump to leap higher), and loose with the bow button (Space). Keep hitting without a miss to build your combo.",
-        "操作：ボタンかキーで左右移動、ジャンプは押しているあいだ上昇し続け、▼（キー↓/S）で急降下。弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; keep holding jump to keep rising, and press ▼ (or ↓/S) for a fast fall. Loose with the bow button (Space). Keep hitting without a miss to build your combo.",
-        "下へ急降下": "Fast fall",
+        "操作：ボタンかキーで左右移動、ジャンプは押したときに1回だけ跳びます。弓ボタン（スペース）は1回押して1発。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; jump leaps once per press. The bow button (Space) looses one arrow per press. Keep hitting without a miss to build your combo.",
         "退治をはじめる": "Start the hunt",
         "倒した敵：{n}": "Monsters down: {n}",
         "もう一度退治する": "Hunt again",
@@ -4297,7 +4334,7 @@
          coin machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0 }; }
+      function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false }; }
       function migrateWalletMini(all) {
         [1, 2, 3].forEach(function (n) {
           var s = all.slots[n];
@@ -4308,9 +4345,10 @@
           if (typeof m.samurai !== "number") m.samurai = null;
           if (typeof m.range !== "number") m.range = null;
           if (typeof m.monster !== "number") m.monster = null;
-          ["slotPlays", "slotBest", "slotFree", "pinPlays", "pinBest"].forEach(function (k) {
+          ["slotPlays", "slotBest", "slotFree", "pinPlays", "pinBest", "slotPot"].forEach(function (k) {
             if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
           });
+          if (typeof m.slotPotDoubled !== "boolean") m.slotPotDoubled = false;
         });
       }
       /* The range split's record move (2026-12-02): until now
@@ -9579,8 +9617,7 @@
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-mon='right']").forEach(function (b) { b.setAttribute("aria-label", T("右へ移動")); });
-        document.querySelectorAll(".rng-btn[data-mon='down']").forEach(function (b) { b.setAttribute("aria-label", T("下へ急降下")); });
-        document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
+        document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ")); });
         document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（押して発射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
         /* save-notes popup (title ? button) */
@@ -10684,7 +10721,7 @@
       var MINI_GAMES = [
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
-        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵をタメなし連射で撃ちまくれ。" },
+        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
       ];
@@ -10924,6 +10961,11 @@
         var g = samGrade(ms);
         return '<span class="sam-grade ' + g + (big ? " big" : "") + '">' + g + "</span>";
       }
+      /* The band label under a round's number (P0 pass,
+         synced from the main build): the same thresholds as
+         the grade, stated as a time band so the number
+         teaches the scale. */
+      function samBandLabel(ms) { return ms <= 200 ? "200ms未満" : ms <= 300 ? "200ms台" : ms <= 450 ? "300〜450ms" : "450ms超"; }
       var sam = null;
       function samLater(fn, ms) {
         var id = setTimeout(fn, ms);
@@ -10937,7 +10979,7 @@
       }
       function openSamurai() {
         closeRange(); closeMonster(); closeSlot(); closePinball();
-        sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null, feintUntil: 0, hitFx: false };
+        sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null, feintUntil: 0, hitFx: false, foulLockUntil: 0 };
         $("ov-mini-samurai").classList.remove("hidden");
         document.addEventListener("keydown", samKeyDown);
         renderSamurai();
@@ -10975,6 +11017,16 @@
         };
         requestAnimationFrame(stepFn);
       }
+      /* The result's best SINGLE shot, kept apart from the
+         total best (P0 pass, synced from the main build):
+         the fastest clean hit of this duel, with its grade. */
+      function samBestSingleHtml() {
+        if (!sam) return "";
+        var clean = sam.results.filter(function (r) { return r.kind === "hit"; });
+        if (!clean.length) return "";
+        var best = Math.min.apply(null, clean.map(function (r) { return r.ms; }));
+        return '<p class="mini-best-line" style="color:#66704c">' + escHtml(T("今回のベスト単発 {n}ms（{grade}）", { n: fmtNum(best), grade: samGrade(best) })) + "</p>";
+      }
       function renderSamurai() {
         if (!sam) return;
         var body = $("sam-body");
@@ -10995,7 +11047,7 @@
         if (sam.phase === "result") {
           var rows = sam.results.map(function (r, i) {
             var right = r.kind === "hit"
-              ? samGradeChip(r.ms) + "<span>" + fmtNum(r.ms) + " ms</span>"
+              ? samGradeChip(r.ms) + "<span>" + fmtNum(r.ms) + " ms</span>" + '<span class="sam-band-sm">' + escHtml(T(samBandLabel(r.ms))) + "</span>"
               : samGradeChip(r.ms) + '<span class="bad">' + escHtml(T(r.kind === "foul" ? "フライング {n}ms" : "遅すぎ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</span>";
             return '<li><span class="who"><img src="' + r.foe.img + '" alt="" draggable="false" /><span>' + escHtml(T(r.foe.nameKey)) + "</span></span>" + '<span style="display:inline-flex;align-items:center;gap:0.45rem">' + right + "</span></li>";
           }).join("");
@@ -11006,6 +11058,7 @@
             (sam.savedBest && sam.savedBest.isBest ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
             '<ul class="sam-rounds">' + rows + "</ul>" +
             '<p class="mini-best-line">' + escHtml(sam.savedBest ? T("自己ベスト 合計{n}ms", { n: fmtNum(sam.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
+            samBestSingleHtml() +
             '<div data-mini-rank-slot="samurai"></div>' +
             '<div class="mini-btn-row"><button type="button" class="btn primary" id="sam-again" aria-label="' + escHtml(T("もう一度勝負する")) + '">' + escHtml(T("もう一度")) + "</button>" +
             '<button type="button" class="btn" id="sam-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
@@ -11034,10 +11087,11 @@
         var lastR = sam.results[sam.results.length - 1];
         if (sam.phase === "resolved" && lastR) {
           if (lastR.kind === "hit") {
-            verdict = '<div class="sam-verdict"><p class="ms"><span data-countup="' + lastR.ms + '">0</span> ms ' + samGradeChip(lastR.ms, true) + "</p></div>";
+            verdict = '<div class="sam-verdict"><p class="ms"><span data-countup="' + lastR.ms + '">0</span> ms ' + samGradeChip(lastR.ms, true) + '</p><p class="sam-band">' + escHtml(T(samBandLabel(lastR.ms))) + "</p></div>";
           } else {
             var penWord = lastR.kind === "foul" ? (lastR.feint ? T("フェイントに引っかかった！") : T("フライング！")) : T("遅すぎ…！");
-            verdict = '<div class="sam-verdict"><p class="pen">' + escHtml(penWord) + " " + samGradeChip(lastR.ms, true) + '</p><p class="pen" style="font-size:0.95rem">' + escHtml(T("ペナルティ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</p></div>";
+            verdict = '<div class="sam-verdict"><p class="pen">' + escHtml(penWord) + " " + samGradeChip(lastR.ms, true) + '</p><p class="pen" style="font-size:0.95rem">' + escHtml(T("ペナルティ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</p>" +
+              (lastR.kind === "foul" ? '<p class="sam-foul-note">' + escHtml(T("勘で押しても得は約20msだけ。フライングはそのラウンドを失います")) + "</p>" : "") + "</div>";
           }
         }
         var shot = sam.phase === "resolved" && lastR && lastR.kind === "hit";
@@ -11097,7 +11151,11 @@
         sam.phase = "wait";
         sam.signalAt = 0;
         renderSamurai();
-        var waitMs = 1000 + Math.random() * 3000;
+        /* The signal lands after a UNIFORM random beat of
+           1.2–4.5s (P0 pass, synced from the main build) —
+           the same distribution for every opponent, feint or
+           not, so the wait itself teaches nothing. */
+        var waitMs = 1200 + Math.random() * 3300;
         /* Tension SE: heartbeat ticks under the wait,
            quickening and climbing the longer the signal holds
            off. Pure staging — the chain dies with the round's
@@ -11133,10 +11191,22 @@
         }
         samLater(function () {
           if (!sam || sam.phase !== "wait") return;
-          sam.phase = "signal";
+          /* The reaction clock starts on the frame the 「！」
+             is actually PAINTED (P0 pass, synced from the
+             main build): the provisional stamp below is
+             overwritten by the rAF callback's frame
+             timestamp — the moment the signal reaches the
+             player's eyes — and the flash's sound and
+             vibration land on that same frame. */
           sam.signalAt = performance.now();
-          RA.sfx.signalBang();
+          sam.phase = "signal";
           renderSamurai();
+          requestAnimationFrame(function (frameT) {
+            if (!sam) return;
+            sam.signalAt = frameT;
+            RA.sfx.signalBang();
+            try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) { /* no vibrator — the flash and sound carry it */ }
+          });
           samLater(function () {
             if (!sam || sam.phase !== "signal") return;
             samResolve("slow");
@@ -11145,8 +11215,14 @@
       }
       function samShoot() {
         if (!sam) return;
+        /* After a false start, input locks for a short beat
+           (P0 pass, synced from the main build): a mashing
+           finger cannot stumble straight into a second foul
+           as the next round opens. */
+        if (performance.now() < sam.foulLockUntil) return;
         if (sam.phase === "wait") {
           RA.sfx.hurt();
+          sam.foulLockUntil = performance.now() + 1500;
           samResolve("foul");
         } else if (sam.phase === "signal") {
           var ms = Math.max(1, Math.round(performance.now() - sam.signalAt));
@@ -11311,7 +11387,15 @@
           elapsed: 0, score: 0, hits: 0, bestPierce: 0,
           combo: 0, bestCombo: 0, comboPopT: 0,
           banner: null, bannerT: 0,
-          over: false, overT: 0, finished: false
+          over: false, overT: 0, finished: false,
+          /* P0 pass fields (synced from the main build): the
+             4-phase director, the ~10s row event timer, the
+             finale gold schedule, the one ラストアロー disc,
+             and the charge guidance (full-charge stamp, the
+             still window's cue, the aim wobble, the dotted
+             trajectory preview). */
+          phaseIdx: 0, rowT: 10, finaleGolds: 0, lastArrowSpawned: false,
+          fullAt: -1, stillCuePlayed: false, wobbleY: 0, aimPts: []
         };
       }
       var rng = null;
@@ -11355,7 +11439,7 @@
            passes; one that still fails is not spawned at all. */
         var kind = init.kind || "still";
         var amp = init.amp || 0;
-        var r = init.gold ? 32 : 34;
+        var r = init.r || (init.gold ? 32 : 34);
         var bx = init.bx, by = init.by;
         if (!rangeTargetReachable(bx, by, kind, amp, r)) {
           var fixed = null;
@@ -11370,23 +11454,96 @@
         }
         sim.targets.push({
           id: sim.nextId++, bx: bx, by: by, x: bx, y: by, r: r,
-          gold: !!init.gold, kind: kind,
+          gold: !!init.gold, mult: init.mult || 1, kind: kind,
           phase: Math.random() * Math.PI * 2,
           speed: 1.4 + Math.random() * 0.9,
           amp: amp, age: 0, life: init.life || 6,
           tele: RANGE_TELE_SEC
         });
       }
+      /* The row event, shared by every phase (P0 pass,
+         synced from the main build): discs laid in a line
+         for one piercing light arrow — the line heights are
+         the heights a straight light arrow can actually be
+         loosed at, and the row is checked as a whole before
+         it is given up. */
+      function rngSpawnRow(sim) {
+        var n = 3 + Math.floor(Math.random() * 2);
+        var baseY = [209, 252, 295, 338][Math.floor(Math.random() * 4)];
+        var slope = Math.random() < 0.4 ? (Math.random() < 0.5 ? -14 : 14) : 0;
+        var x0 = 430 + Math.random() * 40;
+        var shifts = [0, 26, 52, -26];
+        for (var si = 0; si < shifts.length; si++) {
+          var dy = shifts[si];
+          var ok = true;
+          for (var ti = 0; ti < n; ti++) {
+            if (!rangeTargetReachable(x0 + ti * 84, baseY + dy + slope * ti, "still", 0, 34)) { ok = false; break; }
+          }
+          if (!ok) continue;
+          for (var tj = 0; tj < n; tj++) {
+            rngSpawnTarget(sim, { bx: x0 + tj * 84, by: baseY + dy + slope * tj, life: 6.5 });
+          }
+          return;
+        }
+      }
       function rngDirector(sim, dt) {
+        /* The 4 phases of the minute (P0 pass, synced from
+           the main build): each quarter changes what the
+           range asks of the player, and each change is
+           announced on the field. (Heights here are the main
+           build's minus 53px, like every height in this
+           shell's folded 960×480 field.) */
+        var phase = Math.min(3, Math.floor(sim.elapsed / 15));
+        if (phase !== sim.phaseIdx) {
+          sim.phaseIdx = phase;
+          sim.banner = ["", T("第2フェーズ：高さが変わる的！"), T("第3フェーズ：動く的と小さな的！"), T("最終フェーズ：金の的フィナーレ！")][phase] || "";
+          sim.bannerT = 1.3;
+        }
+        /* The finale's gold schedule: 2–3 brief gold targets
+           in the last quarter, on a timetable instead of a
+           lottery. */
+        if (phase === 3 && sim.finaleGolds < 3 && sim.elapsed > 46 + sim.finaleGolds * 4.2) {
+          sim.finaleGolds += 1;
+          sim.goldCd = 9 + Math.random() * 5;
+          rngSpawnTarget(sim, {
+            bx: 470 + Math.random() * 280,
+            by: 187 + Math.random() * 145,
+            gold: true,
+            kind: Math.random() < 0.5 ? "vert" : "still",
+            amp: 36, life: 2.4
+          });
+        }
+        /* The last arrow: one big ×3 disc for the final
+           5 seconds. */
+        if (sim.elapsed >= RANGE_SECONDS - 5 && !sim.lastArrowSpawned) {
+          sim.lastArrowSpawned = true;
+          sim.banner = T("ラストアロー！");
+          sim.bannerT = 1.1;
+          rngSpawnTarget(sim, {
+            bx: 560 + Math.random() * 120,
+            by: 247 + Math.random() * 60,
+            r: 54, mult: 3, life: 5.2
+          });
+        }
+        /* The row event: roughly every 10 seconds the range
+           deliberately deals a line to pierce — a skill the
+           player can plan a light arrow around. */
+        sim.rowT -= dt;
+        if (sim.rowT <= 0) {
+          sim.rowT = 10;
+          if (sim.targets.length <= 5) rngSpawnRow(sim);
+        }
         sim.spawnT -= dt;
         sim.goldCd -= dt;
         if (sim.spawnT > 0) return;
-        /* The range breathes faster as the minute runs down. */
-        var pace = 1.25 - 0.3 * Math.min(1, sim.elapsed / RANGE_SECONDS);
+        /* The range breathes faster as the minute runs down —
+           and faster still in the finale. */
+        var paceBase = 1.25 - 0.3 * Math.min(1, sim.elapsed / RANGE_SECONDS);
+        var pace = phase === 0 ? paceBase * 1.15 : phase === 3 ? paceBase * 0.78 : paceBase;
         sim.spawnT = pace * (0.85 + Math.random() * 0.4);
         if (sim.targets.length >= 7) { sim.spawnT = 0.3; return; }
         var roll = Math.random();
-        if (sim.goldCd <= 0 && roll < 0.1) {
+        if (phase < 3 && sim.goldCd <= 0 && roll < 0.1) {
           /* The gold target: rare, brief, worth a bullseye
              hunt. Its zone sits inside the reachable band. */
           sim.goldCd = 9 + Math.random() * 5;
@@ -11399,46 +11556,35 @@
           });
           return;
         }
-        if (roll < 0.32) {
-          /* A row laid out for the light arrow: three or four
-             discs in a line (sometimes a shallow diagonal), one
-             piercing shot away from a bonus chain. The line
-             heights are the heights a straight light arrow can
-             actually be loosed at, and the row is checked as a
-             whole first, so the line stays a line. */
-          var n = 3 + Math.floor(Math.random() * 2);
-          var baseY = [209, 252, 295, 338][Math.floor(Math.random() * 4)];
-          var slope = Math.random() < 0.4 ? (Math.random() < 0.5 ? -14 : 14) : 0;
-          var x0 = 430 + Math.random() * 40;
-          var shifts = [0, 26, 52, -26];
-          for (var si = 0; si < shifts.length; si++) {
-            var dy = shifts[si];
-            var ok = true;
-            for (var ti = 0; ti < n; ti++) {
-              if (!rangeTargetReachable(x0 + ti * 84, baseY + dy + slope * ti, "still", 0, 34)) { ok = false; break; }
-            }
-            if (!ok) continue;
-            for (var tj = 0; tj < n; tj++) {
-              rngSpawnTarget(sim, { bx: x0 + tj * 84, by: baseY + dy + slope * tj, life: 6.5 });
-            }
-            return;
-          }
+        /* The phase deals the ordinary spawns (the row event
+           and the golds are handled above):
+             phase 0 — big, still, close: learn the bow.
+             phase 1 — heights change: jump shots.
+             phase 2 — movers arrive, and small discs join in.
+             phase 3 — everything, faster (the pace above).
+           Zones stay inside the reachable envelope FROM THE
+           ONE STANDING SPOT, and the gate in rngSpawnTarget
+           still has the final say on every single one. */
+        if (phase === 0) {
+          rngSpawnTarget(sim, {
+            bx: 400 + Math.random() * 240,
+            by: 197 + Math.random() * 140,
+            kind: "still",
+            r: 42, life: 6
+          });
           return;
         }
         var kindRoll = Math.random();
-        var kind = kindRoll < 0.45 ? "still" : kindRoll < 0.73 ? "vert" : "horiz";
-        /* Zones inside the reachable envelope FROM THE ONE
-           STANDING SPOT: low enough for a jump-apex loose to
-           matter, and every one of them inside the light
-           arrow's whole-lane reach (RANGE_LIGHT_MAX_DX from
-           the bow at x=146, so even the rearmost spawn at
-           x≈766 can be pierced by a charge-2 shot). The gate in
-           rngSpawnTarget still has the final say on each one. */
+        var kind = phase === 1
+          ? (kindRoll < 0.7 ? "vert" : "still")
+          : (kindRoll < 0.34 ? "still" : kindRoll < 0.67 ? "vert" : "horiz");
+        var small = phase >= 2 && Math.random() < 0.4;
         rngSpawnTarget(sim, {
           bx: kind === "horiz" ? 480 + Math.random() * 230 : 460 + Math.random() * 300,
           by: kind === "vert" ? 202 + Math.random() * 125 : 187 + Math.random() * 160,
           kind: kind,
-          amp: kind === "vert" ? 40 : kind === "horiz" ? 56 : 0,
+          amp: kind === "vert" ? 44 : kind === "horiz" ? 56 : 0,
+          r: small ? 26 : 34,
           life: 5.5 + Math.random() * 1.5
         });
       }
@@ -11447,7 +11593,10 @@
         var y = RANGE_GY - sim.ky - 52;
         if (level === 2) {
           RA.sfx.shootLight();
-          sim.arrows.push({ x: x, y: y, vx: 928, vy: 0, grav: 0, level: 2, pierce: true, spawnX: x, life: 3, hits: {}, hitN: 0, trail: [] });
+          /* A light arrow loosed after the still window
+             carries the aim's wobble as a slight line drift
+             (P0 pass) — holding too long costs steadiness. */
+          sim.arrows.push({ x: x, y: y, vx: 928, vy: sim.wobbleY * 1.6, grav: 0, level: 2, pierce: true, spawnX: x, life: 3, hits: {}, hitN: 0, trail: [] });
         } else if (level === 1) {
           RA.sfx.shootCharged();
           sim.arrows.push({ x: x, y: y, vx: 720, vy: -50, grav: 380, level: 1, pierce: false, spawnX: x, life: 10, hits: {}, hitN: 0, trail: [] });
@@ -11517,13 +11666,64 @@
             if (stage > sim.chargeStage) {
               sim.chargeStage = stage;
               if (stage === 1) RA.sfx.charge();
-              if (stage === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
+              if (stage === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; sim.fullAt = sim.elapsed; sim.stillCuePlayed = false; }
             }
           } else if (sim.chargeT > 0) {
             var level = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
             if (sim.fireCd <= 0) rngFireArrow(sim, level);
             sim.chargeT = 0;
             sim.chargeStage = 0;
+            sim.fullAt = -1;
+            sim.wobbleY = 0;
+            sim.aimPts = [];
+          }
+          /* --- charge guidance (P0 pass, synced from the
+             main build): while the bow is drawn, the first
+             stretch of the coming arrow's flight is dotted
+             out ahead of it. At full charge a reticle rides
+             the light arrow's line: for 0.3s after full
+             charge it holds perfectly still (the 静止
+             ウィンドウ — a small cue sounds as it opens),
+             then the aim begins to wander, wider the longer
+             the hold runs. --- */
+          if (input.bow && sim.chargeT > 0.03) {
+            var gLevel = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+            var spec = RANGE_ARROW_SPECS[gLevel];
+            if (gLevel === 2 && sim.fullAt >= 0) {
+              var over = sim.elapsed - sim.fullAt;
+              if (over > 0.3) {
+                sim.stillCuePlayed = true;
+                var ampW = Math.min(15, (over - 0.3) * 20);
+                sim.wobbleY = Math.sin(sim.elapsed * 12.7) * ampW + Math.sin(sim.elapsed * 7.1) * ampW * 0.6;
+              } else {
+                sim.wobbleY = 0;
+                if (over >= 0 && !sim.stillCuePlayed) {
+                  /* The window is open NOW: one small cue. */
+                  sim.stillCuePlayed = true;
+                  RA.sfx.click();
+                }
+              }
+            } else {
+              sim.wobbleY = 0;
+            }
+            var gsx = sim.kx + 26;
+            var gsy = RANGE_GY - sim.ky - 52;
+            var pts = [];
+            var px2 = gsx, py2 = gsy;
+            var pvy = spec.vy + (gLevel === 2 ? sim.wobbleY * 1.6 : 0);
+            var sdt = 1 / 120;
+            var maxDx = gLevel === 2 ? RANGE_LIGHT_MAX_DX * 0.3 : 235;
+            for (var gi = 0; gi < 200 && px2 - gsx < maxDx; gi++) {
+              pvy += spec.grav * sdt;
+              px2 += spec.vx * sdt;
+              py2 += pvy * sdt;
+              if (gi % 4 === 3) pts.push({ x: px2, y: py2 });
+              if (py2 > RANGE_GY + 4) break;
+            }
+            sim.aimPts = pts;
+          } else if (!input.bow) {
+            sim.aimPts = [];
+            sim.wobbleY = 0;
           }
         }
 
@@ -11566,7 +11766,7 @@
             a.hits[t.id] = true;
             a.hitN += 1;
             var ring = d <= t.r * 0.36 ? 0 : d <= t.r * 0.68 ? 1 : 2;
-            var pts = t.gold ? [300, 150, 80][ring] : [100, 60, 30][ring];
+            var pts = (t.gold ? [300, 150, 80][ring] : [100, 60, 30][ring]) * (t.mult || 1);
             var bonus = a.pierce && a.hitN > 1 ? RANGE_PIERCE_BONUS : 0;
             sim.score += pts + bonus;
             sim.hits += 1;
@@ -11574,18 +11774,41 @@
             sim.combo += 1;
             if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
             sim.comboPopT = 0.3;
-            sim.popups.push({ x: t.x, y: t.y - t.r - 6, t: 0, pts: pts + bonus, bonus: bonus, gold: t.gold, combo: sim.combo });
+            sim.popups.push({ x: t.x, y: t.y - t.r - 6, t: 0, pts: pts + bonus, bonus: bonus, gold: t.gold, combo: sim.combo, mult: t.mult || 1 });
             rngBurst(sim, t.x, t.y, t.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
-            RA.sfx.coin();
+            /* The hit chime climbs with the streak (P0
+               pass): an existing SE repitched by the combo,
+               step by step. */
+            RA.sfx.bumper(Math.min(9, sim.combo));
             sim.targets.splice(ti, 1);
             ti -= 1;
             if (!a.pierce) { dead = true; break; }
           }
           if (dead) deadArrows.push(a);
         });
-        /* An arrow that leaves play having hit nothing breaks
-           the combo — the streak is consecutive clean shooting. */
-        deadArrows.forEach(function (a) { if (a.hitN === 0) sim.combo = 0; });
+        /* An arrow that leaves play having hit nothing costs
+           the combo ONE STAGE (P0 pass, synced from the main
+           build) — every 5 hits is a stage, and a miss steps
+           down to the top of the stage below instead of wiping
+           the streak to zero. Where the arrow stuck near a
+           live target, it also reports how many rings short
+           it fell, so a miss teaches the correction. */
+        deadArrows.forEach(function (a) {
+          if (a.hitN !== 0) return;
+          if (sim.combo > 0) sim.combo = (Math.ceil(sim.combo / 5) - 1) * 5;
+          var near = null, nearD = Infinity;
+          sim.targets.forEach(function (t) {
+            if (t.tele > 0) return;
+            var dd = Math.hypot(a.x - t.x, a.y - t.y) - t.r;
+            if (dd < nearD) { nearD = dd; near = t; }
+          });
+          if (near && nearD > 0) {
+            var rings = Math.max(1, Math.round(nearD / (near.r * 0.32)));
+            if (rings <= 3) {
+              sim.popups.push({ x: a.x, y: Math.min(a.y, RANGE_GY - 14) - 10, t: 0, pts: 0, bonus: 0, gold: false, combo: 0, missRings: rings });
+            }
+          }
+        });
         if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
 
         /* --- popups & particles --- */
@@ -11850,6 +12073,53 @@
           ctx.restore();
         }
 
+        /* --- charge guidance (P0 pass, synced from the main
+           build): the dotted first stretch of the coming
+           arrow's flight, and at full charge the reticle
+           riding the light arrow's line — steady gold inside
+           the still window, trembling once it passes. --- */
+        if (sim.aimPts.length > 1 && rng && rng.phase === "playing") {
+          ctx.save();
+          ctx.fillStyle = "rgba(251,248,239,0.85)";
+          sim.aimPts.forEach(function (p) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+        if (sim.chargeT >= RANGE_CHARGE_2 && rng && rng.phase === "playing") {
+          var bowY = RANGE_GY - sim.ky - 52;
+          var rx = sim.kx + 26 + 430;
+          var ry = bowY + sim.wobbleY;
+          var inWindow = sim.fullAt >= 0 && sim.elapsed - sim.fullAt <= 0.3;
+          ctx.save();
+          ctx.strokeStyle = inWindow ? "#f2c14e" : "rgba(251,248,239,0.9)";
+          ctx.lineWidth = 2.4;
+          if (inWindow) {
+            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
+            ctx.shadowBlur = 9;
+          }
+          ctx.beginPath();
+          ctx.arc(rx, ry, 13, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(rx - 19, ry);
+          ctx.lineTo(rx - 7, ry);
+          ctx.moveTo(rx + 7, ry);
+          ctx.lineTo(rx + 19, ry);
+          ctx.moveTo(rx, ry - 19);
+          ctx.lineTo(rx, ry - 7);
+          ctx.moveTo(rx, ry + 7);
+          ctx.lineTo(rx, ry + 19);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(rx, ry, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = inWindow ? "#f2c14e" : "rgba(251,248,239,0.9)";
+          ctx.fill();
+          ctx.restore();
+        }
+
         /* --- particles & score popups --- */
         sim.particles.forEach(function (p) {
           ctx.save();
@@ -11869,14 +12139,36 @@
           ctx.globalAlpha = k < 0.72 ? 1 : 1 - (k - 0.72) / 0.28;
           ctx.translate(p.x, p.y - k * 42);
           ctx.scale(popScale, popScale);
-          ctx.font = "900 " + (p.gold ? 34 : 29) + "px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
+          if (p.missRings !== undefined) {
+            /* The miss report (P0 pass): quiet grey, at the
+               stuck spot — "this far short", in rings. */
+            ctx.font = "900 17px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "rgba(251,248,239,0.92)";
+            var mlabel = T("あと{n}リング", { n: p.missRings });
+            ctx.strokeText(mlabel, 0, 0);
+            ctx.fillStyle = "#5d5648";
+            ctx.fillText(mlabel, 0, 0);
+            ctx.restore();
+            return;
+          }
+          ctx.font = "900 " + (p.gold ? 34 : 29) + "px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
           ctx.lineWidth = 6;
           ctx.strokeStyle = "rgba(251,248,239,0.92)";
           ctx.strokeText("+" + p.pts, 0, 0);
           ctx.fillStyle = p.gold ? "#a97b1e" : "#26231c";
           ctx.fillText("+" + p.pts, 0, 0);
           var lineY = 22;
+          if (p.mult !== undefined && p.mult > 1) {
+            ctx.font = "900 16px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.lineWidth = 4;
+            var tlabel = T("ラストアロー ×{n}", { n: p.mult });
+            ctx.strokeText(tlabel, 0, lineY);
+            ctx.fillStyle = "#b5443c";
+            ctx.fillText(tlabel, 0, lineY);
+            lineY += 20;
+          }
           if (p.bonus > 0) {
             ctx.font = "900 16px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
             ctx.lineWidth = 4;
@@ -11976,6 +12268,11 @@
         var t = Math.max(0, Math.ceil(RANGE_SECONDS - sim.elapsed));
         var timeEl = $("rng-time");
         if (timeEl) timeEl.textContent = String(t);
+        /* The minute as a gauge (P0 pass): the fill drains
+           with the clock; the ticks at 15/30/45s are in the
+           markup, so the phase changes never surprise. */
+        var gaugeFill = $("rng-gauge-fill");
+        if (gaugeFill) gaugeFill.style.width = (t / RANGE_SECONDS * 100) + "%";
         var timebox = $("rng-timebox");
         if (timebox) timebox.classList.toggle("low", t <= 10 && rng && rng.phase === "playing");
         var scoreEl = $("rng-score");
@@ -12050,6 +12347,7 @@
             '<p class="mp-lead">' + escHtml(T("右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("的は小さな光の予告のあとにポンッと現れる。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("60秒は15秒ごとに4フェーズ：大きな的→高さが変わる的→動く的と小さな的→金の的フィナーレ。最後の5秒は大きな「ラストアロー」的（得点3倍）。約10秒ごとに的が横一列に並ぶので、光の矢の貫通を狙おう。チャージ中は軌道が点線で見え、フルチャージ直後の0.3秒は照準が静止する（その後は少しずつブレる）。外すとコンボは1段階だけ下がる。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("自己ベスト まだなし")) + "</p>" +
             '<button type="button" class="mini-big-btn" id="rng-start" style="background:#b5443c" aria-label="' + escHtml(T("ゴールデンアロー射的をはじめる")) + '">' + escHtml(T("射的をはじめる")) + "</button></div>";
           $("rng-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
@@ -12115,9 +12413,9 @@
          ring game. Where the ring range is a standing sniper's
          game (no movement, charged shots), this one is
          run-and-gun: full horizontal movement, NO charge — the
-         bow looses the instant it is tapped and can
-         rapid-fire — for 60 seconds against waves of the
-         game's own enemies pouring in from the right. Ground
+         bow looses the instant it is tapped, one arrow per
+         press — for 60 seconds against waves of the game's
+         own enemies pouring in from the right. Ground
          monsters (slime / boar / hedgehog / kinoko) score 100,
          flyers (bee / bat / bird) 150, and the rare golden
          slime king 300.
@@ -12129,11 +12427,9 @@
          both and asked for the ORIGINAL distribution-build
          feel back, so that layer is gone again. What stands
          now is the old spec, exactly:
-           - K: run 380; the jump re-sets vy to 560 for as
-             long as it is held (gravity 1500 once released);
-             ▼ is a fast fall. NOT the stage numbers
-             (246 / 782 / 1950, variable jump) — those stay in
-             the stages and the ring range only.
+           - K: run 380. NOT the stage numbers (246 / 782 /
+             1950, variable jump) — those stay in the stages
+             and the ring range only.
            - Spawns: one column of 3 of a kind, 118px apart,
              every 1.25s at first, the interval shrinking
              linearly to 0.62s by the end of the minute, with
@@ -12146,24 +12442,45 @@
              nothing. The combo is the old one: it breaks
              only when an arrow leaves play having hit
              nothing.
+         NO MORE HOLD-TO-WIN (the user's call, 2026-12-02,
+         synced from the main build): holding jump + bow
+         together used to be the whole game (rise forever,
+         rapid-fire forever), so both inputs are now
+         press-edge actions, like a normal platformer:
+           - The bow looses ONE arrow per press. Holding it
+             down fires nothing more; the next shot needs a
+             release and a fresh press. There is no
+             rapid-fire cooldown either — the press edge is
+             the only gate.
+           - The jump is a single ballistic leap per press:
+             one impulse (900) under gravity 1500, apex
+             ≈270px. Holding never re-triggers it — not
+             mid-air, and not on landing either; the button
+             must come up first. The ▼ fast-fall button is
+             gone entirely.
+           - So no enemy is out of reach, the flyers' band
+             moved down to match the fixed leap: centres
+             spawn at y 162–272 (the main build's 215–325,
+             shifted up 53px like every height here; rail
+             sway ±44 on top), and an arrow loosed at the
+             jump's apex leaves at y≈93, right at the
+             topmost flyer's hit band (centre 118, r≥20).
          The plain arrow is unchanged (640 speed under 620
-         gravity), as are the scores, the 60 seconds and the
-         rapid fire. The field is a real stage, not a bare
-         range: a forest drawn in the stage's own greens
-         behind a readable ground band. The world is the
-         shell's 960×480 at GY 415, the main build's 960×540
-         field folded onto the fitted 2:1 stage (heights
-         shifted up 53px). */
+         gravity), as are the scores and the 60 seconds. The
+         field is a real stage, not a bare range: a forest
+         drawn in the stage's own greens behind a readable
+         ground band. The world is the shell's 960×480 at
+         GY 415, the main build's 960×540 field folded onto
+         the fitted 2:1 stage (heights shifted up 53px). */
       var MONSTER_SECONDS = 60;
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
-      var MONSTER_FIRE_CD = 0.22; /* rapid-fire pace (no charge) */
-      /* K's old-build physics (see the note above). */
+      /* K's physics (see the note above): run from the old
+         build; the jump is now one impulse per press. */
       var MONSTER_K_SPEED = 380;
-      var MONSTER_K_JUMP_VY = 560; /* re-set every frame while held */
+      var MONSTER_K_JUMP_VY = 900; /* the single jump impulse (apex ≈270px) */
       var MONSTER_K_GRAVITY = 1500;
-      var MONSTER_K_FALL_VY = -1250; /* the ▼ fast fall */
       var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
       /* Spawning, old-build numbers. */
       var MONSTER_SPAWN_FIRST = 1.25; /* seconds between columns at t=0 */
@@ -12180,7 +12497,12 @@
         bee: { pts: 150, h: 44, r: 20, fly: true, speed: 105 },
         bat: { pts: 150, h: 46, r: 21, fly: true, speed: 92 },
         bird: { pts: 150, h: 48, r: 22, fly: true, speed: 128 },
-        king: { pts: 300, h: 108, r: 48, fly: false, speed: 34 }
+        king: { pts: 300, h: 108, r: 48, fly: false, speed: 34 },
+        /* The decoy (P0 pass, synced from the main build):
+           not a monster at all — a carrot marching with the
+           horde from wave 3. Shooting it costs points and
+           force-banks the combo (see the hit code). */
+        carrot: { pts: -150, h: 46, r: 22, fly: false, speed: 58 }
       };
       var MONSTER_GROUND_KINDS = ["slime", "boar", "hedgehog", "kinoko"];
       var MONSTER_FLY_KINDS = ["bee", "bat", "bird"];
@@ -12198,13 +12520,18 @@
       function monFreshSim() {
         return {
           kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
-          fireCd: 0, shootAnim: 0,
+          jumpPrev: false, bowPrev: false, shootAnim: 0,
           arrows: [], monsters: [], popups: [], particles: [],
           nextId: 1, spawnT: 0.5,
           elapsed: 0, score: 0, kills: 0,
           combo: 0, bestCombo: 0, comboPopT: 0,
           banner: null, bannerT: 0,
-          over: false, overT: 0, finished: false
+          over: false, overT: 0, finished: false,
+          /* P0 pass fields (synced from the main build): the
+             Wii Play combo bank, the named-wave director's
+             state, the gold monster's sound-cue timer, and
+             the one finale brute. */
+          pendingBonus: 0, waveIdx: 0, pendingGoldT: -1, nextGoldAt: 18, finaleSpawned: false
         };
       }
       var mon = null;
@@ -12228,6 +12555,7 @@
           slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
           kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
           bird: "assets/c5748cdb3187b643.png", king: "assets/7c20db2cbe08d447.png",
+          carrot: "assets/62d83c3c8bd31b24.png",
           idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
           run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png",
           jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
@@ -12250,12 +12578,17 @@
         var def = MONSTER_DEFS[m.kind];
         var sway = m.move === "vert" || m.move === "drift" ? Math.sin(m.phase + m.age * m.speed) * m.amp : 0;
         if (def.fly) return m.baseY + sway;
-        return MONSTER_GY - def.h / 2 + 4 - Math.abs(sway);
+        return MONSTER_GY - (def.h * (m.scale || 1)) / 2 + 4 - Math.abs(sway);
       }
-      function monSpawn(sim, kind, xOff) {
+      function monSpawn(sim, kind, xOff, opts) {
+        opts = opts || {};
         var def = MONSTER_DEFS[kind];
         var fly = def.fly;
-        var y = fly ? 122 + Math.random() * 150 : 0;
+        /* Flyers cruise at y 162–272 (before rail sway): low
+           enough that one fixed jump (apex ≈270) puts K's
+           bow in reach of every one of them — see the
+           header note. */
+        var y = fly ? 162 + Math.random() * 110 : 0;
         var moveRoll = Math.random();
         var move = kind === "king" ? "still" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
         sim.monsters.push({
@@ -12268,30 +12601,99 @@
           amp: 24 + Math.random() * 20,
           speed: 1.5 + Math.random() * 1.1,
           age: 0,
-          life: kind === "king" ? MONSTER_KING_LIFE : Infinity
+          life: kind === "king" && !opts.hp ? MONSTER_KING_LIFE : Infinity,
+          /* P0 pass fields: a golden monster pays ×5;
+             hp/maxHp above 1 is the finale brute (HP pips
+             drawn over it); flashT is the white hit flash;
+             scale enlarges the finale's sprite. */
+          gold: !!opts.gold,
+          hp: opts.hp || 1,
+          maxHp: opts.hp || 1,
+          flashT: 0,
+          scale: opts.scale || 1
         });
       }
+      /* Bank the pending combo bonus into the score (Wii
+         Play rule, P0 pass — synced from the main build): a
+         miss — or the final whistle — CASHES what the streak
+         built instead of erasing it, says so on the field,
+         and only the streak counter resets. */
+      function monBankBonus(sim, x, y) {
+        if (sim.pendingBonus <= 0) return;
+        var banked = sim.pendingBonus;
+        sim.pendingBonus = 0;
+        sim.score += banked;
+        sim.popups.push({ x: x, y: y, t: 0, pts: banked, gold: true, combo: 0 });
+        RA.sfx.shard();
+      }
       function monDirector(sim, dt) {
+        /* The four named waves of the minute (P0 pass,
+           synced from the main build): the horde's
+           composition is the wave's, and each wave is
+           announced as it lands. */
+        var wave = Math.min(3, Math.floor(sim.elapsed / 15));
+        if (wave !== sim.waveIdx) {
+          sim.waveIdx = wave;
+          sim.banner = ["", T("ウェーブ2：空の群れと金のモンスター！"), T("ウェーブ3：ニセモノに注意！"), T("ウェーブ4：ラッシュ！")][wave] || "";
+          sim.bannerT = 1.3;
+        }
+        /* The gold monster's sound cue comes BEFORE it
+           appears: a chime, a beat of warning, then gold
+           marches in (×5 points). */
+        if (sim.pendingGoldT >= 0) {
+          sim.pendingGoldT -= dt;
+          if (sim.pendingGoldT < 0) {
+            var gkinds = Math.random() < 0.5 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS;
+            monSpawn(sim, gkinds[Math.floor(Math.random() * gkinds.length)], 0, { gold: true });
+          }
+        } else if (wave >= 1 && sim.elapsed >= sim.nextGoldAt) {
+          sim.nextGoldAt = sim.elapsed + 9 + Math.random() * 4;
+          sim.pendingGoldT = 0.6;
+          RA.sfx.shard();
+        }
+        /* The finale: one huge brute with HP pips closes
+           the minute (wave 4, from ~48s so the fight fits). */
+        if (wave === 3 && !sim.finaleSpawned && sim.elapsed >= 48) {
+          sim.finaleSpawned = true;
+          sim.banner = T("大型モンスター出現！");
+          sim.bannerT = 1.3;
+          monSpawn(sim, "king", 0, { hp: 6, scale: 1.7 });
+          RA.sfx.reach();
+        }
         sim.spawnT -= dt;
         if (sim.spawnT > 0) return;
         /* The old outbreak pace: the interval between columns
            shrinks in a straight line from 1.25s to 0.62s
-           across the minute, and nothing caps how full the
+           across the minute — and wave 4 squeezes it further
+           （ラッシュ), with nothing capping how full the
            field gets. */
         var pace = MONSTER_SPAWN_FIRST - (MONSTER_SPAWN_FIRST - MONSTER_SPAWN_LAST) * Math.min(1, sim.elapsed / MONSTER_SECONDS);
-        sim.spawnT = pace;
-        if (Math.random() < MONSTER_KING_CHANCE) {
+        sim.spawnT = wave === 3 ? pace * 0.72 : pace;
+        if (wave >= 1 && Math.random() < MONSTER_KING_CHANCE) {
           /* The golden slime king: a flat 6% lottery on every
              spawn — rare, slow, huge, 300 points, gone in 7s. */
           monSpawn(sim, "king");
           return;
         }
-        /* A column: three of a kind, 118px apart, marching in. */
-        var kinds = Math.random() < 0.45 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS;
+        /* A column: three of a kind, 118px apart, marching
+           in. The wave picks the mix: wave 1 is ground only,
+           wave 2 leans to the air, waves 3–4 mix freely. */
+        var kinds = wave === 0
+          ? MONSTER_GROUND_KINDS
+          : wave === 1
+            ? (Math.random() < 0.65 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS)
+            : (Math.random() < 0.5 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS);
         var kind = kinds[Math.floor(Math.random() * kinds.length)];
         for (var i = 0; i < MONSTER_COLUMN_N; i++) {
           monSpawn(sim, kind, i * MONSTER_COLUMN_GAP);
         }
+        /* Wave 3+: a decoy carrot sometimes marches behind
+           the column — shooting it costs 150 and force-banks
+           the combo. */
+        if (wave >= 2 && Math.random() < 0.3) {
+          monSpawn(sim, "carrot", MONSTER_COLUMN_GAP * MONSTER_COLUMN_N + 30);
+        }
+        RA.sfx.click();
       }
       function monBurst(sim, x, y, colors, n, power) {
         for (var i = 0; i < n; i++) {
@@ -12315,7 +12717,11 @@
             sim.overT = 0.9;
             sim.banner = T("終了！");
             sim.bannerT = 0.9;
-            mon.input = { left: false, right: false, jump: false, down: false, bow: false };
+            /* The whistle banks whatever the streak had
+               built (P0 pass) — the bonus is never lost,
+               only cashed. */
+            monBankBonus(sim, MONSTER_W / 2, 97);
+            mon.input = { left: false, right: false, jump: false, bow: false };
             input = mon.input;
           }
         }
@@ -12326,28 +12732,33 @@
         if (sim.bannerT > 0) sim.bannerT -= dt;
         if (sim.comboPopT > 0) sim.comboPopT -= dt;
         if (sim.shootAnim > 0) sim.shootAnim -= dt;
-        if (sim.fireCd > 0) sim.fireCd -= dt;
+        /* Press edges, latched every frame (playing or not)
+           so a button held through a phase change can never
+           fire a stale edge on the next run's first frame. */
+        var jumpEdge = input.jump && !sim.jumpPrev;
+        sim.jumpPrev = input.jump;
+        var bowEdge = input.bow && !sim.bowPrev;
+        sim.bowPrev = input.bow;
 
         if (playing) {
           monDirector(sim, dt);
-          /* --- K: the old build's physics — run 380; while
-             the jump is held vy is re-set to 560 every frame
-             (a steady powered rise, capped at the world's
-             ceiling), gravity 1500 takes over the moment it
-             is released, and ▼ slams him back down in a
-             fast fall --- */
+          /* --- K: run 380; the jump is ONE ballistic leap
+             per press — a single impulse, then gravity 1500
+             for the whole arc. Holding the button changes
+             nothing: no powered rise, and no second jump on
+             landing until the button has been released and
+             pressed again (the edge above is what fires
+             it) --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
           sim.kx = Math.max(36, Math.min(880, sim.kx + move * MONSTER_K_SPEED * dt));
           if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
-          if (input.jump && sim.onGround) {
+          if (jumpEdge && sim.onGround) {
             sim.vy = MONSTER_K_JUMP_VY;
             sim.onGround = false;
             RA.sfx.jump();
           }
           if (!sim.onGround) {
-            if (input.down) sim.vy = MONSTER_K_FALL_VY; /* the fast fall wins over everything */
-            else if (input.jump) sim.vy = MONSTER_K_JUMP_VY; /* held: rise at a steady 560 */
-            else sim.vy -= MONSTER_K_GRAVITY * dt;
+            sim.vy -= MONSTER_K_GRAVITY * dt;
             sim.ky += sim.vy * dt;
             if (sim.ky >= MONSTER_K_MAX_RISE) {
               sim.ky = MONSTER_K_MAX_RISE;
@@ -12355,14 +12766,14 @@
             }
             if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
           }
-          /* --- the bow: NO charge — a tap looses at once, and
-             holding simply rapid-fires at the cooldown's pace --- */
-          if (input.bow && sim.fireCd <= 0) {
+          /* --- the bow: NO charge and NO rapid fire — one
+             press looses exactly one arrow, and holding the
+             button down never looses another --- */
+          if (bowEdge) {
             sim.arrows.push({
               x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
               vx: 640, vy: 0, grav: 620, life: 6, hitAny: false
             });
-            sim.fireCd = MONSTER_FIRE_CD;
             sim.shootAnim = 0.14;
             RA.sfx.shootBow();
           }
@@ -12376,6 +12787,7 @@
         sim.monsters.forEach(function (m) {
           m.age += dt;
           m.x += m.vx * dt;
+          if (m.flashT > 0) m.flashT -= dt;
         });
         sim.monsters = sim.monsters.filter(function (m) { return m.age < m.life && monX(m) > -70 && m.x < MONSTER_W + 320; });
 
@@ -12394,26 +12806,61 @@
             var mx = monX(m);
             var cy = monCenterY(m);
             var d = Math.min(Math.hypot(px - mx, py - cy), Math.hypot(a.x - mx, a.y - cy));
-            if (d > def.r) continue;
+            if (d > def.r * (m.scale || 1)) continue;
             a.hitAny = true;
-            sim.score += def.pts;
-            sim.kills += 1;
+            dead = true;
+            if (m.kind === "carrot") {
+              /* The decoy (P0 pass): -150 (never below zero)
+                 and the combo is force-banked — what the
+                 streak built is cashed, then the counter
+                 resets. */
+              sim.score = Math.max(0, sim.score + def.pts);
+              sim.popups.push({ x: mx, y: cy - def.r - 8, t: 0, pts: def.pts, gold: false, combo: 0 });
+              monBurst(sim, mx, cy, ["#e8762c", "#f7f1de", "#3f9e4d"], 10, 1);
+              RA.sfx.hurt();
+              monBankBonus(sim, mx, cy - def.r - 34);
+              sim.combo = 0;
+              sim.monsters.splice(mi, 1);
+              break;
+            }
+            /* Every clean hit feeds the streak; from 5
+               straight hits the combo bonus is ARMED and each
+               further hit adds +20 to the pending pool
+               (banked on a miss — the Wii Play rule). */
             sim.combo += 1;
             if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
             sim.comboPopT = 0.3;
-            sim.popups.push({ x: mx, y: cy - def.r - 8, t: 0, pts: def.pts, gold: m.kind === "king", combo: sim.combo });
-            monBurst(sim, mx, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            if (sim.combo >= 5) sim.pendingBonus += 20;
+            m.hp -= 1;
+            m.flashT = 0.13;
+            if (m.hp > 0) {
+              /* A multi-HP brute takes the hit and marches
+                 on: white flash, a knock sound, no score yet. */
+              RA.sfx.hit();
+              monBurst(sim, mx, cy, ["#f7f1de", "#f2c14e"], 5, 0.7);
+              break;
+            }
+            var pts = m.gold ? def.pts * 5 : (m.maxHp > 1 ? 1000 : def.pts);
+            sim.score += pts;
+            sim.kills += 1;
+            sim.popups.push({ x: mx, y: cy - def.r * (m.scale || 1) - 8, t: 0, pts: pts, gold: m.kind === "king" || m.gold, combo: sim.combo });
+            monBurst(sim, mx, cy, m.kind === "king" || m.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
             RA.sfx.coin();
             sim.monsters.splice(mi, 1);
-            dead = true;
             break;
           }
           if (dead) deadArrows.push(a);
         });
-        /* The old combo rule, unchanged: an arrow that leaves
-           play having hit nothing breaks the streak — and
-           nothing else does. */
-        deadArrows.forEach(function (a) { if (!a.hitAny) sim.combo = 0; });
+        /* The Wii Play combo rule (P0 pass): an arrow that
+           leaves play having hit nothing BANKS the pending
+           bonus into the score and resets the streak counter
+           — the bonus is cashed, never vaporised. */
+        deadArrows.forEach(function (a) {
+          if (!a.hitAny) {
+            monBankBonus(sim, Math.min(a.x, MONSTER_W - 60), 117);
+            sim.combo = 0;
+          }
+        });
         if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
 
         /* --- popups & particles --- */
@@ -12475,29 +12922,78 @@
           var cy = monCenterY(m);
           var frame = Math.floor(m.age * (def.fly ? 10 : 6)) % 2;
           var img = monImgs[m.kind];
+          var mscale = m.scale || 1;
           if (!def.fly) {
             ctx.fillStyle = "rgba(24,32,14,0.25)";
             ctx.beginPath();
-            ctx.ellipse(mx, MONSTER_GY + 4, def.r * 0.95, 4.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(mx, MONSTER_GY + 4, def.r * mscale * 0.95, 4.5, 0, 0, Math.PI * 2);
             ctx.fill();
           }
+          /* Spawn pop (P0 pass, synced from the main build):
+             a fresh monster swells in with the same
+             ease-out-back the range's discs use. */
+          var popT = Math.min(1, m.age / 0.22);
+          var pop = popT >= 1 ? 1 : Math.max(0.05, 1 + 2.70158 * Math.pow(popT - 1, 3) + 1.70158 * Math.pow(popT - 1, 2));
           ctx.save();
           ctx.translate(mx, cy);
-          ctx.scale(-1, def.fly ? 1 : (frame ? 0.95 : 1)); /* the sprites face right; the horde comes from the right */
-          if (m.kind === "king") {
+          ctx.scale(-pop * mscale, pop * mscale * (def.fly ? 1 : (frame ? 0.95 : 1))); /* the sprites face right; the horde comes from the right */
+          if (m.kind === "king" || m.gold) {
             ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
             ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
             /* The king's 7 seconds are short: in its last two
                seconds it starts to blink away, so the deadline
-               reads before it vanishes. */
-            if (m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
+               reads before it vanishes. (The finale brute has
+               no such clock — maxHp above 1 — and never
+               blinks.) */
+            if (m.kind === "king" && m.maxHp <= 1 && m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
           }
           if (img && img.complete && img.naturalWidth > 0) {
             var mh = def.h;
             var mw = (mh * img.naturalWidth) / img.naturalHeight;
             ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
+            /* The white hit flash (P0 pass): the same sprite
+               blown out bright over itself for a beat after a
+               hit lands. */
+            if (m.flashT > 0) {
+              ctx.save();
+              ctx.globalAlpha = Math.min(0.8, m.flashT * 6);
+              try { ctx.filter = "brightness(3.2) saturate(0.2)"; } catch (e) { /* filter unsupported — the burst still marks the hit */ }
+              ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
+              ctx.restore();
+            }
           }
           ctx.restore();
+          /* A gold monster wears its price on its sleeve: ×5. */
+          if (m.gold) {
+            ctx.save();
+            ctx.font = "900 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.textAlign = "center";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "rgba(251,248,239,0.92)";
+            ctx.strokeText("×5", mx, cy - def.r * mscale - 6);
+            ctx.fillStyle = "#a97b1e";
+            ctx.fillText("×5", mx, cy - def.r * mscale - 6);
+            ctx.restore();
+          }
+          /* HP pips over a multi-HP brute (P0 pass): one pip
+             per hit point, filled while it stands. */
+          if (m.maxHp > 1) {
+            var pipW = 11;
+            var totalW = m.maxHp * pipW - 3;
+            ctx.save();
+            for (var pi = 0; pi < m.maxHp; pi++) {
+              ctx.fillStyle = pi < m.hp ? "#b5443c" : "rgba(251,248,239,0.45)";
+              ctx.strokeStyle = "rgba(38,35,28,0.6)";
+              ctx.lineWidth = 1;
+              var x0 = mx - totalW / 2 + pi * pipW;
+              var y0 = cy - def.r * mscale - 14;
+              ctx.beginPath();
+              ctx.rect(x0, y0, 8, 5);
+              ctx.fill();
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
         });
 
         /* --- arrows --- */
@@ -12627,7 +13123,7 @@
       }
       function openMonster() {
         closeSamurai(); closeRange(); closeSlot(); closePinball();
-        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, down: false, bow: false }, savedBest: null };
+        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
         document.addEventListener("keydown", monKeyDown);
@@ -12652,16 +13148,16 @@
         monFitW = 0; monFitH = 0;
         $("ov-mini-monster").classList.add("hidden");
       }
-      /* Keyboard: arrows / WASD to move, jump and fast-fall,
-         Space (or J) for the bow — tap or hold, it just keeps
-         loosing. */
+      /* Keyboard: arrows / WASD to move and jump, Space
+         (or J) for the bow — one press, one action for
+         both jump and bow; holding either does nothing
+         more. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
         var i = mon.input;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
         else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
         else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
-        else if (e.code === "ArrowDown" || e.code === "KeyS") { i.down = true; e.preventDefault(); }
         else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
       }
       function monKeyUp(e) {
@@ -12670,7 +13166,6 @@
         if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
         else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
         else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
-        else if (e.code === "ArrowDown" || e.code === "KeyS") i.down = false;
         else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
       }
       function monUpdateHud(sim) {
@@ -12681,6 +13176,18 @@
         if (timebox) timebox.classList.toggle("low", t <= 10 && mon && mon.phase === "playing");
         var scoreEl = $("mon-score");
         if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
+        /* The pending combo bonus rides in its own chip
+           while it builds (P0 pass) — the player can see
+           what a miss would bank before it happens. */
+        var bonusBox = $("mon-bonusbox");
+        if (bonusBox) {
+          var showBonus = sim.pendingBonus > 0;
+          if (bonusBox.hidden === showBonus) bonusBox.hidden = !showBonus;
+          if (showBonus) {
+            var bonusEl = $("mon-bonus");
+            if (bonusEl) bonusEl.textContent = "+" + fmtNum(sim.pendingBonus);
+          }
+        }
         var bestEl = $("mon-best");
         if (bestEl) {
           var m = miniOf();
@@ -12704,7 +13211,7 @@
         mon.sim = monFreshSim();
         mon.sim.banner = T("スタート！");
         mon.sim.bannerT = 0.75;
-        mon.input = { left: false, right: false, jump: false, down: false, bow: false };
+        mon.input = { left: false, right: false, jump: false, bow: false };
         mon.savedBest = null;
         mon.phase = "playing";
         miniRankState.monster = { fired: false, ranks: null };
@@ -12740,8 +13247,10 @@
           panel.innerHTML =
             '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" />' +
             '<img src="assets/36bf98feaaf408d3.png" alt="" draggable="false" style="height:64px;transform:scaleX(-1)" /></div>' +
-            '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプは押しているあいだ上昇し続け、▼（キー↓/S）で急降下。弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：1回押して1発だけ発射します。矢は無制限です。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプは押したときに1回だけ跳びます。弓ボタン（スペース）は1回押して1発。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("コンボのルール：5連続ヒットでコンボボーナスが発動し、当てるたびに+20ずつ貯まります。外すと、貯めたボーナスは消えずにその場で確定（スコアに加算）して、カウンタだけがリセットされます。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("60秒は4ウェーブ制。後半は金のモンスター（得点5倍）や、撃つと-150点のにんじん（ニセモノ）も混ざります。最後は大型モンスターがフィナーレ！")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("自己ベスト まだなし")) + "</p>" +
             '<button type="button" class="mini-big-btn" id="mon-start" style="background:#b5443c" aria-label="' + escHtml(T("モンスター大量発生をはじめる")) + '">' + escHtml(T("退治をはじめる")) + "</button></div>";
           $("mon-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
@@ -12776,10 +13285,10 @@
       }
       $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
       /* The shell's touch pad, wired once: ◀ ▶ hold to run
-         and ▼ to fast-fall on the left, 弓 (tap to loose,
-         hold to rapid-fire) and ジャンプ (hold to keep
-         rising) on the right — the same gestures the
-         keyboard drives. */
+         on the left, 弓 and ジャンプ on the right — jump
+         and bow are one press, one action (holding either
+         does nothing more), the same gestures the keyboard
+         drives. */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
         btn.addEventListener("pointerdown", function (e) {
@@ -12833,6 +13342,13 @@
          the fee is banked out before the spin, the payout
          lands exactly once at the settle. */
       var SLOT_BET = 10;
+      /* The bet (P0 pass, synced from the main build): a spin
+         stakes 2 coins per active line — 1 line (middle
+         only), 3 lines (up/mid/down) or 5 lines (all, incl.
+         the diagonals) — SLOT_BET stays as the full-bet
+         price. A free spin always plays all 5 lines, free. */
+      var SLOT_COINS_PER_LINE = 2;
+      var SLOT_LINE_SETS = { 1: [1], 3: [0, 1, 2], 5: [0, 1, 2, 3, 4] };
       var SLOT_PAYOUTS = { shard: 300, star: 110, coin: 55, heart: 40, slime: 30, carrot: 12 };
       var SLOT_PAIR_PAY = 5;
       var SLOT_PAIR_KINDS = { star: true, shard: true };
@@ -12898,15 +13414,19 @@
         return SLOT_STRIP[((idx % SLOT_STRIP.length) + SLOT_STRIP.length) % SLOT_STRIP.length];
       }
       function sltRowOf(reel, idx) { return [sltSym(reel, idx - 1), sltSym(reel, idx), sltSym(reel, idx + 1)]; }
-      /* The five-line price of a stopped grid (grid[reel][row]):
-         every line pays independently — three of a kind at the
-         table, or a paid pair (star / shard only) wherever the
-         two sit on the line. The jackpot is the MIDDLE line's
-         three shards, which ALSO pays its 300 like any line. */
-      function sltPrice(grid) {
+      /* The price of a stopped grid (grid[reel][row]) over the
+         ACTIVE lines only (P0 pass, synced from the main
+         build): each active line pays independently — three
+         of a kind at the table, or a paid pair (star / shard
+         only) wherever the two sit on the line. Lines the bet
+         did not buy are not priced at all. The jackpot is the
+         MIDDLE line's three shards, which ALSO pays its 300
+         like any line. */
+      function sltPrice(grid, activeLines) {
         var total = 0;
         var winLines = [];
         SLOT_LINES.forEach(function (cells, li) {
+          if (activeLines && activeLines.indexOf(li) < 0) return;
           var kinds = cells.map(function (c) { return grid[c[1]][c[0]]; });
           var a = kinds[0], b = kinds[1], cc = kinds[2];
           if (a === b && b === cc) {
@@ -12928,8 +13448,12 @@
          agree (and whose third cell is on the spinning reel)
          qualifies — the same pair that pays 5, or two of a
          three-of-a-kind. */
-      function sltReachCheck(stoppedIdx) {
+      function sltReachCheck(stoppedIdx, activeLines) {
         for (var li = 0; li < SLOT_LINES.length; li++) {
+          /* A reach only counts on a line the bet bought
+             (P0 pass): the machine does not tease with a
+             diagonal the player did not pay for. */
+          if (activeLines && activeLines.indexOf(li) < 0) continue;
           var cells = SLOT_LINES[li];
           var stoppedKinds = [];
           var spinningReel = -1;
@@ -12967,7 +13491,7 @@
       }
       function openSlot() {
         closeSamurai(); closeRange(); closeMonster(); closePinball();
-        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false] };
+        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, pendingOutcome: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false], betLines: 5, spinLines: SLOT_LINE_SETS[5], spinDouble: false, showStrip: false };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
       }
@@ -12978,7 +13502,15 @@
              counted and closed exactly once (never re-priced);
              a free spin in flight simply ends. */
           if (slt.phase === "spinning" && slt.token && !slt.token.added) {
-            if (!slt.freeSpin) miniOf().slotPlays += 1;
+            if (!slt.freeSpin && !slt.spinDouble) miniOf().slotPlays += 1;
+            /* A double spin abandoned mid-flight forfeits
+               the pot it was gambling (P0 pass) — the stake
+               was the pot itself, and walking away from the
+               gamble loses it. */
+            if (slt.spinDouble) {
+              miniOf().slotPot = 0;
+              miniOf().slotPotDoubled = false;
+            }
             walletSettlePlay(slt.token, 0);
           }
           sltClearTimers();
@@ -13010,21 +13542,31 @@
           return '<button type="button" class="slt-stop" data-slt-stop="' + r + '" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '" ' + (slt.state[r] === "spin" ? "" : "disabled") + ">" + escHtml(T("とめる")) + "</button>";
         }).join("");
         var winOverlay = "";
-        if (slt.phase === "result" && slt.outcome && slt.winLines.length) {
-          winOverlay = '<svg class="slt-lines" viewBox="0 0 300 162" preserveAspectRatio="none" aria-hidden="true">' +
-            slt.winLines.map(function (li) { return '<polyline points="' + SLOT_LINE_POINTS[li] + '" />'; }).join("") + "</svg>";
+        if (slt.phase === "result" && slt.outcome) {
+          /* Winning lines burn bright; the lines the bet did
+             NOT buy are drawn dim and dashed (P0 pass), so an
+             unpurchased diagonal never reads as a near-miss
+             the machine owed the player. */
+          var offLines = [0, 1, 2, 3, 4].filter(function (li) { return slt.spinLines.indexOf(li) < 0 && slt.winLines.indexOf(li) < 0; });
+          if (slt.winLines.length || offLines.length) {
+            winOverlay = '<svg class="slt-lines" viewBox="0 0 300 162" preserveAspectRatio="none" aria-hidden="true">' +
+              offLines.map(function (li) { return '<polyline class="off" points="' + SLOT_LINE_POINTS[li] + '" />'; }).join("") +
+              slt.winLines.map(function (li) { return '<polyline points="' + SLOT_LINE_POINTS[li] + '" />'; }).join("") + "</svg>";
+          }
         }
+        var spinFee = slt.betLines * SLOT_COINS_PER_LINE;
         var msg = "";
         if (slt.phase === "ready") {
           msg = freeAvail
             ? '<p class="slt-msg win">' + escHtml(T("フリースピン あと{n}回", { n: miniOf().slotFree })) + "</p>"
-            : bal >= SLOT_BET
-              ? '<p class="slt-msg sub" style="font-weight:700;line-height:1.6">' + escHtml(T("1プレイ10コイン（フリースピンは無料）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、上・中・下＋斜め2本の5ラインで絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>"
+            : bal >= spinFee
+              ? '<p class="slt-msg sub" style="font-weight:700;line-height:1.6">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは常に5ライン・無料）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインは「ポット」に貯まります：受け取れば所持コインに、ダブルスピンに賭ければ当選2倍（外れるとポット消滅、1ポットに1回だけ）。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>"
               : '<p class="slt-msg">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>";
         } else if (slt.phase === "spinning") {
           msg = slt.reach
             ? '<p class="slt-msg reach" aria-live="polite">' + escHtml(T("リーチ！")) + "</p>"
             : '<p class="slt-msg">' + escHtml(T("リールをタップで止めよう！")) + "</p>";
+          if (slt.spinDouble) msg += '<p class="slt-msg win">' + escHtml(T("ダブルスピン中！")) + "</p>";
         } else if (slt.phase === "result" && slt.outcome) {
           if (slt.outcome.jackpot) {
             msg = '<p class="slt-msg win big">BIG BONUS</p>' +
@@ -13036,8 +13578,19 @@
           } else {
             msg = '<p class="slt-msg">' + escHtml(T("はずれ…")) + "</p>";
           }
-          msg += '<p class="slt-balance-line">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(slt.token ? slt.token.before : 0), b: fmtNum(slt.outcome.walletAfter) })) + "</p>";
-          if (slt.freeSpin) msg += '<p class="slt-msg sub">' + escHtml(T("フリースピン中！")) + "</p>";
+          /* The pot is the result's centre now (P0 pass):
+             winnings wait there until the player cashes out
+             or doubles. Only an empty pot falls back to the
+             plain wallet line. */
+          if (slt.outcome.wasDouble && slt.outcome.payout === 0) {
+            msg += '<p class="slt-msg">' + escHtml(T("ダブル失敗…ポットは消滅した")) + "</p>";
+          } else if (slt.outcome.pot > 0) {
+            msg += '<p class="slt-balance-line">' + escHtml(T("ポット {n} コイン", { n: fmtNum(slt.outcome.pot) })) + "</p>";
+            msg += '<p class="slt-msg sub">' + escHtml(slt.outcome.canDouble ? T("ダブルは1ポットに1回だけ。当選ラインは2倍、外れるとポット消滅") : T("このポットはもうダブル済み")) + "</p>";
+          } else {
+            msg += '<p class="slt-balance-line">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(slt.token ? slt.token.before : 0), b: fmtNum(slt.outcome.walletAfter) })) + "</p>";
+          }
+          if (slt.outcome.wasFree) msg += '<p class="slt-msg sub">' + escHtml(T("フリースピン中！")) + "</p>";
           if (slt.outcome.isBest && slt.outcome.payout > 0) msg += '<p class="slt-newbest"><span class="mini-newbest">' + escHtml(T("最大当選更新！")) + "</span></p>";
         } else if (slt.phase === "error") {
           msg = '<p class="mini-fail" role="alert" style="text-align:center">' + escHtml(T("記録を保存できませんでした")) + "</p>";
@@ -13049,18 +13602,27 @@
         if (slt.phase === "ready" && slt.failure) {
           msg += '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>";
         }
-        var canSpin = (slt.phase === "ready" || slt.phase === "result") && (freeAvail || bal >= SLOT_BET);
+        var canSpin = (slt.phase === "ready" || slt.phase === "result") && (freeAvail || bal >= spinFee);
         var leverCls = "slt-lever" + (slt.leverPull ? " pulled" : "") + (slt.leverSnapping ? " snapping" : "") + (canSpin ? "" : " off");
+        /* The pot's two buttons (P0 pass): cash out, or stake
+           the pot on a double spin — offered wherever a pot
+           stands (ready screen and result alike). */
+        var potNow = miniOf().slotPot;
+        var potBtns = "";
+        if ((slt.phase === "ready" || slt.phase === "result") && potNow > 0) {
+          potBtns = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-collect">' + escHtml(T("ポット {n} を受け取る", { n: fmtNum(potNow) })) + "</button>" +
+            (miniOf().slotPotDoubled ? "" : '<button type="button" class="btn" id="slt-double">' + escHtml(T("ダブルスピン")) + "</button>") + "</div>";
+        }
         var under = "";
         if (slt.phase === "ready") {
-          under = canSpin
-            ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("スピン（{n}コイン）", { n: SLOT_BET })) + "</button>"
-            : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>";
+          under = potBtns + (canSpin
+            ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("スピン（{n}コイン）", { n: spinFee })) + "</button>"
+            : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>");
         } else if (slt.phase === "spinning") {
           under = '<button type="button" class="mini-big-btn" disabled style="opacity:0.55">' + escHtml(T("スピン中…")) + "</button>";
         } else if (slt.phase === "result" && slt.outcome) {
-          var canAgain = freeAvail || slt.outcome.walletAfter >= SLOT_BET;
-          under = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-again" ' + (canAgain ? "" : "disabled") + ' aria-label="' + escHtml(T("もう一度スピン")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("もう一度スピン")) + "</button>" +
+          var canAgain = freeAvail || slt.outcome.walletAfter >= spinFee;
+          under = potBtns + '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-again" ' + (canAgain ? "" : "disabled") + ' aria-label="' + escHtml(T("もう一度スピン")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("もう一度スピン")) + "</button>" +
             '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
             (canAgain ? "" : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>");
         } else if (slt.phase === "error") {
@@ -13070,17 +13632,44 @@
         var payRows = ["shard", "star", "coin", "heart", "slime", "carrot"].map(function (k) {
           return '<li><img src="' + SLOT_SYMBOLS[k].img + '" alt="" draggable="false" /><span>' + escHtml(T(SLOT_SYMBOLS[k].labelKey)) + " ×3</span><b>" + SLOT_PAYOUTS[k] + "</b></li>";
         }).join("");
+        /* The bet selector (P0 pass): 1/3/5 lines at 2 coins
+           a line; locked while the reels turn. The note says
+           exactly which lines the chosen bet judges. */
+        var betNote = slt.betLines === 1 ? T("判定は中段ラインのみ") : slt.betLines === 3 ? T("判定は上・中・下の3ライン") : T("判定は5ライン全部（斜め2本ふくむ）");
+        if (freeAvail) betNote += T("／フリースピンは常に5ライン");
+        var betHtml = '<div class="slt-bet-row"><span class="slt-bet-label">' + escHtml(T("ベット")) + "</span>" +
+          [1, 3, 5].map(function (n) {
+            return '<button type="button" class="slt-bet-btn' + (slt.betLines === n ? " on" : "") + '" data-slt-bet="' + n + '" aria-pressed="' + (slt.betLines === n ? "true" : "false") + '"' + (slt.phase === "spinning" ? " disabled" : "") + ">" + escHtml(T("{n}ライン", { n: n })) + "</button>";
+          }).join("") +
+          '<span class="slt-bet-note">' + escHtml(betNote) + "</span></div>";
+        /* The reel-strip panel (P0 pass): the whole 33-stop
+           strip, shared by all three reels, with each reel's
+           current centre stop marked — the machine shows its
+           working. */
+        var stripHtml = '<div class="slt-strip-wrap"><button type="button" class="btn slt-strip-toggle" id="slt-strip-toggle" aria-expanded="' + (slt.showStrip ? "true" : "false") + '">' + escHtml(slt.showStrip ? T("リール図をとじる") : T("リール図を見る")) + "</button>";
+        if (slt.showStrip) {
+          stripHtml += '<p class="slt-strip-note">' + escHtml(T("3つのリールは全てこの33コマの並びです。色つきのコマは各リールの現在の中央です。")) + '</p><div class="slt-strip-grid">' +
+            SLOT_STRIP.map(function (k, i) {
+              var onReels = [];
+              for (var r2 = 0; r2 < 3; r2++) if (slt.idx[r2] === i) onReels.push(r2 + 1);
+              return '<span class="slt-strip-cell' + (onReels.length ? " on" : "") + '"><img src="' + SLOT_SYMBOLS[k].img + '" alt="" draggable="false" /><small>' + (i + 1) + (onReels.length ? "・R" + onReels.join("・R") : "") + "</small></span>";
+            }).join("") + "</div>";
+        }
+        stripHtml += "</div>";
         body.innerHTML =
           '<div class="slt-cols"><div class="slt-col-main">' +
           '<div style="display:flex;align-items:center;justify-content:center;gap:0.5rem" aria-live="polite"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" style="width:20px;height:20px;object-fit:contain" />' +
-          '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p></div>" +
+          '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p>" +
+          (potNow > 0 ? '<span class="slt-pot-chip">' + escHtml(T("ポット {n} コイン", { n: fmtNum(potNow) })) + "</span>" : "") + "</div>" +
+          betHtml +
           '<div class="slt-machine"><div class="slt-layout"><div class="slt-window-wrap"><div class="slt-window">' + reelsHtml + winOverlay + "</div>" +
           '<div class="slt-stop-row">' + stopsHtml + "</div></div>" +
           '<div class="slt-lever-col"><div class="' + leverCls + '" id="slt-lever" role="button" aria-label="' + escHtml(T("レバーを引く")) + '"><span class="slt-lever-knob"></span><span class="slt-lever-arm"></span><span class="slt-lever-base"></span></div>' +
           '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div>" +
           '<div class="slt-status"><div class="slt-status-msg">' + msg + "</div>" +
           '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
-          '<div class="slt-status-btns">' + under + "</div></div></div>" +
+          '<div class="slt-status-btns">' + under + "</div></div>" +
+          stripHtml + "</div>" +
           '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + '</h3><ul>' +
           '<li class="gold"><img src="assets/f38a69197fc4e14e.png" alt="" draggable="false" /><span>' + escHtml(T("中段のかけら×3（BIG BONUS）")) + "</span><b>300＋" + escHtml(T("フリースピン3回")) + "</b></li>" +
           payRows +
@@ -13096,6 +13685,25 @@
             if (slt && slt.state[r] === "spin") sltStopReel(r);
           });
         });
+        body.querySelectorAll("[data-slt-bet]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!slt || slt.phase === "spinning") return;
+            slt.betLines = Number(btn.getAttribute("data-slt-bet"));
+            RA.sfx.click();
+            sltRender();
+          });
+        });
+        var stripToggle = $("slt-strip-toggle");
+        if (stripToggle) stripToggle.addEventListener("click", function () {
+          if (!slt) return;
+          slt.showStrip = !slt.showStrip;
+          RA.sfx.click();
+          sltRender();
+        });
+        var collectBtn = $("slt-collect");
+        if (collectBtn) collectBtn.addEventListener("click", function () { sltCollectPot(); });
+        var doubleBtn = $("slt-double");
+        if (doubleBtn) doubleBtn.addEventListener("click", function () { sltSpinDouble(); });
         var spinBtn = $("slt-spin");
         if (spinBtn) spinBtn.addEventListener("click", function () { sltSpin(); });
         var againBtn = $("slt-again");
@@ -13120,7 +13728,7 @@
           if (now - lastPullAt < 600) return;
           lastPullAt = now;
           if (!slt || (slt.phase !== "ready" && slt.phase !== "result")) return;
-          if (!(miniOf().slotFree > 0 || walletBalance() >= SLOT_BET)) return;
+          if (!(miniOf().slotFree > 0 || walletBalance() >= slt.betLines * SLOT_COINS_PER_LINE)) return;
           slt.leverPull = true;
           slt.leverSnapping = false;
           lever.classList.add("pulled");
@@ -13171,8 +13779,12 @@
         slt.failure = null;
         slt.outcome = null;
         var free = miniOf().slotFree > 0;
-        if (!free && walletBalance() < SLOT_BET) { sltRender(); return; }
-        var token = walletBeginPlay(free ? 0 : SLOT_BET);
+        /* The stake is the bet's line price (P0 pass): 2
+           coins per active line. A free spin is always the
+           full 5 lines and costs nothing. */
+        var fee = free ? 0 : slt.betLines * SLOT_COINS_PER_LINE;
+        if (!free && walletBalance() < fee) { sltRender(); return; }
+        var token = walletBeginPlay(fee);
         if (!token) { slt.failure = T("記録を保存できませんでした"); sltRender(); return; }
         if (free) {
           /* the banked spin is spent as it starts; a jackpot
@@ -13184,9 +13796,54 @@
           slt.freeSpin = false;
           RA.sfx.coin();
         }
+        slt.spinDouble = false;
+        slt.spinLines = free ? SLOT_LINE_SETS[5] : SLOT_LINE_SETS[slt.betLines];
+        sltBeginReels(token);
+      }
+      /* The double spin (P0 pass, synced from the main
+         build): stake the whole pot on one more spin at the
+         current bet — win lines pay double INTO the pot, a
+         blank spin wipes the pot out. The doubled flag is
+         spent the moment the gamble STARTS, so a pot can be
+         doubled only once, however the spin lands. No coins
+         change hands: the pot itself is the stake. */
+      function sltSpinDouble() {
+        if (!slt || (slt.phase !== "ready" && slt.phase !== "result")) return;
+        var m = miniOf();
+        if (m.slotPot <= 0 || m.slotPotDoubled) return;
+        RA.unlockAudio();
+        slt.failure = null;
+        slt.outcome = null;
+        m.slotPotDoubled = true;
+        saveProgress();
+        var token = walletBeginPlay(0);
+        if (!token) { slt.failure = T("記録を保存できませんでした"); sltRender(); return; }
+        slt.freeSpin = false;
+        slt.spinDouble = true;
+        slt.spinLines = SLOT_LINE_SETS[slt.betLines];
+        RA.sfx.reach();
+        sltBeginReels(token);
+      }
+      /* Cash the pot out into the wallet (P0 pass): the
+         safe half of the pot's push-your-luck choice. */
+      function sltCollectPot() {
+        if (!slt || (slt.phase !== "ready" && slt.phase !== "result")) return;
+        var m = miniOf();
+        if (m.slotPot <= 0) return;
+        progress.wallet += m.slotPot;
+        m.slotPot = 0;
+        m.slotPotDoubled = false;
+        saveProgress();
+        RA.sfx.coin();
+        slt.phase = "ready";
+        slt.outcome = null;
+        sltRender();
+      }
+      function sltBeginReels(token) {
         slt.token = token;
         slt.counted = false;
         slt.pendingPrice = null;
+        slt.pendingOutcome = null;
         slt.reach = false;
         slt.winLines = [];
         slt.stopped = 0;
@@ -13285,7 +13942,7 @@
         if (!slt || slt.reach) return;
         var stoppedIdx = [null, null, null];
         for (var r = 0; r < 3; r++) if (slt.state[r] === "stopped") stoppedIdx[r] = slt.idx[r];
-        if (!sltReachCheck(stoppedIdx)) return;
+        if (!sltReachCheck(stoppedIdx, slt.spinLines)) return;
         slt.reach = true;
         RA.sfx.reach();
         sltBuzz(25);
@@ -13316,24 +13973,46 @@
         }
       }
       function sltFinishSpin() {
-        var price = sltPrice(sltGrid());
+        /* Priced over the lines the bet bought (P0 pass); a
+           double spin pays double. Winnings go to the POT,
+           not the wallet — the wallet only moves when the
+           player cashes the pot out (sltCollectPot). */
+        var price = sltPrice(sltGrid(), slt.spinLines);
         slt.pendingPrice = price;
         slt.winLines = price.winLines;
         var m = miniOf();
-        var isBest = price.total > m.slotBest;
+        var payout = slt.spinDouble ? price.total * 2 : price.total;
+        var isBest = payout > m.slotBest;
         if (!slt.counted) {
           slt.counted = true;
-          if (!slt.freeSpin) m.slotPlays += 1;
-          if (isBest) m.slotBest = price.total;
+          /* Play count is for PAID spins only: free spins and
+             double spins never count (the main build's rule). */
+          if (!slt.freeSpin && !slt.spinDouble) m.slotPlays += 1;
+          if (isBest) m.slotBest = payout;
           if (price.jackpot) m.slotFree += 3;
+          if (slt.spinDouble) {
+            /* The gamble resolves: the pot BECOMES this
+               payout — a blank spin wipes it, and the
+               doubled flag clears with it. */
+            m.slotPot = payout;
+            if (payout <= 0) m.slotPotDoubled = false;
+          } else {
+            m.slotPot += payout;
+          }
         }
-        var res = walletSettlePlay(slt.token, price.total);
+        slt.pendingOutcome = {
+          payout: payout, jackpot: price.jackpot, isBest: isBest,
+          wasFree: slt.freeSpin, wasDouble: slt.spinDouble,
+          pot: m.slotPot, canDouble: m.slotPot > 0 && !m.slotPotDoubled
+        };
+        var res = walletSettlePlay(slt.token, 0);
         if (res && res.saved) {
-          slt.outcome = { payout: price.total, jackpot: price.jackpot, walletAfter: res.walletAfter, isBest: isBest };
+          slt.pendingOutcome.walletAfter = res.walletAfter;
+          slt.outcome = slt.pendingOutcome;
           slt.failure = null;
           slt.phase = "result";
           if (price.jackpot) { RA.sfx.slotFanfare(); sltCoinShower(); }
-          else if (price.total > 0) RA.sfx.coin();
+          else if (payout > 0) RA.sfx.coin();
         } else {
           slt.outcome = null;
           slt.failure = T("記録を保存できませんでした");
@@ -13342,16 +14021,17 @@
         sltRender();
       }
       function sltRetrySettle() {
-        if (!slt || !slt.token || !slt.pendingPrice) return;
-        /* The price is already fixed and counted; re-presenting
-           the same settle lands the same payout (the token
-           guard keeps it single) — never a re-roll, never a
-           second charge. */
-        var price = slt.pendingPrice;
-        var res = walletSettlePlay(slt.token, price.total);
+        if (!slt || !slt.token || !slt.pendingPrice || !slt.pendingOutcome) return;
+        /* The price, the pot move and the outcome are already
+           fixed and counted; re-presenting the same settle
+           (still a 0-coin wallet move — winnings live in the
+           pot) lands the same result — never a re-roll, never
+           a second charge. */
+        var res = walletSettlePlay(slt.token, 0);
         if (res && res.saved) {
-          slt.outcome = { payout: price.total, jackpot: price.jackpot, walletAfter: res.walletAfter, isBest: price.total > 0 && price.total >= miniOf().slotBest };
-          slt.winLines = price.winLines;
+          slt.pendingOutcome.walletAfter = res.walletAfter;
+          slt.outcome = slt.pendingOutcome;
+          slt.winLines = slt.pendingPrice.winLines;
           slt.failure = null;
           slt.phase = "result";
         }
@@ -13529,6 +14209,13 @@
       var PB_SKILL_MIN = 0.64;
       var PB_SKILL_MAX = 0.72;
       var PB_SKILL_SCORE = 300;
+      /* Last chance (P0 pass, synced from the main build):
+         the FINAL ball, drained inside 20 seconds of its
+         launch with the score still under 2,000, is served
+         again once — a short game should not end before it
+         starts. */
+      var PB_LAST_CHANCE_SECONDS = 20;
+      var PB_LAST_CHANCE_SCORE = 2000;
       /* The right ramp (design-research pass, synced from
          the main build): the ball is captured at the mouth,
          rides the chute up the right side, ACROSS the top
@@ -13618,7 +14305,12 @@
              served fresh (a saver's rescue keeps the same
              ball, so its tally keeps running). */
           stats: { rush: 0, ramps: 0, bumpers: 0 },
-          bonus: null
+          bonus: null,
+          /* Last chance bookkeeping (P0 pass): when the
+             current ball was launched, whether the one
+             re-serve has been spent, and whether it fired
+             (the result screen says so). */
+          ballLaunchT: -999, lastChanceUsed: false, lastChanceFired: false
         };
       }
       var pin = null;
@@ -13723,6 +14415,14 @@
           return '<span class="pin-letter' + (sim.letters[i] ? " lit" : "") + '">' + ch + "</span>";
         }).join("") + "</span>";
         if (rush > 0) lettersHtml += '<span class="pin-status rush">' + escHtml(T("にんじんラッシュ {n}秒", { n: rush })) + "</span>";
+        /* The refund ladder, live (P0 pass): the score pays
+           back 1 coin per 200 points (max 50) — the HUD says
+           how far the next coin is, so the endgame has a
+           visible next rung. */
+        if (pin.phase === "play") {
+          var refundCoins = Math.floor(sim.score / 200);
+          lettersHtml += '<span class="pin-status refund">' + escHtml(refundCoins >= 50 ? T("還元MAX（50コイン）") : T("次のコインまであと{n}点", { n: (refundCoins + 1) * 200 - sim.score })) + "</span>";
+        }
         if (sim.multi) lettersHtml += '<span class="pin-status multi">' + escHtml(T("マルチボール！")) + "</span>";
         else if (saver && rush <= 0) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
         if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
@@ -13778,7 +14478,7 @@
         if (pin.phase === "ready") {
           var bal = walletBalance();
           box.innerHTML =
-            '<div class="pin-panel-card ready"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点＆セーバー+5秒！ バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
+            '<div class="pin-panel-card ready"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーン（点滅）で離すとスキルショット＆セーバー+5秒！ スキルショットは球の番号×300点（1球目300／2球目600／3球目900）。3球目が20秒未満で落ちてスコアが低いと、1回だけ「ラストチャンス」で再発射できます。バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
             (bal >= PB_FEE
               ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
               : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
@@ -13797,6 +14497,7 @@
               ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("還元 {n} コイン！", { n: o.refund })) + "</p>"
               : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("還元なし…")) + "</p>") +
             '<p style="margin:0.25rem 0 0;font-size:0.875rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(pin.token ? pin.token.before : 0), b: fmtNum(o.walletAfter) })) + "</p>" +
+            (o.lastChance ? '<p style="margin:0.25rem 0 0;font-size:0.8rem;font-weight:900;color:#8a6410">' + escHtml(T("3球目はラストチャンスで再発射しました")) + "</p>" : "") +
             (o.isBest && o.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
             '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p>" +
             '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-again" ' + (o.walletAfter < PB_FEE ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度プレイ")) + '">' + escHtml(T("もう一度プレイ")) + "</button>" +
@@ -13842,7 +14543,7 @@
         if (isBest) m.pinBest = score;
         var res = walletSettlePlay(pin.token, refund);
         if (res && res.saved) {
-          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: isBest };
+          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: isBest, lastChance: pin.sim.lastChanceFired };
           pin.failure = null;
           if (isBest && score > 0) RA.sfx.clear(); else RA.sfx.gameOver();
         } else {
@@ -13865,7 +14566,7 @@
         var res = walletSettlePlay(pin.token, refund);
         if (res && res.saved) {
           var m = miniOf();
-          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: score > 0 && score >= m.pinBest };
+          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: score > 0 && score >= m.pinBest, lastChance: pin.sim.lastChanceFired };
           pin.failure = null;
         }
         pinRenderPanel();
@@ -14018,14 +14719,21 @@
         /* The ball saver lights at a FRESH ball's launch. A
            rescue re-serve lights nothing — the coverage that
            saved this ball is spent (design-research pass). */
-        if (fresh) sim.saverT = PB_SAVER_SECONDS;
+        if (fresh) {
+          sim.saverT = PB_SAVER_SECONDS;
+          /* The last-chance clock starts at a fresh ball's
+             launch (P0 pass). */
+          sim.ballLaunchT = sim.simT;
+        }
         RA.sfx.jump();
         /* Skill shot: the release landed in the gauge's gold
            zone. On a fresh serve it also buys +5 seconds of
            ball saver; a rescue re-serve earns neither the
-           points nor the time. */
+           points nor the time. The prize scales with the
+           ball's number (P0 pass): ball 1 pays 300, ball 2
+           600, ball 3 900 — the riskier late balls pay more. */
         if (fresh && charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
-          pbAddScore(sim, PB_SKILL_SCORE, 200, 120);
+          pbAddScore(sim, PB_SKILL_SCORE * (4 - sim.ballsLeft), 200, 120);
           sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2, size: 21 });
           sim.saverT += PB_SKILL_SAVER_BONUS;
           RA.sfx.shard();
@@ -14159,6 +14867,19 @@
         }
         RA.sfx.hurt();
         var lastBall = sim.ballsLeft <= 1;
+        /* Last chance (P0 pass, synced from the main build):
+           the final ball, gone inside 20 seconds of its
+           launch with the score still low, is served again —
+           once. The drain never happened: no bonus count-up,
+           no ball spent. */
+        if (lastBall && !sim.lastChanceUsed && sim.simT - sim.ballLaunchT < PB_LAST_CHANCE_SECONDS && sim.score < PB_LAST_CHANCE_SCORE) {
+          sim.lastChanceUsed = true;
+          sim.lastChanceFired = true;
+          sim.banner = { text: "ラストチャンス！", t: 1.6 };
+          RA.sfx.shard();
+          pbServeFreshBall(sim);
+          return;
+        }
         if (!lastBall) sim.ballsLeft -= 1;
         /* End-of-ball bonus count-up (design-research
            pass): the drained ball's tallies become the show
@@ -14759,10 +15480,14 @@
           var gX = 358, gY = 462, gW = 12, gH = 148;
           c.fillStyle = "rgba(38,35,28,0.55)";
           c.fillRect(gX, gY, gW, gH);
-          /* The skill-shot zone (charge band), drawn under the fill. */
+          /* The skill-shot zone (charge band), drawn under the
+             fill. It BLINKS (P0 pass, synced from the main
+             build) — a steady gold patch was easy to miss;
+             a pulsing one reads as the target. */
           var zoneTop = gY + gH * (1 - PB_SKILL_MAX);
           var zoneH = gH * (PB_SKILL_MAX - PB_SKILL_MIN);
-          c.fillStyle = "rgba(242,193,78,0.6)";
+          var zoneBlink = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(performance.now() / 150));
+          c.fillStyle = "rgba(242,193,78," + zoneBlink.toFixed(3) + ")";
           c.fillRect(gX - 1, zoneTop, gW + 2, zoneH);
           var inZone = charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX;
           c.fillStyle = charge >= 1 ? "#f2c14e" : inZone ? "#ffe9a8" : "#e8762c";
