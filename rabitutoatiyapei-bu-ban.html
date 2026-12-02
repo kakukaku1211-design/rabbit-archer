@@ -3024,15 +3024,29 @@
         .pin-panel-card.result { overflow-y: auto; overscroll-behavior: contain; }
       }
       /* ---------- carrot poker （にんじんポーカー, 2026-12-03) ----------
-         The sixth mini-game (synced from the main build):
-         video poker, Jacks or Better, on a green felt shell.
-         One landscape screen, no scrolling: the play area on
-         the left, the paytable always on the right; portrait
-         stacks the paytable under the play area, compacted so
-         it still fits one screen. The cream panels pin their
-         own dark ink (the monster result-card lesson): the
-         shell's text is near-white for the felt, so a panel
-         that inherited it would be unreadable. */
+         The sixth mini-game (synced from the main build;
+         versus rework 2026-12-03): a head-to-head poker match
+         against the dealer girl, in the shape of the DS Mario
+         picture poker — one 52-card deck deals 5 cards to the
+         player and 5 to her (hers face-down until the
+         showdown), the player holds and draws once, she draws
+         by a simple AI, and the two hands are compared with
+         full tie-breaking. Win pays 2× the bet, a draw refunds
+         it, a loss pays nothing; the old video-poker paytable
+         is gone. One landscape screen, no scrolling: the play
+         area on the left, her framed portrait, her hand, the
+         match status and the personal record on the right;
+         portrait stacks her side underneath, compacted so it
+         still fits one screen. The deck is the game's own:
+         cream-faced cards whose suits are the heart, the
+         crystal shard, the star and the carrot; the face
+         cards wear K himself (K), the dealer girl (Q) and the
+         slime king (J); the A carries one big suit icon; the
+         back is the carrot-crystal design, shown full-bleed.
+         The cream panels pin their own dark ink (the monster
+         result-card lesson): the shell's text is near-white
+         for the felt, so a panel that inherited it would be
+         unreadable. */
       .poker-shell { background: linear-gradient(to bottom, #2e5a3c, #274e33 55%, #1b3323); }
       .poker-shell .mini-quit { background: rgba(251,248,239,0.92); }
       .pkr-col { max-width: 28rem; }
@@ -3051,31 +3065,43 @@
       .pkr-note-inline { font-size: 11px; color: #fbf8ef; }
       .pkr-cards { display: flex; align-items: flex-start; justify-content: center; gap: 0.4rem; }
       @media (min-width: 420px) { .pkr-cards { gap: 0.5rem; } }
-      .pkr-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); background: #fffdf4; color: #26231c; padding: 0.3rem 0.4rem; box-shadow: 0 4px 10px rgba(20,16,10,0.3); font-family: inherit; transition: transform 0.12s ease; }
+      .pkr-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); background: #faf3df; color: #26231c; padding: 0.3rem 0.4rem; box-shadow: 0 4px 10px rgba(20,16,10,0.3); font-family: inherit; transition: transform 0.12s ease; }
       button.pkr-card { cursor: pointer; }
       button.pkr-card:active { transform: scale(0.97); }
       .pkr-card.held { transform: translateY(-8px); border-color: #f2c14e; box-shadow: 0 0 0 2px rgba(242,193,78,0.7), 0 6px 12px rgba(20,16,10,0.3); }
       button.pkr-card.held:active { transform: translateY(-8px) scale(0.97); }
       .pkr-card.hint { box-shadow: 0 0 0 4px #7fb069, 0 6px 12px rgba(20,16,10,0.3); }
-      .pkr-card .rk { text-align: left; font-size: 15px; font-weight: 900; line-height: 1; }
-      .pkr-card .rk .su { display: block; font-size: 13px; line-height: 1.3; }
-      .pkr-card .big { text-align: center; font-size: 26px; line-height: 1; }
+      .pkr-card .rk { display: flex; align-items: flex-start; gap: 1px; text-align: left; font-size: 15px; font-weight: 900; line-height: 1; }
+      .pkr-card .rk img { width: 16px; height: 16px; object-fit: contain; }
       .pkr-card .red { color: #b5443c; }
+      .pkr-card .mid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+      .pkr-card .mid .big-suit { height: 44px; max-width: 92%; object-fit: contain; }
+      .pkr-card .mid .face { max-height: 100%; width: 92%; object-fit: contain; }
+      .pkr-card .mid .face.q { width: 86%; border-radius: 4px; }
       .pkr-card .holdslot { height: 1rem; display: flex; align-items: flex-end; justify-content: center; }
       .pkr-hold { border-radius: 3px; background: #b5443c; padding: 0 0.4rem; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; color: #fbf8ef; }
-      .pkr-cardback { flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid rgba(251,248,239,0.4); background: repeating-linear-gradient(45deg, #8c4a3a 0 8px, #7c4032 8px 16px); box-shadow: 0 4px 10px rgba(20,16,10,0.3); color: rgba(251,248,239,0.5); font-size: 22px; }
-      @keyframes pkr-card-in { 0% { opacity: 0; transform: translateY(-14px) rotate(-3deg) scale(0.92); } 100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } }
-      .pkr-card-in { animation: pkr-card-in 0.22s ease-out both; }
+      .pkr-card.small { max-width: 62px; padding: 0.15rem 0.25rem; }
+      .pkr-card.small .rk { font-size: 11px; }
+      .pkr-card.small .rk img { width: 12px; height: 12px; }
+      .pkr-card.small .mid .big-suit { height: 28px; }
+      .pkr-card.small .holdslot { height: 0.75rem; }
+      .pkr-cardback { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
+      .pkr-cardback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .pkr-cardback.small { max-width: 62px; }
+      @keyframes pkr-deal-in { 0% { opacity: 0; transform: translate(44px, -30px) rotate(7deg) rotateY(80deg) scale(0.82); } 55% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) rotate(0deg) rotateY(0deg) scale(1); } }
+      .pkr-deal-in { animation: pkr-deal-in 0.34s ease-out both; }
+      @keyframes pkr-flip-in { 0% { transform: rotateY(88deg) scale(0.94); } 100% { transform: rotateY(0deg) scale(1); } }
+      .pkr-flip-in { animation: pkr-flip-in 0.3s ease-out both; }
       @keyframes pkr-win-lift { 0% { transform: translateY(0); } 40% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
       .pkr-win-lift { animation: pkr-win-lift 0.45s ease-out; }
-      @media (prefers-reduced-motion: reduce) { .pkr-card-in, .pkr-win-lift { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .pkr-deal-in, .pkr-flip-in, .pkr-win-lift { animation: none; } }
       .pkr-controls { margin-top: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
       .pkr-bet-group { display: flex; align-items: center; gap: 0.35rem; }
       .pkr-bet-label { font-size: 11px; font-weight: 900; color: rgba(251,248,239,0.8); }
-      .pkr-step { display: flex; width: 40px; min-height: 40px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
-      .pkr-step:disabled { opacity: 0.4; }
-      .pkr-max { display: flex; min-height: 40px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; padding: 0 0.7rem; font-size: 12px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
-      .pkr-bet-num { width: 2rem; text-align: center; font-size: 1.125rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; }
+      .pkr-chip { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 4px dashed rgba(251,248,239,0.5); background: #8c4a3a; color: #fbf8ef; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; font-family: inherit; cursor: pointer; box-shadow: 0 4px 10px rgba(20,16,10,0.3); transition: transform 0.12s ease; }
+      .pkr-chip:active { transform: scale(0.95); }
+      .pkr-chip.sel { transform: translateY(-4px); border-color: #fff3c4; background: #f2c14e; color: #2b2413; box-shadow: 0 0 0 2px rgba(242,193,78,0.7), 0 4px 10px rgba(20,16,10,0.3); }
+      .pkr-chip.sel:active { transform: translateY(-4px) scale(0.95); }
       .pkr-bet-chip { border-radius: 999px; background: rgba(251,248,239,0.15); padding: 0.4rem 0.75rem; font-size: 12px; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
       .pkr-hint-btn { display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid rgba(251,248,239,0.4); background: rgba(251,248,239,0.15); color: #fbf8ef; padding: 0 0.9rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
       .pkr-hint-btn.on { border-color: #7fb069; background: #7fb069; }
@@ -3084,7 +3110,6 @@
       .pkr-main-btn:active { transform: scale(0.98); }
       .pkr-main-btn:disabled { opacity: 0.5; }
       .pkr-fail { margin: 0.4rem 0 0; text-align: center; font-size: 12px; font-weight: 700; color: #f0a49c; }
-      .pkr-record-wrap { margin-top: auto; padding-top: 0.5rem; }
       .pkr-panel { border-radius: var(--radius); background: rgba(251,248,239,0.95); color: var(--text); padding: 0.5rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
       .pkr-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 11px; font-weight: 700; color: #4a4436; font-variant-numeric: tabular-nums; }
       .pkr-rec .k { font-weight: 900; color: #8a6410; }
@@ -3092,36 +3117,38 @@
       .pkr-rec .net-pos { font-weight: 900; color: #66704c; }
       .pkr-rec .net-neg { font-weight: 900; color: #b5443c; }
       .pkr-minicards { display: inline-flex; gap: 2px; vertical-align: middle; }
-      .pkr-mini { border-radius: 3px; border: 1px solid rgba(38,35,28,0.2); background: #fff; padding: 0 0.2rem; font-size: 9px; font-weight: 900; line-height: 1.5; color: #26231c; }
+      .pkr-mini { display: inline-flex; align-items: center; gap: 1px; border-radius: 3px; border: 1px solid rgba(38,35,28,0.2); background: #faf3df; padding: 0 0.2rem; font-size: 9px; font-weight: 900; line-height: 1.5; color: #26231c; }
       .pkr-mini.red { color: #b5443c; }
-      .pkr-side { flex: none; }
-      @media (orientation: landscape) { .pkr-side { width: 248px; } }
-      .pkr-pay-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-      .pkr-pay-head h3 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: #4a4436; }
-      .pkr-pay-head span { font-size: 10px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
-      .pkr-pay { margin-top: 0.35rem; width: 100%; border-collapse: collapse; }
-      .pkr-pay td { padding: 3px 0.25rem 3px 0; font-size: 11px; line-height: 1.3; }
-      .pkr-pay .nm { font-weight: 700; color: var(--dim); }
-      .pkr-pay .nm.reach { font-weight: 900; color: #4a4436; }
-      .pkr-pay tr.cur td { background: rgba(242,193,78,0.35); }
-      .pkr-pay tr.cur .nm, .pkr-pay tr.cur .mult, .pkr-pay tr.cur .pay { font-weight: 900; color: #8a6410; }
-      .pkr-pay .dot { margin-right: 0.2rem; color: #66704c; }
-      .pkr-pay .cnt { margin-left: 0.3rem; font-size: 9px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
-      .pkr-pay .mult { text-align: right; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
-      .pkr-pay .pay { width: 52px; text-align: right; font-size: 12px; font-weight: 900; color: #4a4436; font-variant-numeric: tabular-nums; }
-      .pkr-pay-note { margin: 0.25rem 0 0; font-size: 9px; font-weight: 700; color: var(--dim); }
+      .pkr-mini img { width: 10px; height: 10px; object-fit: contain; }
+      .pkr-side { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
+      @media (orientation: landscape) { .pkr-side { width: 264px; } }
+      .pkr-dealer { border-radius: var(--radius); background: rgba(27,51,35,0.6); padding: 0.6rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
+      .pkr-frame { overflow: hidden; border-radius: 8px; border: 2px solid rgba(193,154,91,0.8); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
+      .pkr-dealer-img { display: block; width: 100%; height: 118px; object-fit: cover; object-position: center 18%; }
+      @media (orientation: landscape) { .pkr-dealer-img { height: 104px; } }
+      .pkr-her-head { margin-top: 0.5rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .pkr-her-head h3 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: #fbf8ef; }
+      .pkr-her-status { font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.75); font-variant-numeric: tabular-nums; }
+      .pkr-her-cards { margin-top: 0.35rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; }
       @media (orientation: portrait) {
         .pkr-card, .pkr-cardback { max-width: 64px; }
-        .pkr-card .big { font-size: 20px; }
+        .pkr-card .mid .big-suit { height: 30px; }
         .pkr-status { min-height: 46px; }
-        .pkr-pay td { padding-top: 2px; padding-bottom: 2px; }
+        .pkr-dealer-img { height: 92px; }
+        .pkr-card.small, .pkr-cardback.small { max-width: 52px; }
+      }
+      @media (orientation: portrait) and (max-height: 700px) {
+        .pkr-dealer-img { height: 68px; }
+        .pkr-card, .pkr-cardback { max-width: 56px; }
+        .pkr-status { min-height: 42px; }
       }
       @media (orientation: landscape) and (max-height: 430px) {
         #ov-mini-poker .mini-h { font-size: 1.05rem; }
         .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
         .pkr-status { min-height: 44px; }
         .pkr-card, .pkr-cardback { max-width: 76px; }
-        .pkr-pay td { padding-top: 2px; padding-bottom: 2px; }
+        .pkr-dealer-img { height: 84px; }
+        .pkr-card.small, .pkr-cardback.small { max-width: 52px; }
       }
     </style>
   </head>
@@ -3903,9 +3930,11 @@
     </div>
 
     <!-- にんじんポーカー (the sixth mini-game, 2026-12-03,
-         synced from the main build): video poker, Jacks or
-         Better. The body is rendered by the poker module in
-         the script — play area and the always-on paytable. -->
+         synced from the main build; versus rework the same
+         day): a head-to-head poker match against the dealer
+         girl. The body is rendered by the poker module in
+         the script — play area on the left, her portrait,
+         her hand and the match record on the right. -->
     <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
       <div class="mini-col pkr-col">
         <div class="mini-head">
@@ -4339,15 +4368,49 @@
         "マルチボール！": "Multiball!",
         /* mini-games （にんじんポーカー, 2026-12-03) — the sixth
            mini-game, copied from the main build's dictionary:
-           video poker, Jacks or Better. It spends the coin
-           wallet (a 1–5 coin bet, taken when the cards are
-           dealt) and pays back by the hand; like the other
-           machines it has NO leaderboard strings — its record
-           is personal (best hand, biggest win, totals,
-           per-category counts). */
+           a versus poker match against the dealer girl (the
+           video-poker wording below is the pre-rework text,
+           kept for stragglers). It spends the coin wallet (a
+           chip-tier bet up to 50, taken when the cards are
+           dealt); like the other machines it has NO
+           leaderboard strings — its record is personal (match
+           tally, best winning hand, biggest win, totals). */
         "短い勝負で記録を競おう。スロット・ピンボール・ポーカーは所持コインで遊べます。": "Short games to chase records in — the slot machine, pinball and poker play with the coins you hold.",
         "にんじんポーカー": "Carrot Poker",
         "ビデオポーカー！ ベット1〜5枚、5枚配って1回だけ交換。J以上のペアから配当、ロイヤルフラッシュは250倍。": "Video poker! Bet 1–5 coins, get 5 cards, draw once. Pairs of Jacks or better pay — a royal flush pays 250×.",
+        /* mini-games （にんじんポーカー versus rework,
+           2026-12-03): the game is now a head-to-head match
+           against the dealer girl — chip-tier bets up to 50,
+           her hand face-down until the showdown, win pays
+           double, a draw refunds. The deck is the world's own
+           (heart / shard / star / carrot suits, K/Q/J
+           portraits), so the wording speaks of her, her draw
+           and the showdown; the record adds the win/draw/loss
+           tally. The video-poker strings above stay for any
+           straggler reference but are no longer shown. */
+        "対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。": "Versus poker! Face the dealer girl hand-to-hand. Bet 1, 5, 10, 25 or 50 coins — win pays double, a draw refunds your bet.",
+        "ワンペア": "One Pair",
+        "{w}勝 {l}敗 {d}分 ・ 最大勝利 {m} コイン": "{w}W {l}L {d}D · Biggest win {m} coins",
+        "そのペアはJ未満の弱いペア。彼女の役に負けやすい": "That pair is below Jacks — the weakest hand here, and easy for her to beat",
+        "彼女の交換中…": "She's making her draw…",
+        "対決！": "Showdown!",
+        "対決中…": "Showdown…",
+        "引き分け！ ベットが戻ってきた": "A draw! Your bet comes back",
+        "彼女の勝ち…": "She takes this one…",
+        "あなた {a} ／ 彼女 {b}": "You {a} / Her {b}",
+        "ベットを{n}枚にする": "Bet {n} coins",
+        "ディーラーの彼女": "The dealer girl",
+        "彼女の手札": "Her hand",
+        "対決まで裏向き": "Face down until the showdown",
+        "彼女は{n}枚交換した": "She exchanged {n} cards",
+        "彼女は交換しなかった": "She kept all five cards",
+        "彼女の役 {hand}": "Her hand: {hand}",
+        "対戦記録": "Match record",
+        "{n} 戦": "{n} matches",
+        "{w}勝 {l}敗 {d}分": "{w}W {l}L {d}D",
+        "勝った最高の役": "Best winning hand",
+        "勝った最高の役 まだなし": "Best winning hand: none yet",
+        "記録はまだありません。彼女との対戦記録がここに残ります。": "No record yet. Your match history against her will live here.",
         "役なし": "No hand",
         "J以上のペア": "Jacks or Better",
         "J以上のワンペア": "Jacks or Better",
@@ -4578,24 +4641,28 @@
          and slot switching treat it the same way. */
       function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
       /* にんじんポーカー's personal record (2026-12-03, synced
-         from the main build's poker_stats): hands / wagered /
-         returned totals, the best PAYING hand (rank, its 5
+         from the main build's poker_stats; versus rework the
+         same day): matches played, the versus tally (wins /
+         draws / losses against the dealer girl — video-poker-
+         era matches predate the tally and are not in these
+         counts, while their hands / wagered / returned totals
+         carry over), the best hand ever WON with (rank, its 5
          cards as ids 0–51, when it landed), the biggest single
          win, per-category make counts (ranks 0–9), and the
-         hand in progress — the full shuffled deck and its bet,
+         match in progress — the full shuffled deck and its bet,
          stored the moment the bet is taken, so a reload resumes
-         the exact hand instead of escaping it. */
-      function emptyPokerStats() { return { hands: 0, wagered: 0, returned: 0, bestHand: null, maxWin: { payout: 0, bet: 0, rank: -1 }, counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pending: null }; }
+         the exact match instead of escaping it. */
+      function emptyPokerStats() { return { hands: 0, wins: 0, draws: 0, losses: 0, wagered: 0, returned: 0, bestHand: null, maxWin: { payout: 0, bet: 0, rank: -1 }, counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pending: null }; }
       function normalizePokerStats(p) {
         if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
         function nn(v) { return typeof v === "number" && isFinite(v) && v > 0 ? Math.floor(v) : 0; }
         function cardOk(c) { return typeof c === "number" && isFinite(c) && Math.floor(c) === c && c >= 0 && c < 52; }
-        p.hands = nn(p.hands); p.wagered = nn(p.wagered); p.returned = nn(p.returned);
+        p.hands = nn(p.hands); p.wins = nn(p.wins); p.draws = nn(p.draws); p.losses = nn(p.losses); p.wagered = nn(p.wagered); p.returned = nn(p.returned);
         var counts = [];
         for (var ci = 0; ci < 10; ci++) counts.push(nn(Array.isArray(p.counts) ? p.counts[ci] : 0));
         p.counts = counts;
         var bh = p.bestHand;
-        if (!bh || typeof bh !== "object" || !(bh.rank >= 1 && bh.rank <= 9) || !Array.isArray(bh.cards) || bh.cards.length !== 5 || !bh.cards.every(cardOk)) {
+        if (!bh || typeof bh !== "object" || !(bh.rank >= 0 && bh.rank <= 9) || !Array.isArray(bh.cards) || bh.cards.length !== 5 || !bh.cards.every(cardOk)) {
           p.bestHand = null;
         } else {
           p.bestHand = { rank: Math.floor(bh.rank), cards: bh.cards.slice(), at: typeof bh.at === "string" ? bh.at : null };
@@ -4603,7 +4670,7 @@
         var mw = (p.maxWin && typeof p.maxWin === "object") ? p.maxWin : {};
         p.maxWin = { payout: nn(mw.payout), bet: nn(mw.bet), rank: typeof mw.rank === "number" && isFinite(mw.rank) ? Math.floor(mw.rank) : -1 };
         var pd = p.pending;
-        var deckOk = !!pd && Array.isArray(pd.deck) && pd.deck.length === 52 && pd.deck.every(cardOk) && new Set(pd.deck).size === 52 && typeof pd.bet === "number" && pd.bet >= 1 && pd.bet <= 5;
+        var deckOk = !!pd && Array.isArray(pd.deck) && pd.deck.length === 52 && pd.deck.every(cardOk) && new Set(pd.deck).size === 52 && typeof pd.bet === "number" && [1, 5, 10, 25, 50].indexOf(pd.bet) >= 0;
         p.pending = deckOk ? { deck: pd.deck.slice(), bet: Math.floor(pd.bet) } : null;
         return p;
       }
@@ -10998,7 +11065,7 @@
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
-        { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ビデオポーカー！ ベット1〜5枚、5枚配って1回だけ交換。J以上のペアから配当、ロイヤルフラッシュは250倍。" }
+        { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
       function miniOf() {
@@ -11055,10 +11122,11 @@
              dialog says so via the note);
            pinball: plays and best score (a game in progress
              is untouched);
-           poker: hands / wagered / returned totals, the best
-             hand, the biggest win and the per-category
-             counts — a pending hand's bet and stored deck
-             survive, so the hand can still be settled.
+           poker: matches, the win / draw / loss tally, the
+             wagered / returned totals, the best hand won with,
+             the biggest win and the per-category counts — a
+             pending match's bet and stored deck survive, so
+             the match can still be settled.
          The ranking boards are remote data, never local, so
          they are untouched by construction. opts.onDone lets
          a screen drop local result state that mirrors the
@@ -11126,9 +11194,7 @@
         if (g.id === "poker") {
           var ps = pkStats();
           if (!(ps.hands > 0)) return T("まだ遊んでいません");
-          return ps.bestHand
-            ? T("最高の役 {hand} ・ 最大勝利 {m} コイン", { hand: pkHandName(ps.bestHand.rank), m: fmtNum(ps.maxWin.payout) })
-            : T("通算 {n} ハンド（配当はまだ）", { n: fmtNum(ps.hands) });
+          return T("{w}勝 {l}敗 {d}分 ・ 最大勝利 {m} コイン", { w: fmtNum(ps.wins), l: fmtNum(ps.losses), d: fmtNum(ps.draws), m: fmtNum(ps.maxWin.payout) });
         }
         return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
       }
@@ -15958,34 +16024,65 @@
         launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       })();
-      /* ----- にんじんポーカー (video poker, Jacks or Better) ----- */
+      /* ----- にんじんポーカー (versus poker vs the dealer girl) ----- */
       /* The sixth mini-game (2026-12-03, synced from the main
-         build): video poker, Jacks or Better — the game center's
-         third wallet machine and its first game of skill. One
-         hand runs bet (1–5 coins, default 3) → deal → tap cards
-         to HOLD → one draw → payout at bet × the hand's
-         multiplier. The main build runs the deal and the draw
-         on its server; this distribution mirror runs the same
-         flow against the slot's local save with the same
-         meaning: the bet leaves the wallet the moment the cards
-         are dealt AND the shuffled deck is stored in the save
-         in the same write, so a reload resumes the exact hand
-         instead of escaping it, and the draw settles from the
-         stored deck (discards never come back), exactly once —
-         the pending hand only clears in the save that banks
-         the payout. No double-up, no ranking board: the record
-         is personal (best hand with its cards and date, biggest
-         win, totals, per-category counts) in mini.poker. The
-         paytable's optimal-play return was verified by the main
-         build's exhaustive solver at 91.39%, so the multipliers
-         ship exactly as specified. Cards are drawn with type
-         and suit glyphs only — no new art. */
-      var PK_MULTIPLIERS = { 9: 250, 8: 40, 7: 20, 6: 6, 5: 5, 4: 3, 3: 3, 2: 2, 1: 1, 0: 0 };
-      var PK_PAYTABLE_RANKS = [9, 8, 7, 6, 5, 4, 3, 2, 1];
+         build; versus rework the same day): a head-to-head
+         poker match against the dealer girl, in the shape of
+         the DS Mario picture poker — the game center's third
+         wallet game and its first game of skill. One match
+         runs bet (chip tiers 1 / 5 / 10 / 25 / 50 coins) →
+         deal (5 cards each from ONE fresh 52-card deck, hers
+         face-down) → tap cards to HOLD → one draw → she draws
+         by her simple AI → the showdown flips her cards over
+         one by one and the two final hands are compared with
+         FULL tie-breaking (category, made ranks, kickers; the
+         wheel A-2-3-4-5 is a 5-high straight). Win pays 2× the
+         bet, a draw refunds the bet, a loss pays nothing — the
+         old video-poker paytable is gone. The main build runs
+         the deal and the settle on its server; this
+         distribution mirror runs the same flow against the
+         slot's local save with the same meaning: the bet
+         leaves the wallet the moment the cards are dealt AND
+         the shuffled deck is stored in the save in the same
+         write, so a reload resumes the exact match instead of
+         escaping it, and the draw settles from the stored deck
+         (discards never come back), exactly once — the pending
+         match only clears in the save that banks the payout.
+         No ranking board: the record is personal (matches, the
+         win / draw / loss tally, the best hand ever won with,
+         biggest win, totals, per-category counts) in
+         mini.poker. The deck is the game's own: cream-faced
+         cards whose suits are the heart, the crystal shard,
+         the star and the carrot; the face cards wear K himself
+         (K), the dealer girl (Q) and the slime king (J); the A
+         carries one big suit icon; the back is the
+         carrot-crystal design, shown full-bleed. Her portrait
+         is framed on the felt: waiting, dealing, and the Mario
+         way — frustrated when the player wins, smug when he
+         loses, shrugging on a draw. */
+      var PK_BET_TIERS = [1, 5, 10, 25, 50];
       var PK_RANK_LABELS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
       var PK_RANK_PLURALS_EN = ["2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s", "Jacks", "Queens", "Kings", "Aces"];
-      var PK_SUIT_GLYPHS = ["♠", "♥", "♦", "♣"];
-      var PK_HAND_NAMES_JA = ["役なし", "J以上のペア", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード", "ストレートフラッシュ", "ロイヤルフラッシュ"];
+      /* Suit icon art by suit id (♠→star, ♥→heart, ♦→shard,
+         ♣→carrot). The red suits are heart and shard. */
+      var PK_SUIT_IMGS = ["assets/b4735b8cf89cbbb5.png", "assets/6899bd5fec72d69c.png", "assets/78113b42b5e4794f.png", "assets/43e8c6cf6f312a26.png"];
+      /* The world's own suit names, by suit id: used where a
+         card is named in words (aria labels), since the icon
+         no longer pictures the suit as a glyph. */
+      var PK_SUIT_NAMES_JA = ["星", "ハート", "かけら", "にんじん"];
+      var PK_SUIT_NAMES_EN = ["Star", "Heart", "Shard", "Carrot"];
+      /* Face-card portraits by rank index (J=9, Q=10, K=11). */
+      var PK_FACE_IMGS = { 9: "assets/7c20db2cbe08d447.png", 10: "assets/5a23eaf9919f5886.webp", 11: "assets/8492fb6070939b00.png" };
+      /* Her portraits: waiting, dealing, and the three
+         showdown reactions. */
+      var PK_DEALER_IMGS = {
+        idle: "assets/bac3ac4b3988c679.webp",
+        deal: "assets/eb19b6fd6dba7ebe.webp",
+        win: "assets/c418b0c00b4f4cc9.webp",
+        lose: "assets/8e0f51ae89095c3c.webp",
+        draw: "assets/85e4914aff8871ef.webp"
+      };
+      var PK_HAND_NAMES_JA = ["役なし", "ワンペア", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード", "ストレートフラッシュ", "ロイヤルフラッシュ"];
       function pkHandName(rank) { return T(PK_HAND_NAMES_JA[rank] || "役なし"); }
       function pkRankOf(card) { return card % 13; }
       function pkSuitOf(card) { return Math.floor(card / 13); }
@@ -15995,8 +16092,11 @@
         return m.poker;
       }
       /* Cards are ids 0–51: id = suit × 13 + rank, rank 0–12
-         for 2,3,…,10,J,Q,K,A; suits 0–3 for ♠ ♥ ♦ ♣. Category
-         ranks: 0 none / 1 Jacks or Better / 2 two pair /
+         for 2,3,…,10,J,Q,K,A; suits 0–3 for ♠ ♥ ♦ ♣, which
+         the game's own deck renders as 星 (star) / ハート
+         (heart) / かけら (crystal shard) / にんじん (carrot).
+         Category ranks: 0 none / 1 pair (any pair — versus
+         rules have no Jacks-or-Better threshold) / 2 two pair /
          3 three of a kind / 4 straight / 5 flush / 6 full
          house / 7 four of a kind / 8 straight flush / 9 royal
          flush. A-2-3-4-5 counts as a straight (the wheel);
@@ -16020,11 +16120,7 @@
         if (straight) return 4;
         if (groups[0] === 3) return 3;
         if (groups[0] === 2 && groups[1] === 2) return 2;
-        if (groups[0] === 2) {
-          var pairRank = -1;
-          counts.forEach(function (n, r) { if (n === 2) pairRank = r; });
-          return pairRank >= 9 ? 1 : 0;
-        }
+        if (groups[0] === 2) return 1;
         return 0;
       }
       function pkRankCounts(cards) {
@@ -16035,9 +16131,51 @@
         });
         return counts;
       }
+      /* Scores a final 5-card hand as a vector
+         [category, ...tiebreakers] that compares
+         lexicographically: the category first, then the ranks
+         that make the hand (quad rank, trip rank, pair ranks
+         high-to-low), then the kickers in descending order. A
+         straight's tiebreaker is its top rank, with the wheel
+         scoring as 5-high (top rank index 3). Two hands tie
+         only when their vectors are identical. (The main
+         build's server scorer, copied line for line.) */
+      function pkHandScore(cards) {
+        var ranks = cards.map(pkRankOf);
+        var firstSuit = pkSuitOf(cards[0] || 0);
+        var flush = cards.every(function (c) { return pkSuitOf(c) === firstSuit; });
+        var counts = pkRankCounts(cards);
+        var groups = Array.from(counts.entries()).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
+        var uniq = Array.from(counts.keys()).sort(function (a, b) { return a - b; });
+        var straightTop = -1;
+        if (uniq.length === 5) {
+          if ((uniq[4] || 0) - (uniq[0] || 0) === 4) straightTop = uniq[4] || 0;
+          else if (uniq.join(",") === "0,1,2,3,12") straightTop = 3;
+        }
+        var tiebreak = groups.map(function (g) { return g[0]; });
+        var g0 = groups[0] ? groups[0][1] : 0;
+        var g1 = groups[1] ? groups[1][1] : 0;
+        if (flush && straightTop >= 0) return [straightTop === 12 ? 9 : 8, straightTop];
+        if (g0 === 4) return [7].concat(tiebreak);
+        if (g0 === 3 && g1 === 2) return [6].concat(tiebreak);
+        if (flush) return [5].concat(ranks.slice().sort(function (a, b) { return b - a; }));
+        if (straightTop >= 0) return [4, straightTop];
+        if (g0 === 3) return [3].concat(tiebreak);
+        if (g0 === 2 && g1 === 2) return [2].concat(tiebreak);
+        if (g0 === 2) return [1].concat(tiebreak);
+        return [0].concat(ranks.slice().sort(function (a, b) { return b - a; }));
+      }
+      function pkCompareScores(a, b) {
+        var n = Math.max(a.length, b.length);
+        for (var i = 0; i < n; i++) {
+          var d = (a[i] || 0) - (b[i] || 0);
+          if (d !== 0) return d;
+        }
+        return 0;
+      }
       /* The pair rank when the cards hold exactly one pair
          (and no trips), else -1 — for the plain warning that a
-         pair below Jacks pays nothing. */
+         pair below Jacks is the weakest hand at this table. */
       function pkSinglePairRank(cards) {
         var counts = pkRankCounts(cards);
         var groups = Array.from(counts.values()).sort(function (a, b) { return b - a; });
@@ -16073,88 +16211,11 @@
         if (toStraight) return 4;
         return null;
       }
-      /* Every category still reachable from the KEPT cards
-         when the rest are redrawn from the 47 cards that
-         remain after the deal — computed exactly by enumerating
-         the draw's distinct rank multisets (the main build's
-         analysis, copied as-is). */
-      function pkReachableRanks(dealt, holds) {
-        var kept = dealt.filter(function (_, i) { return holds[i]; });
-        var k = 5 - kept.length;
-        var reachable = new Set();
-        if (k === 0) {
-          reachable.add(pkEvaluate(dealt));
-          return reachable;
-        }
-        var dealRankCount = new Array(13).fill(0);
-        var dealSuits = new Array(13).fill(0);
-        dealt.forEach(function (c) {
-          dealRankCount[pkRankOf(c)] = (dealRankCount[pkRankOf(c)] || 0) + 1;
-          dealSuits[pkRankOf(c)] = (dealSuits[pkRankOf(c)] || 0) | (1 << pkSuitOf(c));
-        });
-        var keptSuit = kept.length > 0 ? pkSuitOf(kept[0] || 0) : -1;
-        var keptFlushSuited = kept.every(function (c) { return pkSuitOf(c) === keptSuit; });
-        var keptRanks = kept.map(pkRankOf);
-        var ms = new Array(13).fill(0);
-        function visit() {
-          var drawnRanks = [];
-          var totalWays = 1;
-          for (var r = 0; r < 13; r++) {
-            var m = ms[r] || 0;
-            if (m === 0) continue;
-            var avail = 4 - (dealRankCount[r] || 0);
-            totalWays *= m === 1 ? avail : m === 2 ? (avail * (avail - 1)) / 2 : m === 3 ? (avail * (avail - 1) * (avail - 2)) / 6 : (avail * (avail - 1) * (avail - 2) * (avail - 3)) / 24;
-            for (var j = 0; j < m; j++) drawnRanks.push(r);
-          }
-          if (totalWays <= 0) return;
-          var flushWays = 0;
-          if (kept.length === 0) {
-            for (var s = 0; s < 4; s++) {
-              var okF = true;
-              for (var r2 = 0; r2 < 13; r2++) {
-                var m2 = ms[r2] || 0;
-                if (m2 > 1 || (m2 === 1 && ((dealSuits[r2] || 0) >> s) & 1)) { okF = false; break; }
-              }
-              if (okF) flushWays++;
-            }
-          } else if (keptFlushSuited) {
-            var okK = true;
-            for (var r3 = 0; r3 < 13; r3++) {
-              var m3 = ms[r3] || 0;
-              if (m3 > 1 || (m3 === 1 && ((dealSuits[r3] || 0) >> keptSuit) & 1)) { okK = false; break; }
-            }
-            if (okK) flushWays = 1;
-          }
-          var finalRanks = keptRanks.concat(drawnRanks);
-          function mk(flush) {
-            if (flush) return finalRanks.map(function (r) { return r; });
-            return finalRanks.map(function (r, i) { return i === 1 ? 13 + r : r; });
-          }
-          if (flushWays > 0) reachable.add(pkEvaluate(mk(true)));
-          if (totalWays > flushWays) reachable.add(pkEvaluate(mk(false)));
-        }
-        function rec(rank, left) {
-          if (rank === 12) {
-            ms[12] = left;
-            if (left <= 4 - (dealRankCount[12] || 0)) visit();
-            ms[12] = 0;
-            return;
-          }
-          var max = Math.min(left, 4 - (dealRankCount[rank] || 0));
-          for (var m = 0; m <= max; m++) {
-            ms[rank] = m;
-            rec(rank + 1, left - m);
-          }
-          ms[rank] = 0;
-        }
-        rec(0, k);
-        return reachable;
-      }
       /* The simple-strategy hint (the main build's shortened
-         Jacks or Better ladder, in priority order): pat hands
-         stand, then royal draws, made hands, high pairs, the
-         strong 4-card draws, low pairs, suited/straight draws,
-         high cards. Returns the hold flags for the dealt hand. */
+         ladder, in priority order): pat hands stand, then
+         royal draws, made hands, pairs, the strong 4-card
+         draws, suited/straight draws, high cards. Returns the
+         hold flags for the dealt hand. */
       function pkHintHolds(dealt) {
         var holds = [false, false, false, false, false];
         function holdIdx(idxs) { idxs.forEach(function (i) { holds[i] = true; }); }
@@ -16256,10 +16317,74 @@
         if (highRanks.length >= 1) { holdIdx([highRanks[0].i]); return holds; }
         return holds;
       }
+      /* The dealer girl's draw (the main build's simple AI):
+         two pair or better stands pat; three of a kind holds
+         the trips; four to a flush or four to a straight draws
+         one; a pair is kept (draw three); anything else keeps
+         an ace and her next-highest card and draws three
+         (without an ace she keeps just her highest card and
+         draws four). Returns the hold flags for her 5 dealt
+         cards, in dealt order. */
+      function pkDealerHolds(cards) {
+        var holds = [false, false, false, false, false];
+        var category = pkHandScore(cards)[0] || 0;
+        var counts = pkRankCounts(cards);
+        function holdRank(r) {
+          cards.forEach(function (c, i) { if (pkRankOf(c) === r) holds[i] = true; });
+        }
+        if (category >= 4 || category === 2) return [true, true, true, true, true];
+        if (category === 3) {
+          counts.forEach(function (n, r) { if (n === 3) holdRank(r); });
+          return holds;
+        }
+        var bySuit = new Map();
+        cards.forEach(function (c, i) {
+          var s = pkSuitOf(c);
+          bySuit.set(s, (bySuit.get(s) || []).concat([i]));
+        });
+        var suited4 = false;
+        bySuit.forEach(function (idxs) {
+          if (!suited4 && idxs.length === 4) {
+            idxs.forEach(function (i) { holds[i] = true; });
+            suited4 = true;
+          }
+        });
+        if (suited4) return holds;
+        var idxByRank = new Map();
+        cards.forEach(function (c, i) { if (!idxByRank.has(pkRankOf(c))) idxByRank.set(pkRankOf(c), i); });
+        var distinct = Array.from(idxByRank.keys());
+        if (distinct.length >= 4) {
+          for (var wi = 0; wi < PK_STRAIGHT_WINDOWS.length; wi++) {
+            var w = PK_STRAIGHT_WINDOWS[wi];
+            var inside = distinct.filter(function (r) { return w.indexOf(r) >= 0; });
+            if (inside.length >= 4) {
+              inside.slice(0, 4).forEach(function (r) { holds[idxByRank.get(r)] = true; });
+              return holds;
+            }
+          }
+        }
+        if (category === 1) {
+          counts.forEach(function (n, r) { if (n === 2) holdRank(r); });
+          return holds;
+        }
+        var byRankDesc = cards.map(function (c, i) { return { r: pkRankOf(c), i: i }; }).sort(function (a, b) { return b.r - a.r; });
+        var ace = null;
+        byRankDesc.forEach(function (x) { if (ace === null && x.r === 12) ace = x; });
+        if (ace) {
+          holds[ace.i] = true;
+          for (var k = 0; k < byRankDesc.length; k++) {
+            if (byRankDesc[k].i !== ace.i) { holds[byRankDesc[k].i] = true; break; }
+          }
+          return holds;
+        }
+        if (byRankDesc.length) holds[byRankDesc[0].i] = true;
+        return holds;
+      }
       /* A fresh shuffled 52-card deck (Fisher–Yates over a
          crypto random source, like the main build's server).
-         The deal is the first five ids; a draw takes the next
-         ids in order, so discarded cards never come back. */
+         The player's deal is the first five ids, hers the next
+         five; draws take the rest in order, so discarded cards
+         never come back. */
       function pkShuffledDeck() {
         var deck = [];
         for (var i = 0; i < 52; i++) deck.push(i);
@@ -16287,8 +16412,8 @@
       }
       function openPoker() {
         closeSamurai(); closeRange(); closeMonster(); closeSlot(); closePinball();
-        pkr = { phase: "bet", bet: 3, cards: [], holds: [false, false, false, false, false], fresh: [], animating: false, animTimer: null, outcome: null, failure: null, hintOn: false, timers: [] };
-        /* Resume a hand in progress (bet paid, cards dealt,
+        pkr = { phase: "bet", bet: 10, cards: [], holds: [false, false, false, false, false], fresh: [], animating: false, animTimer: null, showdown: null, revealed: 0, frozen: null, failure: null, hintOn: false, timers: [] };
+        /* Resume a match in progress (bet paid, cards dealt,
            draw not yet taken) exactly where it left off — the
            reload-proofing the stored pending deck exists for.
            Holds start fresh, as in the main build. */
@@ -16310,14 +16435,14 @@
         pkr.fresh = idxs;
         pkr.animating = true;
         if (pkr.animTimer) clearTimeout(pkr.animTimer);
-        pkr.animTimer = setTimeout(function () { if (pkr) pkr.animating = false; }, 260 + idxs.length * 90);
+        pkr.animTimer = setTimeout(function () { if (pkr) pkr.animating = false; }, 380 + idxs.length * 95);
       }
       function pkrSkipAnim() {
         if (!pkr || !pkr.animating) return;
         pkr.animating = false;
         if (pkr.animTimer) { clearTimeout(pkr.animTimer); pkr.animTimer = null; }
-        var els = document.querySelectorAll("#pkr-body .pkr-card-in");
-        for (var i = 0; i < els.length; i++) els[i].classList.remove("pkr-card-in");
+        var els = document.querySelectorAll("#pkr-body .pkr-deal-in");
+        for (var i = 0; i < els.length; i++) els[i].classList.remove("pkr-deal-in");
       }
       function pkrDeal() {
         if (!pkr || pkr.phase !== "bet") return;
@@ -16330,7 +16455,7 @@
           return;
         }
         /* The bet and the deck land in ONE save: if the write
-           fails, both roll back and no hand exists. */
+           fails, both roll back and no match exists. */
         var walletBefore = progress.wallet;
         progress.wallet = walletBefore - pkr.bet;
         st.pending = { deck: pkShuffledDeck(), bet: pkr.bet };
@@ -16343,7 +16468,9 @@
         }
         pkr.cards = st.pending.deck.slice(0, 5);
         pkr.holds = [false, false, false, false, false];
-        pkr.outcome = null;
+        pkr.showdown = null;
+        pkr.revealed = 0;
+        pkr.frozen = null;
         pkr.hintOn = false;
         pkr.phase = "hold";
         RA.sfx.coin();
@@ -16383,29 +16510,65 @@
         var pending = st.pending;
         if (!pending) { pkrRender(); return; }
         var bet = pending.bet;
+        var deck = pending.deck;
+        /* The player's draw: dealt cards are deck[0..4], hers
+           deck[5..9]; replacements come from deck[10] onward,
+           the player's first, then hers. */
         var finalCards = [];
-        var next = 5;
-        for (var i = 0; i < 5; i++) {
-          if (pkr.holds[i]) finalCards.push(pending.deck[i]);
-          else { finalCards.push(pending.deck[next]); next++; }
+        var next = 10;
+        var i;
+        for (i = 0; i < 5; i++) {
+          if (pkr.holds[i]) finalCards.push(deck[i]);
+          else { finalCards.push(deck[next]); next++; }
         }
-        var rank = pkEvaluate(finalCards);
-        var payout = (PK_MULTIPLIERS[rank] || 0) * bet;
+        var dealerDealt = deck.slice(5, 10);
+        var dealerHolds = pkDealerHolds(dealerDealt);
+        var dealerCards = [];
+        var dealerDraws = 0;
+        for (i = 0; i < 5; i++) {
+          if (dealerHolds[i]) dealerCards.push(dealerDealt[i]);
+          else { dealerCards.push(deck[next]); next++; dealerDraws++; }
+        }
+        var playerScore = pkHandScore(finalCards);
+        var dealerScore = pkHandScore(dealerCards);
+        var rank = playerScore[0] || 0;
+        var dealerRank = dealerScore[0] || 0;
+        var cmp = pkCompareScores(playerScore, dealerScore);
+        var outcome = cmp > 0 ? "win" : cmp < 0 ? "lose" : "draw";
+        var payout = outcome === "win" ? bet * 2 : outcome === "draw" ? bet : 0;
         var sentence = pkrBuildSentence(pkr.cards, pkr.holds, rank);
-        var replaced = pkr.holds.map(function (held, i) { return held ? -1 : i; }).filter(function (i) { return i >= 0; });
+        var replaced = pkr.holds.map(function (held, ix) { return held ? -1 : ix; }).filter(function (ix) { return ix >= 0; });
         /* Settle exactly once: every mutation is snapshotted,
-           and a failed save rolls them ALL back — the hand
+           and a failed save rolls them ALL back — the match
            stays pending with its bet paid, and pressing DRAW
-           again settles the same hand from the same deck. */
+           again settles the same match from the same deck. */
         var snap = {
-          wallet: progress.wallet, hands: st.hands, wagered: st.wagered, returned: st.returned,
-          counts: st.counts.slice(), bestHand: st.bestHand,
+          wallet: progress.wallet, hands: st.hands, wins: st.wins, draws: st.draws, losses: st.losses,
+          wagered: st.wagered, returned: st.returned, counts: st.counts.slice(), bestHand: st.bestHand,
           maxWin: { payout: st.maxWin.payout, bet: st.maxWin.bet, rank: st.maxWin.rank }
         };
-        var prevBestRank = st.bestHand ? st.bestHand.rank : 0;
-        var isBestHand = rank >= 1 && rank > prevBestRank;
-        var isMaxWin = payout > st.maxWin.payout;
+        /* The display freezes on the pre-settle record and
+           wallet until the result lands, so neither the coin
+           count nor the record strip can spoil the showdown
+           while her cards are still flipping (the main
+           build's rule). */
+        var frozen = {
+          hands: snap.hands, wins: snap.wins, draws: snap.draws, losses: snap.losses,
+          wagered: snap.wagered, returned: snap.returned, counts: snap.counts,
+          bestHand: snap.bestHand, maxWin: snap.maxWin, wallet: snap.wallet
+        };
+        /* The best-hand record is for hands WON with only: a
+           losing or drawn finish still counts in the tally and
+           the category counts, but it never becomes the slot's
+           "best hand", and only a win can raise the biggest
+           win. */
+        var prevBestRank = st.bestHand ? st.bestHand.rank : -1;
+        var isBestHand = outcome === "win" && rank > prevBestRank;
+        var isMaxWin = outcome === "win" && payout > st.maxWin.payout;
         st.hands += 1;
+        if (outcome === "win") st.wins += 1;
+        else if (outcome === "draw") st.draws += 1;
+        else st.losses += 1;
         st.wagered += bet;
         st.returned += payout;
         st.counts[rank] = (st.counts[rank] || 0) + 1;
@@ -16415,7 +16578,8 @@
         if (payout > 0) progress.wallet = walletBalance() + payout;
         if (!saveProgress()) {
           progress.wallet = snap.wallet;
-          st.hands = snap.hands; st.wagered = snap.wagered; st.returned = snap.returned;
+          st.hands = snap.hands; st.wins = snap.wins; st.draws = snap.draws; st.losses = snap.losses;
+          st.wagered = snap.wagered; st.returned = snap.returned;
           st.counts = snap.counts; st.bestHand = snap.bestHand; st.maxWin = snap.maxWin;
           st.pending = pending;
           pkr.failure = T("記録を保存できませんでした");
@@ -16423,19 +16587,71 @@
           return;
         }
         pkr.cards = finalCards;
-        pkr.outcome = { rank: rank, payout: payout, isBestHand: isBestHand, isMaxWin: isMaxWin, sentence: sentence };
-        pkr.phase = "result";
-        if (rank >= 7 && payout > 0) RA.sfx.clear();
-        else if (payout > 0) RA.sfx.coin();
+        pkr.showdown = { dealerCards: dealerCards, dealerRank: dealerRank, dealerDraws: dealerDraws, outcome: outcome, payout: payout, isBestHand: isBestHand, isMaxWin: isMaxWin, sentence: sentence };
+        pkr.revealed = 0;
+        pkr.frozen = frozen;
         pkrBeginAnim(replaced);
+        pkrRunShowdown();
         pkrRender();
+      }
+      /* The showdown sequence, run off the settled match: her
+         draw is announced first (she "exchanges" behind her
+         card backs), then her cards flip over one by one,
+         then the result lands. Tapping her side skips straight
+         to the result. */
+      function pkrRunShowdown() {
+        var sd = pkr.showdown;
+        pkr.phase = "dealer";
+        pkrLater(function () {
+          if (!pkr || pkr.showdown !== sd) return;
+          pkr.phase = "reveal";
+          pkrRender();
+          for (var i = 1; i <= 5; i++) {
+            (function (n) {
+              pkrLater(function () {
+                if (!pkr || pkr.showdown !== sd) return;
+                pkr.revealed = n;
+                RA.sfx.click();
+                pkrRender();
+                if (n === 5) {
+                  pkrLater(function () { if (pkr && pkr.showdown === sd) pkrLandResult(); }, 350);
+                }
+              }, 260 + n * 430);
+            })(i);
+          }
+        }, 1250);
+      }
+      /* The moment the result lands: the phase flips, the
+         settled wallet and record arrive together, and a win
+         gets its sound. Until this runs, nothing on screen
+         reveals how the showdown ended. */
+      function pkrLandResult() {
+        if (!pkr || !pkr.showdown) return;
+        pkrClearTimers();
+        pkr.phase = "result";
+        pkr.frozen = null;
+        if (pkr.showdown.outcome === "win") {
+          if (pkr.showdown.isMaxWin) RA.sfx.clear();
+          else RA.sfx.coin();
+        }
+        pkrRender();
+      }
+      function pkrSkipShowdown() {
+        if (!pkr || (pkr.phase !== "dealer" && pkr.phase !== "reveal") || !pkr.showdown) return;
+        pkrClearTimers();
+        pkr.animating = false;
+        pkr.revealed = 5;
+        pkrLandResult();
       }
       function pkrAgain() {
         if (!pkr) return;
         RA.unlockAudio();
         RA.sfx.click();
+        pkrClearTimers();
         pkr.failure = null;
-        pkr.outcome = null;
+        pkr.showdown = null;
+        pkr.revealed = 0;
+        pkr.frozen = null;
         pkr.cards = [];
         pkr.holds = [false, false, false, false, false];
         pkr.fresh = [];
@@ -16465,43 +16681,67 @@
         pkr.holds = pkr.holds.map(function (h, j) { return j === i ? !h : h; });
         pkrRender();
       }
-      function pkrCardHtml(card, i) {
+      function pkrCardLabel(card) {
+        return (PK_RANK_LABELS[pkRankOf(card)] || "") + "・" + ((isEn() ? PK_SUIT_NAMES_EN : PK_SUIT_NAMES_JA)[pkSuitOf(card)] || "");
+      }
+      /* One of the world's own cards. `small` is her size
+         across the table. Face cards (J/Q/K) wear their
+         portrait in the centre; the A and the number cards
+         carry one big suit icon — no pip layouts, by the
+         deck's design. */
+      function pkrCardHtml(card, opts) {
         var rank = pkRankOf(card), suit = pkSuitOf(card);
         var red = suit === 1 || suit === 2;
-        var held = pkr.phase === "hold" && !!pkr.holds[i];
-        var fresh = pkr.animating && pkr.fresh.indexOf(i) >= 0;
-        var winLift = pkr.phase === "result" && pkr.outcome && pkr.outcome.payout > 0;
-        var cls = "pkr-card" + (fresh ? " pkr-card-in" : "") + (winLift ? " pkr-win-lift" : "") + (held ? " held" : "") + (pkr.hintOn && held ? " hint" : "");
+        var suitImg = PK_SUIT_IMGS[suit] || PK_SUIT_IMGS[0];
+        var faceImg = PK_FACE_IMGS[rank];
+        var cls = "pkr-card" + (opts.small ? " small" : "") +
+          (opts.fresh ? " pkr-deal-in" : "") + (opts.flip ? " pkr-flip-in" : "") +
+          (opts.winLift ? " pkr-win-lift" : "") + (opts.held ? " held" : "") +
+          (opts.hint && opts.held ? " hint" : "");
         var style = "";
-        if (fresh) style = ' style="animation-delay:' + (pkr.fresh.indexOf(i) * 85) + 'ms"';
-        else if (winLift) style = ' style="animation-delay:' + (i * 55) + 'ms"';
-        var label = (PK_RANK_LABELS[rank] || "") + (PK_SUIT_GLYPHS[suit] || "");
-        var aria = pkr.phase === "hold"
-          ? T(held ? "{card}のホールドを外す" : "{card}をホールドする", { card: label })
-          : label;
-        return '<button type="button" class="' + cls + '" data-pkr-card="' + i + '"' + style +
-          ' aria-label="' + escHtml(aria) + '"' +
-          (pkr.phase === "hold" ? ' aria-pressed="' + (held ? "true" : "false") + '"' : " disabled") + ">" +
-          '<span class="rk' + (red ? " red" : "") + '">' + escHtml(PK_RANK_LABELS[rank] || "") + '<span class="su">' + (PK_SUIT_GLYPHS[suit] || "") + "</span></span>" +
-          '<span class="big' + (red ? " red" : "") + '" aria-hidden="true">' + (PK_SUIT_GLYPHS[suit] || "") + "</span>" +
-          '<span class="holdslot">' + (held ? '<span class="pkr-hold">HOLD</span>' : "") + "</span></button>";
+        if (opts.fresh) style = ' style="animation-delay:' + ((opts.freshOrder || 0) * 85) + 'ms"';
+        else if (opts.winLift) style = ' style="animation-delay:' + ((opts.liftDelay || 0) * 55) + 'ms"';
+        var inner =
+          '<span class="rk' + (red ? " red" : "") + '">' + escHtml(PK_RANK_LABELS[rank] || "") + '<img src="' + suitImg + '" alt="" draggable="false" /></span>' +
+          '<span class="mid" aria-hidden="true">' + (faceImg
+            ? '<img class="face' + (rank === 10 ? " q" : "") + '" src="' + faceImg + '" alt="" draggable="false" />'
+            : '<img class="big-suit" src="' + suitImg + '" alt="" draggable="false" />') + "</span>" +
+          '<span class="holdslot">' + (opts.held ? '<span class="pkr-hold">HOLD</span>' : "") + "</span>";
+        if (opts.tappable) {
+          var label = pkrCardLabel(card);
+          var aria = pkr.phase === "hold"
+            ? T(opts.held ? "{card}のホールドを外す" : "{card}をホールドする", { card: label })
+            : label;
+          return '<button type="button" class="' + cls + '" data-pkr-card="' + opts.index + '"' + style +
+            ' aria-label="' + escHtml(aria) + '"' +
+            (pkr.phase === "hold" ? ' aria-pressed="' + (opts.held ? "true" : "false") + '"' : " disabled") + ">" + inner + "</button>";
+        }
+        return '<div class="' + cls + '" role="img" aria-label="' + escHtml(pkrCardLabel(card)) + '"' + style + ">" + inner + "</div>";
+      }
+      function pkrCardBackHtml(small, flip) {
+        return '<div class="pkr-cardback' + (small ? " small" : "") + (flip ? " pkr-flip-in" : "") + '" aria-hidden="true"><img src="assets/be13a3a3c010c3c7.webp" alt="" draggable="false" /></div>';
       }
       function pkrMiniCardHtml(c) {
         var suit = pkSuitOf(c);
         var red = suit === 1 || suit === 2;
-        return '<span class="pkr-mini' + (red ? " red" : "") + '">' + escHtml((PK_RANK_LABELS[pkRankOf(c)] || "") + (PK_SUIT_GLYPHS[suit] || "")) + "</span>";
+        return '<span class="pkr-mini' + (red ? " red" : "") + '">' + escHtml(PK_RANK_LABELS[pkRankOf(c)] || "") + '<img src="' + (PK_SUIT_IMGS[suit] || PK_SUIT_IMGS[0]) + '" alt="" draggable="false" /></span>';
       }
       function pkrRender() {
         if (!pkr) return;
         $("pkr-title").textContent = T("にんじんポーカー");
         $("pkr-quit").textContent = T("やめる");
-        $("pkr-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
         var st = pkStats();
-        /* Live read of the hand on the table: its name as it
+        /* While the showdown runs, the wallet and the record
+           strip keep showing the pre-settle snapshot (see
+           pkrDraw), so the result is never spoiled early. */
+        var dst = pkr.frozen || st;
+        var walletShown = pkr.frozen ? pkr.frozen.wallet : walletBalance();
+        $("pkr-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletShown) }));
+        /* Live read of the player's hand: its name as it
            stands, the one-card draw note for the current hold
            selection (or, before anything is held, for the best
            4-card subset), and the plain warning that a pair
-           below Jacks pays nothing. */
+           below Jacks is the weakest hand at this table. */
         var currentRank = pkr.cards.length === 5 ? pkEvaluate(pkr.cards) : 0;
         var lowPairRank = pkr.cards.length === 5 ? pkSinglePairRank(pkr.cards) : -1;
         var drawNote = null;
@@ -16518,8 +16758,6 @@
             drawNote = bestNote;
           }
         }
-        var reachable = pkr.phase === "hold" && pkr.cards.length === 5 ? pkReachableRanks(pkr.cards, pkr.holds) : null;
-        var highlightRank = pkr.phase === "result" && pkr.outcome ? pkr.outcome.rank : pkr.phase === "hold" ? currentRank : -1;
         /* status line */
         var statusHtml = "";
         if (pkr.phase === "bet") {
@@ -16527,91 +16765,130 @@
         } else if (pkr.phase === "hold") {
           statusHtml = '<p class="st-main">' + escHtml(currentRank > 0 ? pkHandName(currentRank) : T("役なし")) +
             (drawNote !== null ? '<span class="pkr-note-chip">' + escHtml(T("{hand}まであと1枚", { hand: pkHandName(drawNote) })) + "</span>" : "") + "</p>" +
-            (lowPairRank >= 0 && lowPairRank < 9 && currentRank === 0
-              ? '<p class="st-sub warn">' + escHtml(T("そのペアはJ未満なので配当がありません")) + "</p>"
+            (lowPairRank >= 0 && lowPairRank < 9 && currentRank === 1
+              ? '<p class="st-sub warn">' + escHtml(T("そのペアはJ未満の弱いペア。彼女の役に負けやすい")) + "</p>"
               : '<p class="st-sub">' + escHtml(T("残すカードをタップして「交換する」")) + "</p>");
-        } else if (pkr.phase === "result" && pkr.outcome) {
-          if (pkr.outcome.payout > 0) {
-            statusHtml = '<p class="st-main win">' + escHtml(T("WIN {n} コイン！", { n: fmtNum(pkr.outcome.payout) })) +
-              (pkr.outcome.isBestHand ? '<span class="pkr-note-inline"> ' + escHtml(T("最高の役を更新！")) + "</span>" : "") +
-              (!pkr.outcome.isBestHand && pkr.outcome.isMaxWin ? '<span class="pkr-note-inline"> ' + escHtml(T("最大勝利を更新！")) + "</span>" : "") + "</p>";
+        } else if (pkr.phase === "dealer") {
+          statusHtml = '<p class="st-main">' + escHtml(T("彼女の交換中…")) + "</p>";
+        } else if (pkr.phase === "reveal") {
+          statusHtml = '<p class="st-main win">' + escHtml(T("対決！")) + "</p>";
+        } else if (pkr.phase === "result" && pkr.showdown) {
+          var sd = pkr.showdown;
+          if (sd.outcome === "win") {
+            statusHtml = '<p class="st-main win">' + escHtml(T("WIN {n} コイン！", { n: fmtNum(sd.payout) })) +
+              (sd.isBestHand ? '<span class="pkr-note-inline"> ' + escHtml(T("最高の役を更新！")) + "</span>" : "") +
+              (!sd.isBestHand && sd.isMaxWin ? '<span class="pkr-note-inline"> ' + escHtml(T("最大勝利を更新！")) + "</span>" : "") + "</p>";
+          } else if (sd.outcome === "draw") {
+            statusHtml = '<p class="st-main">' + escHtml(T("引き分け！ ベットが戻ってきた")) + "</p>";
           } else {
-            statusHtml = '<p class="st-main">' + escHtml(pkHandName(pkr.outcome.rank)) + "</p>";
+            statusHtml = '<p class="st-main">' + escHtml(T("彼女の勝ち…")) + "</p>";
           }
-          statusHtml += '<p class="st-sub">' + escHtml(pkr.outcome.sentence) + "</p>";
+          statusHtml += '<p class="st-sub">' + escHtml(T("あなた {a} ／ 彼女 {b}", { a: pkHandName(currentRank), b: pkHandName(sd.dealerRank) })) + "</p>" +
+            '<p class="st-sub">' + escHtml(sd.sentence) + "</p>";
         }
-        /* cards */
+        /* the player's cards */
         var cardsHtml = "";
         if (pkr.phase === "bet") {
-          for (var bi = 0; bi < 5; bi++) cardsHtml += '<div class="pkr-cardback" aria-hidden="true">♦</div>';
+          for (var bi = 0; bi < 5; bi++) cardsHtml += pkrCardBackHtml(false, false);
         } else {
-          cardsHtml = pkr.cards.map(function (c, i) { return pkrCardHtml(c, i); }).join("");
+          cardsHtml = pkr.cards.map(function (c, i) {
+            return pkrCardHtml(c, {
+              tappable: true, index: i,
+              held: pkr.phase === "hold" && !!pkr.holds[i],
+              fresh: pkr.animating && pkr.fresh.indexOf(i) >= 0,
+              freshOrder: pkr.fresh.indexOf(i),
+              winLift: pkr.phase === "result" && !!pkr.showdown && pkr.showdown.outcome === "win",
+              liftDelay: i,
+              hint: pkr.hintOn
+            });
+          }).join("");
         }
         /* controls */
         var controlsHtml = "";
         if (pkr.phase === "bet") {
           controlsHtml += '<span class="pkr-bet-group" role="group" aria-label="' + escHtml(T("ベット")) + '">' +
             '<span class="pkr-bet-label">' + escHtml(T("ベット")) + "</span>" +
-            '<button type="button" class="pkr-step" data-pkr-bet="-1" aria-label="' + escHtml(T("ベットを減らす")) + '"' + (pkr.bet <= 1 ? " disabled" : "") + ">−</button>" +
-            '<span class="pkr-bet-num" aria-live="polite">' + pkr.bet + "</span>" +
-            '<button type="button" class="pkr-step" data-pkr-bet="1" aria-label="' + escHtml(T("ベットを増やす")) + '"' + (pkr.bet >= 5 ? " disabled" : "") + ">＋</button>" +
-            '<button type="button" class="pkr-max" data-pkr-bet="max" aria-label="' + escHtml(T("ベットを最大にする")) + '">MAX</button></span>';
+            PK_BET_TIERS.map(function (tier) {
+              return '<button type="button" class="pkr-chip' + (pkr.bet === tier ? " sel" : "") + '" data-pkr-tier="' + tier + '" aria-pressed="' + (pkr.bet === tier ? "true" : "false") + '" aria-label="' + escHtml(T("ベットを{n}枚にする", { n: tier })) + '">' + tier + "</button>";
+            }).join("") + "</span>";
         } else {
           controlsHtml += '<span class="pkr-bet-chip">' + escHtml(T("ベット {n} 枚", { n: pkr.bet })) + "</span>";
         }
         if (pkr.phase === "hold") {
           controlsHtml += '<button type="button" class="pkr-hint-btn' + (pkr.hintOn ? " on" : "") + '" id="pkr-hint" aria-label="' + escHtml(T("ヒント：残すべきカードを示す")) + '">' + escHtml(T("ヒント")) + "</button>";
         }
-        controlsHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
-          escHtml(pkr.phase === "bet" ? T("カードを配る") : pkr.phase === "hold" ? T("カードを交換する") : T("もう一度あそぶ")) + '">' +
-          escHtml(pkr.phase === "bet" ? T("配る") : pkr.phase === "hold" ? T("交換する") : T("もう一度")) + "</button>";
-        /* personal record strip: the best hand ever made (with
-           its cards and date), the biggest win, and the running
-           totals. No board — this is the whole record. */
+        if (pkr.phase === "bet" || pkr.phase === "hold" || pkr.phase === "result") {
+          controlsHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
+            escHtml(pkr.phase === "bet" ? T("カードを配る") : pkr.phase === "hold" ? T("カードを交換する") : T("もう一度あそぶ")) + '">' +
+            escHtml(pkr.phase === "bet" ? T("配る") : pkr.phase === "hold" ? T("交換する") : T("もう一度")) + "</button>";
+        } else {
+          controlsHtml += '<span class="pkr-bet-chip">' + escHtml(T("対決中…")) + "</span>";
+        }
+        /* Her portrait for the moment: dealing while cards
+           move, her reaction once the showdown lands, the
+           draw pose on a tie, and her waiting pose the rest of
+           the time. */
+        var dealerImg = PK_DEALER_IMGS.idle;
+        if (pkr.phase === "result" && pkr.showdown) {
+          dealerImg = pkr.showdown.outcome === "win" ? PK_DEALER_IMGS.win : pkr.showdown.outcome === "lose" ? PK_DEALER_IMGS.lose : PK_DEALER_IMGS.draw;
+        } else if (pkr.animating || pkr.phase === "dealer") {
+          dealerImg = PK_DEALER_IMGS.deal;
+        }
+        var herStatus = "";
+        if (pkr.phase === "bet" || pkr.phase === "hold") {
+          herStatus = T("対決まで裏向き");
+        } else if (pkr.phase === "dealer") {
+          herStatus = pkr.showdown && pkr.showdown.dealerDraws > 0
+            ? T("彼女は{n}枚交換した", { n: pkr.showdown.dealerDraws })
+            : T("彼女は交換しなかった");
+        } else if (pkr.showdown) {
+          herStatus = T("彼女の役 {hand}", { hand: pkHandName(pkr.showdown.dealerRank) });
+        }
+        var herCardsHtml = "";
+        for (var hi = 0; hi < 5; hi++) {
+          var dc = pkr.showdown ? pkr.showdown.dealerCards[hi] : undefined;
+          var faceUp = dc !== undefined && (pkr.phase === "result" || (pkr.phase === "reveal" && hi < pkr.revealed));
+          if (faceUp) {
+            herCardsHtml += pkrCardHtml(dc, { small: true, flip: pkr.phase === "reveal" && hi === pkr.revealed - 1 });
+          } else {
+            herCardsHtml += pkrCardBackHtml(true, pkr.phase === "dealer");
+          }
+        }
+        /* Personal record: matches and the win / draw / loss
+           tally, the best hand ever won with (its cards and
+           date), the biggest win, and the running totals. No
+           board — this is the whole record. */
         var recordHtml = "";
-        if (st.hands > 0) {
-          var net = st.returned - st.wagered;
-          var rec = "";
-          if (st.bestHand) {
+        if (dst.hands > 0) {
+          var net = dst.returned - dst.wagered;
+          var rec = '<span><span class="k">' + escHtml(T("対戦記録")) + "</span> " +
+            escHtml(T("{n} 戦", { n: fmtNum(dst.hands) })) + " ・ " +
+            escHtml(T("{w}勝 {l}敗 {d}分", { w: fmtNum(dst.wins), l: fmtNum(dst.losses), d: fmtNum(dst.draws) })) + "</span>";
+          if (dst.bestHand) {
             var atText = "";
-            if (st.bestHand.at) {
-              var d = new Date(st.bestHand.at);
+            if (dst.bestHand.at) {
+              var d = new Date(dst.bestHand.at);
               if (!isNaN(d.getTime())) atText = d.toLocaleDateString(isEn() ? "en-US" : "ja-JP");
             }
-            rec += '<span style="display:inline-flex;align-items:center;gap:0.35rem"><span class="k">' + escHtml(T("最高の役")) + '</span>' +
-              '<span class="pkr-minicards" aria-hidden="true">' + st.bestHand.cards.map(pkrMiniCardHtml).join("") + "</span>" +
-              '<span style="font-weight:900">' + escHtml(pkHandName(st.bestHand.rank)) + "</span>" +
+            rec += '<span style="display:inline-flex;align-items:center;gap:0.35rem"><span class="k">' + escHtml(T("勝った最高の役")) + "</span>" +
+              '<span class="pkr-minicards" aria-hidden="true">' + dst.bestHand.cards.map(pkrMiniCardHtml).join("") + "</span>" +
+              '<span style="font-weight:900">' + escHtml(pkHandName(dst.bestHand.rank)) + "</span>" +
               (atText ? '<span class="dim">' + escHtml(atText) + "</span>" : "") + "</span>";
           } else {
-            rec += '<span class="k">' + escHtml(T("最高の役 まだなし")) + "</span>";
+            rec += '<span class="k">' + escHtml(T("勝った最高の役 まだなし")) + "</span>";
           }
-          if (st.maxWin.payout > 0) {
-            rec += '<span><span class="k">' + escHtml(T("最大勝利")) + "</span> " + escHtml(T("{n} コイン", { n: fmtNum(st.maxWin.payout) })) +
-              '<span class="dim">（' + escHtml(T("ベット {n} 枚", { n: st.maxWin.bet })) + "・" + escHtml(pkHandName(st.maxWin.rank)) + "）</span></span>";
+          if (dst.maxWin.payout > 0) {
+            rec += '<span><span class="k">' + escHtml(T("最大勝利")) + "</span> " + escHtml(T("{n} コイン", { n: fmtNum(dst.maxWin.payout) })) +
+              '<span class="dim">（' + escHtml(T("ベット {n} 枚", { n: dst.maxWin.bet })) + "・" + escHtml(pkHandName(dst.maxWin.rank)) + "）</span></span>";
           }
           rec += '<span><span class="k">' + escHtml(T("通算")) + "</span> " +
-            escHtml(T("{n} ハンド", { n: fmtNum(st.hands) })) + " ・ " +
-            escHtml(T("賭け総額 {n}", { n: fmtNum(st.wagered) })) + " ・ " +
-            escHtml(T("回収総額 {n}", { n: fmtNum(st.returned) })) + " ・ " +
+            escHtml(T("賭け総額 {n}", { n: fmtNum(dst.wagered) })) + " ・ " +
+            escHtml(T("回収総額 {n}", { n: fmtNum(dst.returned) })) + " ・ " +
             '<span class="' + (net > 0 ? "net-pos" : net < 0 ? "net-neg" : "") + '">' + escHtml(T("ネット {n}", { n: (net > 0 ? "+" : "") + fmtNum(net) })) + "</span></span>";
           recordHtml = '<div class="pkr-rec">' + rec + "</div>" + miniResetRowHtml("poker");
         } else {
-          recordHtml = '<p style="margin:0;font-size:11px;font-weight:700;color:var(--dim)">' + escHtml(T("記録はまだありません。最高の役や最大勝利がここに残ります。")) + "</p>";
+          recordHtml = '<p style="margin:0;font-size:11px;font-weight:700;color:var(--dim)">' + escHtml(T("記録はまだありません。彼女との対戦記録がここに残ります。")) + "</p>";
         }
-        /* paytable: always on screen. The current hand's row
-           lights gold; rows still reachable from the current
-           hold carry a ●; each row keeps its make-count. */
-        var rowsHtml = PK_PAYTABLE_RANKS.map(function (rank) {
-          var isCurrent = rank === highlightRank && highlightRank > 0;
-          var isReachable = reachable !== null && reachable.has(rank);
-          var count = st.counts[rank] || 0;
-          var mult = PK_MULTIPLIERS[rank] || 0;
-          return '<tr' + (isCurrent ? ' class="cur"' : "") + '><td class="nm' + (isReachable && !isCurrent ? " reach" : "") + '">' +
-            (isReachable && !isCurrent ? '<span class="dot" aria-hidden="true">●</span>' : "") +
-            escHtml(rank === 1 ? T("J以上のワンペア") : pkHandName(rank)) +
-            (count > 0 ? '<span class="cnt">' + escHtml(T("{n}回達成", { n: count })) + "</span>" : "") +
-            '</td><td class="mult">×' + fmtNum(mult) + '</td><td class="pay">' + fmtNum(mult * pkr.bet) + "</td></tr>";
-        }).join("");
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
@@ -16619,25 +16896,27 @@
           '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" +
           '<div class="pkr-controls">' + controlsHtml + "</div>" +
           (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
-          '<div class="pkr-record-wrap"><div class="pkr-panel">' + recordHtml + "</div></div>" +
           "</div>" +
-          '<div class="pkr-side"><div class="pkr-panel">' +
-          '<div class="pkr-pay-head"><h3>' + escHtml(T("配当表")) + "</h3><span>" + escHtml(T("ベット {n} 枚の配当", { n: pkr.bet })) + "</span></div>" +
-          '<table class="pkr-pay"><tbody>' + rowsHtml + "</tbody></table>" +
-          (pkr.phase === "hold" ? '<p class="pkr-pay-note">' + escHtml(T("●は今のホールドで届く役")) + "</p>" : "") +
-          "</div></div>";
+          '<div class="pkr-side">' +
+          '<div class="pkr-dealer" id="pkr-dealer-panel">' +
+          '<div class="pkr-frame"><img class="pkr-dealer-img" src="' + dealerImg + '" alt="' + escHtml(T("ディーラーの彼女")) + '" draggable="false" /></div>' +
+          '<div class="pkr-her-head"><h3>' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-her-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
+          '<div class="pkr-her-cards">' + herCardsHtml + "</div>" +
+          "</div>" +
+          '<div class="pkr-panel">' + recordHtml + "</div>" +
+          "</div>";
         body.querySelectorAll("[data-pkr-card]").forEach(function (btn) {
           btn.addEventListener("click", function () { pkrToggleHold(Number(btn.getAttribute("data-pkr-card"))); });
         });
         var cardsEl = $("pkr-cards");
         if (cardsEl) cardsEl.addEventListener("click", function () { pkrSkipAnim(); });
-        body.querySelectorAll("[data-pkr-bet]").forEach(function (btn) {
+        var dealerPanel = $("pkr-dealer-panel");
+        if (dealerPanel) dealerPanel.addEventListener("click", function () { pkrSkipShowdown(); });
+        body.querySelectorAll("[data-pkr-tier]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             if (!pkr || pkr.phase !== "bet") return;
-            var v = btn.getAttribute("data-pkr-bet");
             RA.sfx.click();
-            if (v === "max") pkr.bet = 5;
-            else pkr.bet = Math.max(1, Math.min(5, pkr.bet + Number(v)));
+            pkr.bet = Number(btn.getAttribute("data-pkr-tier")) || 10;
             pkrRender();
           });
         });
@@ -16648,7 +16927,7 @@
           if (!pkr) return;
           if (pkr.phase === "bet") pkrDeal();
           else if (pkr.phase === "hold") pkrDraw();
-          else pkrAgain();
+          else if (pkr.phase === "result") pkrAgain();
         });
         bindMiniReset(body, "poker", { onDone: function () { if (pkr) pkrRender(); } });
       }
