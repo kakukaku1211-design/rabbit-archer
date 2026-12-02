@@ -2372,6 +2372,20 @@
       .mini-rank-btn .sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 11px; font-weight: 700; color: var(--dim); }
       .mini-rank-btn .arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: var(--dim); }
       .mini-rank-overlay { z-index: 65; }
+      /* the mini-game menu's fixed ranking band (fix, synced
+         from the main build, 2026-12-02): the header and the
+         ランキング band live OUTSIDE the scroll area — the
+         menu is a fixed full-screen column on its own solid
+         background, the band is a fully opaque strip inside
+         that fixed header, and only the cards below it
+         scroll, so a card can never slip under the band or
+         show through it (the video showed card text shining
+         through the band while scrolling). */
+      #screen-mini { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--bg); }
+      #screen-mini .wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 0; }
+      #screen-mini .wrap > *:not(.mini-cards) { flex: none; }
+      #screen-mini .mini-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+      @media (orientation: landscape) { #screen-mini .wrap { max-width: 36rem; } }
       .mr-lead { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       #mr-body { min-height: 0; overflow-y: auto; padding-bottom: 0.25rem; }
       .mini-cards { margin-top: 0.9rem; display: grid; gap: 0.75rem; }
@@ -2781,6 +2795,13 @@
       .pin-status.rush { background: #e8762c; color: #fff7ea; }
       .pin-status.saver { background: rgba(242,193,78,0.85); color: #5a3d08; }
       .pin-status.tilt { background: #b5443c; color: #fbf8ef; }
+      .pin-status.multi { background: #b5443c; color: #fbf8ef; }
+      /* the one-line objective (design-research pass): what
+         to shoot next, in one glance — the same target the
+         table itself is flashing. The row keeps its height
+         whether or not it has text, so the fixed one-screen
+         table layout never shifts under it. */
+      .pin-objective { margin: 0.2rem 0 0; height: 15px; flex: none; text-align: center; font-size: 11px; font-weight: 900; line-height: 15px; color: #f2c14e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .pin-main { position: relative; margin-top: 0.375rem; flex: 1; min-height: 0; display: flex; flex-direction: column; }
       .pin-stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
       .pin-stage { position: relative; height: min(100%, calc(min(92vw, 400px, max(120px, calc((100dvh - 168px) * 0.625))) * 1.6)); aspect-ratio: 400 / 640; max-width: 100%; overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -3543,6 +3564,7 @@
         </div>
         <div class="pin-hud" id="pin-hud"></div>
         <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
+        <p class="pin-objective" id="pin-objective" aria-live="polite"></p>
         <div class="pin-main">
           <div class="pin-stage-wrap">
           <div class="pin-stage" id="pin-stage">
@@ -3951,6 +3973,22 @@
         "準備中…": "Getting ready…",
         "結果を保存中…": "Saving the result…",
         "もう一度送る": "Send again",
+        /* pinball design-research pass (2026-12-02): the new
+           strings live here because the distribution game
+           bundle predates them — copied from the main build's
+           dictionary. */
+        "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。": "10 coins a play, 3 balls! Light up CARROT with bumpers, lanes and targets to trigger Carrot Rush. Every 200 points earns 1 coin back (up to 50).",
+        "ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点＆セーバー+5秒！ バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。": "3 balls, 10 coins a play. Tap the left half of the screen for the left flipper, the right half for the right flipper, and the top of the table to nudge it (nudge too much and the table TILTS — flippers stop). Hold a flipper up and the ball settles on it — catch and hold it there. Hold the launch button to charge, and release inside the gauge's gold zone for a +300 Skill Shot and +5 seconds of Ball Saver! Every bumper hit — and every lane and target — lights one more letter of C-A-R-R-O-T; light them all to start Carrot Rush: 20 seconds of triple bumper scores. Spell CARROT again during the Rush for Multiball (all scores doubled, and the ramp pays a +500 Jackpot)! Riding the right ramp pays +150 and hands the ball back to the LEFT flipper. The triangular slingshots above the flippers kick the ball sideways for +20. A drain within 10 seconds of a launch (plus a 2-second grace after the lamp stops) is rescued once by the Ball Saver while the SHOOT AGAIN lamp between the flippers is lit — starting a Rush lights it again. Bumpers score 80, targets 150 (all three earns a 500 bonus), passing a lane 50. When a ball is lost, its rushes, ramp rides and bumper hits are counted up as a bonus. When the game ends, every 200 points returns 1 coin (up to 50).",
+        "あと{n}回バンパーでラッシュ": "{n} more bumper hits to Rush",
+        "ラッシュ中！ あと{n}文字でマルチボール": "Rush! {n} more letters for Multiball",
+        "マルチボール！ ランプでジャックポット+500": "Multiball! Shoot the ramp for a +500 Jackpot",
+        "金色ゾーンで離してスキルショット！": "Release in the gold zone for a Skill Shot!",
+        "ボーナス集計中…": "Counting the bonus…",
+        "ボーナス": "BONUS",
+        "ラッシュ": "RUSH",
+        "ランプ": "Ramp",
+        "バンパー": "Bumpers",
+        "マルチボール！": "Multiball!",
         "やめる": "Quit"
       };
       function T(jp, vars) {
@@ -10472,7 +10510,7 @@
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
-        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ レーンとターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
+        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
       function miniOf() {
@@ -12246,7 +12284,28 @@
          and the button reads 「離して発射！」 over a gold power
          strip. Opening the table in landscape also shows a
          one-time portrait hint card, dismissed for good on
-         this device only (PB_PORTRAIT_HINT_KEY). */
+         this device only (PB_PORTRAIT_HINT_KEY).
+         Design-research pass (synced from the main build,
+         2026-12-02, against the popular-pinball research
+         report): gravity re-measured (a top-to-flipper fall
+         takes ~0.95s); a HELD flipper cradles the ball
+         (near-zero bounce, no trampoline) while a swing still
+         strikes at the 920 floor; the flipper gap narrowed
+         ~10%; the ramp crosses the table and returns the ball
+         to the OPPOSITE (left) flipper's inlane; slingshot
+         kickers above each flipper; bumper hits advance the
+         CARROT word too, one fixture always pulses as "shoot
+         here next", and the HUD carries a one-line objective;
+         the saver is real-table spec — 10s from a launch plus
+         a 2s grace, a flashing SHOOT AGAIN lamp between the
+         flippers, relit only by a CARROT RUSH start, and a
+         skill shot adds +5s; completing CARROT again during
+         a rush starts 2-ball multiball (all scores ×2, the
+         ramp pays a +500 jackpot, the first drain ends it);
+         a drained ball's rushes / ramps / bumper hits are
+         counted up as its end-of-ball bonus; bumper and
+         sling hits vibrate the device briefly where
+         supported. */
       /* Device-local flag for the landscape-open portrait
          hint: set once the player closes the hint, so it never
          shows again on this device. Like the locale and the
@@ -12254,7 +12313,15 @@
          — never in a save slot or the transfer code. (Same key
          as the main build: rabbit-archer-pinball-portrait-hint-v1.) */
       var PB_PORTRAIT_HINT_KEY = "rabbit-archer-pinball-portrait-hint-v1";
-      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1900, PB_MAXV = 2000, PB_FEE = 10;
+      /* Gravity, re-measured for the design-research pass
+         (synced from the main build, 2026-12-02): with the
+         engine's own 240Hz semi-implicit integration and zero
+         air drag, a ball dropped under the top arc reaches the
+         flippers in ~0.95s at this gravity — inside the
+         report's 0.9–1.2s window (the feel pass's 1900 measured
+         only ~0.74s, fast but breathless). The plunger and
+         flipper strike ranges are scaled to this gravity. */
+      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1150, PB_MAXV = 2000, PB_FEE = 10;
       var PB_SERVE_X = 375, PB_SERVE_Y = 617;
       var PB_WALLS = (function () {
         var segs = [];
@@ -12282,6 +12349,21 @@
       var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }, { x: 300, y: 470, r: 6 }];
       var PB_BUMPERS = [{ x: 105, y: 258, r: 27 }, { x: 256, y: 218, r: 27 }, { x: 180, y: 332, r: 27 }];
       var PB_BUMPER_SCORE = 80;
+      /* Slingshots (design-research pass, synced from the
+         main build): the triangular kickers directly above
+         each flipper — universal layout grammar, and this
+         table's midfield density fix. The hypotenuse (a→c) is
+         the live face: a ball striking it is kicked
+         sideways-and-up at a fixed speed, pays a small score,
+         flashes and buzzes. The other two sides are plain
+         guides. Vertices: a = top, b = bottom-outer,
+         c = bottom-inner. */
+      var PB_SLINGS = [
+        { a: { x: 124, y: 508 }, b: { x: 124, y: 558 }, c: { x: 172, y: 558 }, kickX: 0.72, kickY: -0.69 },
+        { a: { x: 276, y: 508 }, b: { x: 276, y: 558 }, c: { x: 228, y: 558 }, kickX: -0.72, kickY: -0.69 }
+      ];
+      var PB_SLING_SCORE = 20;
+      var PB_SLING_KICK = 540;
       var PB_LETTERS = ["C", "A", "R", "R", "O", "T"];
       var PB_RUSH_SECONDS = 20;
       var PB_RUSH_BUMPER_MULT = 3;
@@ -12290,10 +12372,20 @@
       var PB_TARGET_SET_BONUS = 500;
       var PB_LANES = [{ x: 86, y: 150, r: 14 }, { x: 170, y: 150, r: 14 }, { x: 254, y: 150, r: 14 }];
       var PB_LANE_SCORE = 50;
-      /* Ball saver: a launch is covered for this many seconds,
-         and each ball can be rescued at most once (feel pass:
-         the ramp no longer re-arms it). */
-      var PB_SAVER_GRACE_SEC = 8;
+      /* Ball saver, real-table spec (design-research pass,
+         synced from the main build): a fresh launch is
+         covered for PB_SAVER_SECONDS, and a drain is still
+         rescued for PB_SAVER_GRACE_AFTER seconds after the
+         lamp stops — the grace every modern table has and
+         players expect. Each coverage rescues at most once;
+         a rescue's re-serve does not relight it and neither
+         does the ramp — only a CARROT RUSH start relights it
+         (fresh coverage, rescue included). A skill shot
+         extends the running coverage by
+         PB_SKILL_SAVER_BONUS seconds (fresh serves only). */
+      var PB_SAVER_SECONDS = 10;
+      var PB_SAVER_GRACE_AFTER = 2;
+      var PB_SKILL_SAVER_BONUS = 5;
       /* Skill shot: releasing the plunger with the charge
          inside this band pays the bonus. Narrowed in the feel
          pass (the video landed it twice in two minutes at
@@ -12301,15 +12393,44 @@
       var PB_SKILL_MIN = 0.64;
       var PB_SKILL_MAX = 0.72;
       var PB_SKILL_SCORE = 300;
+      /* The right ramp (design-research pass, synced from
+         the main build): the ball is captured at the mouth,
+         rides the chute up the right side, ACROSS the top
+         and down the left, and drops out into the LEFT
+         flipper's inlane — a pass ramp: the safest shot on a
+         real table hands the ball to the opposite flipper,
+         aimed and deliberate, never down the middle. A shot
+         that fails to reach the mouth still rolls back down
+         the right slope to the right flipper. */
       var PB_RAMP_MOUTH = { x: 322, y: 452 };
       var PB_RAMP_PATH = [
-        { x: 322, y: 452 }, { x: 300, y: 388 }, { x: 258, y: 336 },
-        { x: 196, y: 306 }, { x: 128, y: 296 }, { x: 84, y: 318 }
+        { x: 322, y: 452 }, { x: 344, y: 372 }, { x: 350, y: 268 },
+        { x: 338, y: 178 }, { x: 298, y: 130 }, { x: 238, y: 110 },
+        { x: 162, y: 102 }, { x: 98, y: 114 }, { x: 58, y: 158 },
+        { x: 40, y: 238 }, { x: 36, y: 338 }, { x: 44, y: 428 },
+        { x: 66, y: 502 }, { x: 92, y: 546 }
       ];
       var PB_RAMP_SCORE = 150;
-      var PB_RAMP_SECONDS = 0.85;
+      var PB_RAMP_JACKPOT = 500;
+      var PB_RAMP_SECONDS = 1.6;
+      /* End-of-ball bonus rates (design-research pass): what
+         each counted item pays when the drained ball's tally
+         is counted up on the table — rushes, ramp rides and
+         bumper hits. */
+      var PB_BONUS_RUSH = 300;
+      var PB_BONUS_RAMP = 100;
+      var PB_BONUS_BUMPER = 10;
       var PB_NUDGE_WINDOW_SEC = 3;
       var PB_NUDGE_TILT_AT = 4;
+      /* One ball in play. `rampT` is its ride progress on
+         the chute (-1 = not riding; while riding, physics is
+         suspended and the ball follows PB_RAMP_PATH). `trail`
+         is its recent positions, newest first — drawn as a
+         faint streak. A game holds one ball, or two while
+         multiball runs (design-research pass). */
+      function pbFreshBall(state) {
+        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, trail: [] };
+      }
       function pbFreshSim() {
         function mkFlipper(px, leftSide) {
           return leftSide
@@ -12317,17 +12438,51 @@
             : { px: px, py: 600, len: 54, rest: Math.PI - 0.55, up: Math.PI + 0.55, dir: 1, angle: Math.PI - 0.55, omega: 0 };
         }
         return {
-          ball: { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: "serve" },
+          balls: [pbFreshBall("serve")],
           score: 0, ballsLeft: 3,
           targetsDown: PB_TARGETS.map(function () { return false; }), targetsResetT: 0,
           bumperFlash: PB_BUMPERS.map(function () { return 0; }),
+          slingFlash: PB_SLINGS.map(function () { return 0; }),
           laneFlash: PB_LANES.map(function () { return 0; }), laneCd: PB_LANES.map(function () { return 0; }),
-          popups: [], left: mkFlipper(140, true), right: mkFlipper(260, false), charge: 0, stuckT: 0, over: false,
+          popups: [],
+          /* Flipper pivots sit 1.5px closer to centre than
+             the original 140 / 260 (design-research pass):
+             the tip-to-tip gap at rest narrows from ~27.8px
+             to ~24.8px — the ~10% centre-drain relief the
+             report prescribes, no more. */
+          left: mkFlipper(141.5, true), right: mkFlipper(258.5, false), charge: 0, over: false,
+          /* Theme-table state. `letters` is the CARROT mask
+             (lanes 0–2, targets 3–5); it persists across
+             balls of one game and resets when a rush ends.
+             `rushLetters` is the SECOND spelling tracked
+             during a rush: completing it starts multiball. */
           letters: PB_LETTERS.map(function () { return false; }),
-          rushT: 0, saverGraceT: 0, saverUsed: false,
+          rushLetters: PB_LETTERS.map(function () { return false; }),
+          rushT: 0,
+          /* Ball saver (design-research pass): `saverT`
+             counts down from PB_SAVER_SECONDS through 0 to
+             -PB_SAVER_GRACE_AFTER; a drain is rescued while
+             saverT is above the grace floor and `saverUsed`
+             is false. `serveKind` remembers whether the
+             waiting serve is a fresh ball (saver lights at
+             launch, skill shot counts) or a saver's rescue
+             (neither). */
+          saverT: 0, saverUsed: false, serveKind: "fresh",
+          /* Multiball: live while two balls are in play —
+             all scores double and the ramp pays the
+             jackpot. `multiUsedThisRush` keeps one rush
+             from starting it twice. */
+          multi: false, multiUsedThisRush: false,
           bumperCombo: 0, bumperComboT: 0,
-          rampT: -1, simT: 0, nudgeTimes: [], tilt: false, shakeT: 0,
-          banner: null, trail: []
+          simT: 0, nudgeTimes: [], tilt: false, shakeT: 0,
+          banner: null,
+          /* Per-ball tallies for the end-of-ball bonus
+             count-up: rushes started, ramp rides completed,
+             bumper hits — all since the current ball was
+             served fresh (a saver's rescue keeps the same
+             ball, so its tally keeps running). */
+          stats: { rush: 0, ramps: 0, bumpers: 0 },
+          bonus: null
         };
       }
       var pin = null;
@@ -12393,15 +12548,35 @@
       function pinUpdateHud(force) {
         if (!pin) return;
         var sim = pin.sim;
-        var serving = sim.ball.state === "serve";
+        var serving = sim.balls.some(function (b) { return b.state === "serve"; });
         var lettersMask = sim.letters.reduce(function (m, lit, i) { return lit ? m | (1 << i) : m; }, 0);
         var rush = Math.ceil(sim.rushT);
-        var saver = sim.saverGraceT > 0 && !sim.saverUsed;
+        var saver = sim.saverT > 0 && !sim.saverUsed;
+        /* The one-line objective (design-research pass,
+           synced from the main build): always exactly one
+           "what next", stated in the same terms the table
+           itself flashes. The template is a dictionary
+           source string; `objectiveN` carries its count when
+           it has one (-1 = no count). */
+        var objective = "", objectiveN = -1;
+        if (sim.bonus) {
+          objective = "ボーナス集計中…";
+        } else if (sim.multi) {
+          objective = "マルチボール！ ランプでジャックポット+500";
+        } else if (sim.rushT > 0) {
+          objective = "ラッシュ中！ あと{n}文字でマルチボール";
+          objectiveN = sim.rushLetters.filter(function (lit) { return !lit; }).length;
+        } else if (serving && sim.serveKind === "fresh" && pin.phase === "play") {
+          objective = "金色ゾーンで離してスキルショット！";
+        } else if (pin.phase === "play") {
+          objective = "あと{n}回バンパーでラッシュ";
+          objectiveN = sim.letters.filter(function (lit) { return !lit; }).length;
+        }
         /* The charge enters the key rounded to 1/25 steps:
            fine enough for the launch label / power strip to
            track a hold without re-rendering every frame. */
         var chargeQ = Math.round(sim.charge * 25) / 25;
-        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt + "|" + chargeQ + "|" + pin.hasLaunched + "|" + pin.showPortraitHint;
+        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt + "|" + chargeQ + "|" + pin.hasLaunched + "|" + pin.showPortraitHint + "|" + sim.multi + "|" + objective + "|" + objectiveN + "|" + (sim.bonus ? 1 : 0);
         if (!force && key === pin.hudKey) return;
         pin.hudKey = key;
         $("pin-hud").innerHTML =
@@ -12412,9 +12587,13 @@
           return '<span class="pin-letter' + (sim.letters[i] ? " lit" : "") + '">' + ch + "</span>";
         }).join("") + "</span>";
         if (rush > 0) lettersHtml += '<span class="pin-status rush">' + escHtml(T("にんじんラッシュ {n}秒", { n: rush })) + "</span>";
-        else if (saver) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
+        if (sim.multi) lettersHtml += '<span class="pin-status multi">' + escHtml(T("マルチボール！")) + "</span>";
+        else if (saver && rush <= 0) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
         if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
         $("pin-letters").innerHTML = lettersHtml;
+        $("pin-objective").textContent = pin.phase === "play" && objective
+          ? (objectiveN >= 0 ? T(objective, { n: objectiveN }) : T(objective))
+          : "";
         /* Launch guidance (synced from the main build,
            2026-12-02): until this game's first successful
            launch, the serve wears its instructions — the
@@ -12463,7 +12642,7 @@
         if (pin.phase === "ready") {
           var bal = walletBalance();
           box.innerHTML =
-            '<div class="pin-panel-card ready"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点！ レーンとターゲットで C・A・R・R・O・T を全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。右のランプを通ると+150点。発射直後8秒以内の落下は、ボールセーバーが1ボールに1回だけ救ってくれます。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
+            '<div class="pin-panel-card ready"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点＆セーバー+5秒！ バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
             (bal >= PB_FEE
               ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
               : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
@@ -12556,15 +12735,28 @@
         pinRenderPanel();
         pinUpdateHud(true);
       }
-      function pbAddScore(sim, n, x, y) {
-        sim.score += n;
+      /* A short device buzz on the table's solenoid hits
+         (bumper, slingshot) — the phone's stand-in for
+         Pokémon Pinball's cartridge rumble. Guarded:
+         unsupported devices simply skip it, and a throwing
+         implementation never breaks play. */
+      function pbBuzz(ms) {
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(ms);
+        } catch (e) { /* haptics are decoration only */ }
+      }
+      function pbAddScore(sim, n, x, y, flat) {
+        /* Multiball doubles every score on the table; `flat`
+           awards (the ramp jackpot) pay their face value
+           instead. */
+        var v = !flat && sim.multi ? n * 2 : n;
+        sim.score += v;
         /* Popup weight follows the prize: a lane's +50 whispers,
            a set bonus or skill shot shouts. */
-        var size = n >= 300 ? 23 : n >= 150 ? 19 : 15;
-        sim.popups.push({ x: x, y: y, text: "+" + n, t: 0.9, size: size });
+        var size = v >= 300 ? 23 : v >= 150 ? 19 : 15;
+        sim.popups.push({ x: x, y: y, text: "+" + v, t: 0.9, size: size });
       }
-      function pbCollideSeg(sim, s, rest) {
-        var b = sim.ball;
+      function pbCollideSeg(b, s, rest) {
         var abx = s.bx - s.ax, aby = s.by - s.ay;
         var lenSq = abx * abx + aby * aby;
         var t = lenSq > 0 ? Math.max(0, Math.min(1, ((b.x - s.ax) * abx + (b.y - s.ay) * aby) / lenSq)) : 0;
@@ -12587,8 +12779,7 @@
           b.vx *= 0.995; b.vy *= 0.995;
         }
       }
-      function pbCollideCircle(sim, c, rest) {
-        var b = sim.ball;
+      function pbCollideCircle(b, c, rest) {
         var dx = b.x - c.x, dy = b.y - c.y;
         var rr = PB_BALL_R + c.r;
         var d = Math.hypot(dx, dy);
@@ -12603,10 +12794,13 @@
         }
         return true;
       }
-      function pbCollideFlipper(sim, f) {
-        var b = sim.ball;
+      function pbCollideFlipper(b, f) {
         var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
-        var s = Math.max(0, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
+        /* The contact segment reaches a few px behind the
+           pivot, so a ball settling into the flipper's heel —
+           the cradle corner against the lane guide — is
+           caught, not dropped through the pivot. */
+        var s = Math.max(-6, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
         var cx = f.px + ux * s, cy = f.py + uy * s;
         var dx = b.x - cx, dy = b.y - cy;
         var rr = PB_BALL_R + 5;
@@ -12617,10 +12811,28 @@
         b.x = cx + dx * rr;
         b.y = cy + dy * rr;
         var vn = b.vx * dx + b.vy * dy;
+        /* Cradle physics (design-research pass): a flipper
+           that is not swinging — held up, or resting down —
+           is a near-dead surface: almost no bounce, and its
+           rubber grips the ball's slide, so a ball landing
+           on a HELD flipper settles and can be held
+           （溜められる), never trampolined. Only a swinging
+           flipper bounces the ball back at full liveliness. */
+        var swinging = Math.abs(f.omega) > 1.2;
         if (vn < 0) {
-          b.vx -= 1.3 * vn * dx;
-          b.vy -= 1.3 * vn * dy;
+          var rest = swinging ? 1.3 : 1.05;
+          b.vx -= rest * vn * dx;
+          b.vy -= rest * vn * dy;
+          if (!swinging) {
+            var tx = -dy, ty = dx;
+            var vt = b.vx * tx + b.vy * ty;
+            b.vx -= vt * 0.45 * tx;
+            b.vy -= vt * 0.45 * ty;
+          }
         }
+        /* The flipper's own motion at the contact point: a
+           swinging flipper throws the ball, a resting one
+           only bounces it. */
         var pvx = f.omega * s * -uy, pvy = f.omega * s * ux;
         b.vx += pvx;
         b.vy += pvy;
@@ -12648,42 +12860,97 @@
         f.omega = dt > 0 ? (f.angle - prev) / dt : 0;
       }
       function pbLaunch(sim) {
-        if (sim.ball.state !== "serve") return;
+        var b = null;
+        for (var i = 0; i < sim.balls.length; i++) if (sim.balls[i].state === "serve") { b = sim.balls[i]; break; }
+        if (!b) return;
         var charge = sim.charge;
-        /* A stronger plunger (feel pass): scaled to the heavier
-           gravity, so even a mid charge rides the top arc with
-           conviction and a full charge clears it decisively. */
-        sim.ball.vy = -(1150 + 800 * charge);
-        sim.ball.vx = 0;
-        sim.ball.state = "play";
+        /* The plunger, scaled to the re-measured gravity
+           (synced from the main build): a bare tap (charge
+           ~0) climbs only ~500px and falls back onto the
+           plunger; the skill-shot band rides the top arc
+           with conviction; a full charge clears it
+           decisively. */
+        b.vy = -(1080 + 720 * charge);
+        b.vx = 0;
+        b.state = "play";
         sim.charge = 0;
-        sim.stuckT = 0;
-        sim.trail = [];
+        b.stuckT = 0;
+        b.trail = [];
         /* The serve's launch guidance has done its job. */
         if (pin) pin.hasLaunched = true;
-        /* The ball saver covers the opening seconds of every
-           ball — unless this ball already spent its one rescue. */
-        sim.saverGraceT = sim.saverUsed ? 0 : PB_SAVER_GRACE_SEC;
+        var fresh = sim.serveKind === "fresh";
+        /* The ball saver lights at a FRESH ball's launch. A
+           rescue re-serve lights nothing — the coverage that
+           saved this ball is spent (design-research pass). */
+        if (fresh) sim.saverT = PB_SAVER_SECONDS;
         RA.sfx.jump();
-        /* Skill shot: the release landed in the gauge's gold zone. */
-        if (charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
+        /* Skill shot: the release landed in the gauge's gold
+           zone. On a fresh serve it also buys +5 seconds of
+           ball saver; a rescue re-serve earns neither the
+           points nor the time. */
+        if (fresh && charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
           pbAddScore(sim, PB_SKILL_SCORE, 200, 120);
           sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2, size: 21 });
+          sim.saverT += PB_SKILL_SAVER_BONUS;
           RA.sfx.shard();
         }
       }
-      /* Light one CARROT letter (index 0–5); completing the
-         word starts the rush. Letters already lit stay lit — a
-         repeat hit still scores through the normal path, it
-         just does not advance the word. */
+      /* Start the rush: 20 seconds of triple bumpers — and
+         the one sanctioned saver relight (design-research
+         pass): the lamp comes back with fresh coverage,
+         rescue included. */
+      function pbStartRush(sim) {
+        sim.rushT = PB_RUSH_SECONDS;
+        sim.rushLetters = PB_LETTERS.map(function () { return false; });
+        sim.multiUsedThisRush = false;
+        sim.stats.rush += 1;
+        sim.saverT = PB_SAVER_SECONDS;
+        sim.saverUsed = false;
+        sim.banner = { text: "にんじんラッシュ！", t: 1.6 };
+        RA.sfx.shard();
+      }
+      /* Start multiball (design-research pass): a second
+         ball is auto-launched from the plunger lane at full
+         power — no charge, no skill shot, no saver of its
+         own. While both balls live, pbAddScore doubles
+         everything and the ramp pays its jackpot; the first
+         drain ends it. */
+      function pbStartMultiball(sim) {
+        sim.multi = true;
+        sim.multiUsedThisRush = true;
+        var extra = pbFreshBall("play");
+        extra.vy = -1800;
+        sim.balls.push(extra);
+        sim.banner = { text: "マルチボール！", t: 1.6 };
+        RA.sfx.shard();
+      }
+      /* Light one CARROT letter (index 0–5). Outside a rush
+         the letters spell toward the rush; DURING a rush
+         they spell a second time toward multiball
+         (design-research pass). Letters already lit stay
+         lit — a repeat hit still scores through the normal
+         path, it just does not advance the word. */
       function pbLightLetter(sim, idx) {
+        if (sim.rushT > 0) {
+          if (sim.rushLetters[idx]) return;
+          sim.rushLetters[idx] = true;
+          if (sim.rushLetters.every(function (v) { return v; }) && !sim.multi && !sim.multiUsedThisRush) pbStartMultiball(sim);
+          return;
+        }
         if (sim.letters[idx]) return;
         sim.letters[idx] = true;
-        if (sim.letters.every(function (v) { return v; }) && sim.rushT <= 0) {
-          sim.rushT = PB_RUSH_SECONDS;
-          sim.banner = { text: "にんじんラッシュ！", t: 1.6 };
-          RA.sfx.shard();
-        }
+        if (sim.letters.every(function (v) { return v; })) pbStartRush(sim);
+      }
+      /* A bumper hit advances the word by its next unlit
+         letter (design-research pass): the bumper cluster
+         is the mode's progress meter, not just a score
+         fountain — which is also what the HUD objective
+         counts down ("あと○回バンパーでラッシュ"). */
+      function pbLightNextLetter(sim) {
+        var mask = sim.rushT > 0 ? sim.rushLetters : sim.letters;
+        var idx = -1;
+        for (var i = 0; i < mask.length; i++) if (!mask[i]) { idx = i; break; }
+        if (idx >= 0) pbLightLetter(sim, idx);
       }
       /* Nudge the cabinet: a small sideways shove to the ball
          and a shake of the whole table. dir: -1 pushes left,
@@ -12693,7 +12960,9 @@
       function pbNudge(dir) {
         if (!pin || pin.phase !== "play") return;
         var sim = pin.sim;
-        if (sim.over || sim.ball.state !== "play" || sim.rampT >= 0) return;
+        if (sim.over || sim.bonus) return;
+        var live = sim.balls.filter(function (b) { return b.state === "play" && b.rampT < 0; });
+        if (live.length === 0) return;
         sim.shakeT = 0.22;
         RA.sfx.nudge();
         sim.nudgeTimes = sim.nudgeTimes.filter(function (t) { return sim.simT - t < PB_NUDGE_WINDOW_SEC; });
@@ -12708,8 +12977,281 @@
         if (sim.nudgeTimes.length === PB_NUDGE_TILT_AT - 1) {
           sim.banner = { text: "チルト注意！", t: 1.1 };
         }
-        sim.ball.vx += dir * 120;
-        sim.ball.vy -= 36;
+        live.forEach(function (b) { b.vx += dir * 120; b.vy -= 36; });
+      }
+      /* Serve the next ball fresh: a new serve ball on the
+         plunger, a fresh saver rescue earned, tilt and
+         nudges forgiven, and the per-ball bonus tallies
+         reset. */
+      function pbServeFreshBall(sim) {
+        sim.balls = [pbFreshBall("serve")];
+        sim.serveKind = "fresh";
+        sim.saverUsed = false;
+        sim.saverT = 0;
+        sim.charge = 0;
+        sim.tilt = false;
+        sim.nudgeTimes = [];
+        sim.stats = { rush: 0, ramps: 0, bumpers: 0 };
+      }
+      /* A ball has drained. Multiball loses a ball and plays
+         on; a lone ball is rescued by a lit saver, or truly
+         lost — and a lost ball's tallies are counted up as
+         its bonus before the next serve (or the game's end). */
+      function pbOnBallDrained(sim, drained) {
+        sim.balls = sim.balls.filter(function (x) { return x !== drained; });
+        if (sim.multi) {
+          /* The first drain ends multiball; the surviving
+             ball simply plays on (design-research pass). */
+          sim.multi = false;
+          return;
+        }
+        if (sim.balls.length > 0) return; /* a ride or serve remains — not a loss */
+        /* Ball saver: coverage runs from the lamp's 10
+           seconds through the 2-second grace after it, once
+           per coverage. */
+        if (sim.saverT > -PB_SAVER_GRACE_AFTER && !sim.saverUsed) {
+          sim.saverUsed = true;
+          sim.saverT = -PB_SAVER_GRACE_AFTER;
+          sim.serveKind = "rescue";
+          sim.banner = { text: "ボールセーバー！", t: 1.4 };
+          RA.sfx.shard();
+          sim.balls = [pbFreshBall("serve")];
+          sim.charge = 0;
+          sim.tilt = false;
+          sim.nudgeTimes = [];
+          return;
+        }
+        RA.sfx.hurt();
+        var lastBall = sim.ballsLeft <= 1;
+        if (!lastBall) sim.ballsLeft -= 1;
+        /* End-of-ball bonus count-up (design-research
+           pass): the drained ball's tallies become the show
+           before the next serve. A ball that earned nothing
+           skips the show. */
+        var items = [];
+        if (sim.stats.rush > 0) items.push({ label: "ラッシュ", count: sim.stats.rush, per: PB_BONUS_RUSH });
+        if (sim.stats.ramps > 0) items.push({ label: "ランプ", count: sim.stats.ramps, per: PB_BONUS_RAMP });
+        if (sim.stats.bumpers > 0) items.push({ label: "バンパー", count: sim.stats.bumpers, per: PB_BONUS_BUMPER });
+        if (items.length > 0) {
+          sim.bonus = { items: items, idx: 0, t: 0, shown: 0, total: 0, next: lastBall ? "finish" : "serve" };
+        } else if (lastBall) {
+          pinFinish();
+        } else {
+          pbServeFreshBall(sim);
+        }
+      }
+      /* Advance the bonus count-up: each item ticks its
+         count up over its beat, banking its points as they
+         land; when the last item lands, the show hands over
+         to the next serve or the result. */
+      function pbStepBonus(sim, dt) {
+        var bonus = sim.bonus;
+        if (!bonus) return;
+        var item = bonus.items[bonus.idx];
+        if (!item) {
+          sim.bonus = null;
+          if (bonus.next === "finish") pinFinish();
+          else pbServeFreshBall(sim);
+          return;
+        }
+        bonus.t += dt;
+        var beat = 0.35 + item.count * 0.16;
+        var shown = Math.min(item.count, Math.floor((bonus.t / beat) * item.count) + (bonus.t > 0 ? 1 : 0));
+        if (shown > bonus.shown) {
+          var add = (shown - bonus.shown) * item.per;
+          bonus.shown = shown;
+          bonus.total += add;
+          sim.score += add;
+          RA.sfx.click();
+        }
+        if (bonus.t >= beat + 0.25) {
+          bonus.idx += 1;
+          bonus.t = 0;
+          bonus.shown = 0;
+          if (bonus.idx >= bonus.items.length) {
+            sim.bonus = null;
+            if (bonus.next === "finish") pinFinish();
+            else pbServeFreshBall(sim);
+          }
+        }
+      }
+      /* One ball's physics for one step. Returns true when
+         the ball drained this step (the caller settles the
+         drain). Synced from the main build's updateBall. */
+      function pbUpdateBall(sim, b, dt) {
+        /* On the ramp: the ball rides the chute on a fixed
+           path — no physics, no drain — across the top and
+           down into the LEFT flipper's inlane (the pass,
+           design-research pass). */
+        if (b.rampT >= 0) {
+          b.rampT += dt / PB_RAMP_SECONDS;
+          var path = PB_RAMP_PATH;
+          if (b.rampT >= 1) {
+            var exit = path[path.length - 1];
+            b.x = exit.x; b.y = exit.y;
+            b.vx = 70; b.vy = 130;
+            b.rampT = -1;
+            sim.stats.ramps += 1;
+            if (sim.multi) {
+              /* The multiball jackpot: flat +500, named on
+                 the table. */
+              pbAddScore(sim, PB_RAMP_JACKPOT, exit.x + 30, exit.y - 18, true);
+              sim.popups.push({ x: exit.x + 30, y: exit.y - 46, text: "ジャックポット！", t: 1.2, size: 21 });
+              RA.sfx.shard();
+            } else {
+              pbAddScore(sim, PB_RAMP_SCORE, exit.x + 30, exit.y - 18);
+              RA.sfx.spring();
+            }
+            /* The ramp never re-arms the ball saver (kept
+               from the feel pass, restated in the
+               design-research pass). */
+          } else {
+            var totalSegs = path.length - 1;
+            var pos = b.rampT * totalSegs;
+            var segIdx = Math.min(totalSegs - 1, Math.floor(pos));
+            var frac = pos - segIdx;
+            var p0 = path[segIdx], p1 = path[segIdx + 1];
+            b.x = p0.x + (p1.x - p0.x) * frac;
+            b.y = p0.y + (p1.y - p0.y) * frac;
+            b.vx = 0; b.vy = 0;
+          }
+          b.trail.unshift({ x: b.x, y: b.y });
+          if (b.trail.length > 7) b.trail.pop();
+          return false;
+        }
+        b.vy += PB_GRAV * dt;
+        var sp0 = Math.hypot(b.vx, b.vy);
+        if (sp0 > PB_MAXV) { b.vx = (b.vx / sp0) * PB_MAXV; b.vy = (b.vy / sp0) * PB_MAXV; }
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.trail.unshift({ x: b.x, y: b.y });
+        if (b.trail.length > 7) b.trail.pop();
+        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(b, PB_WALLS[wi], 0.5);
+        PB_POSTS.forEach(function (p) { pbCollideCircle(b, p, 0.55); });
+        /* Slingshots: the plain sides guide; the hypotenuse
+           KICKS — sideways-and-up at a fixed speed, with a
+           small score, a flash and a buzz (design-research
+           pass). */
+        PB_SLINGS.forEach(function (sl, si) {
+          pbCollideSeg(b, { ax: sl.a.x, ay: sl.a.y, bx: sl.b.x, by: sl.b.y }, 0.4);
+          pbCollideSeg(b, { ax: sl.b.x, ay: sl.b.y, bx: sl.c.x, by: sl.c.y }, 0.4);
+          var beforeVx = b.vx, beforeVy = b.vy;
+          pbCollideSeg(b, { ax: sl.a.x, ay: sl.a.y, bx: sl.c.x, by: sl.c.y }, 0.3);
+          var hit = Math.hypot(b.vx - beforeVx, b.vy - beforeVy) > 1;
+          if (hit && sim.slingFlash[si] <= 0.05) {
+            b.vx = sl.kickX * PB_SLING_KICK + (Math.random() * 40 - 20);
+            b.vy = sl.kickY * PB_SLING_KICK;
+            sim.slingFlash[si] = 0.22;
+            pbAddScore(sim, PB_SLING_SCORE, (sl.a.x + sl.c.x) / 2, sl.a.y - 8);
+            RA.sfx.nudge();
+            pbBuzz(10);
+          } else if (hit) {
+            sim.slingFlash[si] = Math.max(sim.slingFlash[si], 0.1);
+          }
+        });
+        PB_BUMPERS.forEach(function (bp, bi) {
+          var before = Math.hypot(b.vx, b.vy);
+          if (pbCollideCircle(b, bp, 0.9)) {
+            var dx = b.x - bp.x, dy = b.y - bp.y;
+            var d = Math.hypot(dx, dy) || 1;
+            dx /= d; dy /= d;
+            /* A bumper hit nudges the whole cabinet a touch — a
+               small shake under the nudge's big one (feel pass). */
+            sim.shakeT = Math.max(sim.shakeT, 0.07);
+            var kick = Math.max(680, before * 1.02);
+            b.vx = dx * kick + (Math.random() * 60 - 30);
+            b.vy = dy * kick + (Math.random() * 60 - 30);
+            if (sim.bumperFlash[bi] <= 0.05) {
+              /* Chained hits climb the chime's scale; during
+                 CARROT RUSH the bumper pays triple. Every
+                 scoring hit also lights the word's next
+                 letter — the bumpers are the mode's progress
+                 meter (design-research pass) — and counts
+                 toward the end-of-ball bonus. */
+              sim.bumperCombo = sim.bumperComboT > 0 ? sim.bumperCombo + 1 : 0;
+              sim.bumperComboT = 1.4;
+              var mult = sim.rushT > 0 ? PB_RUSH_BUMPER_MULT : 1;
+              pbAddScore(sim, PB_BUMPER_SCORE * mult, bp.x, bp.y - bp.r - 6);
+              sim.stats.bumpers += 1;
+              pbLightNextLetter(sim);
+              RA.sfx.bumper(sim.bumperCombo);
+              pbBuzz(10);
+            }
+            sim.bumperFlash[bi] = 0.25;
+          }
+        });
+        PB_TARGETS.forEach(function (tg, ti) {
+          if (sim.targetsDown[ti]) return;
+          if (pbCollideCircle(b, tg, 0.55)) {
+            sim.targetsDown[ti] = true;
+            pbAddScore(sim, PB_TARGET_SCORE, tg.x, tg.y - 18);
+            pbLightLetter(sim, ti + 3);
+            RA.sfx.coin();
+            if (sim.targetsDown.every(function (v) { return v; })) {
+              pbAddScore(sim, PB_TARGET_SET_BONUS, 186, 396);
+              sim.targetsResetT = 0.8;
+              RA.sfx.shard();
+            }
+          }
+        });
+        pbCollideFlipper(b, sim.left);
+        pbCollideFlipper(b, sim.right);
+        PB_LANES.forEach(function (ln, li) {
+          if (sim.laneCd[li] > 0) return;
+          var d = Math.hypot(b.x - ln.x, b.y - ln.y);
+          if (d < ln.r + PB_BALL_R * 0.4) {
+            sim.laneCd[li] = 0.8;
+            sim.laneFlash[li] = 0.4;
+            pbAddScore(sim, PB_LANE_SCORE, ln.x, ln.y - 20);
+            pbLightLetter(sim, li);
+            RA.sfx.click();
+          }
+        });
+        /* Ramp capture: a ball reaching the chute mouth rides
+           it up. The capture radius shrank in the feel pass
+           (20 → 14), together with the guard peg, so entry
+           takes an aim. */
+        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 14) {
+          b.rampT = 0;
+          RA.sfx.click();
+          return false;
+        }
+        /* A weak launch that falls back down the lane settles
+           on the plunger again — the ball is not lost. (Only
+           while a single ball is in play: multiball's extra
+           ball launches at full power and never settles
+           here.) */
+        if (sim.balls.length === 1 && b.x > 362 && b.y > 596 && Math.hypot(b.vx, b.vy) < 140) {
+          b.state = "serve";
+          sim.charge = 0;
+          sim.saverT = Math.min(sim.saverT, -PB_SAVER_GRACE_AFTER);
+          return false;
+        }
+        /* Anti-stuck: a ball resting anywhere in play is
+           popped loose after a beat, so a game can never
+           soft-lock — with one exception (design-research
+           pass): a ball resting ON a flipper is CRADLED,
+           held on purpose, and never popped. */
+        var speed = Math.hypot(b.vx, b.vy);
+        if (speed < 30) {
+          var cradled = [sim.left, sim.right].some(function (f) {
+            var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
+            var s = Math.max(0, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
+            return Math.hypot(b.x - (f.px + ux * s), b.y - (f.py + uy * s)) <= PB_BALL_R + 8;
+          });
+          if (cradled) {
+            b.stuckT = 0;
+          } else {
+            b.stuckT += dt;
+            if (b.stuckT > 1.1) {
+              b.vx += Math.random() * 180 - 90;
+              b.vy -= 320;
+              b.stuckT = 0;
+            }
+          }
+        } else b.stuckT = 0;
+        /* Drain: past the bottom (or somehow out of the table). */
+        return b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30;
       }
       function pbStep(dt) {
         if (!pin) return;
@@ -12722,6 +13264,7 @@
         pbStepFlipper(sim.right, input.right > 0 && !sim.tilt, dt);
         var i;
         for (i = 0; i < sim.bumperFlash.length; i++) sim.bumperFlash[i] = Math.max(0, sim.bumperFlash[i] - dt);
+        for (i = 0; i < sim.slingFlash.length; i++) sim.slingFlash[i] = Math.max(0, sim.slingFlash[i] - dt);
         for (i = 0; i < sim.laneFlash.length; i++) {
           sim.laneFlash[i] = Math.max(0, sim.laneFlash[i] - dt);
           sim.laneCd[i] = Math.max(0, sim.laneCd[i] - dt);
@@ -12741,175 +13284,53 @@
           if (sim.targetsResetT <= 0) sim.targetsDown = PB_TARGETS.map(function () { return false; });
         }
         if (pin.phase !== "play" || sim.over) return;
-        var b = sim.ball;
+        /* The bonus count-up owns the table while it runs: no
+           ball moves, no saver clock burns. */
+        if (sim.bonus) {
+          pbStepBonus(sim, dt);
+          return;
+        }
         /* CARROT RUSH countdown: when it runs out the word
            unlights (and the target bank stands back up) so it
-           can be earned again within the same game. */
+           can be earned again within the same game.
+           Multiball's doubling is a rush rule, so it lapses
+           with the rush even if two balls are still rolling. */
         if (sim.rushT > 0) {
           sim.rushT -= dt;
           if (sim.rushT <= 0) {
             sim.rushT = 0;
             sim.letters = PB_LETTERS.map(function () { return false; });
+            sim.rushLetters = PB_LETTERS.map(function () { return false; });
+            sim.multi = false;
             sim.targetsDown = PB_TARGETS.map(function () { return false; });
             sim.targetsResetT = 0;
           }
         }
-        /* The saver's clock runs only while the ball is actually
-           in play — holding a charge on the plunger must not burn
-           the 8 seconds before the ball even launches. */
-        if (sim.saverGraceT > 0 && b.state === "play") sim.saverGraceT = Math.max(0, sim.saverGraceT - dt);
-        if (b.state === "serve") {
-          b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
+        var anyPlay = sim.balls.some(function (b) { return b.state === "play"; });
+        /* The saver's clock runs only while a ball is actually
+           in play — holding a charge on the plunger must not
+           burn the coverage before the ball even launches. It
+           counts down through the lamp's seconds into the
+           2-second grace and stops at the floor. */
+        if (anyPlay && sim.saverT > -PB_SAVER_GRACE_AFTER) {
+          sim.saverT = Math.max(-PB_SAVER_GRACE_AFTER, sim.saverT - dt);
+        }
+        /* A waiting serve sits on the plunger and charges. */
+        var serve = null;
+        for (var si2 = 0; si2 < sim.balls.length; si2++) if (sim.balls[si2].state === "serve") { serve = sim.balls[si2]; break; }
+        if (serve) {
+          serve.x = PB_SERVE_X; serve.y = PB_SERVE_Y; serve.vx = 0; serve.vy = 0;
           if (input.launchHeld) sim.charge = Math.min(1, sim.charge + dt / 1.05);
-          return;
         }
-        /* On the ramp: the ball rides the chute on a fixed
-           path — no physics, no drain — and drops out at the
-           top, paying the ramp bonus. */
-        if (sim.rampT >= 0) {
-          sim.rampT += dt / PB_RAMP_SECONDS;
-          if (sim.rampT >= 1) {
-            var exit = PB_RAMP_PATH[PB_RAMP_PATH.length - 1];
-            b.x = exit.x; b.y = exit.y;
-            b.vx = -170; b.vy = 30;
-            sim.rampT = -1;
-            pbAddScore(sim, PB_RAMP_SCORE, exit.x, exit.y - 18);
-            /* Feel pass: completing the ramp no longer re-arms
-               the ball saver — the +150 is the ramp's whole
-               reward now. */
-            RA.sfx.spring();
-          } else {
-            var totalSegs = PB_RAMP_PATH.length - 1;
-            var pos = sim.rampT * totalSegs;
-            var segIdx = Math.min(totalSegs - 1, Math.floor(pos));
-            var frac = pos - segIdx;
-            var p0 = PB_RAMP_PATH[segIdx], p1 = PB_RAMP_PATH[segIdx + 1];
-            b.x = p0.x + (p1.x - p0.x) * frac;
-            b.y = p0.y + (p1.y - p0.y) * frac;
-            b.vx = 0; b.vy = 0;
-          }
-          sim.trail.unshift({ x: b.x, y: b.y });
-          if (sim.trail.length > 7) sim.trail.pop();
-          return;
-        }
-        b.vy += PB_GRAV * dt;
-        var sp0 = Math.hypot(b.vx, b.vy);
-        if (sp0 > PB_MAXV) { b.vx = (b.vx / sp0) * PB_MAXV; b.vy = (b.vy / sp0) * PB_MAXV; }
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        sim.trail.unshift({ x: b.x, y: b.y });
-        if (sim.trail.length > 7) sim.trail.pop();
-        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(sim, PB_WALLS[wi], 0.5);
-        PB_POSTS.forEach(function (p) { pbCollideCircle(sim, p, 0.55); });
-        PB_BUMPERS.forEach(function (bp, bi) {
-          var before = Math.hypot(b.vx, b.vy);
-          if (pbCollideCircle(sim, bp, 0.9)) {
-            var dx = b.x - bp.x, dy = b.y - bp.y;
-            var d = Math.hypot(dx, dy) || 1;
-            dx /= d; dy /= d;
-            /* A bumper hit nudges the whole cabinet a touch — a
-               small shake under the nudge's big one (feel pass). */
-            sim.shakeT = Math.max(sim.shakeT, 0.07);
-            var kick = Math.max(680, before * 1.02);
-            b.vx = dx * kick + (Math.random() * 60 - 30);
-            b.vy = dy * kick + (Math.random() * 60 - 30);
-            if (sim.bumperFlash[bi] <= 0.05) {
-              /* Chained hits climb the chime's scale; during
-                 CARROT RUSH the bumper pays triple. */
-              sim.bumperCombo = sim.bumperComboT > 0 ? sim.bumperCombo + 1 : 0;
-              sim.bumperComboT = 1.4;
-              var mult = sim.rushT > 0 ? PB_RUSH_BUMPER_MULT : 1;
-              pbAddScore(sim, PB_BUMPER_SCORE * mult, bp.x, bp.y - bp.r - 6);
-              RA.sfx.bumper(sim.bumperCombo);
-            }
-            sim.bumperFlash[bi] = 0.25;
-          }
+        /* Every live ball steps; drains are settled
+           afterwards so a multiball pair draining on the
+           same step is handled one at a time. */
+        var drained = [];
+        sim.balls.slice().forEach(function (b) {
+          if (b.state !== "play") return;
+          if (pbUpdateBall(sim, b, dt)) drained.push(b);
         });
-        PB_TARGETS.forEach(function (tg, ti) {
-          if (sim.targetsDown[ti]) return;
-          if (pbCollideCircle(sim, tg, 0.55)) {
-            sim.targetsDown[ti] = true;
-            pbAddScore(sim, PB_TARGET_SCORE, tg.x, tg.y - 18);
-            pbLightLetter(sim, ti + 3);
-            RA.sfx.coin();
-            if (sim.targetsDown.every(function (v) { return v; })) {
-              pbAddScore(sim, PB_TARGET_SET_BONUS, 186, 396);
-              sim.targetsResetT = 0.8;
-              RA.sfx.shard();
-            }
-          }
-        });
-        pbCollideFlipper(sim, sim.left);
-        pbCollideFlipper(sim, sim.right);
-        PB_LANES.forEach(function (ln, li) {
-          if (sim.laneCd[li] > 0) return;
-          var d = Math.hypot(b.x - ln.x, b.y - ln.y);
-          if (d < ln.r + PB_BALL_R * 0.4) {
-            sim.laneCd[li] = 0.8;
-            sim.laneFlash[li] = 0.4;
-            pbAddScore(sim, PB_LANE_SCORE, ln.x, ln.y - 20);
-            pbLightLetter(sim, li);
-            RA.sfx.click();
-          }
-        });
-        /* Ramp capture: a ball reaching the chute mouth rides
-           it up. The capture radius shrank in the feel pass
-           (20 → 14), together with the guard peg, so entry
-           takes an aim. */
-        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 14) {
-          sim.rampT = 0;
-          RA.sfx.click();
-          return;
-        }
-        /* A weak launch that falls back down the lane settles
-           on the plunger again — the ball is not lost. */
-        if (b.x > 362 && b.y > 596 && Math.hypot(b.vx, b.vy) < 140) {
-          b.state = "serve";
-          sim.charge = 0;
-          sim.saverGraceT = 0;
-          return;
-        }
-        var speed = Math.hypot(b.vx, b.vy);
-        if (speed < 30) {
-          sim.stuckT += dt;
-          if (sim.stuckT > 1.1) {
-            b.vx += Math.random() * 180 - 90;
-            b.vy -= 320;
-            sim.stuckT = 0;
-          }
-        } else sim.stuckT = 0;
-        if (b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30) {
-          /* Ball saver: a lit saver returns the ball to the
-             plunger without spending one of the 3 balls — once
-             per ball. */
-          if (sim.saverGraceT > 0 && !sim.saverUsed) {
-            sim.saverGraceT = 0;
-            sim.saverUsed = true;
-            sim.banner = { text: "ボールセーバー！", t: 1.4 };
-            RA.sfx.shard();
-            b.state = "serve";
-            b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
-            sim.charge = 0;
-            sim.tilt = false;
-            sim.nudgeTimes = [];
-            sim.trail = [];
-            return;
-          }
-          RA.sfx.hurt();
-          if (sim.ballsLeft > 1) {
-            sim.ballsLeft -= 1;
-            b.state = "serve";
-            b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
-            sim.charge = 0;
-            sim.tilt = false;
-            sim.nudgeTimes = [];
-            sim.trail = [];
-            /* A genuinely new ball earns a fresh saver rescue. */
-            sim.saverUsed = false;
-          } else {
-            pinFinish();
-          }
-        }
+        drained.forEach(function (b) { pbOnBallDrained(sim, b); });
       }
       function pbDraw() {
         if (!pin) return;
@@ -12972,6 +13393,59 @@
         c.strokeStyle = "#f2c14e";
         c.lineWidth = 2.5;
         c.stroke();
+        /* Slingshots: cream triangles with the flippers' red
+           outline above each flipper; a kick flashes the live
+           face gold (design-research pass). */
+        PB_SLINGS.forEach(function (sl, i) {
+          var flash = sim.slingFlash[i] > 0;
+          c.beginPath();
+          c.moveTo(sl.a.x, sl.a.y);
+          c.lineTo(sl.b.x, sl.b.y);
+          c.lineTo(sl.c.x, sl.c.y);
+          c.closePath();
+          c.fillStyle = flash ? "#ffe9a8" : "#f5efe0";
+          c.fill();
+          c.strokeStyle = "#b5443c";
+          c.lineWidth = 2;
+          c.stroke();
+          c.beginPath();
+          c.arc(sl.a.x, sl.a.y, 4, 0, Math.PI * 2);
+          c.fillStyle = "#cfd4d8";
+          c.fill();
+          c.strokeStyle = "#7d8489";
+          c.lineWidth = 1;
+          c.stroke();
+        });
+        /* Guidance (design-research pass): exactly one
+           fixture pulses as "shoot here next" — the next
+           unlit letter's lane or target (during a rush, the
+           second spelling's), or the ramp mouth while
+           multiball's jackpot is live. */
+        (function () {
+          var guide = null;
+          if (sim.multi) {
+            guide = { x: PB_RAMP_MOUTH.x, y: PB_RAMP_MOUTH.y, r: 15 };
+          } else {
+            var mask = sim.rushT > 0 ? sim.rushLetters : sim.letters;
+            var gi = -1;
+            for (var mi = 0; mi < mask.length; mi++) if (!mask[mi]) { gi = mi; break; }
+            if (gi >= 0 && gi < 3) {
+              var ln2 = PB_LANES[gi];
+              if (ln2) guide = { x: ln2.x, y: ln2.y, r: ln2.r + 3 };
+            } else if (gi >= 3) {
+              var tg2 = PB_TARGETS[gi - 3];
+              if (tg2) guide = { x: tg2.x, y: tg2.y, r: tg2.r + 4 };
+            }
+          }
+          if (guide && pin.phase === "play" && !sim.bonus) {
+            var pulse = 0.5 + 0.5 * Math.sin(performance.now() / 170);
+            c.beginPath();
+            c.arc(guide.x, guide.y, guide.r + 4 + pulse * 3.5, 0, Math.PI * 2);
+            c.strokeStyle = "rgba(242,193,78," + (0.35 + pulse * 0.55) + ")";
+            c.lineWidth = 3;
+            c.stroke();
+          }
+        })();
         /* Rollover lanes: each wears its CARROT letter. An
            unlit lamp joins the idle chase (the lamps light in
            turn); a lit letter stays gold. */
@@ -13087,24 +13561,29 @@
           c.fillStyle = sim.tilt ? "#6e675a" : "#b5443c";
           c.fill();
         });
-        /* Ball saver lamp: a small carrot lamp over the
-           drain, glowing while a saver is live. */
-        var saverOn = sim.saverGraceT > 0 && !sim.saverUsed;
+        /* Ball saver lamp (design-research pass): the SHOOT
+           AGAIN insert between the flippers, as on a real
+           table. It FLASHES while the saver's seconds run,
+           holds steady through the 2-second grace after
+           them, and goes dark when the coverage is spent or
+           used. ("SHOOT AGAIN" is the lamp's printed legend,
+           the same on real machines in every country — it is
+           not UI copy.) */
+        var saverLive = pin.phase === "play" && !sim.saverUsed && sim.saverT > -PB_SAVER_GRACE_AFTER;
+        var saverFlashing = saverLive && sim.saverT > 0;
+        var lampOn = saverFlashing ? Math.floor(performance.now() / 220) % 2 === 0 : saverLive;
         c.beginPath();
-        c.arc(200, 626, 7, 0, Math.PI * 2);
-        c.fillStyle = saverOn ? "#f2c14e" : "rgba(251,248,239,0.18)";
+        c.arc(200, 617, 6.5, 0, Math.PI * 2);
+        c.fillStyle = lampOn ? "#f2c14e" : "rgba(251,248,239,0.18)";
         c.fill();
-        c.strokeStyle = saverOn ? "#ffe9a8" : "rgba(251,248,239,0.4)";
+        c.strokeStyle = lampOn ? "#ffe9a8" : "rgba(251,248,239,0.4)";
         c.lineWidth = 1.5;
         c.stroke();
-        if (saverOn) {
-          c.beginPath();
-          c.moveTo(197, 619);
-          c.lineTo(200, 613);
-          c.lineTo(203, 619);
-          c.strokeStyle = "#3f9e4d";
-          c.lineWidth = 2;
-          c.stroke();
+        if (saverLive) {
+          c.font = "900 8px sans-serif";
+          c.textAlign = "center";
+          c.fillStyle = lampOn ? "#ffe9a8" : "rgba(251,248,239,0.45)";
+          c.fillText("SHOOT AGAIN", 200, 634);
         }
         /* Plunger: a plate under the resting ball on a rod,
            with the spring below it. Holding the launch button
@@ -13140,7 +13619,7 @@
           c.lineTo(si === coils ? 375 : sx, sy);
         }
         c.stroke();
-        if (sim.ball.state === "serve" && pin.phase === "play") {
+        if (sim.balls.some(function (x) { return x.state === "serve"; }) && pin.phase === "play") {
           var gX = 358, gY = 462, gW = 12, gH = 148;
           c.fillStyle = "rgba(38,35,28,0.55)";
           c.fillRect(gX, gY, gW, gH);
@@ -13165,26 +13644,28 @@
             c.fillText(pct, 364, gY - 6);
           }
         }
-        /* The ball, with its faint trail behind it. */
-        var b = sim.ball;
-        sim.trail.forEach(function (tp, ti) {
-          if (ti === 0) return;
+        /* The balls (one, or two in multiball), each with
+           its faint trail behind it. */
+        sim.balls.forEach(function (b) {
+          b.trail.forEach(function (tp, ti) {
+            if (ti === 0) return;
+            c.beginPath();
+            c.arc(tp.x, tp.y, PB_BALL_R * (1 - ti * 0.1), 0, Math.PI * 2);
+            c.fillStyle = "rgba(255,255,255," + (0.16 - ti * 0.02) + ")";
+            c.fill();
+          });
+          var grad = c.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, PB_BALL_R + 1);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.55, "#dfe3e6");
+          grad.addColorStop(1, "#9aa1a6");
           c.beginPath();
-          c.arc(tp.x, tp.y, PB_BALL_R * (1 - ti * 0.1), 0, Math.PI * 2);
-          c.fillStyle = "rgba(255,255,255," + (0.16 - ti * 0.02) + ")";
+          c.arc(b.x, b.y, PB_BALL_R, 0, Math.PI * 2);
+          c.fillStyle = grad;
           c.fill();
+          c.strokeStyle = "rgba(38,35,28,0.35)";
+          c.lineWidth = 1;
+          c.stroke();
         });
-        var grad = c.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, PB_BALL_R + 1);
-        grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(0.55, "#dfe3e6");
-        grad.addColorStop(1, "#9aa1a6");
-        c.beginPath();
-        c.arc(b.x, b.y, PB_BALL_R, 0, Math.PI * 2);
-        c.fillStyle = grad;
-        c.fill();
-        c.strokeStyle = "rgba(38,35,28,0.35)";
-        c.lineWidth = 1;
-        c.stroke();
         /* Score popups (JA source strings, localized here).
            Each popup draws at its own size — big scores pop
            bigger — and rises a little faster the bigger it is. */
@@ -13206,6 +13687,48 @@
           c.fillStyle = "rgba(255,233,168," + alpha + ")";
           c.fillText(T(sim.banner.text), 185, 300);
         }
+        /* End-of-ball bonus count-up (design-research
+           pass): a panel over the table's centre lists the
+           drained ball's tallies; the current item's count
+           ticks up (banking its points as it goes), finished
+           items rest at their full value, and the running
+           bonus total sits at the foot. */
+        if (sim.bonus) {
+          var bonus = sim.bonus;
+          var rows = bonus.items.length;
+          var panelW = 248;
+          var panelH = 58 + rows * 27 + 30;
+          var px = 200 - panelW / 2;
+          var py = 300 - panelH / 2;
+          c.beginPath();
+          if (c.roundRect) c.roundRect(px, py, panelW, panelH, 12); else c.rect(px, py, panelW, panelH);
+          c.fillStyle = "rgba(30,26,16,0.88)";
+          c.fill();
+          c.strokeStyle = "#f2c14e";
+          c.lineWidth = 2;
+          c.stroke();
+          c.font = "900 17px sans-serif";
+          c.textAlign = "center";
+          c.fillStyle = "#ffe9a8";
+          c.fillText(T("ボーナス"), 200, py + 26);
+          bonus.items.forEach(function (item, i) {
+            var y = py + 56 + i * 27;
+            var isCurrent = i === bonus.idx;
+            var isDone = i < bonus.idx;
+            var shownCount = isDone ? item.count : isCurrent ? bonus.shown : 0;
+            c.font = "900 14px sans-serif";
+            c.textAlign = "left";
+            c.fillStyle = isCurrent || isDone ? "#fbf8ef" : "rgba(251,248,239,0.4)";
+            c.fillText(T(item.label) + " ×" + shownCount, px + 18, y);
+            c.textAlign = "right";
+            c.fillStyle = isCurrent || isDone ? "#ffe9a8" : "rgba(251,248,239,0.4)";
+            c.fillText("+" + (shownCount * item.per).toLocaleString(), px + panelW - 18, y);
+          });
+          c.font = "900 15px sans-serif";
+          c.textAlign = "center";
+          c.fillStyle = "#f2c14e";
+          c.fillText("+" + bonus.total.toLocaleString(), 200, py + panelH - 12);
+        }
       }
       function pinPressSide(side, down) {
         if (!pin) return;
@@ -13222,7 +13745,7 @@
         if (!pin || e.repeat) return;
         if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", true);
         else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", true);
-        else if (e.key === "ArrowUp") pbNudge(pin.sim.ball.x < 200 ? 1 : -1);
+        else if (e.key === "ArrowUp") { var fb = null; for (var fi = 0; fi < pin.sim.balls.length; fi++) if (pin.sim.balls[fi].state === "play") { fb = pin.sim.balls[fi]; break; } pbNudge(fb && fb.x < 186 ? 1 : -1); }
         else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); if (pin.phase === "ready") pinStart(); pin.input.launchHeld = true; }
       }
       function pinKeyUp(e) {
