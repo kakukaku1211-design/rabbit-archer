@@ -2645,33 +2645,58 @@
          balance line and a wide, thumb-friendly machine
          (tall cells, 44px stop buttons, full-size lever) on
          the left, the paytable on the right as a compact
-         quick-reference card spanning the full height, and
-         the whole status (message, record line, action
-         buttons) aggregated into ONE horizontal bar along
-         the bottom. The main column wrapper dissolves
+         quick-reference card, and the status along the
+         bottom. The main column wrapper dissolves
          (display: contents) so its children take grid areas
-         directly. Everything fits with margin at ~390px of
-         height; nothing scrolls and nothing is clipped.
-         Portrait keeps the stacked layout untouched, and the
-         payouts' contents, amounts and order never change. */
+         directly. Portrait keeps the stacked layout
+         untouched, and the payouts' contents, amounts and
+         order never change.
+         Fit fix (the user's real-device screenshots,
+         2026-12-02): the first landscape pass still did NOT
+         fit. The status bar lived only in the left grid
+         column (~444px on a phone), where the record line
+         (~200px) and the two result buttons (~306px) alone
+         overflowed it — the flex message area collapsed to
+         zero width, so はずれ／当選 and the coin-change line
+         never appeared at all, and the second button was
+         shoved to the screen edge and clipped. And the
+         paytable's gold row wrapped its label into ~5 lines
+         (~70px tall), pushing the whole card past the fold
+         into a scroll, its last rows （にんじん×3, the pair)
+         below the edge. Now: the shell spends the FULL
+         width (64rem cap, safe-area side padding), the
+         status bar spans BOTH columns along the bottom so
+         message + record + buttons sit side by side with
+         room to spare, the message area is uncapped (no
+         max-height, no hidden overflow), the paytable
+         column is wider (19rem) and tighter (0.68rem rows,
+         14px icons) with the gold row at a deterministic
+         two lines (label, then the prize right-aligned
+         under it), and the machine is a touch shorter
+         (38px cells). A short-viewport tier (max-height
+         430px — a phone under Safari chrome) compacts the
+         header and machine further. Everything fits on one
+         screen; nothing scrolls and nothing is clipped. */
       @media (orientation: landscape) {
+        #ov-mini-slot .mini-col { max-width: 64rem; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
         #ov-mini-slot .mini-body { display: flex; flex-direction: column; overflow: hidden; }
-        .slt-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "balance pay" "machine pay" "status pay"; column-gap: 0.75rem; row-gap: 0.4rem; }
+        .slt-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "balance pay" "machine pay" "status status"; column-gap: 0.75rem; row-gap: 0.4rem; }
         .slt-col-main { display: contents; }
         .slt-col-main > div:first-child { grid-area: balance; align-self: center; }
-        .slt-machine { grid-area: machine; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 32rem; padding: 0.7rem 0.8rem 0.8rem; }
-        .slt-cell { height: 42px; }
-        .slt-stop-row { margin-top: 0.5rem; }
-        .slt-stop { min-height: 44px; }
-        .slt-lever { height: 8.6rem; }
-        .slt-lever-arm { height: 6rem; }
-        /* the status as one bar: message flowing on the
-           left (small type, capped at two lines so a long
-           text can never push the bar open), then the record
+        .slt-machine { grid-area: machine; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 32rem; padding: 0.6rem 0.8rem 0.7rem; }
+        .slt-cell { height: 38px; }
+        .slt-stop-row { margin-top: 0.45rem; }
+        .slt-stop { min-height: 42px; }
+        .slt-lever { height: 8rem; }
+        .slt-lever-arm { height: 5.4rem; }
+        /* the status as one full-width bar: the message
+           flowing on the left (uncapped — a result always
+           shows in full: はずれ／当選, the coin-change line,
+           the free-spin and new-best notes), then the record
            line as a nowrap segment, then the phase's buttons
            at their natural width on the right */
         .slt-status { grid-area: status; height: auto; margin-top: 0; flex-direction: row; align-items: center; gap: 0.75rem; }
-        .slt-status-msg { flex: 1; min-width: 0; max-height: 2.9em; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; align-content: center; column-gap: 0.6rem; text-align: left; font-size: 0.85rem; }
+        .slt-status-msg { flex: 1; min-width: 0; max-height: none; overflow: visible; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; align-content: center; column-gap: 0.6rem; row-gap: 0.15rem; text-align: left; font-size: 0.85rem; }
         .slt-status-msg .slt-msg { margin: 0; min-height: 0; font-size: 0.85rem; text-align: left; }
         .slt-status-msg .slt-msg.big { font-size: 1.1rem; }
         .slt-status-msg .slt-msg.reach { font-size: 1.15rem; }
@@ -2682,25 +2707,45 @@
         .slt-status-btns { flex: none; margin: 0; }
         .slt-status-btns .mini-big-btn { margin: 0; min-height: 42px; width: auto; padding: 0 1.4rem; white-space: nowrap; }
         .slt-status-btns .mini-btn-row { margin: 0; display: flex; gap: 0.5rem; max-width: none; }
-        .slt-status-btns .mini-btn-row .btn { min-height: 42px; width: auto; padding: 0 1.1rem; white-space: nowrap; }
+        .slt-status-btns .mini-btn-row .btn { min-height: 42px; width: auto; padding: 0 0.95rem; white-space: nowrap; }
         .slt-nocoin { margin: 0; white-space: nowrap; }
-        /* the paytable as a quick-reference card: one line
-           per row (15px icons, 0.7rem type, hairline gaps,
-           a divider under each row), the gold BIG BONUS row
-           capped at two lines — label and prize share a line
-           when they fit, the prize wraps under the label
-           when they do not */
-        .slt-paytable { grid-area: pay; align-self: start; margin: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0.55rem 0.7rem; }
-        .slt-paytable h3 { margin-bottom: 0.35rem; font-size: 0.75rem; }
+        /* the paytable as a quick-reference card that fits
+           whole beside the machine: one line per row (14px
+           icons, 0.68rem type, hairline dividers), the gold
+           BIG BONUS row at two lines — the label on its own
+           line, the prize wrapped right-aligned under it —
+           so the card's height is fixed and every row,
+           including にんじん×3 and the pair, is on screen */
+        .slt-paytable { grid-area: pay; align-self: start; margin: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem 0.65rem; }
+        .slt-paytable h3 { margin-bottom: 0.25rem; font-size: 0.72rem; }
         .slt-paytable ul { gap: 0; }
-        .slt-paytable li { font-size: 0.7rem; line-height: 1.3; gap: 0.4rem; padding: 0.14rem 0.1rem; }
+        .slt-paytable li { font-size: 0.68rem; line-height: 1.25; gap: 0.4rem; padding: 0.1rem 0.1rem; }
         .slt-paytable li + li { border-top: 1px solid var(--border); }
-        .slt-paytable li img { width: 15px; height: 15px; }
-        .slt-paytable li.gold { padding: 0.25rem 0.35rem; flex-wrap: wrap; row-gap: 0; }
+        .slt-paytable li img { width: 14px; height: 14px; }
+        .slt-paytable li.gold { padding: 0.2rem 0.35rem; flex-wrap: wrap; row-gap: 0.05rem; }
         .slt-paytable li.gold + li { border-top: none; }
         .slt-paytable li.gold span { flex: 1; min-width: 0; }
-        .slt-paytable li.gold b { white-space: nowrap; }
-        .slt-pay-note { margin-top: 0.35rem; font-size: 10px; line-height: 1.4; }
+        .slt-paytable li.gold b { margin-left: auto; white-space: nowrap; }
+        .slt-pay-note { margin-top: 0.3rem; font-size: 9.5px; line-height: 1.35; }
+      }
+      /* Short landscape viewports (a phone under browser
+         chrome, ~430px and under): shrink the header and
+         the machine a step so the full-width status bar —
+         result text included — still lands on screen. */
+      @media (orientation: landscape) and (max-height: 430px) {
+        #ov-mini-slot .mini-h { font-size: 1.05rem; }
+        #ov-mini-slot .mini-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+        .slt-cols { row-gap: 0.25rem; }
+        .slt-cell { height: 34px; }
+        .slt-machine { padding: 0.5rem 0.7rem 0.6rem; }
+        .slt-stop { min-height: 40px; }
+        .slt-lever { height: 7.2rem; }
+        .slt-lever-arm { height: 4.8rem; }
+        .slt-status-msg .slt-msg.sub { font-size: 0.68rem; line-height: 1.4; }
+        .slt-paytable { padding: 0.4rem 0.6rem; }
+        .slt-paytable h3 { margin-bottom: 0.15rem; }
+        .slt-paytable li { padding-top: 0.05rem; padding-bottom: 0.05rem; }
+        .slt-pay-note { margin-top: 0.2rem; }
       }
       .slt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
       .slt-lines polyline { fill: none; stroke: #f2c14e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,0.8)); animation: slot-line-pulse 0.8s ease-in-out infinite alternate; }
