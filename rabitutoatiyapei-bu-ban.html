@@ -11927,9 +11927,23 @@
            button itself is never disabled; the handlers and
            pbLaunch gate on the phase and the serve state. */
         var servingNow = pin.phase === "play" && serving;
-        $("pin-launch-label").textContent = servingNow
-          ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
-          : T("発射");
+        /* Start-from-the-launch-button (2026-12-02 fix): the
+           ready panel with its プレイ button sits below the
+           fold inside .pin-scroll — the table fills the
+           screen, so players never reached it and the session
+           never started (fee never deducted, label stuck on
+           「発射」, no pill). The always-visible launch button
+           now wears the start label in the ready phase and
+           starts the session itself (see its pointerdown
+           handler); after a settled game it offers the
+           rematch the same way. */
+        $("pin-launch-label").textContent = pin.phase === "ready"
+          ? (walletBalance() >= PB_FEE ? T("プレイ（{n}コイン）", { n: PB_FEE }) : T("発射"))
+          : pin.phase === "result" && pin.outcome && walletBalance() >= PB_FEE
+            ? T("もう一度プレイ")
+            : servingNow
+              ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
+              : T("発射");
         var strip = $("pin-launch-strip");
         if (servingNow && sim.charge > 0) {
           strip.classList.remove("hidden");
@@ -11937,7 +11951,7 @@
         } else {
           strip.classList.add("hidden");
         }
-        var pillOn = servingNow && !pin.hasLaunched && !pin.showPortraitHint;
+        var pillOn = !pin.showPortraitHint && ((servingNow && !pin.hasLaunched) || (pin.phase === "ready" && walletBalance() >= PB_FEE));
         $("pin-launch-pill").classList.toggle("hidden", !pillOn);
         if (pillOn) $("pin-launch-pill").textContent = T("長押しで発射！");
       }
@@ -12682,7 +12696,7 @@
         if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", true);
         else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", true);
         else if (e.key === "ArrowUp") pbNudge(pin.sim.ball.x < 200 ? 1 : -1);
-        else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); pin.input.launchHeld = true; }
+        else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); if (pin.phase === "ready") pinStart(); pin.input.launchHeld = true; }
       }
       function pinKeyUp(e) {
         if (!pin) return;
@@ -12744,7 +12758,32 @@
           btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         });
         var launch = $("pin-launch");
-        launch.addEventListener("pointerdown", function (e) { e.preventDefault(); if (pin && pin.phase === "play") pinSetLaunchHeld(true); });
+        launch.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          if (!pin) return;
+          /* In the ready phase (and on the settled result)
+             this press IS the start button: it begins the
+             session, and the same hold then flows straight
+             into charging the plunger, so one long-press
+             starts the game and fires the first ball. If the
+             start did not take (no coins / a failed save),
+             scroll the panel into view so its message — until
+             now hidden below the fold — explains why. */
+          if (pin.phase === "ready" || (pin.phase === "result" && pin.outcome)) {
+            if (pin.phase === "result" && walletBalance() < PB_FEE) {
+              var panel0 = $("pin-panel");
+              if (panel0 && panel0.scrollIntoView) panel0.scrollIntoView({ block: "nearest" });
+              return;
+            }
+            pinStart();
+            if (pin.phase !== "play") {
+              var panel = $("pin-panel");
+              if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "nearest" });
+              return;
+            }
+          }
+          if (pin.phase === "play") pinSetLaunchHeld(true);
+        });
         launch.addEventListener("pointerup", function () { pinSetLaunchHeld(false); });
         launch.addEventListener("pointerleave", function () { pinSetLaunchHeld(false); });
         launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
