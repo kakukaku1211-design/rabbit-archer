@@ -2491,8 +2491,13 @@
       /* golden arrow range */
       .range-shell { background: #79bfe0; }
       .range-shell .mini-quit { background: rgba(251,248,239,0.9); }
-      .range-col { max-width: 28rem; }
-      @media (orientation: landscape) { .range-col { max-width: 48rem; } }
+      .range-col { max-width: 28rem; position: relative; }
+      /* landscape: the column runs the full width of the
+         screen — capping it at 48rem left dead sky on both
+         sides of the fitted field and shrank the stage the
+         canvas could fit into (the field "didn't fill the
+         screen" on wide landscape phones) */
+      @media (orientation: landscape) { .range-col { max-width: none; } }
       .rng-hud { margin-top: 0.4rem; display: flex; align-items: stretch; gap: 0.5rem; }
       .rng-hud-box { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; padding: 0.35rem 0.85rem; box-shadow: 0 1px 2px rgba(38,35,28,0.12); }
       .rng-hud-box .k { font-size: 10px; font-weight: 900; letter-spacing: 0.2em; opacity: 0.7; }
@@ -2523,9 +2528,17 @@
          rules were simply cut off. Auto margins centre it
          when it fits and top-align it, fully scrollable, when
          it does not (the same fix the game overlays use). */
-      .rng-panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: rgba(38,35,28,0.25); display: flex; padding: 0.75rem; }
+      /* The panel covers the WHOLE shell (position: fixed),
+         not just the stage box: confined to the stage, the
+         card was squeezed into the short strip between the
+         HUD and the pad on a landscape phone, so its first
+         lines and its start button fell outside the strip
+         and the rules "didn't fit". The card is capped at
+         the panel's height and scrolls internally, so its
+         top can never be pushed out of reach. */
+      .rng-panel { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: rgba(38,35,28,0.25); display: flex; padding: 0.75rem; }
       .rng-panel.hidden { display: none; }
-      .rng-panel .mini-panel { margin: auto; width: 100%; max-width: 28rem; background: rgba(251,248,239,0.96); }
+      .rng-panel .mini-panel { margin: auto; width: 100%; max-width: 28rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: rgba(251,248,239,0.96); }
       .rng-panel .mp-art { display: block; height: 56px; width: auto; margin: 0 auto 0.5rem; }
       .rng-panel .mini-ctl-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.72rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       /* landscape compaction for the range shell: slimmer
@@ -2541,10 +2554,11 @@
         .rng-hud-box { padding: 0.2rem 0.7rem; }
         .rng-hud-box b { font-size: 1.05rem; }
         .rng-stage { margin-top: 0.35rem; }
-        .rng-pad { margin-top: 0.35rem; }
         .rng-btn { height: 48px; width: 48px; }
         .rng-btn.wide { width: auto; }
-        .rng-panel .mini-panel { padding: 0.75rem; }
+        .range-shell .mini-kicker { display: none; }
+        .rng-panel { padding: 0.5rem; }
+        .rng-panel .mini-panel { padding: 0.75rem; max-width: 34rem; }
         .rng-panel .mp-art { height: 36px; margin-bottom: 0.35rem; }
         .rng-panel .mini-panel .mp-lead { font-size: 0.8rem; line-height: 1.6; }
         .rng-panel .mini-panel .mp-sub { margin-top: 0.35rem; line-height: 1.55; }
@@ -2559,7 +2573,15 @@
       .rng-disc .dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%,-50%); border-radius: 50%; background: #a92c1e; }
       .rng-score-big { margin: 0.15rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
       .rng-score-big small { font-size: 1.25rem; }
-      .rng-pad { margin-top: 0.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.15rem; }
+      /* The touch pad OVERLAYS the bottom of the stage, the
+         way the main game's controls overlay its canvas,
+         instead of sitting in the column flow: in flow it
+         ate ~64px of a landscape phone's short height, and
+         the fitted 2:1 field shrank to a small centred box
+         with dead sky around it. The right-hand group keeps
+         the main game's order — 弓 on the left, ジャンプ on
+         the far right (the range used to have them swapped). */
+      .rng-pad { position: absolute; left: 1rem; right: 1rem; bottom: max(0.6rem, env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
       .rng-pad.hidden { display: none; }
       .rng-pad-group { display: flex; gap: 0.5rem; }
       .rng-btn { display: flex; height: 56px; width: 56px; align-items: center; justify-content: center; border: none; border-radius: 16px; background: rgba(251,248,239,0.88); color: #26231c; font-size: 1.25rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 2px 5px rgba(38,35,28,0.25); touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -2609,31 +2631,71 @@
       .slt-status-btns { margin-top: 0.5rem; }
       .slt-status-btns .mini-btn-row { margin-top: 0; }
       .slt-status-btns .mini-big-btn { margin-top: 0; }
-      /* Landscape two-column layout (the user's report,
-         2026-12-02): held sideways, the paytable used to fall
-         below the fold and out of sight. In landscape the
-         machine column and the paytable stand side by side
-         and the whole screen fits without scrolling: the body
-         stops scrolling, the status region flexes into
-         whatever height is left (compressed), the reel cells
-         and the lever shrink a step, and the paytable's rows
-         tighten so the whole table is on screen at once.
-         Portrait keeps the stacked layout untouched. */
+      /* Landscape-native layout (the user's settled call,
+         2026-12-02): sideways play was fine — what was wrong
+         was a portrait layout squeezed sideways, its last
+         paytable row and its buttons forever clipped at the
+         bottom edge. So landscape gets its OWN design, not a
+         compressed stack: a grid that spends the width —
+         balance line and a wide, thumb-friendly machine
+         (tall cells, 44px stop buttons, full-size lever) on
+         the left, the paytable on the right as a compact
+         quick-reference card spanning the full height, and
+         the whole status (message, record line, action
+         buttons) aggregated into ONE horizontal bar along
+         the bottom. The main column wrapper dissolves
+         (display: contents) so its children take grid areas
+         directly. Everything fits with margin at ~390px of
+         height; nothing scrolls and nothing is clipped.
+         Portrait keeps the stacked layout untouched, and the
+         payouts' contents, amounts and order never change. */
       @media (orientation: landscape) {
         #ov-mini-slot .mini-body { display: flex; flex-direction: column; overflow: hidden; }
-        .slt-cols { flex: 1; min-height: 0; display: flex; gap: 0.75rem; align-items: stretch; }
-        .slt-col-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-        .slt-status { flex: 1; min-height: 0; height: auto; margin-top: 0.5rem; }
-        .slt-status .mini-big-btn { min-height: 44px; }
-        .slt-status-btns .btn { min-height: 44px; }
-        .slt-cell { height: 38px; }
-        .slt-stop { min-height: 40px; }
-        .slt-lever { height: 7.6rem; }
-        .slt-lever-arm { height: 5.1rem; }
-        .slt-paytable { margin: 0; flex: 0 0 15.5rem; align-self: flex-start; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0.6rem 0.75rem; }
-        .slt-paytable ul { gap: 0.2rem; }
-        .slt-paytable li { font-size: 0.75rem; }
-        .slt-paytable li img { width: 18px; height: 18px; }
+        .slt-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "balance pay" "machine pay" "status pay"; column-gap: 0.75rem; row-gap: 0.4rem; }
+        .slt-col-main { display: contents; }
+        .slt-col-main > div:first-child { grid-area: balance; align-self: center; }
+        .slt-machine { grid-area: machine; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 32rem; padding: 0.7rem 0.8rem 0.8rem; }
+        .slt-cell { height: 42px; }
+        .slt-stop-row { margin-top: 0.5rem; }
+        .slt-stop { min-height: 44px; }
+        .slt-lever { height: 8.6rem; }
+        .slt-lever-arm { height: 6rem; }
+        /* the status as one bar: message flowing on the
+           left (small type, capped at two lines so a long
+           text can never push the bar open), then the record
+           line as a nowrap segment, then the phase's buttons
+           at their natural width on the right */
+        .slt-status { grid-area: status; height: auto; margin-top: 0; flex-direction: row; align-items: center; gap: 0.75rem; }
+        .slt-status-msg { flex: 1; min-width: 0; max-height: 2.9em; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; align-content: center; column-gap: 0.6rem; text-align: left; font-size: 0.85rem; }
+        .slt-status-msg .slt-msg { margin: 0; min-height: 0; font-size: 0.85rem; text-align: left; }
+        .slt-status-msg .slt-msg.big { font-size: 1.1rem; }
+        .slt-status-msg .slt-msg.reach { font-size: 1.15rem; }
+        .slt-status-msg .slt-msg.sub { margin: 0; font-size: 0.72rem; line-height: 1.45; }
+        .slt-balance-line { margin: 0; font-size: 0.8rem; white-space: nowrap; }
+        .slt-newbest { margin: 0; }
+        .slt-status .mini-best-line { flex: none; margin: 0; font-size: 0.78rem; white-space: nowrap; }
+        .slt-status-btns { flex: none; margin: 0; }
+        .slt-status-btns .mini-big-btn { margin: 0; min-height: 42px; width: auto; padding: 0 1.4rem; white-space: nowrap; }
+        .slt-status-btns .mini-btn-row { margin: 0; display: flex; gap: 0.5rem; max-width: none; }
+        .slt-status-btns .mini-btn-row .btn { min-height: 42px; width: auto; padding: 0 1.1rem; white-space: nowrap; }
+        .slt-nocoin { margin: 0; white-space: nowrap; }
+        /* the paytable as a quick-reference card: one line
+           per row (15px icons, 0.7rem type, hairline gaps,
+           a divider under each row), the gold BIG BONUS row
+           capped at two lines — label and prize share a line
+           when they fit, the prize wraps under the label
+           when they do not */
+        .slt-paytable { grid-area: pay; align-self: start; margin: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0.55rem 0.7rem; }
+        .slt-paytable h3 { margin-bottom: 0.35rem; font-size: 0.75rem; }
+        .slt-paytable ul { gap: 0; }
+        .slt-paytable li { font-size: 0.7rem; line-height: 1.3; gap: 0.4rem; padding: 0.14rem 0.1rem; }
+        .slt-paytable li + li { border-top: 1px solid var(--border); }
+        .slt-paytable li img { width: 15px; height: 15px; }
+        .slt-paytable li.gold { padding: 0.25rem 0.35rem; flex-wrap: wrap; row-gap: 0; }
+        .slt-paytable li.gold + li { border-top: none; }
+        .slt-paytable li.gold span { flex: 1; min-width: 0; }
+        .slt-paytable li.gold b { white-space: nowrap; }
+        .slt-pay-note { margin-top: 0.35rem; font-size: 10px; line-height: 1.4; }
       }
       .slt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
       .slt-lines polyline { fill: none; stroke: #f2c14e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,0.8)); animation: slot-line-pulse 0.8s ease-in-out infinite alternate; }
@@ -3455,8 +3517,8 @@
             <button type="button" class="rng-btn" data-rng="right" aria-label="右へ移動">▶</button>
           </div>
           <div class="rng-pad-group">
-            <button type="button" class="rng-btn wide jump" data-rng="jump">ジャンプ</button>
             <button type="button" class="rng-btn wide bow" data-rng="bow">弓</button>
+            <button type="button" class="rng-btn wide jump" data-rng="jump">ジャンプ</button>
           </div>
         </div>
       </div>
@@ -11470,8 +11532,8 @@
       }
       function renderRange() {
         if (!rng) return;
-        /* the pad toggles with the phase and changes the
-           stage's height — refit after this render's layout */
+        /* refit after this render's layout (the stage's box
+           still moves with orientation and phase chrome) */
         requestAnimationFrame(rngFitCanvas);
         /* The shell owns the chrome: the HUD boxes, the stage
            and the touch pad are static markup, and the intro /
