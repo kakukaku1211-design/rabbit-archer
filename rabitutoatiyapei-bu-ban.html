@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="only light" />
     <!-- Home-screen launch: with the capable tags below, adding this
          page to the home screen creates a real web-app icon that
          opens full-screen — no Safari address bar or bottom toolbar.
@@ -46,7 +46,14 @@
     <meta name="twitter:image" content="https://rabbit-archer.pages.dev/assets/app-icon.png" />
     <style>
       :root {
-        color-scheme: light dark;
+        /* The shell is light-locked (2026-12-02, the user's
+           call after a friend's phone showed the whole game
+           in dark colours): the palette below is the only
+           palette, whatever the device or browser is set to.
+           "only light" also opts the page out of the forced
+           auto-dark theming some browsers apply, so form
+           controls and scrollbars keep the light scheme too. */
+        color-scheme: only light;
         --bg: #f4efe2;
         --surface: #fbf8ef;
         --text: #26231c;
@@ -57,19 +64,6 @@
         --danger: #b5443c;
         --radius: 14px;
         --bg-rgb: 244, 239, 226;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #1d2018;
-          --surface: #262a20;
-          --text: #f0ead8;
-          --dim: #a39a83;
-          --border: #3a4030;
-          --accent: #a9bc7a;
-          --accent-ink: #d3af74;
-          --danger: #e07a6d;
-          --bg-rgb: 29, 32, 24;
-        }
       }
       * { box-sizing: border-box; }
       /* Cold-start top-band guard (distribution shell, 2026-12-01):
@@ -1155,7 +1149,6 @@
          the per-boss defeat bonus plus the course bonus, gold */
       .rush-card-bonus { margin-top: 0.125rem; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       .rush-card-bonus img { width: 12px; height: 12px; object-fit: contain; }
-      @media (prefers-color-scheme: dark) { .rush-card-bonus { color: #f2c14e; } }
       /* the member strip WRAPS (synced from the main build,
          2026-11-24: the 11-icon 全てコース row ran past the
          card's edge and its last boss was cut off). Every icon
@@ -1602,13 +1595,11 @@
         font-size: 0.75rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums;
       }
       .cb-bonus img { width: 14px; height: 14px; object-fit: contain; }
-      @media (prefers-color-scheme: dark) { .cb-bonus { color: #f2c14e; } }
       /* the defeat-bonus chip inside a beaten boss's record
          pill — the same gold line, riding in the pill so the
          landscape popup gains no extra height */
       .cb-rec-bonus { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 900; color: #8a6410; }
       .cb-rec-bonus img { width: 14px; height: 14px; object-fit: contain; }
-      @media (prefers-color-scheme: dark) { .cb-rec-bonus { color: #f2c14e; } }
       /* the rush course cards' ranking button: bordered, beside
          挑戦する on an unlocked card and beside the lock note on
          a locked one (every course carries it, like the main
@@ -1881,7 +1872,6 @@
       .rh-leader .tm { flex-shrink: 0; }
       .rh-leader.empty { font-weight: 700; color: var(--dim); }
       .rh-leader.empty .crown { color: currentColor; opacity: 0.5; }
-      @media (prefers-color-scheme: dark) { .rh-leader { color: #f2c14e; } }
       .rh-board-arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: var(--dim); }
       /* ranking sections: single bosses vs boss rush (synced
          from the main build). The ranking surfaces — the two
@@ -2327,7 +2317,6 @@
       .title-wallet { margin: 0.3rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; }
       .title-wallet-coin { width: 20px; height: 20px; object-fit: contain; }
       .clear-wallet { margin: 0.6rem 0 0; text-align: center; font-size: 0.8125rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
-      @media (prefers-color-scheme: dark) { .clear-wallet { color: #f2c14e; } }
       /* pre-fight defeat-bonus displays (2026-12-02): the gold
          chip on the stage confirmation and the map's standing
          card, the gold line on stage-list cards, hub board
@@ -2337,22 +2326,17 @@
       .bonus-chip img { width: 13px; height: 13px; object-fit: contain; }
       .boss-bonus-line { margin-top: 0.15rem; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       .boss-bonus-line img { width: 12px; height: 12px; object-fit: contain; }
-      @media (prefers-color-scheme: dark) { .boss-bonus-line { color: #f2c14e; } }
       .rh-board-bonus { margin-left: 0.35rem; font-weight: 900; color: #8a6410; }
-      @media (prefers-color-scheme: dark) { .rh-board-bonus { color: #f2c14e; } }
       .rh-board-bonus-line { margin-top: 1px; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       .rh-board-bonus-line img { width: 12px; height: 12px; object-fit: contain; }
-      @media (prefers-color-scheme: dark) { .rh-board-bonus-line { color: #f2c14e; } }
       .rank-bonus { margin: 0.15rem 0 0; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       .rank-bonus img { width: 14px; height: 14px; object-fit: contain; }
       .rank-bonus.hidden { display: none; }
-      @media (prefers-color-scheme: dark) { .rank-bonus { color: #f2c14e; } }
       .clear-boss-bonus { margin: 0.6rem 0 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; text-align: center; font-size: 0.8125rem; font-weight: 900; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
       .clear-boss-bonus img { width: 16px; height: 16px; object-fit: contain; }
       .clear-boss-bonus.hidden { display: none; }
       .clear-boss-bonus + .clear-wallet { margin-top: 0.2rem; }
       .mini-wallet-line { margin: 0.6rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
-      @media (prefers-color-scheme: dark) { .mini-wallet-line { color: #f2c14e; } }
       .mini-wallet-line img { width: 20px; height: 20px; object-fit: contain; }
       /* the mini-game menu's ランキング entrance and its
          dedicated ranking screen (2026-12-02): one gold-edged
@@ -2397,7 +2381,6 @@
       .mini-card .mc-name { margin: 0; font-size: 1rem; font-weight: 900; line-height: 1.3; }
       .mini-card .mc-desc { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       .mini-card .mc-rec { margin: 0.6rem 0 0; font-size: 0.75rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; }
-      @media (prefers-color-scheme: dark) { .mini-card .mc-rec { color: #f2c14e; } }
       .mini-card .mc-btns { margin-top: 0.7rem; display: flex; gap: 0.5rem; }
       .mini-card .mc-btns .btn { flex: 1; }
       /* the game shells: fixed full-screen, above the pages,
@@ -2418,7 +2401,6 @@
       .mini-panel .mp-lead { margin: 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; }
       .mini-panel .mp-sub { margin: 0.5rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
       .mini-best-line { margin: 0.75rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 900; color: #b08a2e; font-variant-numeric: tabular-nums; }
-      @media (prefers-color-scheme: dark) { .mini-best-line { color: #f2c14e; } }
       .mini-big-btn { margin-top: 0.75rem; display: flex; min-height: 52px; width: 100%; align-items: center; justify-content: center; border: none; border-radius: 12px; background: var(--accent); color: #fbf8ef; font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.15); }
       .mini-big-btn:disabled { opacity: 0.55; }
       .mini-btn-row { margin: 1rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 24rem; }
@@ -2505,6 +2487,12 @@
       /* golden arrow range */
       .range-shell { background: #79bfe0; }
       .range-shell .mini-quit { background: rgba(251,248,239,0.9); }
+      /* monster outbreak: the forest-stage greens the main
+         build wears, so the hunt reads as a stage overrun,
+         not a range; its chrome reuses the range's classes
+         (.rng-hud / .rng-stage / .rng-panel / .rng-pad) */
+      .monster-shell { background: linear-gradient(to bottom, #2e3d24, #3a4a2e 55%, #54703c); color: #fbf8ef; }
+      .monster-shell .mini-quit { background: rgba(251,248,239,0.9); }
       .range-col { max-width: 28rem; position: relative; }
       /* landscape: the column runs the full width of the
          screen — capping it at 48rem left dead sky on both
@@ -2571,6 +2559,9 @@
         .rng-btn { height: 48px; width: 48px; }
         .rng-btn.wide { width: auto; }
         .range-shell .mini-kicker { display: none; }
+        .monster-shell .mini-h { font-size: 1.05rem; }
+        .monster-shell .mini-quit { min-height: 38px; }
+        .monster-shell .mini-kicker { display: none; }
         .rng-panel { padding: 0.5rem; }
         .rng-panel .mini-panel { padding: 0.75rem; max-width: 34rem; }
         .rng-panel .mp-art { height: 36px; margin-bottom: 0.35rem; }
@@ -2750,7 +2741,6 @@
       .slt-paytable li.gold { border-radius: 8px; background: rgba(242,193,78,0.25); padding: 0.25rem 0.4rem; color: #8a6410; font-weight: 900; }
       .slt-pay-note { margin: 0.5rem 0 0; font-size: 11px; font-weight: 700; color: var(--dim); }
       .slt-nocoin { margin-top: 0.75rem; border-radius: 12px; background: rgba(242,193,78,0.4); padding: 0.6rem 0.75rem; text-align: center; font-size: 0.875rem; font-weight: 900; color: #8a6410; }
-      @media (prefers-color-scheme: dark) { .slt-nocoin { color: #f2c14e; } .slt-paytable li.gold { color: #f2c14e; } }
       @media (prefers-reduced-motion: reduce) {
         .slt-reel.shaking, .slt-reel.overshoot .slt-reel-inner, .slt-lines polyline, .slt-msg.reach { animation: none; }
         .slt-lever-knob { transition: none; }
@@ -3479,7 +3469,7 @@
     </div>
 
     <!-- ============ MINI-GAME RANKING （ミニゲームのランキング) ============
-         The two boarded mini-games' own ranking screen
+         The boarded mini-games' own ranking screen
          (2026-12-02, synced from the main build): the
          mini-game menu's ランキング button opens it over the
          menu — one row per boarded game (face, name, rule
@@ -3502,7 +3492,7 @@
     </div>
 
     <!-- ============ MINI GAME OVERLAYS （ミニゲーム) ============
-         The four game-center machines (synced from the main
+         The five game-center machines (synced from the main
          build, 2026-12-02), each a fixed full-screen shell
          driven by the mini module in the script. z-index sits
          below the ranking board (70) so a board opened from a
@@ -3532,14 +3522,50 @@
           <canvas id="rng-canvas" width="960" height="480" aria-hidden="true"></canvas>
           <div id="rng-panel" class="rng-panel hidden"></div>
         </div>
+        <!-- The ring range's pad (the split, 2026-12-02): K
+             never moves sideways, so there are no movement
+             buttons at all — ジャンプ alone under the left
+             hand, 弓 alone under the right. -->
         <div class="rng-pad hidden" id="rng-pad">
           <div class="rng-pad-group">
-            <button type="button" class="rng-btn" data-rng="left" aria-label="左へ移動">◀</button>
-            <button type="button" class="rng-btn" data-rng="right" aria-label="右へ移動">▶</button>
+            <button type="button" class="rng-btn wide jump" data-rng="jump">ジャンプ</button>
           </div>
           <div class="rng-pad-group">
             <button type="button" class="rng-btn wide bow" data-rng="bow">弓</button>
-            <button type="button" class="rng-btn wide jump" data-rng="jump">ジャンプ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- モンスター大量発生 (the split, 2026-12-02): the old
+         enemy-target range, promoted to its own mini-game —
+         run-and-gun with no charge, against monsters that
+         fight back. Its chrome reuses the range shell's
+         classes; the pad is the movement game's: ◀ ▶ on the
+         left, 弓・ジャンプ on the right in the shell's order. -->
+    <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
+      <div class="mini-col range-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="mon-title">モンスター大量発生</h2></div>
+          <button type="button" class="mini-quit" id="mon-quit">やめる</button>
+        </div>
+        <div class="rng-hud">
+          <div class="rng-hud-box score"><span class="k">SCORE</span><b id="mon-score">0</b></div>
+          <div class="rng-hud-box" id="mon-timebox"><span class="k">TIME</span><b id="mon-time">60</b></div>
+          <div class="rng-hud-box best"><span class="k">BEST</span><b id="mon-best">—</b></div>
+        </div>
+        <div class="rng-stage" id="mon-stage">
+          <canvas id="mon-canvas" width="960" height="480" aria-hidden="true"></canvas>
+          <div id="mon-panel" class="rng-panel hidden"></div>
+        </div>
+        <div class="rng-pad hidden" id="mon-pad">
+          <div class="rng-pad-group">
+            <button type="button" class="rng-btn" data-mon="left" aria-label="左へ移動">◀</button>
+            <button type="button" class="rng-btn" data-mon="right" aria-label="右へ移動">▶</button>
+          </div>
+          <div class="rng-pad-group">
+            <button type="button" class="rng-btn wide bow" data-mon="bow">弓</button>
+            <button type="button" class="rng-btn wide jump" data-mon="jump">ジャンプ</button>
           </div>
         </div>
       </div>
@@ -3917,6 +3943,28 @@
         "終了！": "Time up!",
         "貫通+{n}": "Pierce +{n}",
         "光の矢 チャージ完了！": "Light Arrow ready!",
+        /* the range split (2026-12-02): the ring range's
+           fixed-stance wording and the fifth mini-game,
+           モンスター大量発生 — copied from the main build's
+           dictionary. */
+        "{n}コンボ！": "{n} COMBO!",
+        "最大コンボ：{n}": "Best combo: {n}",
+        "的は小さな光の予告のあとにポンッと現れる。矢を外さずに当て続けるとコンボが伸びるよ。": "Targets pop in after a little flash of light. Keep hitting without a miss to build your combo.",
+        "Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。": "K stands his ground and fights with jumps and the bow alone (no sideways movement). Hold the jump button on the left (or ↑/W — hold for a higher leap) and the bow button on the right (or Space) to charge, release to loose. How long you charge and how high you jump decide how high your arrows reach.",
+        "モンスター大量発生": "Monster Outbreak",
+        "モンスター大量発生をはじめる": "Start Monster Outbreak",
+        "60秒のモンスター退治！ 次々現れる敵をタメなし連射で撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — no charging, just rapid-fire arrows.",
+        "モンスター退治・60秒スコアアタック": "Monster hunt — 60-second score attack",
+        "さむらいラビット、ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。": "Leaderboards for Samurai Rabbit, Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
+        "さむらい・射的・モンスターの順位表": "Samurai, Range & Outbreak leaderboards",
+        "右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。": "A 60-second hunting score attack: monsters pour in from the right, one after another. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: every tap looses at once, and you can rapid-fire. Arrows are unlimited.",
+        "敵も反撃してくる！ 赤い「！」の予備動作のあと、地上の敵は突進、ハチは針、コウモリと鳥は急降下で攻撃してくる。当たると-100点で、コンボも途切れます。予備動作のあいだに撃ち倒すか、ジャンプと移動で避けよう。": "The monsters fight back! After a red “!” wind-up, ground monsters charge, the bee fires a stinger, and the bat and bird dive at you. A hit costs you 100 points and breaks your combo. Shoot them down during the wind-up, or dodge with jumps and movement.",
+        "操作：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move and jump with the buttons or keys (hold jump to leap higher), and loose with the bow button (Space). Keep hitting without a miss to build your combo.",
+        "退治をはじめる": "Start the hunt",
+        "倒した敵：{n}": "Monsters down: {n}",
+        "もう一度退治する": "Hunt again",
+        "弓（押して発射）": "Bow (tap to loose)",
+        "右へ移動": "Move right",
         "次のメダルまで あと{gap}点": "{gap} pts to the next medal",
         "メダルの目安（1位のスコア比）": "Medal guide (ratio to the No. 1 score)",
         "左へ移動": "Move left",
@@ -4158,7 +4206,7 @@
          coin machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { samurai: null, range: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0 }; }
+      function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0 }; }
       function migrateWalletMini(all) {
         [1, 2, 3].forEach(function (n) {
           var s = all.slots[n];
@@ -4168,9 +4216,34 @@
           var m = s.mini;
           if (typeof m.samurai !== "number") m.samurai = null;
           if (typeof m.range !== "number") m.range = null;
+          if (typeof m.monster !== "number") m.monster = null;
           ["slotPlays", "slotBest", "slotFree", "pinPlays", "pinBest"].forEach(function (k) {
             if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
           });
+        });
+      }
+      /* The range split's record move (2026-12-02): until now
+         this build's 射的 was the ENEMY-target game, so every
+         existing range best was earned hunting monsters, not
+         rings. On the first load under the split, that best
+         moves to the new モンスター大量発生 (where the game it
+         was earned in now lives) and the ring range starts
+         fresh. The move happens once per slot — the
+         rangeMoved flag rides in the mini record itself — and
+         re-running it is a no-op, flag or no flag, because a
+         moved best leaves range empty. The main build's own
+         range records are a different store and untouched. */
+      function migrateRangeMonster(all) {
+        [1, 2, 3].forEach(function (n) {
+          var s = all.slots[n];
+          if (!s || !s.mini) return;
+          var m = s.mini;
+          if (m.rangeMoved === true) return;
+          if (typeof m.range === "number" && m.range > 0) {
+            m.monster = typeof m.monster === "number" ? Math.max(m.monster, m.range) : m.range;
+            m.range = null;
+          }
+          m.rangeMoved = true;
         });
       }
       /* Grandfathering for the EXTRA-world rule change (2026-11-22,
@@ -4228,6 +4301,7 @@
               migrateEncountered(out);
               migrateRush(out);
               migrateWalletMini(out);
+              migrateRangeMonster(out);
               return out;
             }
           }
@@ -4247,6 +4321,7 @@
         migrateEncountered(all);
         migrateRush(all);
         migrateWalletMini(all);
+        migrateRangeMonster(all);
         try { localStorage.setItem(PKEY2, JSON.stringify(all)); } catch (e) { /* session-only */ }
         return all;
       }
@@ -4807,11 +4882,12 @@
       /* Mini-game boards (2026-12-02, mirrors the main build's
          ranking.ts): mini:samurai is a reaction-time board
          (lower wins, the value is a millisecond total);
-         mini:range is the one POINTS board — higher wins, its
-         values read as points, and its medal lines invert. */
+         mini:range and mini:monster are POINTS boards —
+         higher wins, their values read as points, and their
+         medal lines invert. */
       function rankMiniBoardId(game) { return "mini:" + game; }
       function rankIsMiniBoard(board) { return typeof board === "string" && board.indexOf("mini:") === 0; }
-      function rankIsScoreBoard(board) { return board === "mini:range"; }
+      function rankIsScoreBoard(board) { return board === "mini:range" || board === "mini:monster"; }
       /* One board value, formatted for that board: points on a
          score board, a millisecond time everywhere else. */
       function rankFmtBoardValue(board, value) {
@@ -5734,6 +5810,7 @@
         }
         if (board === "mini:samurai") return "assets/e459c6d6bf84590d.png";
         if (board === "mini:range") return "assets/f8696dc139c276f5.png";
+        if (board === "mini:monster") return "assets/36bf98feaaf408d3.png";
         var icon = null;
         RUSH_COURSES.forEach(function (c) {
           if (rankRushBoardId(c.id) === board) {
@@ -5768,6 +5845,7 @@
         }
         if (board === "mini:samurai") return T("さむらいラビット");
         if (board === "mini:range") return T("ゴールデンアロー射的");
+        if (board === "mini:monster") return T("モンスター大量発生");
         var title = board;
         RUSH_COURSES.forEach(function (c) {
           if (rankRushBoardId(c.id) === board) title = T("{name}（ボスラッシュ）", { name: courseName(c) });
@@ -9391,9 +9469,10 @@
         $("mini-title").textContent = T("ミニゲーム");
         $("sam-title").textContent = T("さむらいラビット");
         $("rng-title").textContent = T("ゴールデンアロー射的");
+        $("mon-title").textContent = T("モンスター大量発生");
         $("slt-title").textContent = T("にんじんスロット");
         $("pin-title").textContent = T("にんじんピンボール");
-        ["sam-quit", "rng-quit", "slt-quit", "pin-quit"].forEach(function (id) {
+        ["sam-quit", "rng-quit", "mon-quit", "slt-quit", "pin-quit"].forEach(function (id) {
           var q = $(id); if (q) { q.textContent = T("やめる"); q.setAttribute("aria-label", T("ミニゲームにもどる")); }
         });
         $("pin-flip-l").textContent = T("左フリッパー");
@@ -9405,9 +9484,12 @@
         $("pin-hint-sub").textContent = T("端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。");
         $("pin-hint-close").textContent = T("とじる");
         $("pin-hint-close").setAttribute("aria-label", T("縦画面のおすすめを表示しない"));
-        document.querySelectorAll(".rng-btn[data-rng='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-rng='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
+        document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
+        document.querySelectorAll(".rng-btn[data-mon='right']").forEach(function (b) { b.setAttribute("aria-label", T("右へ移動")); });
+        document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
+        document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（押して発射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
         /* save-notes popup (title ? button) */
         setAria($("btn-save-help"), "セーブについての説明を開く");
@@ -10498,17 +10580,19 @@
 
       /* ---------- mini games (the game center, synced from
          the main build, 2026-12-02) ----------
-         Four machines behind the title's ミニゲーム chip: two
-         free skill games with ranking boards (さむらいラビット
-         on reaction ms, ゴールデンアロー射的 on points) and two
-         coin machines (にんじんスロット / にんじんピンボール)
-         that spend the slot's coin wallet. Records live in the
-         slot's progress (progress.mini / progress.wallet), so
-         they persist and switch with the save data exactly
-         like stage records. */
+         Five machines behind the title's ミニゲーム chip:
+         three free skill games with ranking boards
+         (さむらいラビット on reaction ms, ゴールデンアロー射的
+         and モンスター大量発生 on points) and two coin machines
+         (にんじんスロット / にんじんピンボール) that spend the
+         slot's coin wallet. Records live in the slot's
+         progress (progress.mini / progress.wallet), so they
+         persist and switch with the save data exactly like
+         stage records. */
       var MINI_GAMES = [
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
+        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵をタメなし連射で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
       ];
@@ -10554,6 +10638,7 @@
         var m = miniOf();
         if (g.id === "samurai") return m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("まだ遊んでいません");
         if (g.id === "range") return m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("まだ遊んでいません");
+        if (g.id === "monster") return m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("まだ遊んでいません");
         if (g.id === "slot") return m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
         return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
       }
@@ -10572,7 +10657,7 @@
         var entry = $("mini-rank-entry");
         entry.innerHTML = '<button type="button" class="mini-rank-btn" id="mini-rank-open" aria-label="' + escHtml(T("ミニゲームのランキングを見る")) + '">' +
           '<span class="crown" aria-hidden="true">' + rankCrownSvg(18) + "</span>" + escHtml(T("ランキング")) +
-          '<span class="sub">' + escHtml(T("さむらい・射的の順位表")) + "</span>" +
+          '<span class="sub">' + escHtml(T("さむらい・射的・モンスターの順位表")) + "</span>" +
           '<span class="arrow" aria-hidden="true">›</span></button>';
         $("mini-rank-open").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openMiniRanking(); });
         var box = $("mini-cards");
@@ -10580,7 +10665,7 @@
         MINI_GAMES.forEach(function (g) {
           var card = document.createElement("section");
           card.className = "mini-card";
-          var ranked = g.id === "samurai" || g.id === "range";
+          var ranked = g.id === "samurai" || g.id === "range" || g.id === "monster";
           card.innerHTML =
             '<div class="mc-top"><span class="mc-face" aria-hidden="true"><img src="' + g.img + '" alt="" draggable="false" /></span>' +
             '<div style="flex:1;min-width:0"><h3 class="mc-name">' + escHtml(T(g.nameKey)) + '</h3>' +
@@ -10604,7 +10689,7 @@
       }
       /* ----- the mini-games' own ranking screen
          （ミニゲームのランキング, 2026-12-02) -----
-         The two boarded mini-games' boards under one 入口 —
+         The boarded mini-games' boards under one 入口 —
          the menu's ランキング button — now that the boss
          battle hub no longer carries them. The rows mirror
          the hub board list's (face, name, rule line, this
@@ -10643,10 +10728,10 @@
           '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + rankFmtBoardValue(board, l.timeMs) + "</span></span>";
       }
       function renderMiniRanking() {
-        $("mr-lead").textContent = T("さむらいラビットとゴールデンアロー射的の順位表。今週と通算の順位が見られます。");
+        $("mr-lead").textContent = T("さむらいラビット、ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。");
         var body = $("mr-body");
         var html = '<div class="rh-board-grid">';
-        [["samurai", T("反応勝負・3ラウンド合計")], ["range", T("射的・60秒スコアアタック")]].forEach(function (g) {
+        [["samurai", T("反応勝負・3ラウンド合計")], ["range", T("射的・60秒スコアアタック")], ["monster", T("モンスター退治・60秒スコアアタック")]].forEach(function (g) {
           var board = rankMiniBoardId(g[0]);
           var icon = rankBoardIcon(board);
           var name = rankBoardTitle(board);
@@ -10675,12 +10760,14 @@
       function startMiniGame(id) {
         if (id === "samurai") openSamurai();
         else if (id === "range") openRange();
+        else if (id === "monster") openMonster();
         else if (id === "slot") openSlot();
         else if (id === "pinball") openPinball();
       }
       function exitMiniToMenu() {
         closeSamurai();
         closeRange();
+        closeMonster();
         closeSlot();
         closePinball();
         openMiniMenu();
@@ -10757,7 +10844,7 @@
         sam.timers = [];
       }
       function openSamurai() {
-        closeRange(); closeSlot(); closePinball();
+        closeRange(); closeMonster(); closeSlot(); closePinball();
         sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null, feintUntil: 0, hitFx: false };
         $("ov-mini-samurai").classList.remove("hidden");
         document.addEventListener("keydown", samKeyDown);
@@ -11002,121 +11089,136 @@
       }
       $("sam-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
-      /* ----- ゴールデンアロー射的 (60-second range) ----- */
+      /* ----- ゴールデンアロー射的 (60-second ring range) -----
+         The split (2026-12-02, synced from the main build):
+         the range is the RING game now. K stands at one fixed
+         spot and fights with jumps and the bow alone — no
+         sideways movement — the bow charges in the main
+         game's two stages (0.55s / 1.1s), and the stage-2
+         light arrow flies straight and pierces, +50 for every
+         target past the first on one arrow. Discs score by
+         the ring the arrow lands in (centre 100 / middle 60 /
+         outer 30; gold 300 / 150 / 80) after a 0.45s light
+         telegraph, hits build a combo that an arrow hitting
+         nothing resets, and every spawn passes a reachability
+         gate simulated from K's ONE standing spot through his
+         jump arc — no target he cannot hit ever appears. (The
+         enemy-target game that used to live in this shell is
+         モンスター大量発生 below.) The world is the shell's
+         own 960×480 at GY 415: the main build's 960×540 field
+         folded onto the shell's fitted 2:1 stage, its spawn
+         heights shifted up by the same 53px the ground rose. */
       var RANGE_SECONDS = 60;
+      var RANGE_W = 960;
+      var RANGE_H = 480;
       var RANGE_GY = 415;
-      /* A spawn's telegraph: the target announces itself as a
-         small converging ring of light for this long, then pops
-         in (mirrors the main build). A telegraphing target is
-         not hittable and does not age. */
+      var RANGE_CHARGE_1 = 0.55;
+      var RANGE_CHARGE_2 = 1.1;
+      var RANGE_PIERCE_BONUS = 50;
       var RANGE_TELE_SEC = 0.45;
-      /* Arrow physics per charge tier, used by the spawn
-         reachability simulation below — the SAME numbers the
-         live sim fires with (mirrors the main build): a plain
-         arrow leaves at 640px/s and falls at 620px/s², a
-         stage-1 arrow leaves faster and flatter, and the light
-         arrow flies straight at 1.45× for half the field. */
+      /* K's one standing spot: he never moves horizontally,
+         so every arrow leaves from this x (plus the bow
+         offset) at some point of the jump arc. */
+      var RANGE_KX = 120;
+      /* A point deep inside the reachable envelope; failed
+         spawns are walked toward it until they can be hit. */
+      var RANGE_ANCHOR_X = 620;
+      var RANGE_ANCHOR_Y = 277;
+      /* The three arrows exactly as rngFireArrow looses them
+         and rngStep flies them: a plain arrow leaves at
+         640px/s and falls at 620px/s², a stage-1 arrow leaves
+         faster and flatter, and the light arrow flies straight
+         for half the field. */
       var RANGE_ARROW_SPECS = [
         { vx: 640, vy: 0, grav: 620, maxDx: Infinity },
         { vx: 720, vy: -50, grav: 380, maxDx: Infinity },
         { vx: 928, vy: 0, grav: 0, maxDx: 480 }
       ];
-      /* Can an arrow of this spec, fired from (ox, oy), pass
-         within r of (dx, dy)? Steps the exact trajectory at
-         240Hz until the arrow dies (field edge / ground /
-         range cap). */
-      function rangeArrowHits(spec, ox, oy, dx, dy, r) {
-        var x = ox, y = oy, vy = spec.vy, dt = 1 / 240;
-        var r2 = r * r;
-        for (var i = 0; i < 1200; i++) {
-          var ddx = x - dx, ddy = y - dy;
-          if (ddx * ddx + ddy * ddy <= r2) return true;
-          vy += spec.grav * dt;
-          x += spec.vx * dt;
-          y += vy * dt;
-          if (x > 960 || y > RANGE_GY + 30) return false;
-          if (spec.maxDx !== Infinity && x - ox > spec.maxDx) return false;
-        }
-        return false;
-      }
-      /* The set of 36px cells ANY arrow from ANY stance can
-         reach: K's ground run (x 36..430), seven jump heights,
-         the bow riding 52px above his feet. Computed once,
-         lazily, and reused by every spawn check. */
-      var RANGE_REACH = null;
-      function rangeBuildReach() {
-        var reach = {};
+      var RANGE_TRAJ_CELL = 36; /* ≥ the biggest target radius (34) */
+      var RANGE_TRAJ = null;
+      /* Every point any arrow can pass through, flown once at
+         240Hz from K's standing spot at ground level and
+         through the jump arc (ky 0–157, the held jump's apex:
+         782² / (2·1950) ≈ 157), bucketed into a grid and
+         reused by every spawn check in every run. */
+      function rangeTrajGrid() {
+        if (RANGE_TRAJ) return RANGE_TRAJ;
+        var grid = {};
+        var dt = 1 / 240;
+        var sx = RANGE_KX + 26;
         var heights = [0, 22, 44, 66, 88, 110, 132, 152, 157];
-        for (var kx = 36; kx <= 430; kx += 12) {
-          for (var hi = 0; hi < heights.length; hi++) {
-            var ox = kx + 26, oy = RANGE_GY - heights[hi] - 52;
-            for (var si = 0; si < RANGE_ARROW_SPECS.length; si++) {
-              var spec = RANGE_ARROW_SPECS[si];
-              var x = ox, y = oy, vy = spec.vy, dt = 1 / 240;
-              for (var i = 0; i < 1200; i++) {
-                reach[Math.floor(x / 36) + "," + Math.floor(y / 36)] = true;
-                vy += spec.grav * dt;
-                x += spec.vx * dt;
-                y += vy * dt;
-                if (x > 960 || y > RANGE_GY + 30) break;
-                if (spec.maxDx !== Infinity && x - ox > spec.maxDx) break;
-              }
+        for (var hi = 0; hi < heights.length; hi++) {
+          var sy = RANGE_GY - heights[hi] - 52;
+          for (var si = 0; si < RANGE_ARROW_SPECS.length; si++) {
+            var spec = RANGE_ARROW_SPECS[si];
+            var x = sx, y = sy, vy = spec.vy;
+            for (var i = 0; i < 240 * 4; i++) {
+              var key = Math.floor(x / RANGE_TRAJ_CELL) + "," + Math.floor(y / RANGE_TRAJ_CELL);
+              if (!grid[key]) grid[key] = [];
+              grid[key].push({ x: x, y: y });
+              vy += spec.grav * dt;
+              x += spec.vx * dt;
+              y += vy * dt;
+              if (y > RANGE_GY + 6 || x > RANGE_W + 30) break;
+              if (x - sx > spec.maxDx) break;
             }
           }
         }
-        return reach;
+        RANGE_TRAJ = grid;
+        return grid;
       }
-      /* Conservative on purpose: the whole target disc must sit
-         inside reached cells, so a spawn that passes is one a
-         real shot can always reach. */
-      function rangeReachOk(x, y, r) {
-        if (!RANGE_REACH) RANGE_REACH = rangeBuildReach();
-        var x0 = Math.floor((x - r) / 36), x1 = Math.floor((x + r) / 36);
-        var y0 = Math.floor((y - r) / 36), y1 = Math.floor((y + r) / 36);
-        for (var cx = x0; cx <= x1; cx++) {
-          for (var cy = y0; cy <= y1; cy++) {
-            if (!RANGE_REACH[cx + "," + cy]) return false;
+      /* Can any simulated arrow pass within r of this point? */
+      function rangePointReachable(x, y, r) {
+        var grid = rangeTrajGrid();
+        var cx = Math.floor(x / RANGE_TRAJ_CELL), cy = Math.floor(y / RANGE_TRAJ_CELL);
+        var rad = Math.ceil(r / RANGE_TRAJ_CELL);
+        for (var ix = cx - rad; ix <= cx + rad; ix++) {
+          for (var iy = cy - rad; iy <= cy + rad; iy++) {
+            var pts = grid[ix + "," + iy];
+            if (!pts) continue;
+            for (var pi = 0; pi < pts.length; pi++) {
+              var dx = pts[pi].x - x, dy = pts[pi].y - y;
+              if (dx * dx + dy * dy <= r * r) return true;
+            }
           }
         }
-        return true;
+        return false;
       }
-      /* The spawn gate: a target that no stance and no charge
-         tier can touch never appears. The spawn is first nudged
-         toward the field's reachable heartland in shrinking
-         steps; if even that fails, the spawn is skipped. */
-      function rangeReachableSpawn(bx, by, r) {
-        var steps = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.18, 0];
-        for (var i = 0; i < steps.length; i++) {
-          var f = steps[i];
-          var x = 660 + (bx - 660) * f, y = 330 + (by - 330) * f;
-          if (rangeReachOk(x, y, r)) return { x: x, y: y };
+      /* A spawn is reachable when some point of the target's
+         whole movement path can be hit — a moving target only
+         has to pass through the reachable envelope once for a
+         timed shot to land, so the path is sampled end to end. */
+      function rangeTargetReachable(bx, by, kind, amp, r) {
+        if (kind === "still" || amp <= 0) return rangePointReachable(bx, by, r);
+        for (var i = 0; i <= 12; i++) {
+          var off = -amp + (2 * amp * i) / 12;
+          var x = kind === "horiz" ? bx + off : bx;
+          var y = kind === "vert" ? by + off : by;
+          if (rangePointReachable(x, y, r)) return true;
         }
-        return null;
+        return false;
       }
-      /* A row spawns as one piece or not at all: the whole row
-         is tried at a few vertical shifts before giving up. */
-      function rangeRowReachable(baseY, pts) {
-        var dys = [0, 26, 52, -26];
-        for (var di = 0; di < dys.length; di++) {
-          var dy = dys[di];
-          var ok = true;
-          for (var i = 0; i < pts.length; i++) {
-            if (!rangeReachOk(pts[i].x, baseY + dy + pts[i].dy, pts[i].r)) { ok = false; break; }
-          }
-          if (ok) return dy;
-        }
-        return null;
+      function rngFreshSim() {
+        return {
+          kx: RANGE_KX, ky: 0, vy: 0, onGround: true,
+          chargeT: 0, chargeStage: 0, fireCd: 0, shootAnim: 0, chargeFlashT: 0,
+          arrows: [], targets: [], popups: [], particles: [],
+          nextId: 1, spawnT: 0.45, goldCd: 5,
+          elapsed: 0, score: 0, hits: 0, bestPierce: 0,
+          combo: 0, bestCombo: 0, comboPopT: 0,
+          banner: null, bannerT: 0,
+          over: false, overT: 0, finished: false
+        };
       }
       var rng = null;
       var rngCanvas = null, rngCtx = null;
       var rngImgs = {};
       /* Fit the canvas to the stage at the world's own 2:1 —
          the largest 2:1 box that fits, centred by the stage's
-         flex. Called on open, on every render (the touch pad
-         appearing shrinks the stage), on resize / rotation,
-         and once per frame while playing (cheap: it writes
-         only when the stage size actually changed), so the
-         field is never distorted in either orientation. */
+         flex. Called on open, on every render, on resize /
+         rotation, and once per frame while the shell is open
+         (cheap: it writes only when the stage size actually
+         changed), so the field is never distorted. */
       var rngFitW = 0, rngFitH = 0;
       function rngFitCanvas() {
         var stage = $("rng-stage");
@@ -11132,11 +11234,10 @@
       }
       function rngLoadImages() {
         var defs = {
-          slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
-          kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
-          bird: "assets/c5748cdb3187b643.png", slimeking: "assets/7c20db2cbe08d447.png",
-          rabbit: "assets/f8696dc139c276f5.png", coin: "assets/30d00cf2496af518.png", star: "assets/f520ea2503d0c871.png",
-          shard: "assets/f38a69197fc4e14e.png"
+          idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
+          jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
+          draw: "assets/f8696dc139c276f5.png", aim: "assets/29fd783442a361d7.png", shoot: "assets/e459c6d6bf84590d.png",
+          light: "assets/aa9e3225598d7a79.png"
         };
         Object.keys(defs).forEach(function (k) {
           var im = new Image();
@@ -11144,296 +11245,591 @@
           rngImgs[k] = im;
         });
       }
-      function rngTarget(kind, bx, by, r, pts, opts) {
-        opts = opts || {};
-        return {
-          kind: kind, bx: bx, by: by, baseY: by, r: r, pts: pts,
-          age: 0, life: opts.life || 6.5, phase: Math.random() * Math.PI * 2,
-          move: opts.move || "still", amp: opts.amp || 0,
-          gold: !!opts.gold, tele: RANGE_TELE_SEC, dead: false, hitT: 0
-        };
-      }
-      function rngSpawnPattern(sim) {
-        var p = Math.random();
-        /* Every pattern passes the reachability gate: a spawn
-           the simulation cannot place is skipped, never shown
-           out of reach (the field zones below were re-drawn
-           into the reachable band — high-and-far spawns the
-           downward-only bow could never touch are gone). */
-        if (p < 0.06) {
-          /* the gold slime king: rare, slow drift, big points */
-          var g = rangeReachableSpawn(540 + Math.random() * 300, 240 + Math.random() * 145, 44);
-          if (g) sim.targets.push(rngTarget("slimeking", g.x, g.y, 44, 300, { move: "drift", amp: 36, gold: true, life: 7 }));
-          return;
+      function rngSpawnTarget(sim, init) {
+        /* The reachability gate: a spawn no simulated arrow
+           can hit is walked toward the proven anchor until it
+           passes; one that still fails is not spawned at all. */
+        var kind = init.kind || "still";
+        var amp = init.amp || 0;
+        var r = init.gold ? 32 : 34;
+        var bx = init.bx, by = init.by;
+        if (!rangeTargetReachable(bx, by, kind, amp, r)) {
+          var fixed = null;
+          for (var i = 1; i <= 8; i++) {
+            var k = i / 8;
+            var nx = bx + (RANGE_ANCHOR_X - bx) * k;
+            var ny = by + (RANGE_ANCHOR_Y - by) * k;
+            if (rangeTargetReachable(nx, ny, kind, amp, r)) { fixed = { bx: nx, by: ny }; break; }
+          }
+          if (!fixed) return;
+          bx = fixed.bx; by = fixed.by;
         }
-        if (p < 0.36) {
-          /* a row of three */
-          var kinds = ["slime", "boar", "hedgehog", "kinoko"];
-          var kind = kinds[Math.floor(Math.random() * kinds.length)];
-          var slope = (Math.random() * 28 - 14) * (Math.random() < 0.5 ? -1 : 1);
-          var baseY0 = [262, 305, 348, 391][Math.floor(Math.random() * 4)];
-          var startX = 470 + Math.random() * 60;
-          var rowPts = [0, 1, 2].map(function (i) { return { x: startX + i * 118, dy: slope * i, r: 30 }; });
-          var rowDy = rangeRowReachable(baseY0, rowPts);
-          if (rowDy === null) return;
-          rowPts.forEach(function (pt) {
-            sim.targets.push(rngTarget(kind, pt.x, baseY0 + rowDy + pt.dy, 30, 100, {}));
+        sim.targets.push({
+          id: sim.nextId++, bx: bx, by: by, x: bx, y: by, r: r,
+          gold: !!init.gold, kind: kind,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.4 + Math.random() * 0.9,
+          amp: amp, age: 0, life: init.life || 6,
+          tele: RANGE_TELE_SEC
+        });
+      }
+      function rngDirector(sim, dt) {
+        sim.spawnT -= dt;
+        sim.goldCd -= dt;
+        if (sim.spawnT > 0) return;
+        /* The range breathes faster as the minute runs down. */
+        var pace = 1.25 - 0.3 * Math.min(1, sim.elapsed / RANGE_SECONDS);
+        sim.spawnT = pace * (0.85 + Math.random() * 0.4);
+        if (sim.targets.length >= 7) { sim.spawnT = 0.3; return; }
+        var roll = Math.random();
+        if (sim.goldCd <= 0 && roll < 0.1) {
+          /* The gold target: rare, brief, worth a bullseye
+             hunt. Its zone sits inside the reachable band. */
+          sim.goldCd = 9 + Math.random() * 5;
+          rngSpawnTarget(sim, {
+            bx: 470 + Math.random() * 280,
+            by: 187 + Math.random() * 145,
+            gold: true,
+            kind: Math.random() < 0.5 ? "vert" : "still",
+            amp: 36, life: 3.4
           });
           return;
         }
-        var single = [
-          { kind: "slime", r: 30, pts: 100 }, { kind: "boar", r: 30, pts: 100 },
-          { kind: "hedgehog", r: 30, pts: 100 }, { kind: "kinoko", r: 30, pts: 100 },
-          { kind: "bee", r: 26, pts: 150 }, { kind: "bat", r: 26, pts: 150 },
-          { kind: "bird", r: 26, pts: 150 }
-        ][Math.floor(Math.random() * 7)];
-        var moves = ["still", "vert", "horiz", "drift"];
-        var mv = moves[Math.floor(Math.random() * moves.length)];
-        var sbx = 540 + Math.random() * 320;
-        var sby = mv === "vert" ? 255 + Math.random() * 125 : 240 + Math.random() * 160;
-        if (mv === "horiz") sbx = 570 + Math.random() * 250;
-        var sg = rangeReachableSpawn(sbx, sby, single.r);
-        if (!sg) return;
-        sim.targets.push(rngTarget(single.kind, sg.x, sg.y, single.r, single.pts, {
-          move: mv, amp: mv === "still" ? 0 : 24 + Math.random() * 20
-        }));
-      }
-      function rngStep(sim, dt) {
-        sim.timeLeft -= dt;
-        if (sim.chargeT > 0) sim.chargeT = Math.max(0, sim.chargeT - dt * 1.6);
-        sim.spawnT -= dt;
-        if (sim.spawnT <= 0 && sim.timeLeft > 2) {
-          rngSpawnPattern(sim);
-          sim.spawnT = Math.max(0.62, 1.25 - (RANGE_SECONDS - sim.timeLeft) * 0.011);
-        }
-        sim.targets.forEach(function (t) {
-          if (t.dead) return;
-          if (t.tele > 0) { t.tele -= dt; return; }
-          t.age += dt;
-          if (t.age >= t.life) t.dead = true;
-        });
-        sim.targets = sim.targets.filter(function (t) { return !t.dead; });
-        sim.arrows.forEach(function (a) {
-          if (a.dead) return;
-          a.vy += (a.tier === 2 ? 0 : a.tier === 1 ? 380 : 620) * dt;
-          var steps = Math.max(1, Math.ceil((Math.abs(a.vx) * dt) / 6));
-          for (var si = 0; si < steps && !a.dead; si++) {
-            a.x += (a.vx * dt) / steps;
-            a.y += (a.vy * dt) / steps;
-            if (a.x > 960 || a.y > RANGE_GY + 24 || a.x < -20) { a.dead = true; break; }
-            for (var ti = 0; ti < sim.targets.length; ti++) {
-              var t = sim.targets[ti];
-              if (t.dead || t.tele > 0) continue;
-              var cx = t.bx + (t.move === "horiz" || t.move === "drift" ? Math.sin(t.age * 1.1 + t.phase) * t.amp : 0);
-              var cy = t.baseY + (t.move === "vert" || t.move === "drift" ? Math.sin(t.age * 1.4 + t.phase) * t.amp : 0);
-              var dx = a.x - cx, dy = a.y - cy;
-              if (dx * dx + dy * dy <= t.r * t.r) {
-                t.dead = true;
-                a.hits = (a.hits || 0) + 1;
-                /* The combo runs on hits: every target down adds
-                   one (a piercing light arrow adds for each), and
-                   only an arrow that hits nothing at all ends it. */
-                sim.combo += 1;
-                if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
-                sim.comboPopT = 0.3;
-                sim.score += t.pts;
-                sim.hits += 1;
-                sim.popups.push({ x: cx, y: cy, text: "+" + t.pts, sub: a.tier === 2 && a.hits > 1 ? "+" + a.hits : null, combo: sim.combo, t: 0, life: 0.95, gold: t.gold });
-                if (t.gold) RA.sfx.shard(); else RA.sfx.coin();
-                if (a.tier !== 2) a.dead = true;
-                break;
-              }
+        if (roll < 0.32) {
+          /* A row laid out for the light arrow: three or four
+             discs in a line (sometimes a shallow diagonal), one
+             piercing shot away from a bonus chain. The line
+             heights are the heights a straight light arrow can
+             actually be loosed at, and the row is checked as a
+             whole first, so the line stays a line. */
+          var n = 3 + Math.floor(Math.random() * 2);
+          var baseY = [209, 252, 295, 338][Math.floor(Math.random() * 4)];
+          var slope = Math.random() < 0.4 ? (Math.random() < 0.5 ? -14 : 14) : 0;
+          var x0 = 430 + Math.random() * 40;
+          var shifts = [0, 26, 52, -26];
+          for (var si = 0; si < shifts.length; si++) {
+            var dy = shifts[si];
+            var ok = true;
+            for (var ti = 0; ti < n; ti++) {
+              if (!rangeTargetReachable(x0 + ti * 84, baseY + dy + slope * ti, "still", 0, 34)) { ok = false; break; }
             }
-          }
-          if (a.dead && !a.faded) {
-            a.faded = true;
-            if (!a.hits) { sim.combo = 0; sim.comboPopT = 0; }
-          }
-        });
-        sim.arrows = sim.arrows.filter(function (a) { return !a.dead; });
-        sim.popups.forEach(function (pp) { pp.t += dt; });
-        sim.popups = sim.popups.filter(function (pp) { return pp.t < pp.life; });
-        if (sim.comboPopT > 0) sim.comboPopT = Math.max(0, sim.comboPopT - dt);
-      }
-      function rngDraw(sim) {
-        var ctx = rngCtx;
-        if (!ctx) return;
-        var grad = ctx.createLinearGradient(0, 0, 0, 480);
-        grad.addColorStop(0, "#bfe3f2"); grad.addColorStop(0.72, "#e8f6ee"); grad.addColorStop(1, "#cdeecd");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 960, 480);
-        ctx.fillStyle = "#8fce7d";
-        ctx.fillRect(0, RANGE_GY, 960, 480 - RANGE_GY);
-        ctx.fillStyle = "#79c168";
-        ctx.fillRect(0, RANGE_GY, 960, 6);
-        ctx.strokeStyle = "rgba(43,36,19,0.16)";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 10]);
-        ctx.beginPath(); ctx.moveTo(500, 30); ctx.lineTo(500, RANGE_GY); ctx.stroke();
-        ctx.setLineDash([]);
-        sim.targets.forEach(function (t) {
-          if (t.dead) return;
-          var cx = t.bx + (t.move === "horiz" || t.move === "drift" ? Math.sin(t.age * 1.1 + t.phase) * t.amp : 0);
-          var cy = t.baseY + (t.move === "vert" || t.move === "drift" ? Math.sin(t.age * 1.4 + t.phase) * t.amp : 0);
-          if (t.tele > 0) {
-            /* The telegraph: a ring of light closing in, three
-               motes spiralling toward the centre, and the
-               target's own ghost at half strength — something
-               is about to appear HERE. */
-            var p = 1 - t.tele / RANGE_TELE_SEC;
-            ctx.save();
-            ctx.globalAlpha = 0.28 + 0.3 * p;
-            var gim = rngImgs[t.kind];
-            if (gim && gim.complete && gim.naturalWidth > 0) ctx.drawImage(gim, cx - t.r, cy - t.r, t.r * 2, t.r * 2);
-            ctx.restore();
-            ctx.save();
-            ctx.strokeStyle = t.gold ? "#f2c14e" : "#fffdf4";
-            ctx.globalAlpha = 0.35 + 0.55 * p;
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.arc(cx, cy, t.r + 26 - 24 * p, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.fillStyle = t.gold ? "#f2c14e" : "#fffdf4";
-            for (var mi = 0; mi < 3; mi++) {
-              var ang = p * 4.2 + (mi * Math.PI * 2) / 3;
-              var rad = t.r + 30 - 28 * p;
-              ctx.beginPath();
-              ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 3, 0, Math.PI * 2);
-              ctx.fill();
+            if (!ok) continue;
+            for (var tj = 0; tj < n; tj++) {
+              rngSpawnTarget(sim, { bx: x0 + tj * 84, by: baseY + dy + slope * tj, life: 6.5 });
             }
-            ctx.restore();
             return;
           }
-          var remain = t.life - t.age;
-          var blink = remain < 1.2 ? (Math.sin(t.age * 16) > 0 ? 1 : 0.35) : 1;
-          var pop = t.age < 0.22 ? (function (x) { var c = 1.70158; var u = x - 1; return 1 + (c + 1) * u * u * u + c * u * u; })(t.age / 0.22) : 1;
+          return;
+        }
+        var kindRoll = Math.random();
+        var kind = kindRoll < 0.45 ? "still" : kindRoll < 0.73 ? "vert" : "horiz";
+        /* Zones inside the reachable envelope FROM THE ONE
+           STANDING SPOT: low enough for a jump-apex loose to
+           matter, near enough for the light arrow's half-screen
+           reach (it dies 480px out from the bow at x=146, so
+           nothing spawns past x≈760). The gate in
+           rngSpawnTarget still has the final say on each one. */
+        rngSpawnTarget(sim, {
+          bx: kind === "horiz" ? 480 + Math.random() * 230 : 460 + Math.random() * 300,
+          by: kind === "vert" ? 202 + Math.random() * 125 : 187 + Math.random() * 160,
+          kind: kind,
+          amp: kind === "vert" ? 40 : kind === "horiz" ? 56 : 0,
+          life: 5.5 + Math.random() * 1.5
+        });
+      }
+      function rngFireArrow(sim, level) {
+        var x = sim.kx + 26;
+        var y = RANGE_GY - sim.ky - 52;
+        if (level === 2) {
+          RA.sfx.shootLight();
+          sim.arrows.push({ x: x, y: y, vx: 928, vy: 0, grav: 0, level: 2, pierce: true, spawnX: x, life: 3, hits: {}, hitN: 0, trail: [] });
+        } else if (level === 1) {
+          RA.sfx.shootCharged();
+          sim.arrows.push({ x: x, y: y, vx: 720, vy: -50, grav: 380, level: 1, pierce: false, spawnX: x, life: 10, hits: {}, hitN: 0, trail: [] });
+        } else {
+          RA.sfx.shootBow();
+          sim.arrows.push({ x: x, y: y, vx: 640, vy: 0, grav: 620, level: 0, pierce: false, spawnX: x, life: 6, hits: {}, hitN: 0, trail: [] });
+        }
+        sim.fireCd = 0.27;
+        sim.shootAnim = 0.18;
+      }
+      function rngBurst(sim, x, y, colors, n, power) {
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = (40 + Math.random() * 130) * power;
+          sim.particles.push({
+            x: x, y: y,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+            t: 0, life: 0.35 + Math.random() * 0.3,
+            color: colors[i % colors.length], r: 2 + Math.random() * 3
+          });
+        }
+      }
+      function rngStep(sim, dt) {
+        var input = rng.input;
+        var playing = rng.phase === "playing" && !sim.over;
+        if (rng.phase === "playing") {
+          sim.elapsed += dt;
+          if (sim.elapsed >= RANGE_SECONDS && !sim.over) {
+            sim.over = true;
+            sim.overT = 0.9;
+            sim.banner = T("終了！");
+            sim.bannerT = 0.9;
+            rng.input = { jump: false, bow: false };
+            input = rng.input;
+          }
+        }
+        if (sim.over) {
+          sim.overT -= dt;
+          if (sim.overT <= 0) rngFinish();
+        }
+        if (sim.bannerT > 0) sim.bannerT -= dt;
+        if (sim.comboPopT > 0) sim.comboPopT -= dt;
+        if (sim.chargeFlashT > 0) sim.chargeFlashT -= dt;
+        if (sim.shootAnim > 0) sim.shootAnim -= dt;
+        if (sim.fireCd > 0) sim.fireCd -= dt;
+
+        if (playing) {
+          rngDirector(sim, dt);
+          /* --- K: no horizontal movement — he stands at
+             RANGE_KX and only jumps (variable height, the main
+             game's numbers) and works the bow --- */
+          if (input.jump && sim.onGround) {
+            sim.vy = 782;
+            sim.onGround = false;
+            RA.sfx.jump();
+          }
+          if (!sim.onGround) {
+            if (!input.jump && sim.vy > 270) sim.vy = 270; /* release cuts the rise */
+            sim.vy -= 1950 * dt;
+            sim.ky += sim.vy * dt;
+            if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
+          }
+          /* --- the bow: hold to charge, release to loose --- */
+          if (input.bow) {
+            sim.chargeT += dt;
+            var stage = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+            if (stage > sim.chargeStage) {
+              sim.chargeStage = stage;
+              if (stage === 1) RA.sfx.charge();
+              if (stage === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
+            }
+          } else if (sim.chargeT > 0) {
+            var level = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
+            if (sim.fireCd <= 0) rngFireArrow(sim, level);
+            sim.chargeT = 0;
+            sim.chargeStage = 0;
+          }
+        }
+
+        /* --- targets: telegraph first, then drift on their
+           rails and age out (the life clock starts when the
+           disc pops in, not while its telegraph converges) --- */
+        sim.targets.forEach(function (t) {
+          if (t.tele > 0) { t.tele -= dt; return; }
+          t.age += dt;
+          if (t.kind === "vert") t.y = t.by + Math.sin(t.phase + t.age * t.speed) * t.amp;
+          else if (t.kind === "horiz") t.x = t.bx + Math.sin(t.phase + t.age * t.speed) * t.amp;
+        });
+        sim.targets = sim.targets.filter(function (t) { return t.age < t.life; });
+
+        /* --- arrows: fly, pierce, land --- */
+        var deadArrows = [];
+        sim.arrows.forEach(function (a) {
+          var px = a.x, py = a.y;
+          a.vy += a.grav * dt;
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
+          a.life -= dt;
+          if (a.level >= 1) {
+            a.trail.push({ x: a.x, y: a.y });
+            if (a.trail.length > 14) a.trail.shift();
+          }
+          var dead = a.life <= 0 || a.x > RANGE_W + 30 || a.y > RANGE_GY + 6;
+          if (a.level === 2 && a.x - a.spawnX > RANGE_W / 2) dead = true;
+          for (var ti = 0; ti < sim.targets.length; ti++) {
+            var t = sim.targets[ti];
+            if (t.tele > 0) continue; /* still just a telegraph of light */
+            if (a.hits[t.id]) continue;
+            /* Test both ends of this frame's step: a light
+               arrow covers ~15px a frame and must not tunnel
+               through a disc. */
+            var d0 = Math.hypot(px - t.x, py - t.y);
+            var d1 = Math.hypot(a.x - t.x, a.y - t.y);
+            var d = Math.min(d0, d1);
+            if (d > t.r) continue;
+            a.hits[t.id] = true;
+            a.hitN += 1;
+            var ring = d <= t.r * 0.36 ? 0 : d <= t.r * 0.68 ? 1 : 2;
+            var pts = t.gold ? [300, 150, 80][ring] : [100, 60, 30][ring];
+            var bonus = a.pierce && a.hitN > 1 ? RANGE_PIERCE_BONUS : 0;
+            sim.score += pts + bonus;
+            sim.hits += 1;
+            if (a.hitN > sim.bestPierce) sim.bestPierce = a.hitN;
+            sim.combo += 1;
+            if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
+            sim.comboPopT = 0.3;
+            sim.popups.push({ x: t.x, y: t.y - t.r - 6, t: 0, pts: pts + bonus, bonus: bonus, gold: t.gold, combo: sim.combo });
+            rngBurst(sim, t.x, t.y, t.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            RA.sfx.coin();
+            sim.targets.splice(ti, 1);
+            ti -= 1;
+            if (!a.pierce) { dead = true; break; }
+          }
+          if (dead) deadArrows.push(a);
+        });
+        /* An arrow that leaves play having hit nothing breaks
+           the combo — the streak is consecutive clean shooting. */
+        deadArrows.forEach(function (a) { if (a.hitN === 0) sim.combo = 0; });
+        if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
+
+        /* --- popups & particles --- */
+        sim.popups.forEach(function (p) { p.t += dt; });
+        sim.popups = sim.popups.filter(function (p) { return p.t < 0.95; });
+        sim.particles.forEach(function (p) {
+          p.t += dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 500 * dt;
+        });
+        sim.particles = sim.particles.filter(function (p) { return p.t < p.life; });
+      }
+      function rngDrawTarget(ctx, t, now) {
+        if (t.tele > 0) {
+          /* The telegraph: a ring of light converging on the
+             exact spot (and moment) the disc will pop in, with
+             four sparkle ticks wheeling around it — the player
+             can start a charge or a jump before the target
+             even exists. */
+          var u = 1 - t.tele / RANGE_TELE_SEC; /* 0 → 1 as it nears */
           ctx.save();
-          ctx.globalAlpha = blink;
-          ctx.translate(cx, cy);
-          ctx.scale(pop, pop);
-          if (t.gold) {
+          ctx.translate(t.x, t.y);
+          ctx.strokeStyle = t.gold ? "#d9a441" : "#b5443c";
+          ctx.lineWidth = 3;
+          ctx.globalAlpha = 0.3 + 0.5 * u;
+          ctx.beginPath();
+          ctx.arc(0, 0, t.r * (1.7 - 0.7 * u), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(now * 9));
+          ctx.beginPath();
+          ctx.arc(0, 0, t.r * 0.45, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = t.gold ? "#d9a441" : "#b5443c";
+          ctx.beginPath();
+          ctx.arc(0, 0, 3.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fff3cf";
+          for (var i = 0; i < 4; i++) {
+            var a = now * 2.6 + (i * Math.PI) / 2;
+            var rr = t.r * (1.25 - 0.35 * u);
             ctx.save();
-            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 22;
-            ctx.fillStyle = "rgba(242,193,78,0.3)";
-            ctx.beginPath(); ctx.arc(0, 0, t.r + 6, 0, Math.PI * 2); ctx.fill();
+            ctx.translate(Math.cos(a) * rr, Math.sin(a) * rr);
+            ctx.rotate(a + Math.PI / 4);
+            var sz = 3.4 + u * 2;
+            ctx.fillRect(-sz / 2, -sz / 2, sz, sz);
             ctx.restore();
           }
-          var im = rngImgs[t.kind];
-          if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, -t.r, -t.r, t.r * 2, t.r * 2);
-          else { ctx.fillStyle = "#b5443c"; ctx.beginPath(); ctx.arc(0, 0, t.r, 0, Math.PI * 2); ctx.fill(); }
-          ctx.strokeStyle = t.gold ? "#f2c14e" : "rgba(43,36,19,0.35)";
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(0, 0, t.r - 8, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2);
-          ctx.fillStyle = t.gold ? "#f2c14e" : "#b5443c"; ctx.fill();
           ctx.restore();
+          return;
+        }
+        /* Pop-in: an ease-out-back swell — the disc overshoots
+           its full size for a beat, then settles (ポンッと出る). */
+        var popT = Math.min(1, t.age / 0.22);
+        var pop = popT >= 1 ? 1 : Math.max(0.05, 1 + 2.70158 * Math.pow(popT - 1, 3) + 1.70158 * Math.pow(popT - 1, 2));
+        var fade = t.age > t.life - 0.6 ? Math.max(0, (t.life - t.age) / 0.6) : 1;
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(t.x, t.y);
+        ctx.scale(pop, pop);
+        /* ground shadow: sells the disc's height at a glance */
+        ctx.fillStyle = "rgba(24,32,14,0.16)";
+        ctx.beginPath();
+        ctx.ellipse(0, RANGE_GY - t.y + 10, t.r * 0.85, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (t.gold) {
+          ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
+          ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
+        }
+        var rings = t.gold
+          ? [[1, "#ffe9a8"], [0.68, "#f2c14e"], [0.36, "#fff6d8"]]
+          : [[1, "#f7f1de"], [0.68, "#d84a35"], [0.36, "#f2c14e"]];
+        rings.forEach(function (rg) {
+          ctx.beginPath();
+          ctx.arc(0, 0, t.r * rg[0], 0, Math.PI * 2);
+          ctx.fillStyle = rg[1];
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = t.gold ? "#a97b1e" : "rgba(38,35,28,0.5)";
+          ctx.stroke();
         });
-        /* K, standing on the left */
-        var kx = sim.kx, ky = sim.ky;
-        ctx.fillStyle = "rgba(43,36,19,0.18)";
-        ctx.beginPath(); ctx.ellipse(kx + 8, RANGE_GY + 8, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
-        var rim = rngImgs.rabbit;
-        if (rim && rim.complete && rim.naturalWidth > 0) ctx.drawImage(rim, kx - 30, RANGE_GY - ky - 62, 76, 62);
-        var tier = sim.chargeT >= 1 ? 2 : sim.chargeT > 0.45 ? 1 : 0;
-        if (sim.aiming) {
-          var bx = kx + 26, by = RANGE_GY - ky - 52;
-          ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 4; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(bx, by - 22); ctx.quadraticCurveTo(bx + 16, by, bx, by + 22); ctx.stroke();
-          ctx.strokeStyle = "rgba(251,248,239,0.9)"; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(bx, by - 22); ctx.lineTo(bx + 4, by); ctx.lineTo(bx, by + 22); ctx.stroke();
-          if (tier === 2) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = t.gold ? "#d9a441" : "#a92c1e";
+        ctx.fill();
+        if (t.gold) {
+          /* two twinkles, offset in turn like the golden carrot's */
+          for (var tw = 0; tw < 2; tw++) {
+            var ph = (now * 1.4 + tw * 0.5) % 1;
+            var ta = tw * 2.2 + 0.6;
+            var sx2 = Math.cos(ta) * t.r * 1.05;
+            var sy2 = Math.sin(ta) * t.r * 1.05;
             ctx.save();
-            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 14;
-            ctx.fillStyle = "#f2c14e";
-            ctx.beginPath(); ctx.moveTo(bx + 2, by); ctx.lineTo(bx + 22, by - 4); ctx.lineTo(bx + 22, by + 4); ctx.closePath(); ctx.fill();
+            ctx.translate(sx2, sy2);
+            ctx.rotate(ph * 1.2);
+            ctx.globalAlpha = fade * Math.sin(ph * Math.PI) * 0.95;
+            ctx.fillStyle = "#fff3cf";
+            var ss = 5 + ph * 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -ss);
+            ctx.lineTo(ss * 0.28, -ss * 0.28);
+            ctx.lineTo(ss, 0);
+            ctx.lineTo(ss * 0.28, ss * 0.28);
+            ctx.lineTo(0, ss);
+            ctx.lineTo(-ss * 0.28, ss * 0.28);
+            ctx.lineTo(-ss, 0);
+            ctx.lineTo(-ss * 0.28, -ss * 0.28);
+            ctx.closePath();
+            ctx.fill();
             ctx.restore();
           }
         }
+        ctx.restore();
+      }
+      function rngDraw(sim, now) {
+        var ctx = rngCtx;
+        if (!ctx) return;
+        /* sky, then the world in its own 960×480 */
+        var sky = ctx.createLinearGradient(0, 0, 0, RANGE_H);
+        sky.addColorStop(0, "#79bfe0");
+        sky.addColorStop(0.7, "#a8d3e8");
+        sky.addColorStop(1, "#cfe3c0");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, RANGE_W, RANGE_H);
+        /* distant hills */
+        ctx.fillStyle = "rgba(102, 112, 76, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(240, RANGE_GY + 6, 330, 92, 0, Math.PI, Math.PI * 2);
+        ctx.ellipse(760, RANGE_GY + 6, 380, 120, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        /* the ground */
+        var ground = ctx.createLinearGradient(0, RANGE_GY, 0, RANGE_H + 160);
+        ground.addColorStop(0, "#8fae62");
+        ground.addColorStop(1, "#66704c");
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, RANGE_GY, RANGE_W, RANGE_H - RANGE_GY);
+        ctx.fillStyle = "rgba(38,35,28,0.18)";
+        ctx.fillRect(0, RANGE_GY, RANGE_W, 3);
+        /* the shooting lane's back fence: posts behind the targets */
+        ctx.fillStyle = "rgba(90, 66, 38, 0.5)";
+        for (var fx = 404; fx <= 796; fx += 64) ctx.fillRect(fx, RANGE_GY - 8, 5, 10);
+
+        /* targets, then arrows, then K, then weather (popups last) */
+        sim.targets.forEach(function (t) { rngDrawTarget(ctx, t, now); });
         sim.arrows.forEach(function (a) {
           var ang = Math.atan2(a.vy, a.vx);
+          if (a.level >= 1 && a.trail.length > 1) {
+            ctx.save();
+            ctx.lineCap = "round";
+            for (var i = a.trail.length - 1; i > 0; i--) {
+              var p0 = a.trail[i], p1 = a.trail[i - 1];
+              var k = 1 - i / a.trail.length;
+              ctx.globalAlpha = (a.level === 2 ? 0.05 + k * 0.4 : 0.04 + k * 0.3);
+              ctx.strokeStyle = a.level === 2 ? "#f2c14e" : "#ffd97a";
+              ctx.lineWidth = a.level === 2 ? 1.2 + k * 8 : 0.9 + k * 4;
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
           ctx.save();
           ctx.translate(a.x, a.y);
           ctx.rotate(ang);
-          if (a.tier === 2) {
-            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 12;
-            ctx.fillStyle = "#f2c14e";
-            ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, -4.5); ctx.lineTo(-5, 0); ctx.lineTo(-10, 4.5); ctx.closePath(); ctx.fill();
+          if (a.level === 2) {
+            var limg = rngImgs.light;
+            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
+            ctx.shadowBlur = 14;
+            if (limg && limg.complete && limg.naturalWidth > 0) {
+              var lw = 54;
+              var lh = (lw * limg.naturalHeight) / limg.naturalWidth;
+              ctx.drawImage(limg, -lw / 2, -lh / 2, lw, lh);
+            } else {
+              ctx.fillStyle = "#f2c14e";
+              ctx.beginPath();
+              ctx.moveTo(14, 0);
+              ctx.lineTo(-8, -4);
+              ctx.lineTo(-8, 4);
+              ctx.closePath();
+              ctx.fill();
+            }
           } else {
-            ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 3; ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(10, 0); ctx.stroke();
-            ctx.fillStyle = a.tier === 1 ? "#ffd968" : "#d8d2c2";
-            ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(8, -4); ctx.lineTo(8, 4); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = a.level === 1 ? "#8a5a22" : "#5d4a2a";
+            ctx.lineWidth = a.level === 1 ? 3.4 : 2.6;
+            ctx.beginPath();
+            ctx.moveTo(-13, 0);
+            ctx.lineTo(9, 0);
+            ctx.stroke();
+            ctx.fillStyle = a.level === 1 ? "#ffe9a8" : "#e8e2d0";
+            ctx.beginPath();
+            ctx.moveTo(16, 0);
+            ctx.lineTo(6, -4.4);
+            ctx.lineTo(6, 4.4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = a.level === 1 ? "#ffd97a" : "#c8402f";
+            ctx.beginPath();
+            ctx.moveTo(-13, 0);
+            ctx.lineTo(-19, -5);
+            ctx.lineTo(-17, 0);
+            ctx.lineTo(-19, 5);
+            ctx.closePath();
+            ctx.fill();
           }
           ctx.restore();
         });
-        sim.popups.forEach(function (pp) {
-          /* The score pop, LARGE (it is the shot's receipt):
-             the value at 29px (34 for gold), rising and fading;
-             a piercing arrow's extra row under it, and the
-             running combo under that. */
-          var p = pp.t / pp.life;
-          var scale = pp.t < 0.14 ? 0.6 + (pp.t / 0.14) * 0.5 : 1.1 - Math.min(1, Math.max(0, (pp.t - 0.14) / 0.2)) * 0.1;
+
+        /* --- K (standing at his one spot; the run poses are
+           never used here — no horizontal movement) --- */
+        var feetY = RANGE_GY - sim.ky;
+        var poseName = "idle0";
+        if (sim.shootAnim > 0) poseName = "shoot";
+        else if (sim.chargeT > 0.04) poseName = sim.chargeT >= RANGE_CHARGE_1 ? "aim" : "draw";
+        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
+        else poseName = Math.floor(now / 0.55) % 2 === 0 ? "idle0" : "idle1";
+        ctx.fillStyle = "rgba(24,32,14,0.28)";
+        ctx.beginPath();
+        ctx.ellipse(sim.kx, RANGE_GY + 4, 15, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        var kImg = rngImgs[poseName];
+        if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+          var kh = 92;
+          var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
+          ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
+        }
+        /* the charge ring: fills toward stage 2, gold when the
+           light arrow is ready */
+        if (sim.chargeT > 0.02) {
+          var cx = sim.kx, cy = feetY - 48;
+          var cstage = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
           ctx.save();
-          ctx.globalAlpha = p < 0.7 ? 1 : 1 - (p - 0.7) / 0.3;
-          ctx.translate(pp.x, pp.y - 14 - p * 30);
-          ctx.scale(scale, scale);
-          ctx.font = "900 " + (pp.gold ? 34 : 29) + "px system-ui, sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 5; ctx.strokeStyle = "rgba(43,36,19,0.85)";
-          ctx.strokeText(pp.text, 0, 0);
-          ctx.fillStyle = pp.gold ? "#f2c14e" : "#fffdf4";
-          ctx.fillText(pp.text, 0, 0);
-          var rowY = 24;
-          if (pp.sub) {
-            ctx.font = "900 17px system-ui, sans-serif";
-            ctx.lineWidth = 4;
-            ctx.strokeText(pp.sub, 0, rowY);
-            ctx.fillStyle = "#ffd968";
-            ctx.fillText(pp.sub, 0, rowY);
-            rowY += 22;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(251,248,239,0.5)";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, sim.chargeT / RANGE_CHARGE_2));
+          ctx.strokeStyle = cstage === 2 ? "#f2c14e" : cstage === 1 ? "#ffd97a" : "#fbf8ef";
+          if (cstage === 2) {
+            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
+            ctx.shadowBlur = 10;
           }
-          if (pp.combo && pp.combo >= 2) {
-            ctx.font = "900 16px system-ui, sans-serif";
-            ctx.lineWidth = 4;
-            ctx.strokeText(T("{n}コンボ！", { n: pp.combo }), 0, rowY);
-            ctx.fillStyle = "#f2c14e";
-            ctx.fillText(T("{n}コンボ！", { n: pp.combo }), 0, rowY);
-          }
-          ctx.restore();
-        });
-        /* The live combo, centre-top: appears at 2 and pulses
-           on every further hit, so a streak is felt while it
-           is still running. */
-        if (sim.combo >= 2) {
-          var cs = 1 + 0.35 * Math.min(1, sim.comboPopT / 0.3);
-          ctx.save();
-          ctx.translate(480, 64);
-          ctx.scale(cs, cs);
-          ctx.font = "900 30px system-ui, sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 6; ctx.strokeStyle = "rgba(43,36,19,0.85)";
-          var ctext = T("{n}コンボ！", { n: sim.combo });
-          ctx.strokeText(ctext, 0, 0);
-          ctx.fillStyle = "#f2c14e";
-          ctx.fillText(ctext, 0, 0);
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
           ctx.restore();
         }
-        if (sim.timeLeft <= 5.2 && sim.timeLeft > 0) {
+        if (sim.chargeFlashT > 0) {
           ctx.save();
-          ctx.font = "900 44px system-ui, sans-serif";
+          ctx.globalAlpha = Math.min(1, sim.chargeFlashT / 0.4);
+          ctx.font = "900 17px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
-          ctx.globalAlpha = 0.85;
-          ctx.lineWidth = 7; ctx.strokeStyle = "rgba(43,36,19,0.7)";
-          var ttext = String(Math.ceil(sim.timeLeft));
-          ctx.strokeText(ttext, 480, 120);
-          ctx.fillStyle = "#fffdf4";
-          ctx.fillText(ttext, 480, 120);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(251,248,239,0.85)";
+          var flabel = T("光の矢 チャージ完了！");
+          ctx.strokeText(flabel, sim.kx + 30, feetY - 116);
+          ctx.fillStyle = "#a97b1e";
+          ctx.fillText(flabel, sim.kx + 30, feetY - 116);
+          ctx.restore();
+        }
+
+        /* --- particles & score popups --- */
+        sim.particles.forEach(function (p) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        sim.popups.forEach(function (p) {
+          var k = p.t / 0.95;
+          /* Big and springy: the score leaps out oversized with
+             a pop-in scale, then settles as it floats up. */
+          var popScale = p.t < 0.12 ? 0.55 + (p.t / 0.12) * 0.62 : 1.17 - 0.17 * Math.min(1, (p.t - 0.12) / 0.18);
+          ctx.save();
+          ctx.globalAlpha = k < 0.72 ? 1 : 1 - (k - 0.72) / 0.28;
+          ctx.translate(p.x, p.y - k * 42);
+          ctx.scale(popScale, popScale);
+          ctx.font = "900 " + (p.gold ? 34 : 29) + "px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = "rgba(251,248,239,0.92)";
+          ctx.strokeText("+" + p.pts, 0, 0);
+          ctx.fillStyle = p.gold ? "#a97b1e" : "#26231c";
+          ctx.fillText("+" + p.pts, 0, 0);
+          var lineY = 22;
+          if (p.bonus > 0) {
+            ctx.font = "900 16px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.lineWidth = 4;
+            var blabel = T("貫通+{n}", { n: p.bonus });
+            ctx.strokeText(blabel, 0, lineY);
+            ctx.fillStyle = "#b5443c";
+            ctx.fillText(blabel, 0, lineY);
+            lineY += 20;
+          }
+          if (p.combo >= 2) {
+            ctx.font = "900 16px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.lineWidth = 4;
+            var clabel2 = T("{n}コンボ！", { n: p.combo });
+            ctx.strokeText(clabel2, 0, lineY);
+            ctx.fillStyle = "#c2571b";
+            ctx.fillText(clabel2, 0, lineY);
+          }
+          ctx.restore();
+        });
+
+        /* --- the running combo, announced over the range --- */
+        if (sim.combo >= 2 && rng && rng.phase === "playing") {
+          var cs = 1 + Math.max(0, sim.comboPopT) * 1.15;
+          ctx.save();
+          ctx.translate(RANGE_W / 2, 64);
+          ctx.scale(cs, cs);
+          ctx.font = "900 30px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = "rgba(251,248,239,0.92)";
+          var clabel = T("{n}コンボ！", { n: sim.combo });
+          ctx.strokeText(clabel, 0, 0);
+          ctx.fillStyle = "#b5443c";
+          ctx.fillText(clabel, 0, 0);
+          ctx.restore();
+        }
+
+        /* --- the start / finish banner --- */
+        if (sim.bannerT > 0 && sim.banner) {
+          var bk = sim.bannerT / 0.75;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, bk * 1.6);
+          ctx.font = "900 54px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          var bs = 1 + Math.max(0, bk - 0.8) * 1.4;
+          ctx.translate(RANGE_W / 2, 190);
+          ctx.scale(bs, bs);
+          ctx.lineWidth = 9;
+          ctx.strokeStyle = "rgba(251,248,239,0.9)";
+          ctx.strokeText(sim.banner, 0, 0);
+          ctx.fillStyle = "#26231c";
+          ctx.fillText(sim.banner, 0, 0);
           ctx.restore();
         }
       }
       function openRange() {
-        closeSamurai(); closeSlot(); closePinball();
-        rng = { phase: "intro", raf: 0, lastTs: 0, sim: null, keys: {}, savedBest: null, aiming: false };
+        closeSamurai(); closeMonster(); closeSlot(); closePinball();
+        rng = { phase: "intro", raf: 0, lastTs: 0, sim: rngFreshSim(), input: { jump: false, bow: false }, savedBest: null };
         rngLoadImages();
         $("ov-mini-range").classList.remove("hidden");
         document.addEventListener("keydown", rngKeyDown);
@@ -11444,7 +11840,7 @@
         window.addEventListener("orientationchange", rngFitCanvas);
         renderRange();
         rngFitCanvas();
-        requestAnimationFrame(rngFitCanvas);
+        rng.raf = requestAnimationFrame(rngLoop);
       }
       function closeRange() {
         if (rng) {
@@ -11458,115 +11854,68 @@
         rngFitW = 0; rngFitH = 0;
         $("ov-mini-range").classList.add("hidden");
       }
+      /* Keyboard: ↑/W to jump, Space held to charge and
+         released to loose — there are no movement keys,
+         because K never moves from his spot. */
       function rngKeyDown(e) {
-        if (!rng) return;
-        var k = e.key;
-        if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === " ") e.preventDefault();
-        if (k === " ") {
-          if (!e.repeat && rng.phase === "playing" && rng.sim) rngStartAim();
-          return;
-        }
-        rng.keys[k.length === 1 ? k.toLowerCase() : k] = true;
+        if (!rng || rng.phase !== "playing") return;
+        if (e.code === "ArrowUp" || e.code === "KeyW") { rng.input.jump = true; e.preventDefault(); }
+        else if (e.code === "Space") { rng.input.bow = true; e.preventDefault(); }
       }
       function rngKeyUp(e) {
         if (!rng) return;
-        var k = e.key;
-        if (k === " ") {
-          if (rng.phase === "playing" && rng.sim) rngFire();
-          return;
-        }
-        rng.keys[k.length === 1 ? k.toLowerCase() : k] = false;
-      }
-      function rngStartAim() {
-        if (!rng || !rng.sim) return;
-        rng.sim.aiming = true;
-        rng.sim.chargeT = 0;
-        rng.aiming = true;
-      }
-      function rngFire() {
-        if (!rng || !rng.sim || !rng.sim.aiming) return;
-        var sim = rng.sim;
-        var tier = sim.chargeT >= 1 ? 2 : sim.chargeT > 0.45 ? 1 : 0;
-        sim.arrows.push({
-          x: sim.kx + 26, y: RANGE_GY - sim.ky - 52,
-          vx: tier === 2 ? 928 : tier === 1 ? 720 : 640,
-          vy: tier === 1 ? -50 : 0,
-          tier: tier, dead: false, faded: false, hits: 0
-        });
-        sim.shots += 1;
-        sim.aiming = false;
-        sim.chargeT = 0;
-        rng.aiming = false;
-        if (tier === 2) RA.sfx.shootLight(); else RA.sfx.shootBow();
+        if (e.code === "ArrowUp" || e.code === "KeyW") rng.input.jump = false;
+        else if (e.code === "Space") rng.input.bow = false;
       }
       function rngUpdateHud(sim) {
-        var t = Math.max(0, Math.ceil(sim.timeLeft));
+        var t = Math.max(0, Math.ceil(RANGE_SECONDS - sim.elapsed));
         var timeEl = $("rng-time");
         if (timeEl) timeEl.textContent = String(t);
         var timebox = $("rng-timebox");
-        if (timebox) timebox.classList.toggle("low", t <= 10);
+        if (timebox) timebox.classList.toggle("low", t <= 10 && rng && rng.phase === "playing");
         var scoreEl = $("rng-score");
         if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
-        var chargeEl = $("rng-charge");
-        if (chargeEl) {
-          var pct = Math.round(Math.min(1, sim.chargeT) * 100);
-          chargeEl.style.width = pct + "%";
-          chargeEl.style.background = sim.chargeT >= 1 ? "#f2c14e" : sim.chargeT > 0.45 ? "#ffd968" : "#8fce7d";
-        }
-        var comboEl = $("rng-combo");
-        if (comboEl) {
-          if (sim.combo >= 2) {
-            comboEl.textContent = T("{n}コンボ！", { n: sim.combo });
-            comboEl.classList.remove("hidden");
-          } else {
-            comboEl.classList.add("hidden");
-          }
+        var bestEl = $("rng-best");
+        if (bestEl) {
+          var m = miniOf();
+          bestEl.textContent = m.range !== null && m.range !== undefined ? fmtNum(m.range) : "—";
         }
       }
+      /* The main loop: fixed-step-ish updates (dt clamped)
+         plus a draw every frame, in every phase — the intro
+         idles behind its card and the result keeps its final
+         field, exactly like the main build. */
       function rngLoop(ts) {
-        if (!rng || rng.phase !== "playing" || !rng.sim) return;
-        var sim = rng.sim;
-        var dt = rng.lastTs ? Math.min(0.05, (ts - rng.lastTs) / 1000) : 0.016;
+        if (!rng) return;
+        var dt = rng.lastTs ? Math.min(0.033, Math.max(0, (ts - rng.lastTs) / 1000)) : 0.016;
         rng.lastTs = ts;
-        var keys = rng.keys;
-        var left = keys["ArrowLeft"] || keys["a"], right = keys["ArrowRight"] || keys["d"];
-        var up = keys["ArrowUp"] || keys["w"], down = keys["ArrowDown"] || keys["s"];
-        if (left) sim.kx = Math.max(36, sim.kx - 380 * dt);
-        if (right) sim.kx = Math.min(430, sim.kx + 380 * dt);
-        if (up) sim.kv = 560;
-        sim.kv -= 1500 * dt;
-        sim.ky += sim.kv * dt;
-        if (sim.ky <= 0) { sim.ky = 0; sim.kv = 0; }
-        if (down && sim.ky > 0) sim.ky = Math.max(0, sim.ky - 700 * dt);
-        if (sim.aiming) sim.chargeT = Math.min(1.15, sim.chargeT + dt);
-        rngFitCanvas();
-        rngStep(sim, dt);
-        rngDraw(sim);
-        rngUpdateHud(sim);
-        if (sim.timeLeft <= 0) {
-          rng.phase = "result";
-          rng.savedBest = recordMiniBest("range", sim.score);
-          RA.sfx.clear();
-          renderRange();
-          miniRankOnResult("range", sim.score);
-          return;
+        if (rng.sim) {
+          if (rng.phase === "playing" || rng.phase === "result") rngStep(rng.sim, dt);
+          rngFitCanvas();
+          rngDraw(rng.sim, ts / 1000);
+          if (rng.phase === "playing") rngUpdateHud(rng.sim);
         }
-        rng.raf = requestAnimationFrame(rngLoop);
+        if (rng) rng.raf = requestAnimationFrame(rngLoop);
       }
       function rngStart() {
         if (!rng) return;
-        rng.sim = {
-          kx: 90, ky: 0, kv: 0, aiming: false, chargeT: 0,
-          timeLeft: RANGE_SECONDS, spawnT: 0.3,
-          targets: [], arrows: [], popups: [],
-          score: 0, shots: 0, hits: 0,
-          combo: 0, bestCombo: 0, comboPopT: 0
-        };
+        rng.sim = rngFreshSim();
+        rng.sim.banner = T("スタート！");
+        rng.sim.bannerT = 0.75;
+        rng.input = { jump: false, bow: false };
+        rng.savedBest = null;
         rng.phase = "playing";
-        rng.lastTs = 0;
         miniRankState.range = { fired: false, ranks: null };
         renderRange();
-        rng.raf = requestAnimationFrame(rngLoop);
+      }
+      function rngFinish() {
+        if (!rng || !rng.sim || rng.sim.finished) return;
+        rng.sim.finished = true;
+        rng.phase = "result";
+        rng.savedBest = recordMiniBest("range", rng.sim.score);
+        RA.sfx.clear();
+        renderRange();
+        miniRankOnResult("range", rng.sim.score);
       }
       function renderRange() {
         if (!rng) return;
@@ -11577,16 +11926,11 @@
            and the touch pad are static markup, and the intro /
            result panels render INTO the stage overlay
            (#rng-panel), the same pattern the pinball shell
-           uses. (This used to render into a #rng-body element
-           the shell no longer has — the render threw, the
-           panel stayed hidden, and the range opened as an
-           empty blue stage with no start button.) */
+           uses. */
         var panel = $("rng-panel");
         var pad = $("rng-pad");
         if (rng.phase === "intro") {
           var m = miniOf();
-          var bestEl = $("rng-best");
-          if (bestEl) bestEl.textContent = m.range !== null && m.range !== undefined ? fmtNum(m.range) : "—";
           var scoreEl0 = $("rng-score");
           if (scoreEl0) scoreEl0.textContent = "0";
           var timeEl0 = $("rng-time");
@@ -11594,36 +11938,31 @@
           var timebox0 = $("rng-timebox");
           if (timebox0) timebox0.classList.remove("low");
           if (pad) pad.classList.add("hidden");
-          if (!rngCtx) { rngCanvas = $("rng-canvas"); rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null; }
-          if (rngCtx) rngDraw({ kx: 90, ky: 0, kv: 0, aiming: false, chargeT: 0, timeLeft: RANGE_SECONDS, targets: [], arrows: [], popups: [], combo: 0, comboPopT: 0 });
           panel.classList.remove("hidden");
           panel.innerHTML =
-            '<div class="mini-panel"><img class="mp-art" src="assets/f520ea2503d0c871.png" alt="" draggable="false" />' +
-            '<p class="mp-lead">' + escHtml(T("60秒の射的チャレンジ。弓を引いて離すと矢が右へまっすぐ飛びます。移動とジャンプで的の高さに合わせ、タメで強い矢に。2段階タメの光の矢は貫通します。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("輪の中の的を当てると100点、素早い小物は150点、金のスライムキングは300点。")) + "</p>" +
+            '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/f8696dc139c276f5.png" alt="" draggable="false" />' +
+            '<span class="rng-disc"><span class="mid"></span><span class="core"></span><span class="dot"></span></span></div>' +
+            '<p class="mp-lead">' + escHtml(T("右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("的は小さな光の予告のあとにポンッと現れる。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("自己ベスト まだなし")) + "</p>" +
-            '<button type="button" class="mini-big-btn" id="rng-start" aria-label="' + escHtml(T("射的をはじめる")) + '">' + escHtml(T("スタート（60秒）")) + "</button>" +
-            '<p class="mini-ctl-note">' + escHtml(T("←→ / A D：移動　↑ / W：ジャンプ　↓ / S：落下　スペース長押し：タメて離して発射（タップ操作も可）")) + "</p></div>";
+            '<button type="button" class="mini-big-btn" id="rng-start" style="background:#b5443c" aria-label="' + escHtml(T("ゴールデンアロー射的をはじめる")) + '">' + escHtml(T("射的をはじめる")) + "</button></div>";
           $("rng-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
           return;
         }
         if (rng.phase === "result" && rng.sim) {
           var sim = rng.sim;
-          var acc = sim.shots > 0 ? Math.round((sim.hits / sim.shots) * 100) : 0;
           if (pad) pad.classList.add("hidden");
-          var bestEl2 = $("rng-best");
-          if (bestEl2 && rng.savedBest) bestEl2.textContent = fmtNum(rng.savedBest.best);
           panel.classList.remove("hidden");
           panel.innerHTML =
             '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
-            '<p style="margin:0.35rem 0 0;font-size:2.4rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums">' + fmtNum(sim.score) + '<span style="font-size:1.1rem"> ' + escHtml(T("点")) + "</span></p>" +
-            '<p class="mini-best-line">' + escHtml(T("命中 {h} / 発射 {s}（命中率 {a}%）", { h: sim.hits, s: sim.shots, a: acc })) + "</p>" +
-            (sim.bestCombo > 0 ? '<p class="mini-best-line" style="margin-top:0.15rem;color:#8a6410;font-weight:900">' + escHtml(T("最大コンボ：{n}", { n: sim.bestCombo })) + "</p>" : "") +
-            (rng.savedBest && rng.savedBest.isBest ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("60秒のスコア")) + "</p>" +
+            '<p class="rng-score-big">' + fmtNum(sim.score) + '<small> ' + escHtml(T("点")) + "</small></p>" +
+            (rng.savedBest && rng.savedBest.isBest && sim.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<p class="mini-best-line" style="color:var(--dim)">' + escHtml(T("当てた的：{n}", { n: sim.hits })) + "　" + escHtml(T("最大貫通：{n}つ", { n: sim.bestPierce })) + "　" + escHtml(T("最大コンボ：{n}", { n: sim.bestCombo })) + "</p>" +
             '<p class="mini-best-line">' + escHtml(rng.savedBest ? T("自己ベスト {n}点", { n: fmtNum(rng.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
             '<div data-mini-rank-slot="range"></div>' +
-            '<div class="mini-btn-row"><button type="button" class="btn primary" id="rng-again" aria-label="' + escHtml(T("もう一度射的をする")) + '">' + escHtml(T("もう一度")) + "</button>" +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="rng-again" aria-label="' + escHtml(T("もう一度撃つ")) + '">' + escHtml(T("もう一度")) + "</button>" +
             '<button type="button" class="btn" id="rng-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
           $("rng-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
           $("rng-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
@@ -11636,30 +11975,812 @@
         panel.innerHTML = "";
         if (pad) pad.classList.remove("hidden");
         if (!rngCtx) { rngCanvas = $("rng-canvas"); rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null; }
-        if (rng.sim) { rngDraw(rng.sim); rngUpdateHud(rng.sim); }
+        if (rng.sim) { rngDraw(rng.sim, performance.now() / 1000); rngUpdateHud(rng.sim); }
       }
       $("rng-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-      /* The shell's touch pad, wired once: ◀ ▶ hold to run,
-         ジャンプ hold to rise, 弓 press-and-hold to charge and
-         release to loose — the same gestures the keyboard
-         drives (keys map onto rng.keys / rngStartAim / rngFire). */
+      /* The shell's touch pad, wired once: ジャンプ alone on
+         the left, 弓 alone on the right — hold ジャンプ for a
+         higher leap, hold 弓 to charge and release to loose,
+         the same gestures the keyboard drives (both write
+         rng.input, and the sim reads it). */
       document.querySelectorAll(".rng-btn[data-rng]").forEach(function (btn) {
         var act = btn.getAttribute("data-rng");
-        var keyFor = { left: "ArrowLeft", right: "ArrowRight", jump: "ArrowUp" }[act];
         btn.addEventListener("pointerdown", function (e) {
-          if (!rng || rng.phase !== "playing" || !rng.sim) return;
+          if (!rng || rng.phase !== "playing") return;
           e.preventDefault();
+          RA.unlockAudio();
           try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-          if (act === "bow") rngStartAim();
-          else if (keyFor) rng.keys[keyFor] = true;
+          rng.input[act] = true;
         });
         var release = function () {
           if (!rng) return;
-          if (act === "bow") rngFire();
-          else if (keyFor && rng.keys) rng.keys[keyFor] = false;
+          rng.input[act] = false;
         };
         btn.addEventListener("pointerup", release);
         btn.addEventListener("pointercancel", release);
+        btn.addEventListener("pointerleave", release);
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+
+      /* ----- モンスター大量発生 (Monster Outbreak) -----
+         The fifth mini-game (the split, 2026-12-02, synced
+         from the main build): the enemy-target shooting game
+         that used to live in this shell AS the range,
+         promoted to its own game when the range became the
+         ring game. Where the ring range is a standing sniper's
+         game (no movement, charged shots), this one is
+         run-and-gun: full horizontal movement, NO charge — the
+         bow looses the instant it is tapped and can
+         rapid-fire — for 60 seconds against waves of the
+         game's own enemies pouring in from the right. Ground
+         monsters (slime / boar / hedgehog / kinoko) score 100,
+         flyers (bee / bat / bird) 150, and the rare golden
+         slime king 300. K's physics are the MAIN GAME's stage
+         numbers: run 246, gravity 1950, the variable jump
+         (782, cut to 270 on release), and the plain arrow
+         exactly as the engine looses it (640 under 620).
+         THE MONSTERS FIGHT BACK: an enemy that reaches K
+         body-slams him, and each kind has one light
+         telegraphed attack in the game's own 「赤い警告 →
+         攻撃」 grammar — ground monsters stop, shake and flash
+         a red ！ for 0.45s, then charge; the bee fires a
+         stinger; the bat and bird dive, their line locked when
+         the telegraph ENDS, so moving after the warning
+         dodges it. A hit costs 100 points (never below zero)
+         and breaks the combo, and K blinks invulnerable for a
+         second so one crowd can never chain-hit him. The
+         field is a real stage, not a bare range: a forest
+         drawn in the stage's own greens behind a readable
+         ground band. The world is the shell's 960×480 at
+         GY 415, the main build's 960×540 field folded onto
+         the fitted 2:1 stage (heights shifted up 53px). */
+      var MONSTER_SECONDS = 60;
+      var MONSTER_W = 960;
+      var MONSTER_H = 480;
+      var MONSTER_GY = 415;
+      var MONSTER_FIRE_CD = 0.22; /* rapid-fire pace (no charge) */
+      var MONSTER_HIT_PENALTY = 100;
+      var MONSTER_TELE_SEC = 0.45; /* every attack's red telegraph */
+      var MONSTER_DEFS = {
+        slime: { pts: 100, h: 52, r: 24, fly: false, speed: 52 },
+        boar: { pts: 100, h: 56, r: 27, fly: false, speed: 88 },
+        hedgehog: { pts: 100, h: 50, r: 23, fly: false, speed: 62 },
+        kinoko: { pts: 100, h: 58, r: 26, fly: false, speed: 46 },
+        bee: { pts: 150, h: 44, r: 20, fly: true, speed: 105 },
+        bat: { pts: 150, h: 46, r: 21, fly: true, speed: 92 },
+        bird: { pts: 150, h: 48, r: 22, fly: true, speed: 128 },
+        king: { pts: 300, h: 108, r: 48, fly: false, speed: 34 }
+      };
+      var MONSTER_GROUND_KINDS = ["slime", "boar", "hedgehog", "kinoko"];
+      var MONSTER_FLY_KINDS = ["bee", "bat", "bird"];
+      /* The forest's fixed tree line (drawn, never re-rolled,
+         so the backdrop never flickers): far blobs, then a
+         nearer darker row, both sitting on the horizon. */
+      var MONSTER_TREES_FAR = [
+        { x: 30, r: 64 }, { x: 120, r: 84 }, { x: 225, r: 58 }, { x: 320, r: 92 },
+        { x: 430, r: 66 }, { x: 520, r: 86 }, { x: 625, r: 60 }, { x: 715, r: 90 },
+        { x: 820, r: 64 }, { x: 915, r: 82 }
+      ];
+      var MONSTER_TREES_NEAR = [
+        { x: 70, r: 40 }, { x: 265, r: 46 }, { x: 470, r: 38 }, { x: 665, r: 44 }, { x: 865, r: 40 }
+      ];
+      function monFreshSim() {
+        return {
+          kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
+          fireCd: 0, shootAnim: 0, kHurtT: 0, kInvulnT: 0,
+          arrows: [], monsters: [], shots: [], popups: [], particles: [],
+          nextId: 1, spawnT: 0.5, kingCd: 7, atkCd: 1.2,
+          elapsed: 0, score: 0, kills: 0,
+          combo: 0, bestCombo: 0, comboPopT: 0,
+          banner: null, bannerT: 0,
+          over: false, overT: 0, finished: false
+        };
+      }
+      var mon = null;
+      var monCanvas = null, monCtx = null;
+      var monImgs = {};
+      var monFitW = 0, monFitH = 0;
+      function monFitCanvas() {
+        var stage = $("mon-stage");
+        var cv = monCanvas || $("mon-canvas");
+        if (!stage || !cv) return;
+        var sw = stage.clientWidth, sh = stage.clientHeight;
+        if (!sw || !sh) return;
+        if (sw === monFitW && sh === monFitH) return;
+        monFitW = sw; monFitH = sh;
+        var w = Math.min(sw, sh * 2);
+        cv.style.width = Math.floor(w) + "px";
+        cv.style.height = Math.floor(w / 2) + "px";
+      }
+      function monLoadImages() {
+        var defs = {
+          slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
+          kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
+          bird: "assets/c5748cdb3187b643.png", king: "assets/7c20db2cbe08d447.png",
+          idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
+          run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png",
+          jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
+          shoot: "assets/e459c6d6bf84590d.png"
+        };
+        Object.keys(defs).forEach(function (k) {
+          var im = new Image();
+          im.src = defs[k];
+          monImgs[k] = im;
+        });
+      }
+      function monCenterY(m) {
+        var def = MONSTER_DEFS[m.kind];
+        return def.fly ? m.y : MONSTER_GY - def.h / 2 + 4;
+      }
+      function monSpawn(sim, kind, xOff) {
+        var def = MONSTER_DEFS[kind];
+        var fly = def.fly;
+        var y = fly ? 122 + Math.random() * 150 : 0;
+        sim.monsters.push({
+          id: sim.nextId++, kind: kind,
+          x: MONSTER_W + 50 + (xOff || 0),
+          y: y, baseY: y,
+          vx: -def.speed * (0.9 + Math.random() * 0.25), vy: 0,
+          bobPhase: Math.random() * Math.PI * 2,
+          bobAmp: fly ? 14 + Math.random() * 16 : 0,
+          bobSpeed: 2.2 + Math.random() * 1.2,
+          age: 0, mode: "roam", teleT: 0, atkT: 0,
+          attacked: false, spent: false
+        });
+      }
+      function monDirector(sim, dt) {
+        sim.spawnT -= dt;
+        sim.kingCd -= dt;
+        if (sim.spawnT > 0) return;
+        /* The outbreak thickens as the minute runs down. */
+        var pace = 1.05 - 0.43 * Math.min(1, sim.elapsed / MONSTER_SECONDS);
+        sim.spawnT = pace * (0.85 + Math.random() * 0.4);
+        if (sim.kingCd <= 0) {
+          /* The golden slime king: rare, slow, huge, 300
+             points — and it charges like the ground crew. */
+          sim.kingCd = 10 + Math.random() * 5;
+          monSpawn(sim, "king");
+          return;
+        }
+        if (sim.monsters.length >= 8) { sim.spawnT = 0.3; return; }
+        if (Math.random() < 0.45) {
+          monSpawn(sim, MONSTER_FLY_KINDS[Math.floor(Math.random() * MONSTER_FLY_KINDS.length)]);
+        } else {
+          monSpawn(sim, MONSTER_GROUND_KINDS[Math.floor(Math.random() * MONSTER_GROUND_KINDS.length)]);
+          /* Now and then a second ground monster tags along. */
+          if (Math.random() < 0.22 && sim.monsters.length < 8) {
+            monSpawn(sim, MONSTER_GROUND_KINDS[Math.floor(Math.random() * MONSTER_GROUND_KINDS.length)], 56);
+          }
+        }
+      }
+      function monBurst(sim, x, y, colors, n, power) {
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = (40 + Math.random() * 130) * power;
+          sim.particles.push({
+            x: x, y: y,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+            t: 0, life: 0.35 + Math.random() * 0.3,
+            color: colors[i % colors.length], r: 2 + Math.random() * 3
+          });
+        }
+      }
+      /* K takes a hit: the penalty, the broken combo, the blink. */
+      function monHurtK(sim) {
+        if (sim.kInvulnT > 0 || sim.over) return;
+        sim.score = Math.max(0, sim.score - MONSTER_HIT_PENALTY);
+        sim.combo = 0;
+        sim.kHurtT = 0.4;
+        sim.kInvulnT = 1.0;
+        sim.popups.push({ x: sim.kx, y: MONSTER_GY - sim.ky - 118, t: 0, pts: -MONSTER_HIT_PENALTY, gold: false, combo: 0 });
+        RA.sfx.hurt();
+      }
+      function monStep(sim, dt) {
+        var input = mon.input;
+        var playing = mon.phase === "playing" && !sim.over;
+        if (mon.phase === "playing") {
+          sim.elapsed += dt;
+          if (sim.elapsed >= MONSTER_SECONDS && !sim.over) {
+            sim.over = true;
+            sim.overT = 0.9;
+            sim.banner = T("終了！");
+            sim.bannerT = 0.9;
+            mon.input = { left: false, right: false, jump: false, bow: false };
+            input = mon.input;
+          }
+        }
+        if (sim.over) {
+          sim.overT -= dt;
+          if (sim.overT <= 0) monFinish();
+        }
+        if (sim.bannerT > 0) sim.bannerT -= dt;
+        if (sim.comboPopT > 0) sim.comboPopT -= dt;
+        if (sim.shootAnim > 0) sim.shootAnim -= dt;
+        if (sim.fireCd > 0) sim.fireCd -= dt;
+        if (sim.kHurtT > 0) sim.kHurtT -= dt;
+        if (sim.kInvulnT > 0) sim.kInvulnT -= dt;
+        if (sim.atkCd > 0) sim.atkCd -= dt;
+
+        if (playing) {
+          monDirector(sim, dt);
+          /* --- K: run and variable jump, the main game's numbers --- */
+          var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+          sim.kx = Math.max(36, Math.min(880, sim.kx + move * 246 * dt));
+          if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
+          if (input.jump && sim.onGround) {
+            sim.vy = 782;
+            sim.onGround = false;
+            RA.sfx.jump();
+          }
+          if (!sim.onGround) {
+            if (!input.jump && sim.vy > 270) sim.vy = 270; /* release cuts the rise */
+            sim.vy -= 1950 * dt;
+            sim.ky += sim.vy * dt;
+            if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
+          }
+          /* --- the bow: NO charge — a tap looses at once, and
+             holding simply rapid-fires at the cooldown's pace --- */
+          if (input.bow && sim.fireCd <= 0) {
+            sim.arrows.push({
+              x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
+              vx: 640, vy: 0, grav: 620, life: 6, hitAny: false
+            });
+            sim.fireCd = MONSTER_FIRE_CD;
+            sim.shootAnim = 0.14;
+            RA.sfx.shootBow();
+          }
+        }
+
+        var kCx = sim.kx;
+        var kCy = MONSTER_GY - sim.ky - 44;
+
+        /* --- monsters: roam, telegraph, attack --- */
+        sim.monsters.forEach(function (m) {
+          var def = MONSTER_DEFS[m.kind];
+          m.age += dt;
+          if (m.mode === "tele") {
+            m.teleT -= dt;
+            if (m.teleT <= 0) {
+              m.mode = "attack";
+              m.atkT = 0;
+              m.attacked = true;
+              if (m.kind === "bee") {
+                /* The stinger: aimed at where K stands as the
+                   telegraph ends — step aside and it whistles past. */
+                var cy0 = monCenterY(m);
+                var dx0 = kCx - m.x, dy0 = kCy - cy0;
+                var len0 = Math.hypot(dx0, dy0) || 1;
+                sim.shots.push({ x: m.x - 10, y: cy0, vx: (dx0 / len0) * 360, vy: (dy0 / len0) * 360, life: 2.5 });
+                RA.sfx.shootBow();
+                m.mode = "roam"; /* the bee itself never dives */
+              } else if (def.fly) {
+                /* The dive: its line locks NOW, at K's position
+                   in this instant — move and it misses. */
+                var cy1 = monCenterY(m);
+                var dx1 = kCx - m.x, dy1 = kCy - cy1;
+                var len1 = Math.hypot(dx1, dy1) || 1;
+                m.vx = (dx1 / len1) * 335;
+                m.vy = (dy1 / len1) * 335;
+              } else {
+                /* The charge: flat out toward K's side. */
+                m.vx = (kCx < m.x ? -1 : 1) * 460;
+                m.vy = 0;
+              }
+            }
+          } else if (m.mode === "attack") {
+            m.atkT += dt;
+            m.x += m.vx * dt;
+            if (def.fly) {
+              m.y += m.vy * dt;
+              if (m.atkT > 0.85 || m.y > MONSTER_GY - 20 || m.x < -60) {
+                m.mode = "roam";
+                m.baseY = Math.max(97, Math.min(287, m.y));
+                m.vx = -def.speed;
+                m.vy = 0;
+              }
+            } else if (m.atkT > 0.8) {
+              m.mode = "roam";
+              m.vx = -def.speed * (0.9 + Math.random() * 0.25);
+            }
+          } else {
+            /* roam: walk / fly left, bobbing if airborne */
+            m.x += m.vx * dt;
+            if (def.fly) m.y = m.baseY + Math.sin(m.bobPhase + m.age * m.bobSpeed) * m.bobAmp;
+            /* --- decide to attack: only with K ahead, on
+               screen, and the field's shared pacing gap
+               respected, so two monsters never wind up on the
+               same breath --- */
+            if (
+              playing && !m.attacked && sim.atkCd <= 0 &&
+              m.x < MONSTER_W + 10 && m.x > kCx + 30 &&
+              (def.fly ? m.x - kCx < 380 : m.x - kCx < 300)
+            ) {
+              m.mode = "tele";
+              m.teleT = MONSTER_TELE_SEC;
+              sim.atkCd = 1.1;
+            }
+          }
+          /* --- body contact, in EVERY mode (a walking monster
+             that reaches K, a charging one, a diving one): the
+             monster slams him and is spent doing it --- */
+          if (playing && !m.spent && sim.kInvulnT <= 0) {
+            var cy2 = monCenterY(m);
+            if (Math.hypot(m.x - kCx, cy2 - kCy) < def.r + 24) {
+              m.spent = true;
+              monHurtK(sim);
+              if (!def.fly) {
+                monBurst(sim, m.x, cy2, ["#d84a35", "#f7f1de", "#f2c14e"], 8, 0.8);
+                m.x = -9999; /* the slam carries it off the field */
+              }
+            }
+          }
+        });
+        sim.monsters = sim.monsters.filter(function (m) { return m.x > -70 && m.x < MONSTER_W + 140; });
+
+        /* --- enemy shots --- */
+        sim.shots.forEach(function (s) {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.life -= dt;
+          if (playing && sim.kInvulnT <= 0 && Math.hypot(s.x - kCx, s.y - kCy) < 26) {
+            s.life = 0;
+            monHurtK(sim);
+          }
+        });
+        sim.shots = sim.shots.filter(function (s) { return s.life > 0 && s.y < MONSTER_GY + 4 && s.x > -30 && s.x < MONSTER_W + 30; });
+
+        /* --- arrows: fly and hunt --- */
+        var deadArrows = [];
+        sim.arrows.forEach(function (a) {
+          var px = a.x, py = a.y;
+          a.vy += a.grav * dt;
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
+          a.life -= dt;
+          var dead = a.life <= 0 || a.x > MONSTER_W + 30 || a.y > MONSTER_GY + 6;
+          for (var mi = 0; mi < sim.monsters.length; mi++) {
+            var m = sim.monsters[mi];
+            var def = MONSTER_DEFS[m.kind];
+            var cy = monCenterY(m);
+            var d = Math.min(Math.hypot(px - m.x, py - cy), Math.hypot(a.x - m.x, a.y - cy));
+            if (d > def.r) continue;
+            a.hitAny = true;
+            sim.score += def.pts;
+            sim.kills += 1;
+            sim.combo += 1;
+            if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
+            sim.comboPopT = 0.3;
+            sim.popups.push({ x: m.x, y: cy - def.r - 8, t: 0, pts: def.pts, gold: m.kind === "king", combo: sim.combo });
+            monBurst(sim, m.x, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            RA.sfx.coin();
+            sim.monsters.splice(mi, 1);
+            dead = true;
+            break;
+          }
+          if (dead) deadArrows.push(a);
+        });
+        /* An arrow that leaves play having hit nothing breaks
+           the combo — the streak is consecutive clean shooting. */
+        deadArrows.forEach(function (a) { if (!a.hitAny) sim.combo = 0; });
+        if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
+
+        /* --- popups & particles --- */
+        sim.popups.forEach(function (p) { p.t += dt; });
+        sim.popups = sim.popups.filter(function (p) { return p.t < 0.95; });
+        sim.particles.forEach(function (p) {
+          p.t += dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 500 * dt;
+        });
+        sim.particles = sim.particles.filter(function (p) { return p.t < p.life; });
+      }
+      function monDraw(sim, now) {
+        var ctx = monCtx;
+        if (!ctx) return;
+        /* --- the stage itself: a forest in the stage's own
+           greens — sky, a far tree line, a nearer darker row —
+           with a readable ground band laid over its foot so
+           feet, shadows and the action line stay legible --- */
+        var sky = ctx.createLinearGradient(0, 0, 0, MONSTER_H);
+        sky.addColorStop(0, "#79bfe0");
+        sky.addColorStop(0.62, "#a8d3e8");
+        sky.addColorStop(1, "#cfe3c0");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, MONSTER_W, MONSTER_H);
+        ctx.fillStyle = "rgba(102, 112, 76, 0.4)";
+        ctx.beginPath();
+        ctx.ellipse(240, MONSTER_GY + 6, 330, 92, 0, Math.PI, Math.PI * 2);
+        ctx.ellipse(760, MONSTER_GY + 6, 380, 120, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(71, 99, 47, 0.55)";
+        MONSTER_TREES_FAR.forEach(function (tr) {
+          ctx.beginPath();
+          ctx.arc(tr.x, MONSTER_GY - tr.r * 0.45, tr.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(tr.x - 5, MONSTER_GY - tr.r * 0.5, 10, tr.r * 0.5 + 4);
+        });
+        ctx.fillStyle = "rgba(53, 77, 35, 0.8)";
+        MONSTER_TREES_NEAR.forEach(function (tr) {
+          ctx.beginPath();
+          ctx.arc(tr.x, MONSTER_GY - tr.r * 0.4, tr.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(tr.x - 6, MONSTER_GY - tr.r * 0.45, 12, tr.r * 0.45 + 4);
+        });
+        var ground = ctx.createLinearGradient(0, MONSTER_GY, 0, MONSTER_H + 160);
+        ground.addColorStop(0, "rgba(143, 174, 98, 0.96)");
+        ground.addColorStop(1, "rgba(102, 112, 76, 0.98)");
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, MONSTER_GY, MONSTER_W, MONSTER_H - MONSTER_GY);
+        ctx.fillStyle = "rgba(38,35,28,0.22)";
+        ctx.fillRect(0, MONSTER_GY, MONSTER_W, 3);
+
+        /* --- enemy shots (the bee's stingers) --- */
+        sim.shots.forEach(function (s) {
+          var ang = Math.atan2(s.vy, s.vx);
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(ang);
+          ctx.fillStyle = "#8a5a22";
+          ctx.beginPath();
+          ctx.moveTo(9, 0);
+          ctx.lineTo(-6, -2.6);
+          ctx.lineTo(-6, 2.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+
+        /* --- monsters (the shell's sprites are single-frame:
+           a two-beat squash stands in for the second frame) --- */
+        sim.monsters.forEach(function (m) {
+          var def = MONSTER_DEFS[m.kind];
+          var cy = monCenterY(m);
+          var frame = Math.floor(m.age * (def.fly ? 10 : 6)) % 2;
+          var img = monImgs[m.kind];
+          if (!def.fly) {
+            ctx.fillStyle = "rgba(24,32,14,0.25)";
+            ctx.beginPath();
+            ctx.ellipse(m.x, MONSTER_GY + 4, def.r * 0.95, 4.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.save();
+          ctx.translate(m.x + (m.mode === "tele" ? (Math.random() - 0.5) * 5 : 0), cy);
+          ctx.scale(-1, def.fly ? 1 : (frame ? 0.95 : 1)); /* the sprites face right; the horde comes from the right */
+          if (m.mode === "tele") {
+            ctx.shadowColor = "rgba(216, 74, 53, 0.95)";
+            ctx.shadowBlur = 18;
+          } else if (m.kind === "king") {
+            ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
+            ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
+          }
+          if (img && img.complete && img.naturalWidth > 0) {
+            var mh = def.h;
+            var mw = (mh * img.naturalWidth) / img.naturalHeight;
+            ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
+          }
+          ctx.restore();
+          if (m.mode === "tele") {
+            /* The red warning, in the game's grammar: a red
+               ！ snapping in over the monster about to attack. */
+            var ts = 1 + Math.max(0, MONSTER_TELE_SEC - m.teleT) * 0.4;
+            ctx.save();
+            ctx.translate(m.x, cy - def.r - 26);
+            ctx.scale(ts, ts);
+            ctx.font = "900 30px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.textAlign = "center";
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = "rgba(251,248,239,0.92)";
+            ctx.strokeText("！", 0, 0);
+            ctx.fillStyle = "#d84a35";
+            ctx.fillText("！", 0, 0);
+            ctx.restore();
+          }
+        });
+
+        /* --- arrows --- */
+        sim.arrows.forEach(function (a) {
+          var ang = Math.atan2(a.vy, a.vx);
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(ang);
+          ctx.strokeStyle = "#5d4a2a";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-13, 0);
+          ctx.lineTo(9, 0);
+          ctx.stroke();
+          ctx.fillStyle = "#e8e2d0";
+          ctx.beginPath();
+          ctx.moveTo(16, 0);
+          ctx.lineTo(6, -4.4);
+          ctx.lineTo(6, 4.4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#c8402f";
+          ctx.beginPath();
+          ctx.moveTo(-13, 0);
+          ctx.lineTo(-19, -5);
+          ctx.lineTo(-17, 0);
+          ctx.lineTo(-19, 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+
+        /* --- K (blinking while his post-hit invulnerability lasts) --- */
+        var feetY = MONSTER_GY - sim.ky;
+        var input = mon.input;
+        var moving = sim.onGround && (input.left || input.right) && mon.phase === "playing";
+        var poseName = "idle0";
+        if (sim.shootAnim > 0) poseName = "shoot";
+        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
+        else if (moving) {
+          var seq = ["run0", "run1", "run2", "run1"];
+          poseName = seq[Math.floor(sim.walkPhase / (Math.PI / 2)) % 4];
+        } else {
+          poseName = Math.floor(now / 0.55) % 2 === 0 ? "idle0" : "idle1";
+        }
+        var blinkOff = sim.kInvulnT > 0 && Math.floor(now / 0.08) % 2 === 0;
+        ctx.fillStyle = "rgba(24,32,14,0.28)";
+        ctx.beginPath();
+        ctx.ellipse(sim.kx, MONSTER_GY + 4, 15, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (!blinkOff) {
+          var kImg = monImgs[poseName];
+          if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+            var kh = 92;
+            var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
+            ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
+          }
+        }
+        if (sim.kHurtT > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.32, sim.kHurtT * 0.8);
+          ctx.fillStyle = "#d84a35";
+          ctx.fillRect(0, 0, MONSTER_W, MONSTER_H);
+          ctx.restore();
+        }
+
+        /* --- particles & score popups --- */
+        sim.particles.forEach(function (p) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        sim.popups.forEach(function (p) {
+          var k = p.t / 0.95;
+          var popScale = p.t < 0.12 ? 0.55 + (p.t / 0.12) * 0.62 : 1.17 - 0.17 * Math.min(1, (p.t - 0.12) / 0.18);
+          ctx.save();
+          ctx.globalAlpha = k < 0.72 ? 1 : 1 - (k - 0.72) / 0.28;
+          ctx.translate(p.x, p.y - k * 42);
+          ctx.scale(popScale, popScale);
+          ctx.font = "900 " + (p.gold ? 34 : 29) + "px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = "rgba(251,248,239,0.92)";
+          var label = p.pts < 0 ? String(p.pts) : "+" + p.pts;
+          ctx.strokeText(label, 0, 0);
+          ctx.fillStyle = p.pts < 0 ? "#d84a35" : p.gold ? "#a97b1e" : "#26231c";
+          ctx.fillText(label, 0, 0);
+          if (p.pts > 0 && p.combo >= 2) {
+            ctx.font = "900 16px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+            ctx.lineWidth = 4;
+            var cl = T("{n}コンボ！", { n: p.combo });
+            ctx.strokeText(cl, 0, 22);
+            ctx.fillStyle = "#c2571b";
+            ctx.fillText(cl, 0, 22);
+          }
+          ctx.restore();
+        });
+
+        /* --- the running combo, announced over the field --- */
+        if (sim.combo >= 2 && mon.phase === "playing") {
+          var cs = 1 + Math.max(0, sim.comboPopT) * 1.15;
+          ctx.save();
+          ctx.translate(MONSTER_W / 2, 64);
+          ctx.scale(cs, cs);
+          ctx.font = "900 30px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = "rgba(251,248,239,0.92)";
+          var clabel = T("{n}コンボ！", { n: sim.combo });
+          ctx.strokeText(clabel, 0, 0);
+          ctx.fillStyle = "#b5443c";
+          ctx.fillText(clabel, 0, 0);
+          ctx.restore();
+        }
+
+        /* --- the start / finish banner --- */
+        if (sim.bannerT > 0 && sim.banner) {
+          var bk = sim.bannerT / 0.75;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, bk * 1.6);
+          ctx.font = "900 54px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          var bs = 1 + Math.max(0, bk - 0.8) * 1.4;
+          ctx.translate(MONSTER_W / 2, 190);
+          ctx.scale(bs, bs);
+          ctx.lineWidth = 9;
+          ctx.strokeStyle = "rgba(251,248,239,0.9)";
+          ctx.strokeText(sim.banner, 0, 0);
+          ctx.fillStyle = "#26231c";
+          ctx.fillText(sim.banner, 0, 0);
+          ctx.restore();
+        }
+      }
+      function openMonster() {
+        closeSamurai(); closeRange(); closeSlot(); closePinball();
+        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
+        monLoadImages();
+        $("ov-mini-monster").classList.remove("hidden");
+        document.addEventListener("keydown", monKeyDown);
+        document.addEventListener("keyup", monKeyUp);
+        monCanvas = $("mon-canvas");
+        monCtx = monCanvas ? monCanvas.getContext("2d") : null;
+        window.addEventListener("resize", monFitCanvas);
+        window.addEventListener("orientationchange", monFitCanvas);
+        renderMonster();
+        monFitCanvas();
+        mon.raf = requestAnimationFrame(monLoop);
+      }
+      function closeMonster() {
+        if (mon) {
+          if (mon.raf) cancelAnimationFrame(mon.raf);
+          mon = null;
+        }
+        document.removeEventListener("keydown", monKeyDown);
+        document.removeEventListener("keyup", monKeyUp);
+        window.removeEventListener("resize", monFitCanvas);
+        window.removeEventListener("orientationchange", monFitCanvas);
+        monFitW = 0; monFitH = 0;
+        $("ov-mini-monster").classList.add("hidden");
+      }
+      /* Keyboard: arrows / WASD to move and jump, Space (or
+         J) for the bow — tap or hold, it just keeps loosing. */
+      function monKeyDown(e) {
+        if (!mon || mon.phase !== "playing") return;
+        var i = mon.input;
+        if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
+        else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
+        else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
+        else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
+      }
+      function monKeyUp(e) {
+        if (!mon) return;
+        var i = mon.input;
+        if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
+        else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
+        else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
+        else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
+      }
+      function monUpdateHud(sim) {
+        var t = Math.max(0, Math.ceil(MONSTER_SECONDS - sim.elapsed));
+        var timeEl = $("mon-time");
+        if (timeEl) timeEl.textContent = String(t);
+        var timebox = $("mon-timebox");
+        if (timebox) timebox.classList.toggle("low", t <= 10 && mon && mon.phase === "playing");
+        var scoreEl = $("mon-score");
+        if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
+        var bestEl = $("mon-best");
+        if (bestEl) {
+          var m = miniOf();
+          bestEl.textContent = m.monster !== null && m.monster !== undefined ? fmtNum(m.monster) : "—";
+        }
+      }
+      function monLoop(ts) {
+        if (!mon) return;
+        var dt = mon.lastTs ? Math.min(0.033, Math.max(0, (ts - mon.lastTs) / 1000)) : 0.016;
+        mon.lastTs = ts;
+        if (mon.sim) {
+          if (mon.phase === "playing" || mon.phase === "result") monStep(mon.sim, dt);
+          monFitCanvas();
+          monDraw(mon.sim, ts / 1000);
+          if (mon.phase === "playing") monUpdateHud(mon.sim);
+        }
+        if (mon) mon.raf = requestAnimationFrame(monLoop);
+      }
+      function monStart() {
+        if (!mon) return;
+        mon.sim = monFreshSim();
+        mon.sim.banner = T("スタート！");
+        mon.sim.bannerT = 0.75;
+        mon.input = { left: false, right: false, jump: false, bow: false };
+        mon.savedBest = null;
+        mon.phase = "playing";
+        miniRankState.monster = { fired: false, ranks: null };
+        renderMonster();
+      }
+      function monFinish() {
+        if (!mon || !mon.sim || mon.sim.finished) return;
+        mon.sim.finished = true;
+        mon.phase = "result";
+        mon.savedBest = recordMiniBest("monster", mon.sim.score);
+        RA.sfx.clear();
+        renderMonster();
+        miniRankOnResult("monster", mon.sim.score);
+      }
+      function renderMonster() {
+        if (!mon) return;
+        requestAnimationFrame(monFitCanvas);
+        /* The shell owns the chrome, exactly like the range:
+           static HUD boxes and pad, intro / result panels in
+           the stage overlay (#mon-panel). */
+        var panel = $("mon-panel");
+        var pad = $("mon-pad");
+        if (mon.phase === "intro") {
+          var m = miniOf();
+          var scoreEl0 = $("mon-score");
+          if (scoreEl0) scoreEl0.textContent = "0";
+          var timeEl0 = $("mon-time");
+          if (timeEl0) timeEl0.textContent = String(MONSTER_SECONDS);
+          var timebox0 = $("mon-timebox");
+          if (timebox0) timebox0.classList.remove("low");
+          if (pad) pad.classList.add("hidden");
+          panel.classList.remove("hidden");
+          panel.innerHTML =
+            '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" />' +
+            '<img src="assets/36bf98feaaf408d3.png" alt="" draggable="false" style="height:64px;transform:scaleX(-1)" /></div>' +
+            '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押すたび即発射で、連射もできます。矢は無制限です。")) + "</p>" +
+            '<p class="mp-sub" style="color:#b5443c">' + escHtml(T("敵も反撃してくる！ 赤い「！」の予備動作のあと、地上の敵は突進、ハチは針、コウモリと鳥は急降下で攻撃してくる。当たると-100点で、コンボも途切れます。予備動作のあいだに撃ち倒すか、ジャンプと移動で避けよう。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン（スペース）で発射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mini-best-line">' + escHtml(m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("自己ベスト まだなし")) + "</p>" +
+            '<button type="button" class="mini-big-btn" id="mon-start" style="background:#b5443c" aria-label="' + escHtml(T("モンスター大量発生をはじめる")) + '">' + escHtml(T("退治をはじめる")) + "</button></div>";
+          $("mon-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
+          return;
+        }
+        if (mon.phase === "result" && mon.sim) {
+          var sim = mon.sim;
+          if (pad) pad.classList.add("hidden");
+          panel.classList.remove("hidden");
+          panel.innerHTML =
+            '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
+            '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("60秒のスコア")) + "</p>" +
+            '<p class="rng-score-big">' + fmtNum(sim.score) + '<small> ' + escHtml(T("点")) + "</small></p>" +
+            (mon.savedBest && mon.savedBest.isBest && sim.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<p class="mini-best-line" style="color:var(--dim)">' + escHtml(T("倒した敵：{n}", { n: sim.kills })) + "　" + escHtml(T("最大コンボ：{n}", { n: sim.bestCombo })) + "</p>" +
+            '<p class="mini-best-line">' + escHtml(mon.savedBest ? T("自己ベスト {n}点", { n: fmtNum(mon.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
+            '<div data-mini-rank-slot="monster"></div>' +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="mon-again" aria-label="' + escHtml(T("もう一度退治する")) + '">' + escHtml(T("もう一度")) + "</button>" +
+            '<button type="button" class="btn" id="mon-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+          $("mon-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
+          $("mon-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+          renderMiniRankBox(panel.querySelector('[data-mini-rank-slot="monster"]'), "monster", sim.score);
+          return;
+        }
+        /* playing: the panel lifts, the touch pad appears, and
+           the loop drives the shell's own canvas */
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        if (pad) pad.classList.remove("hidden");
+        if (!monCtx) { monCanvas = $("mon-canvas"); monCtx = monCanvas ? monCanvas.getContext("2d") : null; }
+        if (mon.sim) { monDraw(mon.sim, performance.now() / 1000); monUpdateHud(mon.sim); }
+      }
+      $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+      /* The shell's touch pad, wired once: ◀ ▶ hold to run on
+         the left, 弓 (tap to loose, hold to rapid-fire) and
+         ジャンプ (hold for a higher leap) on the right — the
+         same gestures the keyboard drives. */
+      document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
+        var act = btn.getAttribute("data-mon");
+        btn.addEventListener("pointerdown", function (e) {
+          if (!mon || mon.phase !== "playing") return;
+          e.preventDefault();
+          RA.unlockAudio();
+          try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+          mon.input[act] = true;
+        });
+        var release = function () {
+          if (!mon) return;
+          mon.input[act] = false;
+        };
+        btn.addEventListener("pointerup", release);
+        btn.addEventListener("pointercancel", release);
+        btn.addEventListener("pointerleave", release);
         btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       });
 
@@ -11830,7 +12951,7 @@
         slt.spinTimers = [null, null, null];
       }
       function openSlot() {
-        closeSamurai(); closeRange(); closePinball();
+        closeSamurai(); closeRange(); closeMonster(); closePinball();
         slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false] };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
@@ -12488,7 +13609,7 @@
       var pin = null;
       var pinKinoko = null, pinSlime = null, pinPlayfield = null;
       function openPinball() {
-        closeSamurai(); closeRange(); closeSlot();
+        closeSamurai(); closeRange(); closeMonster(); closeSlot();
         if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
         if (!pinSlime) { pinSlime = new Image(); pinSlime.src = "assets/36bf98feaaf408d3.png"; }
         if (!pinPlayfield) { pinPlayfield = new Image(); pinPlayfield.src = "assets/41bacb60d5dda223.webp"; }
