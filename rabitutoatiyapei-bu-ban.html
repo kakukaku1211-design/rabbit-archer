@@ -2906,14 +2906,30 @@
          .pin-main instead: only the description scrolls
          inside the card, and the play button and the record
          line stay on screen at all times. */
-      .pin-hud { margin-top: 0.375rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem; flex-wrap: nowrap; white-space: nowrap; font-size: 0.75rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; flex: none; }
+      /* HUD rows, pinned (video pass, synced from the main
+         build, 2026-12-03): the score line and the CARROT
+         line used to be centre-justified flex rows, so every
+         score change and every state-chip toggle re-centred
+         the whole row — on the phone the two lines visibly
+         slid across each other and the glyphs doubled up.
+         Both rows are now fixed-slot layouts inside the
+         table's own 400px column and can never move: the
+         score line is a 3-column grid (wallet pinned left,
+         score centred in its own cell, balls pinned right),
+         and the CARROT line below is left-pinned at a fixed
+         height with the refund note pinned right — a chip
+         appearing or a digit changing width moves nothing. */
+      .pin-hud { margin: 0.375rem auto 0; width: 100%; max-width: 400px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.375rem; white-space: nowrap; font-size: 0.75rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; flex: none; }
       .pin-hud > span { white-space: nowrap; }
+      .pin-hud > span:first-child { justify-self: start; }
+      .pin-hud > span:last-child { justify-self: end; }
       .pin-hud .coins { display: inline-flex; align-items: center; gap: 0.35rem; color: #f2c14e; }
       .pin-hud .coins img { width: 16px; height: 16px; object-fit: contain; }
       /* CARROT letters + rush / saver / tilt state (2026-12-02):
          one fixed-height row — a status chip appearing or
          changing can never grow the column */
-      .pin-letters { margin-top: 0.25rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem; height: 22px; flex: none; }
+      .pin-letters { margin: 0.25rem auto 0; width: 100%; max-width: 400px; display: flex; align-items: center; justify-content: flex-start; gap: 0.375rem; height: 24px; flex: none; }
+      .pin-refund-note { margin-left: auto; font-size: 10px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgba(251,248,239,0.85); }
       .pin-letters-word { display: inline-flex; gap: 2px; }
       .pin-letter { display: flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 5px; background: rgba(251,248,239,0.15); color: rgba(251,248,239,0.5); font-size: 11px; font-weight: 900; }
       .pin-letter.lit { background: #f2c14e; color: #5a3d08; }
@@ -2922,7 +2938,7 @@
       .pin-status.saver { background: rgba(242,193,78,0.85); color: #5a3d08; }
       .pin-status.tilt { background: #b5443c; color: #fbf8ef; }
       .pin-status.multi { background: #b5443c; color: #fbf8ef; }
-      .pin-status.refund { background: rgba(38,35,28,0.75); color: #f2c14e; }
+
       /* the one-line objective (design-research pass): what
          to shoot next, in one glance — the same target the
          table itself is flashing. The row keeps its height
@@ -2987,6 +3003,106 @@
         .pin-panel-card.ready > * { flex: none; }
         .pin-panel-card.ready .mp-lead { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
         .pin-panel-card.result { overflow-y: auto; overscroll-behavior: contain; }
+      }
+      /* ---------- carrot poker （にんじんポーカー, 2026-12-03) ----------
+         The sixth mini-game (synced from the main build):
+         video poker, Jacks or Better, on a green felt shell.
+         One landscape screen, no scrolling: the play area on
+         the left, the paytable always on the right; portrait
+         stacks the paytable under the play area, compacted so
+         it still fits one screen. The cream panels pin their
+         own dark ink (the monster result-card lesson): the
+         shell's text is near-white for the felt, so a panel
+         that inherited it would be unreadable. */
+      .poker-shell { background: linear-gradient(to bottom, #2e5a3c, #274e33 55%, #1b3323); }
+      .poker-shell .mini-quit { background: rgba(251,248,239,0.92); }
+      .pkr-col { max-width: 28rem; }
+      @media (orientation: landscape) { .pkr-col { max-width: 64rem; } }
+      .pkr-wallet { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .pkr-wallet img { width: 20px; height: 20px; object-fit: contain; }
+      .pkr-main { margin-top: 0.5rem; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+      @media (orientation: landscape) { .pkr-main { flex-direction: row; } }
+      .pkr-play { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      .pkr-status { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .pkr-status .st-main { margin: 0; font-size: 1rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
+      .pkr-status .st-main.win { font-size: 1.25rem; color: #f2c14e; text-shadow: 0 1px 0 rgba(38,35,28,0.6); }
+      .pkr-status .st-sub { margin: 0.15rem 0 0; font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.75); }
+      .pkr-status .st-sub.warn { color: #f2c14e; }
+      .pkr-note-chip { display: inline-block; margin-left: 0.5rem; border-radius: 999px; background: #f2c14e; padding: 0.1rem 0.55rem; font-size: 11px; font-weight: 900; color: #2b2413; vertical-align: middle; }
+      .pkr-note-inline { font-size: 11px; color: #fbf8ef; }
+      .pkr-cards { display: flex; align-items: flex-start; justify-content: center; gap: 0.4rem; }
+      @media (min-width: 420px) { .pkr-cards { gap: 0.5rem; } }
+      .pkr-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); background: #fffdf4; color: #26231c; padding: 0.3rem 0.4rem; box-shadow: 0 4px 10px rgba(20,16,10,0.3); font-family: inherit; transition: transform 0.12s ease; }
+      button.pkr-card { cursor: pointer; }
+      button.pkr-card:active { transform: scale(0.97); }
+      .pkr-card.held { transform: translateY(-8px); border-color: #f2c14e; box-shadow: 0 0 0 2px rgba(242,193,78,0.7), 0 6px 12px rgba(20,16,10,0.3); }
+      button.pkr-card.held:active { transform: translateY(-8px) scale(0.97); }
+      .pkr-card.hint { box-shadow: 0 0 0 4px #7fb069, 0 6px 12px rgba(20,16,10,0.3); }
+      .pkr-card .rk { text-align: left; font-size: 15px; font-weight: 900; line-height: 1; }
+      .pkr-card .rk .su { display: block; font-size: 13px; line-height: 1.3; }
+      .pkr-card .big { text-align: center; font-size: 26px; line-height: 1; }
+      .pkr-card .red { color: #b5443c; }
+      .pkr-card .holdslot { height: 1rem; display: flex; align-items: flex-end; justify-content: center; }
+      .pkr-hold { border-radius: 3px; background: #b5443c; padding: 0 0.4rem; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; color: #fbf8ef; }
+      .pkr-cardback { flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid rgba(251,248,239,0.4); background: repeating-linear-gradient(45deg, #8c4a3a 0 8px, #7c4032 8px 16px); box-shadow: 0 4px 10px rgba(20,16,10,0.3); color: rgba(251,248,239,0.5); font-size: 22px; }
+      @keyframes pkr-card-in { 0% { opacity: 0; transform: translateY(-14px) rotate(-3deg) scale(0.92); } 100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } }
+      .pkr-card-in { animation: pkr-card-in 0.22s ease-out both; }
+      @keyframes pkr-win-lift { 0% { transform: translateY(0); } 40% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
+      .pkr-win-lift { animation: pkr-win-lift 0.45s ease-out; }
+      @media (prefers-reduced-motion: reduce) { .pkr-card-in, .pkr-win-lift { animation: none; } }
+      .pkr-controls { margin-top: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+      .pkr-bet-group { display: flex; align-items: center; gap: 0.35rem; }
+      .pkr-bet-label { font-size: 11px; font-weight: 900; color: rgba(251,248,239,0.8); }
+      .pkr-step { display: flex; width: 40px; min-height: 40px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
+      .pkr-step:disabled { opacity: 0.4; }
+      .pkr-max { display: flex; min-height: 40px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: rgba(251,248,239,0.9); color: #26231c; padding: 0 0.7rem; font-size: 12px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
+      .pkr-bet-num { width: 2rem; text-align: center; font-size: 1.125rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; }
+      .pkr-bet-chip { border-radius: 999px; background: rgba(251,248,239,0.15); padding: 0.4rem 0.75rem; font-size: 12px; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
+      .pkr-hint-btn { display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid rgba(251,248,239,0.4); background: rgba(251,248,239,0.15); color: #fbf8ef; padding: 0 0.9rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
+      .pkr-hint-btn.on { border-color: #7fb069; background: #7fb069; }
+      .pkr-main-btn { display: flex; min-height: 44px; min-width: 128px; flex: 1; max-width: 20rem; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #b5443c; color: #fbf8ef; padding: 0 1.25rem; font-size: 1rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
+      @media (orientation: landscape) { .pkr-main-btn { flex: none; padding: 0 2rem; } }
+      .pkr-main-btn:active { transform: scale(0.98); }
+      .pkr-main-btn:disabled { opacity: 0.5; }
+      .pkr-fail { margin: 0.4rem 0 0; text-align: center; font-size: 12px; font-weight: 700; color: #f0a49c; }
+      .pkr-record-wrap { margin-top: auto; padding-top: 0.5rem; }
+      .pkr-panel { border-radius: var(--radius); background: rgba(251,248,239,0.95); color: var(--text); padding: 0.5rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
+      .pkr-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 11px; font-weight: 700; color: #4a4436; font-variant-numeric: tabular-nums; }
+      .pkr-rec .k { font-weight: 900; color: #8a6410; }
+      .pkr-rec .dim { color: var(--dim); }
+      .pkr-rec .net-pos { font-weight: 900; color: #66704c; }
+      .pkr-rec .net-neg { font-weight: 900; color: #b5443c; }
+      .pkr-minicards { display: inline-flex; gap: 2px; vertical-align: middle; }
+      .pkr-mini { border-radius: 3px; border: 1px solid rgba(38,35,28,0.2); background: #fff; padding: 0 0.2rem; font-size: 9px; font-weight: 900; line-height: 1.5; color: #26231c; }
+      .pkr-mini.red { color: #b5443c; }
+      .pkr-side { flex: none; }
+      @media (orientation: landscape) { .pkr-side { width: 248px; } }
+      .pkr-pay-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .pkr-pay-head h3 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: #4a4436; }
+      .pkr-pay-head span { font-size: 10px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .pkr-pay { margin-top: 0.35rem; width: 100%; border-collapse: collapse; }
+      .pkr-pay td { padding: 3px 0.25rem 3px 0; font-size: 11px; line-height: 1.3; }
+      .pkr-pay .nm { font-weight: 700; color: var(--dim); }
+      .pkr-pay .nm.reach { font-weight: 900; color: #4a4436; }
+      .pkr-pay tr.cur td { background: rgba(242,193,78,0.35); }
+      .pkr-pay tr.cur .nm, .pkr-pay tr.cur .mult, .pkr-pay tr.cur .pay { font-weight: 900; color: #8a6410; }
+      .pkr-pay .dot { margin-right: 0.2rem; color: #66704c; }
+      .pkr-pay .cnt { margin-left: 0.3rem; font-size: 9px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .pkr-pay .mult { text-align: right; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .pkr-pay .pay { width: 52px; text-align: right; font-size: 12px; font-weight: 900; color: #4a4436; font-variant-numeric: tabular-nums; }
+      .pkr-pay-note { margin: 0.25rem 0 0; font-size: 9px; font-weight: 700; color: var(--dim); }
+      @media (orientation: portrait) {
+        .pkr-card, .pkr-cardback { max-width: 64px; }
+        .pkr-card .big { font-size: 20px; }
+        .pkr-status { min-height: 46px; }
+        .pkr-pay td { padding-top: 2px; padding-bottom: 2px; }
+      }
+      @media (orientation: landscape) and (max-height: 430px) {
+        #ov-mini-poker .mini-h { font-size: 1.05rem; }
+        .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+        .pkr-status { min-height: 44px; }
+        .pkr-card, .pkr-cardback { max-width: 76px; }
+        .pkr-pay td { padding-top: 2px; padding-bottom: 2px; }
       }
     </style>
   </head>
@@ -3629,8 +3745,8 @@
     </div>
 
     <!-- ============ MINI GAME OVERLAYS （ミニゲーム) ============
-         The five game-center machines (synced from the main
-         build, 2026-12-02), each a fixed full-screen shell
+         The six game-center machines (synced from the main
+         build, 2026-12-02; poker added 2026-12-03), each a fixed full-screen shell
          driven by the mini module in the script. z-index sits
          below the ranking board (70) so a board opened from a
          result screen covers the game, like the main build. -->
@@ -3765,6 +3881,21 @@
         </div>
       </div>
       <div class="pin-side" aria-hidden="true"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" /></div>
+    </div>
+
+    <!-- にんじんポーカー (the sixth mini-game, 2026-12-03,
+         synced from the main build): video poker, Jacks or
+         Better. The body is rendered by the poker module in
+         the script — play area and the always-on paytable. -->
+    <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
+      <div class="mini-col pkr-col">
+        <div class="mini-head">
+          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="pkr-title">にんじんポーカー</h2></div>
+          <div class="pkr-wallet" id="pkr-wallet" aria-live="polite"></div>
+          <button type="button" class="mini-quit" id="pkr-quit">やめる</button>
+        </div>
+        <div id="pkr-body" class="pkr-main"></div>
+      </div>
     </div>
 
     <!-- ============ CERTIFICATE VIEWER （賞状) ============
@@ -4187,6 +4318,68 @@
         "ランプ": "Ramp",
         "バンパー": "Bumpers",
         "マルチボール！": "Multiball!",
+        /* mini-games （にんじんポーカー, 2026-12-03) — the sixth
+           mini-game, copied from the main build's dictionary:
+           video poker, Jacks or Better. It spends the coin
+           wallet (a 1–5 coin bet, taken when the cards are
+           dealt) and pays back by the hand; like the other
+           machines it has NO leaderboard strings — its record
+           is personal (best hand, biggest win, totals,
+           per-category counts). */
+        "短い勝負で記録を競おう。スロット・ピンボール・ポーカーは所持コインで遊べます。": "Short games to chase records in — the slot machine, pinball and poker play with the coins you hold.",
+        "にんじんポーカー": "Carrot Poker",
+        "ビデオポーカー！ ベット1〜5枚、5枚配って1回だけ交換。J以上のペアから配当、ロイヤルフラッシュは250倍。": "Video poker! Bet 1–5 coins, get 5 cards, draw once. Pairs of Jacks or better pay — a royal flush pays 250×.",
+        "役なし": "No hand",
+        "J以上のペア": "Jacks or Better",
+        "J以上のワンペア": "Jacks or Better",
+        "ツーペア": "Two Pair",
+        "スリーカード": "Three of a Kind",
+        "ストレート": "Straight",
+        "フラッシュ": "Flush",
+        "フルハウス": "Full House",
+        "フォーカード": "Four of a Kind",
+        "ストレートフラッシュ": "Straight Flush",
+        "ロイヤルフラッシュ": "Royal Flush",
+        "最高の役 {hand} ・ 最大勝利 {m} コイン": "Best hand: {hand} · Biggest win: {m} coins",
+        "通算 {n} ハンド（配当はまだ）": "{n} hands played (no payout yet)",
+        "ベットを決めて「配る」を押そう": "Set your bet and press DEAL",
+        "{hand}まであと1枚": "One card from {hand}",
+        "そのペアはJ未満なので配当がありません": "That pair is below Jacks, so it pays nothing",
+        "残すカードをタップして「交換する」": "Tap the cards to hold, then press DRAW",
+        "WIN {n} コイン！": "WIN {n} coins!",
+        "最高の役を更新！": "New best hand!",
+        "最大勝利を更新！": "New biggest win!",
+        "交換なしで勝負 → {hand}": "Stood pat → {hand}",
+        "全部交換 → {hand}": "Drew five new cards → {hand}",
+        "{rank}のスリーカード": "three {rank}",
+        "{rank}のペア": "a pair of {rank}",
+        "{n}枚のカード": "{n} cards",
+        "{held}を残して{n}枚交換 → {hand}": "Kept {held}, drew {n} → {hand}",
+        "{card}のホールドを外す": "Unhold {card}",
+        "{card}をホールドする": "Hold {card}",
+        "ベットを減らす": "Decrease bet",
+        "ベットを増やす": "Increase bet",
+        "ベットを最大にする": "Bet max",
+        "ベット {n} 枚": "Bet: {n} coins",
+        "ヒント": "Hint",
+        "ヒント：残すべきカードを示す": "Hint: show which cards to hold",
+        "カードを配る": "Deal the cards",
+        "カードを交換する": "Draw cards",
+        "もう一度あそぶ": "Play again",
+        "配る": "DEAL",
+        "交換する": "DRAW",
+        "最高の役": "Best hand",
+        "最高の役 まだなし": "Best hand: none yet",
+        "最大勝利": "Biggest win",
+        "{n} コイン": "{n} coins",
+        "{n} ハンド": "{n} hands",
+        "賭け総額 {n}": "Wagered {n}",
+        "回収総額 {n}": "Returned {n}",
+        "ネット {n}": "Net {n}",
+        "記録はまだありません。最高の役や最大勝利がここに残ります。": "No record yet. Your best hand and biggest win will live here.",
+        "ベット {n} 枚の配当": "Payouts at a {n}-coin bet",
+        "{n}回達成": "made {n} times",
+        "●は今のホールドで届く役": "● = reachable with the current hold",
         "やめる": "Quit"
       };
       function T(jp, vars) {
@@ -4356,7 +4549,37 @@
          coin machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false }; }
+      function emptyMini() { return { samurai: null, range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
+      /* にんじんポーカー's personal record (2026-12-03, synced
+         from the main build's poker_stats): hands / wagered /
+         returned totals, the best PAYING hand (rank, its 5
+         cards as ids 0–51, when it landed), the biggest single
+         win, per-category make counts (ranks 0–9), and the
+         hand in progress — the full shuffled deck and its bet,
+         stored the moment the bet is taken, so a reload resumes
+         the exact hand instead of escaping it. */
+      function emptyPokerStats() { return { hands: 0, wagered: 0, returned: 0, bestHand: null, maxWin: { payout: 0, bet: 0, rank: -1 }, counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pending: null }; }
+      function normalizePokerStats(p) {
+        if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
+        function nn(v) { return typeof v === "number" && isFinite(v) && v > 0 ? Math.floor(v) : 0; }
+        function cardOk(c) { return typeof c === "number" && isFinite(c) && Math.floor(c) === c && c >= 0 && c < 52; }
+        p.hands = nn(p.hands); p.wagered = nn(p.wagered); p.returned = nn(p.returned);
+        var counts = [];
+        for (var ci = 0; ci < 10; ci++) counts.push(nn(Array.isArray(p.counts) ? p.counts[ci] : 0));
+        p.counts = counts;
+        var bh = p.bestHand;
+        if (!bh || typeof bh !== "object" || !(bh.rank >= 1 && bh.rank <= 9) || !Array.isArray(bh.cards) || bh.cards.length !== 5 || !bh.cards.every(cardOk)) {
+          p.bestHand = null;
+        } else {
+          p.bestHand = { rank: Math.floor(bh.rank), cards: bh.cards.slice(), at: typeof bh.at === "string" ? bh.at : null };
+        }
+        var mw = (p.maxWin && typeof p.maxWin === "object") ? p.maxWin : {};
+        p.maxWin = { payout: nn(mw.payout), bet: nn(mw.bet), rank: typeof mw.rank === "number" && isFinite(mw.rank) ? Math.floor(mw.rank) : -1 };
+        var pd = p.pending;
+        var deckOk = !!pd && Array.isArray(pd.deck) && pd.deck.length === 52 && pd.deck.every(cardOk) && new Set(pd.deck).size === 52 && typeof pd.bet === "number" && pd.bet >= 1 && pd.bet <= 5;
+        p.pending = deckOk ? { deck: pd.deck.slice(), bet: Math.floor(pd.bet) } : null;
+        return p;
+      }
       function migrateWalletMini(all) {
         [1, 2, 3].forEach(function (n) {
           var s = all.slots[n];
@@ -4371,6 +4594,7 @@
             if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
           });
           if (typeof m.slotPotDoubled !== "boolean") m.slotPotDoubled = false;
+          m.poker = normalizePokerStats(m.poker);
         });
       }
       /* The range split's record move (2026-12-02): until now
@@ -10732,12 +10956,12 @@
 
       /* ---------- mini games (the game center, synced from
          the main build, 2026-12-02) ----------
-         Five machines behind the title's ミニゲーム chip:
+         Six machines behind the title's ミニゲーム chip:
          three free skill games with ranking boards
          (さむらいラビット on reaction ms, ゴールデンアロー射的
-         and モンスター大量発生 on points) and two coin machines
-         (にんじんスロット / にんじんピンボール) that spend the
-         slot's coin wallet. Records live in the slot's
+         and モンスター大量発生 on points) and three coin machines
+         (にんじんスロット / にんじんピンボール / にんじんポーカー)
+         that spend the slot's coin wallet. Records live in the slot's
          progress (progress.mini / progress.wallet), so they
          persist and switch with the save data exactly like
          stage records. */
@@ -10746,7 +10970,8 @@
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
-        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
+        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
+        { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ビデオポーカー！ ベット1〜5枚、5枚配って1回だけ交換。J以上のペアから配当、ロイヤルフラッシュは250倍。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
       function miniOf() {
@@ -10792,6 +11017,13 @@
         if (g.id === "range") return m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("まだ遊んでいません");
         if (g.id === "monster") return m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("まだ遊んでいません");
         if (g.id === "slot") return m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
+        if (g.id === "poker") {
+          var ps = pkStats();
+          if (!(ps.hands > 0)) return T("まだ遊んでいません");
+          return ps.bestHand
+            ? T("最高の役 {hand} ・ 最大勝利 {m} コイン", { hand: pkHandName(ps.bestHand.rank), m: fmtNum(ps.maxWin.payout) })
+            : T("通算 {n} ハンド（配当はまだ）", { n: fmtNum(ps.hands) });
+        }
         return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
       }
       function openMiniMenu() {
@@ -10799,7 +11031,7 @@
         showScreen("mini");
       }
       function renderMiniMenu() {
-        $("mini-lead").textContent = T("短い勝負で記録を競おう。スロットとピンボールは所持コインで遊べます。");
+        $("mini-lead").textContent = T("短い勝負で記録を競おう。スロット・ピンボール・ポーカーは所持コインで遊べます。");
         $("mini-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
         /* The boards' entrance (2026-12-02, synced from the
            main build): one ランキング button for both boarded
@@ -10915,6 +11147,7 @@
         else if (id === "monster") openMonster();
         else if (id === "slot") openSlot();
         else if (id === "pinball") openPinball();
+        else if (id === "poker") openPoker();
       }
       function exitMiniToMenu() {
         closeSamurai();
@@ -10922,6 +11155,7 @@
         closeMonster();
         closeSlot();
         closePinball();
+        closePoker();
         openMiniMenu();
       }
       /* The ranking strip on a mini result screen: the same
@@ -11001,7 +11235,7 @@
         sam.timers = [];
       }
       function openSamurai() {
-        closeRange(); closeMonster(); closeSlot(); closePinball();
+        closeRange(); closeMonster(); closeSlot(); closePinball(); closePoker();
         sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null, feintUntil: 0, hitFx: false, foulLockUntil: 0 };
         $("ov-mini-samurai").classList.remove("hidden");
         document.addEventListener("keydown", samKeyDown);
@@ -12248,7 +12482,7 @@
         }
       }
       function openRange() {
-        closeSamurai(); closeMonster(); closeSlot(); closePinball();
+        closeSamurai(); closeMonster(); closeSlot(); closePinball(); closePoker();
         rng = { phase: "intro", raf: 0, lastTs: 0, sim: rngFreshSim(), input: { jump: false, bow: false }, savedBest: null };
         rngLoadImages();
         $("ov-mini-range").classList.remove("hidden");
@@ -12452,33 +12686,38 @@
            - The bow: NO charge — hold it down and it looses
              an arrow every 0.22 seconds for as long as it
              is held.
-           - Spawns: one column of 3 of a kind, 118px apart,
-             appearing across the field's right half, every
-             1.25s at first, the interval shrinking linearly
-             to 0.62s by the end of the minute, with NO cap on
-             how many monsters share the field. The golden
-             slime king is a flat 6% lottery on each spawn
-             instead of a column, and lives only 7s
-             (blinking through its last two).
+           - Spawns: a lottery on every spawn tick (the
+             2026-12-02 13:20 build's table, restored
+             2026-12-03 after the all-columns pass flooded
+             the field): 6% the golden slime king alone (300
+             points, drift rail, 7s life), 30% a ground
+             column of 3 of a kind 118px apart (100 points
+             each), and the remaining 64% a single monster
+             (ground kinds 100, flyers 150). The interval is
+             every 1.25s at first, shrinking linearly to
+             0.62s by the end of the minute. EVERY monster
+             lives only 6.5s (the king 7s) and slips away
+             when its life runs out, blinking through its
+             last two seconds — that lifetime, not a field
+             cap, is what keeps the field from filling up.
            - Movement: NONE toward the player (rolled back
              2026-12-03 to the earliest build's feel). A
              monster stays where it appeared; the only motion
-             is an in-place vertical sway or a small drift on
-             the old still / vert / drift rails (24–44px
+             is an in-place sway around that point on the old
+             still / vert / horiz / drift rails (24–44px
              amplitude). The old march — ground kinds walking
-             left, flyers closing in on their rails — and the
-             horiz rail are gone.
+             left, flyers closing in on their rails — is gone.
            - The monsters never attack and touching one costs
              nothing. The combo is the old one: it breaks
              only when an arrow leaves play having hit
              nothing.
          The plain arrow is unchanged (640 speed under 620
          gravity), as are the scores and the 60 seconds. The
-         field is deliberately bare (the earliest build's
-         look, restored 2026-12-03): NO background art at
-         all — one flat ground colour fills the world, with
-         a solid ground band and its edge line under the
-         action. Just ground and canvas. The world is the shell's 960×480 at
+         field wears the 13:20 build's look (restored
+         2026-12-03 with the spawn table): no scenery art —
+         a sky gradient fills the world down to a solid
+         green ground band with its edge line under the
+         action. The world is the shell's 960×480 at
          GY 415, the main build's 960×540 field folded onto
          the fitted 2:1 stage (heights shifted up 53px). */
       var MONSTER_SECONDS = 60;
@@ -12494,11 +12733,13 @@
       var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
       var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
       /* Spawning, old-build numbers. */
-      var MONSTER_SPAWN_FIRST = 1.25; /* seconds between columns at t=0 */
+      var MONSTER_SPAWN_FIRST = 1.25; /* seconds between spawn ticks at t=0 */
       var MONSTER_SPAWN_LAST = 0.62; /* …and at t=60 (linear between) */
       var MONSTER_COLUMN_N = 3; /* monsters per column */
       var MONSTER_COLUMN_GAP = 118; /* px between column members */
-      var MONSTER_KING_CHANCE = 0.06; /* lottery per spawn */
+      var MONSTER_KING_CHANCE = 0.06; /* per-tick lottery: the king alone */
+      var MONSTER_COLUMN_CHANCE = 0.3; /* per-tick lottery: a ground column of 3 (else a single) */
+      var MONSTER_LIFE = 6.5; /* seconds before any monster slips away */
       var MONSTER_KING_LIFE = 7; /* seconds before the king slips away */
       var MONSTER_DEFS = {
         slime: { pts: 100, h: 52, r: 24, fly: false, speed: 52 },
@@ -12514,11 +12755,12 @@
       var MONSTER_FLY_KINDS = ["bee", "bat", "bird"];
       /* The in-place movement rails (the earliest build had
          no march, and neither does this one): still stays
-         put, vert sways up and down where it stands, drift
-         adds the same vertical sway with a looser rhythm —
-         no rail ever moves a monster sideways toward the
-         player. Ground kinds hop instead of sinking on the
-         vertical half (see monCenterY). */
+         put, vert sways up and down where it stands, horiz
+         sways side to side around the spawn point, drift
+         does both at once — no rail ever carries a monster
+         toward the player; the sway is centred on where it
+         appeared. Ground kinds hop instead of sinking on
+         the vertical half (see monCenterY). */
       function monFreshSim() {
         return {
           kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
@@ -12563,13 +12805,16 @@
           monImgs[k] = im;
         });
       }
-      /* The drawn / hit centre of a monster: horizontally
-         it is exactly where the monster appeared — no rail
-         moves it toward the player. Ground kinds ride the
-         vertical sway as a hop (it only ever lifts them)
-         so they never sink into the soil. */
+      /* The drawn / hit centre of a monster: it sways
+         around where it appeared — the horiz and drift
+         rails swing it side to side around its spawn x,
+         the vert and drift rails ride it up and down —
+         but no rail ever carries it toward the player.
+         Ground kinds ride the vertical sway as a hop (it
+         only ever lifts them) so they never sink into the
+         soil. */
       function monX(m) {
-        return m.x;
+        return m.move === "horiz" || m.move === "drift" ? m.x + Math.sin(m.phase + m.age * m.speed) * m.amp : m.x;
       }
       function monCenterY(m) {
         var def = MONSTER_DEFS[m.kind];
@@ -12585,7 +12830,7 @@
            one of them — see the header note. */
         var y = fly ? 162 + Math.random() * 110 : 0;
         var moveRoll = Math.random();
-        var move = kind === "king" ? "still" : moveRoll < 0.35 ? "still" : moveRoll < 0.7 ? "vert" : "drift";
+        var move = kind === "king" ? "drift" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
         sim.monsters.push({
           id: sim.nextId++, kind: kind,
           x: x,
@@ -12596,36 +12841,43 @@
           amp: 24 + Math.random() * 20,
           speed: 1.5 + Math.random() * 1.1,
           age: 0,
-          life: kind === "king" ? MONSTER_KING_LIFE : Infinity
+          life: kind === "king" ? MONSTER_KING_LIFE : MONSTER_LIFE
         });
       }
+      /* The old outbreak spawner (the 13:20 distribution
+         build's table): no waves, no director — the interval
+         shrinks in a straight line from 1.25s to 0.62s across
+         the minute, and each tick draws the lottery: 6% the
+         king alone, 30% a ground column of three of a kind,
+         the rest a single monster. With every monster gone
+         in 6.5s, the field stays sparse by itself. */
       function monDirector(sim, dt) {
         sim.spawnT -= dt;
         if (sim.spawnT > 0) return;
-        /* The old outbreak pace: the interval between
-           columns shrinks in a straight line from 1.25s to
-           0.62s across the minute, with nothing capping how
-           full the field gets. */
-        var pace = MONSTER_SPAWN_FIRST - (MONSTER_SPAWN_FIRST - MONSTER_SPAWN_LAST) * Math.min(1, sim.elapsed / MONSTER_SECONDS);
-        sim.spawnT = pace;
-        if (Math.random() < MONSTER_KING_CHANCE) {
-          /* The golden slime king: a flat 6% lottery on every
-             spawn instead of a column — rare, huge, 300
-             points, gone in 7s. It appears in the field's
-             right half and stays there. */
+        sim.spawnT = MONSTER_SPAWN_FIRST - (MONSTER_SPAWN_FIRST - MONSTER_SPAWN_LAST) * Math.min(1, sim.elapsed / MONSTER_SECONDS);
+        var roll = Math.random();
+        if (roll < MONSTER_KING_CHANCE) {
+          /* The golden slime king: rare, huge, 300 points,
+             drifting where it appeared, gone in 7s. */
           monSpawn(sim, "king", 520 + Math.random() * 300);
           return;
         }
-        /* A column: three of a kind, 118px apart, appearing
-           across the field's right half and staying put —
-           ground and air kinds drawn from one pool. */
-        var kinds = MONSTER_GROUND_KINDS.concat(MONSTER_FLY_KINDS);
-        var kind = kinds[Math.floor(Math.random() * kinds.length)];
-        var anchorX = 460 + Math.random() * 240;
-        for (var i = 0; i < MONSTER_COLUMN_N; i++) {
-          monSpawn(sim, kind, anchorX + i * MONSTER_COLUMN_GAP);
+        if (roll < MONSTER_KING_CHANCE + MONSTER_COLUMN_CHANCE) {
+          /* A ground column: three of a kind, 118px apart,
+             appearing across the field's right half and
+             staying put. */
+          var kind = MONSTER_GROUND_KINDS[Math.floor(Math.random() * MONSTER_GROUND_KINDS.length)];
+          var anchorX = 460 + Math.random() * 240;
+          for (var i = 0; i < MONSTER_COLUMN_N; i++) {
+            monSpawn(sim, kind, anchorX + i * MONSTER_COLUMN_GAP);
+          }
+          return;
         }
-        RA.sfx.click();
+        /* A single monster, ground or air, appearing across
+           the field's right half. */
+        var kinds = Math.random() < 0.5 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS;
+        var single = kinds[Math.floor(Math.random() * kinds.length)];
+        monSpawn(sim, single, 460 + Math.random() * 380);
       }
       function monBurst(sim, x, y, colors, n, power) {
         for (var i = 0; i < n; i++) {
@@ -12769,16 +13021,22 @@
       function monDraw(sim, now) {
         var ctx = monCtx;
         if (!ctx) return;
-        /* --- the field itself: NO background art (the
-           earliest build's look) — one flat ground colour
-           fills the world, with a solid ground band and its
-           edge line under the action, so feet, shadows and
-           the action line stay legible. Ground and canvas,
-           nothing else --- */
-        ctx.fillStyle = "#b7cc8f";
-        ctx.fillRect(0, 0, MONSTER_W, MONSTER_H);
-        ctx.fillStyle = "#8fae62";
+        /* --- the field itself: the 13:20 build's backdrop
+           (restored 2026-12-03 with the spawn table) — no
+           scenery art, just a sky gradient filling the world
+           down to a solid green ground band with its edge
+           line under the action, so feet, shadows and the
+           action line stay legible --- */
+        var sky = ctx.createLinearGradient(0, 0, 0, MONSTER_GY);
+        sky.addColorStop(0, "#7db3e8");
+        sky.addColorStop(0.55, "#a8cdf2");
+        sky.addColorStop(1, "#dceefb");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, MONSTER_W, MONSTER_GY);
+        ctx.fillStyle = "#69a84f";
         ctx.fillRect(0, MONSTER_GY, MONSTER_W, MONSTER_H - MONSTER_GY);
+        ctx.fillStyle = "#4c7d38";
+        ctx.fillRect(0, MONSTER_GY, MONSTER_W, 5);
         ctx.fillStyle = "rgba(38,35,28,0.22)";
         ctx.fillRect(0, MONSTER_GY, MONSTER_W, 3);
 
@@ -12802,11 +13060,11 @@
           if (m.kind === "king") {
             ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
             ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
-            /* The king's 7 seconds are short: in its last two
-               seconds it starts to blink away, so the deadline
-               reads before it vanishes. */
-            if (m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
           }
+          /* Every monster's life is short (6.5s, the king's
+             7s): in its last two seconds it starts to blink
+             away, so the deadline reads before it vanishes. */
+          if (m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
           if (img && img.complete && img.naturalWidth > 0) {
             var mh = def.h;
             var mw = (mh * img.naturalWidth) / img.naturalHeight;
@@ -12941,7 +13199,7 @@
         }
       }
       function openMonster() {
-        closeSamurai(); closeRange(); closeSlot(); closePinball();
+        closeSamurai(); closeRange(); closeSlot(); closePinball(); closePoker();
         mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, down: false, jump: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
@@ -13296,7 +13554,7 @@
         slt.spinTimers = [null, null, null];
       }
       function openSlot() {
-        closeSamurai(); closeRange(); closeMonster(); closePinball();
+        closeSamurai(); closeRange(); closeMonster(); closePinball(); closePoker();
         slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, pendingOutcome: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false], betLines: 5, spinLines: SLOT_LINE_SETS[5], spinDouble: false, showStrip: false };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
@@ -13927,7 +14185,27 @@
          a drained ball's rushes / ramps / bumper hits are
          counted up as its end-of-ball bonus; bumper and
          sling hits vibrate the device briefly where
-         supported. */
+         supported.
+         Video pass (synced from the main build, 2026-12-03,
+         from the user's own play video):
+         - The HUD's two lines are pinned fixed-slot rows
+           (see the .pin-hud / .pin-letters CSS): they used to
+           re-centre on every value change and the score line
+           visibly slid over the CARROT line.
+         - Rail friction is tangential-only and near-zero now
+           (see pbCollideSeg): the old whole-velocity
+           ×0.995-per-contact drag compounded at 240Hz × 2
+           passes and made the ball crawl around the outer
+           wall. A low-speed insurance push (see the ball
+           step) keeps a crawling ball moving — never in the
+           plunger lane, never while cradled.
+         - The flipper strike is stronger (swing speed in
+           pbStepFlipper, outgoing floor in pbCollideFlipper):
+           a centre hit now returns the ball to the upper
+           field. The cradle is untouched — a held flipper is
+           still a dead surface.
+         Scores, refunds, saver, rush and multiball rules
+         unchanged. */
       /* Device-local flag for the landscape-open portrait
          hint: set once the player closes the hint, so it never
          shows again on this device. Like the locale and the
@@ -14058,7 +14336,7 @@
          faint streak. A game holds one ball, or two while
          multiball runs (design-research pass). */
       function pbFreshBall(state) {
-        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, trail: [] };
+        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, slowT: 0, trail: [] };
       }
       function pbFreshSim() {
         function mkFlipper(px, leftSide) {
@@ -14122,7 +14400,7 @@
       var pin = null;
       var pinKinoko = null, pinSlime = null, pinPlayfield = null;
       function openPinball() {
-        closeSamurai(); closeRange(); closeMonster(); closeSlot();
+        closeSamurai(); closeRange(); closeMonster(); closeSlot(); closePoker();
         if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
         if (!pinSlime) { pinSlime = new Image(); pinSlime.src = "assets/36bf98feaaf408d3.png"; }
         if (!pinPlayfield) { pinPlayfield = new Image(); pinPlayfield.src = "assets/41bacb60d5dda223.webp"; }
@@ -14221,17 +14499,19 @@
           return '<span class="pin-letter' + (sim.letters[i] ? " lit" : "") + '">' + ch + "</span>";
         }).join("") + "</span>";
         if (rush > 0) lettersHtml += '<span class="pin-status rush">' + escHtml(T("にんじんラッシュ {n}秒", { n: rush })) + "</span>";
+        if (sim.multi) lettersHtml += '<span class="pin-status multi">' + escHtml(T("マルチボール！")) + "</span>";
+        if (saver && rush <= 0) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
+        if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
         /* The refund ladder, live (P0 pass): the score pays
            back 1 coin per 200 points (max 50) — the HUD says
            how far the next coin is, so the endgame has a
-           visible next rung. */
+           visible next rung. It rides at the row's right edge
+           (margin-left: auto in .pin-refund-note), so chips
+           coming and going never shift it (video pass). */
         if (pin.phase === "play") {
           var refundCoins = Math.floor(sim.score / 200);
-          lettersHtml += '<span class="pin-status refund">' + escHtml(refundCoins >= 50 ? T("還元MAX（50コイン）") : T("次のコインまであと{n}点", { n: (refundCoins + 1) * 200 - sim.score })) + "</span>";
+          lettersHtml += '<span class="pin-refund-note">' + escHtml(refundCoins >= 50 ? T("還元MAX（50コイン）") : T("次のコインまであと{n}点", { n: (refundCoins + 1) * 200 - sim.score })) + "</span>";
         }
-        if (sim.multi) lettersHtml += '<span class="pin-status multi">' + escHtml(T("マルチボール！")) + "</span>";
-        else if (saver && rush <= 0) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
-        if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
         $("pin-letters").innerHTML = lettersHtml;
         $("pin-objective").textContent = pin.phase === "play" && objective
           ? (objectiveN >= 0 ? T(objective, { n: objectiveN }) : T(objective))
@@ -14419,7 +14699,23 @@
         if (vn < 0) {
           b.vx -= (1 + rest) * vn * dx;
           b.vy -= (1 + rest) * vn * dy;
-          b.vx *= 0.995; b.vy *= 0.995;
+          /* Rail friction (video pass, synced from the main
+             build, 2026-12-03): this used to scale the WHOLE
+             velocity by 0.995 on every contact. At 240Hz with
+             two collision passes, a ball pressed against the
+             top arc or a side wall touches ~240 times a
+             second, so the factor compounded to roughly ×0.3
+             per second — the ball rode the outer wall down in
+             slow motion, exactly what the user's video
+             showed. Friction now touches only the tangential
+             (along-wall) component, and barely: the normal
+             bounce is restitution's job, and the ball keeps
+             ~all of its along-wall speed, so the orbit comes
+             around fast, like a real table's rails. */
+          var tx2 = -dy, ty2 = dx;
+          var vt2 = b.vx * tx2 + b.vy * ty2;
+          b.vx -= vt2 * 0.001 * tx2;
+          b.vy -= vt2 * 0.001 * ty2;
         }
       }
       function pbCollideCircle(b, c, rest) {
@@ -14481,11 +14777,19 @@
         b.vy += pvy;
         if (f.omega * f.dir > 0.5) {
           /* A struck ball leaves at a healthy floor speed — the
-             "thock" of a real flipper hit (raised in the feel
-             pass to match the heavier gravity, so a clean hit
-             always feels struck, never dribbled). */
+             "thock" of a real flipper hit. Raised in the video
+             pass (920 → 1120, synced from the main build): at
+             gravity 1150 the old floor climbed only ~370px
+             from the flipper line, so even a clean centre hit
+             died in the midfield — the video's weak "cho-n"
+             taps. 1120 climbs ~545px, so a centre hit returns
+             the ball to the upper field and the lanes. The
+             floor applies only while the flipper is swinging
+             up; a HELD flipper keeps the near-dead cradle
+             surface above, so trapping a ball to aim is
+             exactly as possible as before. */
           var out = b.vx * dx + b.vy * dy;
-          if (out < 920) { b.vx += dx * (920 - out); b.vy += dy * (920 - out); }
+          if (out < 1120) { b.vx += dx * (1120 - out); b.vy += dy * (1120 - out); }
         }
         var sp = Math.hypot(b.vx, b.vy);
         if (sp > PB_MAXV) { b.vx = (b.vx / sp) * PB_MAXV; b.vy = (b.vy / sp) * PB_MAXV; }
@@ -14494,8 +14798,13 @@
         var target = pressed ? f.up : f.rest;
         /* Snappier swing (feel pass): the flipper reaches the
            top of its arc in ~32ms, so a tap reads as a strike,
-           and the fall back is quick enough for repeat shots. */
-        var speed = pressed ? 34 : 20;
+           and the fall back is quick enough for rapid repeat
+           shots. The swing quickened again in the video pass
+           (34 → 38, synced from the main build): the
+           contact-point velocity a swing hands the ball is
+           omega × contact distance, so a faster swing is a
+           harder hit all along the bat, tip most of all. */
+        var speed = pressed ? 38 : 20;
         var prev = f.angle;
         var diff = target - f.angle;
         var move = Math.max(-speed * dt, Math.min(speed * dt, diff));
@@ -14896,12 +15205,12 @@
            pass): a ball resting ON a flipper is CRADLED,
            held on purpose, and never popped. */
         var speed = Math.hypot(b.vx, b.vy);
+        var cradled = speed < 110 && [sim.left, sim.right].some(function (f) {
+          var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
+          var s = Math.max(0, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
+          return Math.hypot(b.x - (f.px + ux * s), b.y - (f.py + uy * s)) <= PB_BALL_R + 8;
+        });
         if (speed < 30) {
-          var cradled = [sim.left, sim.right].some(function (f) {
-            var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
-            var s = Math.max(0, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
-            return Math.hypot(b.x - (f.px + ux * s), b.y - (f.py + uy * s)) <= PB_BALL_R + 8;
-          });
           if (cradled) {
             b.stuckT = 0;
           } else {
@@ -14913,6 +15222,30 @@
             }
           }
         } else b.stuckT = 0;
+        /* Low-speed insurance (video pass, synced from the
+           main build, 2026-12-03): a ball that keeps CRAWLING
+           — creeping along a rail or nearly stalling on a
+           lower slope, as the video showed at the bottom of
+           the table — gets a small push along its travel (or
+           straight down the field when it has almost
+           stopped), repeated while the crawl lasts, so the
+           game keeps moving instead of idling. Two places are
+           exempt: the plunger lane (x ≥ 350 — a weak launch
+           settling back is the plunger's own business, and a
+           served ball must never be shoved), and a cradle: a
+           ball held on a flipper is the player's, not stuck. */
+        if (speed < 110 && !cradled && b.x < 350) {
+          b.slowT += dt;
+          if (b.slowT > 0.9) {
+            if (speed > 20) {
+              b.vx += (b.vx / speed) * 150;
+              b.vy += (b.vy / speed) * 150;
+            } else {
+              b.vy += 170;
+            }
+            b.slowT = 0;
+          }
+        } else b.slowT = 0;
         /* Drain: past the bottom (or somehow out of the table). */
         return b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30;
       }
@@ -15506,6 +15839,701 @@
         launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       })();
+      /* ----- にんじんポーカー (video poker, Jacks or Better) ----- */
+      /* The sixth mini-game (2026-12-03, synced from the main
+         build): video poker, Jacks or Better — the game center's
+         third wallet machine and its first game of skill. One
+         hand runs bet (1–5 coins, default 3) → deal → tap cards
+         to HOLD → one draw → payout at bet × the hand's
+         multiplier. The main build runs the deal and the draw
+         on its server; this distribution mirror runs the same
+         flow against the slot's local save with the same
+         meaning: the bet leaves the wallet the moment the cards
+         are dealt AND the shuffled deck is stored in the save
+         in the same write, so a reload resumes the exact hand
+         instead of escaping it, and the draw settles from the
+         stored deck (discards never come back), exactly once —
+         the pending hand only clears in the save that banks
+         the payout. No double-up, no ranking board: the record
+         is personal (best hand with its cards and date, biggest
+         win, totals, per-category counts) in mini.poker. The
+         paytable's optimal-play return was verified by the main
+         build's exhaustive solver at 91.39%, so the multipliers
+         ship exactly as specified. Cards are drawn with type
+         and suit glyphs only — no new art. */
+      var PK_MULTIPLIERS = { 9: 250, 8: 40, 7: 20, 6: 6, 5: 5, 4: 3, 3: 3, 2: 2, 1: 1, 0: 0 };
+      var PK_PAYTABLE_RANKS = [9, 8, 7, 6, 5, 4, 3, 2, 1];
+      var PK_RANK_LABELS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+      var PK_RANK_PLURALS_EN = ["2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s", "Jacks", "Queens", "Kings", "Aces"];
+      var PK_SUIT_GLYPHS = ["♠", "♥", "♦", "♣"];
+      var PK_HAND_NAMES_JA = ["役なし", "J以上のペア", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード", "ストレートフラッシュ", "ロイヤルフラッシュ"];
+      function pkHandName(rank) { return T(PK_HAND_NAMES_JA[rank] || "役なし"); }
+      function pkRankOf(card) { return card % 13; }
+      function pkSuitOf(card) { return Math.floor(card / 13); }
+      function pkStats() {
+        var m = miniOf();
+        if (!m.poker || typeof m.poker !== "object" || Array.isArray(m.poker)) m.poker = emptyPokerStats();
+        return m.poker;
+      }
+      /* Cards are ids 0–51: id = suit × 13 + rank, rank 0–12
+         for 2,3,…,10,J,Q,K,A; suits 0–3 for ♠ ♥ ♦ ♣. Category
+         ranks: 0 none / 1 Jacks or Better / 2 two pair /
+         3 three of a kind / 4 straight / 5 flush / 6 full
+         house / 7 four of a kind / 8 straight flush / 9 royal
+         flush. A-2-3-4-5 counts as a straight (the wheel);
+         there are no jokers. (The main build's evaluator,
+         copied line for line.) */
+      function pkEvaluate(cards) {
+        var ranks = cards.map(pkRankOf);
+        var firstSuit = pkSuitOf(cards[0] || 0);
+        var flush = cards.every(function (c) { return pkSuitOf(c) === firstSuit; });
+        var counts = pkRankCounts(cards);
+        var groups = Array.from(counts.values()).sort(function (a, b) { return b - a; });
+        var uniq = Array.from(counts.keys()).sort(function (a, b) { return a - b; });
+        var straight = false;
+        if (uniq.length === 5) {
+          straight = (uniq[4] || 0) - (uniq[0] || 0) === 4 || uniq.join(",") === "0,1,2,3,12";
+        }
+        if (flush && straight) return (uniq[0] || 0) === 8 ? 9 : 8;
+        if (groups[0] === 4) return 7;
+        if (groups[0] === 3 && groups[1] === 2) return 6;
+        if (flush) return 5;
+        if (straight) return 4;
+        if (groups[0] === 3) return 3;
+        if (groups[0] === 2 && groups[1] === 2) return 2;
+        if (groups[0] === 2) {
+          var pairRank = -1;
+          counts.forEach(function (n, r) { if (n === 2) pairRank = r; });
+          return pairRank >= 9 ? 1 : 0;
+        }
+        return 0;
+      }
+      function pkRankCounts(cards) {
+        var counts = new Map();
+        cards.forEach(function (c) {
+          var r = pkRankOf(c);
+          counts.set(r, (counts.get(r) || 0) + 1);
+        });
+        return counts;
+      }
+      /* The pair rank when the cards hold exactly one pair
+         (and no trips), else -1 — for the plain warning that a
+         pair below Jacks pays nothing. */
+      function pkSinglePairRank(cards) {
+        var counts = pkRankCounts(cards);
+        var groups = Array.from(counts.values()).sort(function (a, b) { return b - a; });
+        if (groups[0] !== 2 || (groups[1] || 0) === 2) return -1;
+        var pairRank = -1;
+        counts.forEach(function (n, r) { if (n === 2) pairRank = r; });
+        return pairRank;
+      }
+      var PK_STRAIGHT_WINDOWS = (function () {
+        var w = [];
+        for (var lo = 0; lo <= 8; lo++) w.push([lo, lo + 1, lo + 2, lo + 3, lo + 4]);
+        w.push([0, 1, 2, 3, 12]);
+        return w;
+      })();
+      function pkFitsWindow(ranks, window) {
+        return ranks.every(function (r) { return window.indexOf(r) >= 0; });
+      }
+      /* A one-card draw note for a set of KEPT cards: what the
+         kept cards are one drawn card away from (9 royal /
+         8 straight flush / 5 flush / 4 straight), or null.
+         Only meaningful for 4 kept cards. */
+      function pkDrawNote(kept) {
+        if (kept.length !== 4) return null;
+        var ranks = kept.map(pkRankOf);
+        if (new Set(ranks).size !== 4) return null;
+        var suited = kept.every(function (c) { return pkSuitOf(c) === pkSuitOf(kept[0] || 0); });
+        var sorted = Array.from(new Set(ranks)).sort(function (a, b) { return a - b; });
+        var toStraight = PK_STRAIGHT_WINDOWS.some(function (w) { return pkFitsWindow(sorted, w); });
+        if (suited && toStraight) {
+          return sorted.every(function (r) { return r >= 8; }) ? 9 : 8;
+        }
+        if (suited) return 5;
+        if (toStraight) return 4;
+        return null;
+      }
+      /* Every category still reachable from the KEPT cards
+         when the rest are redrawn from the 47 cards that
+         remain after the deal — computed exactly by enumerating
+         the draw's distinct rank multisets (the main build's
+         analysis, copied as-is). */
+      function pkReachableRanks(dealt, holds) {
+        var kept = dealt.filter(function (_, i) { return holds[i]; });
+        var k = 5 - kept.length;
+        var reachable = new Set();
+        if (k === 0) {
+          reachable.add(pkEvaluate(dealt));
+          return reachable;
+        }
+        var dealRankCount = new Array(13).fill(0);
+        var dealSuits = new Array(13).fill(0);
+        dealt.forEach(function (c) {
+          dealRankCount[pkRankOf(c)] = (dealRankCount[pkRankOf(c)] || 0) + 1;
+          dealSuits[pkRankOf(c)] = (dealSuits[pkRankOf(c)] || 0) | (1 << pkSuitOf(c));
+        });
+        var keptSuit = kept.length > 0 ? pkSuitOf(kept[0] || 0) : -1;
+        var keptFlushSuited = kept.every(function (c) { return pkSuitOf(c) === keptSuit; });
+        var keptRanks = kept.map(pkRankOf);
+        var ms = new Array(13).fill(0);
+        function visit() {
+          var drawnRanks = [];
+          var totalWays = 1;
+          for (var r = 0; r < 13; r++) {
+            var m = ms[r] || 0;
+            if (m === 0) continue;
+            var avail = 4 - (dealRankCount[r] || 0);
+            totalWays *= m === 1 ? avail : m === 2 ? (avail * (avail - 1)) / 2 : m === 3 ? (avail * (avail - 1) * (avail - 2)) / 6 : (avail * (avail - 1) * (avail - 2) * (avail - 3)) / 24;
+            for (var j = 0; j < m; j++) drawnRanks.push(r);
+          }
+          if (totalWays <= 0) return;
+          var flushWays = 0;
+          if (kept.length === 0) {
+            for (var s = 0; s < 4; s++) {
+              var okF = true;
+              for (var r2 = 0; r2 < 13; r2++) {
+                var m2 = ms[r2] || 0;
+                if (m2 > 1 || (m2 === 1 && ((dealSuits[r2] || 0) >> s) & 1)) { okF = false; break; }
+              }
+              if (okF) flushWays++;
+            }
+          } else if (keptFlushSuited) {
+            var okK = true;
+            for (var r3 = 0; r3 < 13; r3++) {
+              var m3 = ms[r3] || 0;
+              if (m3 > 1 || (m3 === 1 && ((dealSuits[r3] || 0) >> keptSuit) & 1)) { okK = false; break; }
+            }
+            if (okK) flushWays = 1;
+          }
+          var finalRanks = keptRanks.concat(drawnRanks);
+          function mk(flush) {
+            if (flush) return finalRanks.map(function (r) { return r; });
+            return finalRanks.map(function (r, i) { return i === 1 ? 13 + r : r; });
+          }
+          if (flushWays > 0) reachable.add(pkEvaluate(mk(true)));
+          if (totalWays > flushWays) reachable.add(pkEvaluate(mk(false)));
+        }
+        function rec(rank, left) {
+          if (rank === 12) {
+            ms[12] = left;
+            if (left <= 4 - (dealRankCount[12] || 0)) visit();
+            ms[12] = 0;
+            return;
+          }
+          var max = Math.min(left, 4 - (dealRankCount[rank] || 0));
+          for (var m = 0; m <= max; m++) {
+            ms[rank] = m;
+            rec(rank + 1, left - m);
+          }
+          ms[rank] = 0;
+        }
+        rec(0, k);
+        return reachable;
+      }
+      /* The simple-strategy hint (the main build's shortened
+         Jacks or Better ladder, in priority order): pat hands
+         stand, then royal draws, made hands, high pairs, the
+         strong 4-card draws, low pairs, suited/straight draws,
+         high cards. Returns the hold flags for the dealt hand. */
+      function pkHintHolds(dealt) {
+        var holds = [false, false, false, false, false];
+        function holdIdx(idxs) { idxs.forEach(function (i) { holds[i] = true; }); }
+        var cat = pkEvaluate(dealt);
+        var counts = pkRankCounts(dealt);
+        function byRank(r) { return dealt.map(function (c, i) { return pkRankOf(c) === r ? i : -1; }).filter(function (i) { return i >= 0; }); }
+        var suitedGroups = new Map();
+        dealt.forEach(function (c, i) {
+          var s = pkSuitOf(c);
+          suitedGroups.set(s, (suitedGroups.get(s) || []).concat([i]));
+        });
+        function ranksOf(idxs) { return idxs.map(function (i) { return pkRankOf(dealt[i] || 0); }); }
+        function suitedWindowDraw(n) {
+          var found = null;
+          suitedGroups.forEach(function (idxs) {
+            if (found || idxs.length < n) return;
+            var combos = [];
+            (function pick(start, acc) {
+              if (acc.length === n) { combos.push(acc.slice()); return; }
+              for (var j = start; j < idxs.length; j++) { acc.push(idxs[j] || 0); pick(j + 1, acc); acc.pop(); }
+            })(0, []);
+            for (var ci = 0; ci < combos.length; ci++) {
+              var rs = Array.from(new Set(ranksOf(combos[ci]))).sort(function (a, b) { return a - b; });
+              if (rs.length === n && PK_STRAIGHT_WINDOWS.some(function (w) { return pkFitsWindow(rs, w); })) { found = combos[ci]; return; }
+            }
+          });
+          return found;
+        }
+        function suitedDraw(n, royalOnly) {
+          var found = null;
+          suitedGroups.forEach(function (idxs) {
+            if (found || idxs.length < n) return;
+            if (!royalOnly) { found = idxs.slice(0, n); return; }
+            var broad = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 8; });
+            if (broad.length >= n) found = broad.slice(0, n);
+          });
+          return found;
+        }
+        if (cat === 9 || cat === 8 || cat === 7) { holdIdx([0, 1, 2, 3, 4]); return holds; }
+        var fourRoyal = suitedDraw(4, true);
+        if (fourRoyal && ranksOf(fourRoyal).every(function (r) { return r >= 8; })) { holdIdx(fourRoyal); return holds; }
+        if (cat === 6 || cat === 5 || cat === 4) { holdIdx([0, 1, 2, 3, 4]); return holds; }
+        if (cat === 3) {
+          counts.forEach(function (n, r) { if (n === 3) holdIdx(byRank(r)); });
+          return holds;
+        }
+        var fourSf = suitedWindowDraw(4);
+        if (fourSf) { holdIdx(fourSf); return holds; }
+        if (cat === 2) {
+          counts.forEach(function (n, r) { if (n === 2) holdIdx(byRank(r)); });
+          return holds;
+        }
+        if (cat === 1) {
+          counts.forEach(function (n, r) { if (n === 2) holdIdx(byRank(r)); });
+          return holds;
+        }
+        var threeRoyal = suitedDraw(3, true);
+        if (threeRoyal && threeRoyal.length === 3) { holdIdx(threeRoyal); return holds; }
+        var fourFlush = suitedDraw(4);
+        if (fourFlush) { holdIdx(fourFlush); return holds; }
+        var lowPair = null;
+        counts.forEach(function (n, r) { if (n === 2 && lowPair === null) lowPair = r; });
+        if (lowPair !== null) { holdIdx(byRank(lowPair)); return holds; }
+        {
+          var idxByRank = new Map();
+          dealt.forEach(function (c, i) { if (!idxByRank.has(pkRankOf(c))) idxByRank.set(pkRankOf(c), i); });
+          var distinct = Array.from(idxByRank.keys()).sort(function (a, b) { return a - b; });
+          for (var wi = 0; wi < PK_STRAIGHT_WINDOWS.length; wi++) {
+            var w = PK_STRAIGHT_WINDOWS[wi];
+            var inside = distinct.filter(function (r) { return w.indexOf(r) >= 0; });
+            if (inside.length >= 4) { holdIdx(inside.slice(0, 4).map(function (r) { return idxByRank.get(r) || 0; })); return holds; }
+          }
+        }
+        var threeSf = suitedWindowDraw(3);
+        if (threeSf) { holdIdx(threeSf); return holds; }
+        var done13 = false;
+        suitedGroups.forEach(function (idxs) {
+          if (done13) return;
+          var high = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 9; });
+          if (high.length >= 2) { holdIdx(high.slice(0, 2)); done13 = true; }
+        });
+        if (done13) return holds;
+        var threeFlush = suitedDraw(3);
+        if (threeFlush) { holdIdx(threeFlush); return holds; }
+        var done15 = false;
+        suitedGroups.forEach(function (idxs) {
+          if (done15) return;
+          var high = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 10; });
+          if (high.length >= 2) { holdIdx(high.slice(0, 2)); done15 = true; }
+        });
+        if (done15) return holds;
+        var highRanks = dealt.map(function (c, i) { return { r: pkRankOf(c), i: i }; }).filter(function (x) { return x.r >= 10; }).sort(function (a, b) { return b.r - a.r; });
+        if (highRanks.length >= 2 && !(highRanks[0].r === 12 && highRanks[1].r === 11)) {
+          holdIdx([highRanks[0].i, highRanks[1].i]);
+          return holds;
+        }
+        var loneJq = dealt.findIndex(function (c) { return pkRankOf(c) === 9 || pkRankOf(c) === 10; });
+        if (loneJq >= 0) { holds[loneJq] = true; return holds; }
+        if (highRanks.length >= 1) { holdIdx([highRanks[0].i]); return holds; }
+        return holds;
+      }
+      /* A fresh shuffled 52-card deck (Fisher–Yates over a
+         crypto random source, like the main build's server).
+         The deal is the first five ids; a draw takes the next
+         ids in order, so discarded cards never come back. */
+      function pkShuffledDeck() {
+        var deck = [];
+        for (var i = 0; i < 52; i++) deck.push(i);
+        var rand = new Uint32Array(52);
+        try { crypto.getRandomValues(rand); } catch (e) {
+          for (var f = 0; f < 52; f++) rand[f] = Math.floor(Math.random() * 4294967296);
+        }
+        for (var j = 51; j > 0; j--) {
+          var k = (rand[j] || 0) % (j + 1);
+          var a = deck[j]; deck[j] = deck[k]; deck[k] = a;
+        }
+        return deck;
+      }
+      var pkr = null;
+      function pkrLater(fn, ms) {
+        var id = setTimeout(fn, ms);
+        if (pkr) pkr.timers.push(id);
+        return id;
+      }
+      function pkrClearTimers() {
+        if (!pkr) return;
+        pkr.timers.forEach(function (t) { clearTimeout(t); });
+        pkr.timers = [];
+        if (pkr.animTimer) { clearTimeout(pkr.animTimer); pkr.animTimer = null; }
+      }
+      function openPoker() {
+        closeSamurai(); closeRange(); closeMonster(); closeSlot(); closePinball();
+        pkr = { phase: "bet", bet: 3, cards: [], holds: [false, false, false, false, false], fresh: [], animating: false, animTimer: null, outcome: null, failure: null, hintOn: false, timers: [] };
+        /* Resume a hand in progress (bet paid, cards dealt,
+           draw not yet taken) exactly where it left off — the
+           reload-proofing the stored pending deck exists for.
+           Holds start fresh, as in the main build. */
+        var pending = pkStats().pending;
+        if (pending) {
+          pkr.cards = pending.deck.slice(0, 5);
+          pkr.bet = pending.bet;
+          pkr.phase = "hold";
+        }
+        $("ov-mini-poker").classList.remove("hidden");
+        pkrRender();
+      }
+      function closePoker() {
+        if (pkr) { pkrClearTimers(); pkr = null; }
+        $("ov-mini-poker").classList.add("hidden");
+      }
+      function pkrBeginAnim(idxs) {
+        if (!pkr) return;
+        pkr.fresh = idxs;
+        pkr.animating = true;
+        if (pkr.animTimer) clearTimeout(pkr.animTimer);
+        pkr.animTimer = setTimeout(function () { if (pkr) pkr.animating = false; }, 260 + idxs.length * 90);
+      }
+      function pkrSkipAnim() {
+        if (!pkr || !pkr.animating) return;
+        pkr.animating = false;
+        if (pkr.animTimer) { clearTimeout(pkr.animTimer); pkr.animTimer = null; }
+        var els = document.querySelectorAll("#pkr-body .pkr-card-in");
+        for (var i = 0; i < els.length; i++) els[i].classList.remove("pkr-card-in");
+      }
+      function pkrDeal() {
+        if (!pkr || pkr.phase !== "bet") return;
+        RA.unlockAudio();
+        pkr.failure = null;
+        var st = pkStats();
+        if (walletBalance() < pkr.bet) {
+          pkr.failure = T("コインが足りません。ステージでコインを集めよう！");
+          pkrRender();
+          return;
+        }
+        /* The bet and the deck land in ONE save: if the write
+           fails, both roll back and no hand exists. */
+        var walletBefore = progress.wallet;
+        progress.wallet = walletBefore - pkr.bet;
+        st.pending = { deck: pkShuffledDeck(), bet: pkr.bet };
+        if (!saveProgress()) {
+          progress.wallet = walletBefore;
+          st.pending = null;
+          pkr.failure = T("記録を保存できませんでした");
+          pkrRender();
+          return;
+        }
+        pkr.cards = st.pending.deck.slice(0, 5);
+        pkr.holds = [false, false, false, false, false];
+        pkr.outcome = null;
+        pkr.hintOn = false;
+        pkr.phase = "hold";
+        RA.sfx.coin();
+        pkrBeginAnim([0, 1, 2, 3, 4]);
+        pkrRender();
+      }
+      /* The result sentence, built at draw time from what was
+         kept: 「8のペアを残して3枚交換 → ツーペア」 (the main
+         build's wording). */
+      function pkrBuildSentence(dealtNow, holdsNow, finalRank) {
+        var kept = dealtNow.filter(function (_, i) { return holdsNow[i]; });
+        var drawn = 5 - kept.length;
+        var hand = pkHandName(finalRank);
+        if (drawn === 0) return T("交換なしで勝負 → {hand}", { hand: hand });
+        if (drawn === 5) return T("全部交換 → {hand}", { hand: hand });
+        function rankLabel(r) { return isEn() ? (PK_RANK_PLURALS_EN[r] || "") : (PK_RANK_LABELS[r] || ""); }
+        var counts = new Map();
+        kept.forEach(function (c) {
+          var r = pkRankOf(c);
+          counts.set(r, (counts.get(r) || 0) + 1);
+        });
+        var trip = null, pair = null;
+        counts.forEach(function (n, r) { if (n === 3) trip = r; if (n === 2) pair = r; });
+        var held = trip !== null
+          ? T("{rank}のスリーカード", { rank: rankLabel(trip) })
+          : pair !== null
+            ? T("{rank}のペア", { rank: rankLabel(pair) })
+            : T("{n}枚のカード", { n: kept.length });
+        return T("{held}を残して{n}枚交換 → {hand}", { held: held, n: drawn, hand: hand });
+      }
+      function pkrDraw() {
+        if (!pkr || pkr.phase !== "hold" || pkr.animating) return;
+        RA.unlockAudio();
+        RA.sfx.click();
+        pkr.failure = null;
+        var st = pkStats();
+        var pending = st.pending;
+        if (!pending) { pkrRender(); return; }
+        var bet = pending.bet;
+        var finalCards = [];
+        var next = 5;
+        for (var i = 0; i < 5; i++) {
+          if (pkr.holds[i]) finalCards.push(pending.deck[i]);
+          else { finalCards.push(pending.deck[next]); next++; }
+        }
+        var rank = pkEvaluate(finalCards);
+        var payout = (PK_MULTIPLIERS[rank] || 0) * bet;
+        var sentence = pkrBuildSentence(pkr.cards, pkr.holds, rank);
+        var replaced = pkr.holds.map(function (held, i) { return held ? -1 : i; }).filter(function (i) { return i >= 0; });
+        /* Settle exactly once: every mutation is snapshotted,
+           and a failed save rolls them ALL back — the hand
+           stays pending with its bet paid, and pressing DRAW
+           again settles the same hand from the same deck. */
+        var snap = {
+          wallet: progress.wallet, hands: st.hands, wagered: st.wagered, returned: st.returned,
+          counts: st.counts.slice(), bestHand: st.bestHand,
+          maxWin: { payout: st.maxWin.payout, bet: st.maxWin.bet, rank: st.maxWin.rank }
+        };
+        var prevBestRank = st.bestHand ? st.bestHand.rank : 0;
+        var isBestHand = rank >= 1 && rank > prevBestRank;
+        var isMaxWin = payout > st.maxWin.payout;
+        st.hands += 1;
+        st.wagered += bet;
+        st.returned += payout;
+        st.counts[rank] = (st.counts[rank] || 0) + 1;
+        if (isBestHand) st.bestHand = { rank: rank, cards: finalCards.slice(), at: new Date().toISOString() };
+        if (isMaxWin) st.maxWin = { payout: payout, bet: bet, rank: rank };
+        st.pending = null;
+        if (payout > 0) progress.wallet = walletBalance() + payout;
+        if (!saveProgress()) {
+          progress.wallet = snap.wallet;
+          st.hands = snap.hands; st.wagered = snap.wagered; st.returned = snap.returned;
+          st.counts = snap.counts; st.bestHand = snap.bestHand; st.maxWin = snap.maxWin;
+          st.pending = pending;
+          pkr.failure = T("記録を保存できませんでした");
+          pkrRender();
+          return;
+        }
+        pkr.cards = finalCards;
+        pkr.outcome = { rank: rank, payout: payout, isBestHand: isBestHand, isMaxWin: isMaxWin, sentence: sentence };
+        pkr.phase = "result";
+        if (rank >= 7 && payout > 0) RA.sfx.clear();
+        else if (payout > 0) RA.sfx.coin();
+        pkrBeginAnim(replaced);
+        pkrRender();
+      }
+      function pkrAgain() {
+        if (!pkr) return;
+        RA.unlockAudio();
+        RA.sfx.click();
+        pkr.failure = null;
+        pkr.outcome = null;
+        pkr.cards = [];
+        pkr.holds = [false, false, false, false, false];
+        pkr.fresh = [];
+        pkr.hintOn = false;
+        pkr.phase = "bet";
+        pkrRender();
+      }
+      function pkrApplyHint() {
+        if (!pkr || pkr.phase !== "hold" || pkr.animating) return;
+        RA.unlockAudio();
+        RA.sfx.click();
+        pkr.holds = pkHintHolds(pkr.cards);
+        pkr.hintOn = true;
+        pkrRender();
+        pkrLater(function () {
+          if (!pkr) return;
+          pkr.hintOn = false;
+          var els = document.querySelectorAll("#pkr-body .pkr-card.hint");
+          for (var i = 0; i < els.length; i++) els[i].classList.remove("hint");
+        }, 900);
+      }
+      function pkrToggleHold(i) {
+        if (!pkr || pkr.phase !== "hold") return;
+        if (pkr.animating) { pkrSkipAnim(); return; }
+        RA.unlockAudio();
+        RA.sfx.click();
+        pkr.holds = pkr.holds.map(function (h, j) { return j === i ? !h : h; });
+        pkrRender();
+      }
+      function pkrCardHtml(card, i) {
+        var rank = pkRankOf(card), suit = pkSuitOf(card);
+        var red = suit === 1 || suit === 2;
+        var held = pkr.phase === "hold" && !!pkr.holds[i];
+        var fresh = pkr.animating && pkr.fresh.indexOf(i) >= 0;
+        var winLift = pkr.phase === "result" && pkr.outcome && pkr.outcome.payout > 0;
+        var cls = "pkr-card" + (fresh ? " pkr-card-in" : "") + (winLift ? " pkr-win-lift" : "") + (held ? " held" : "") + (pkr.hintOn && held ? " hint" : "");
+        var style = "";
+        if (fresh) style = ' style="animation-delay:' + (pkr.fresh.indexOf(i) * 85) + 'ms"';
+        else if (winLift) style = ' style="animation-delay:' + (i * 55) + 'ms"';
+        var label = (PK_RANK_LABELS[rank] || "") + (PK_SUIT_GLYPHS[suit] || "");
+        var aria = pkr.phase === "hold"
+          ? T(held ? "{card}のホールドを外す" : "{card}をホールドする", { card: label })
+          : label;
+        return '<button type="button" class="' + cls + '" data-pkr-card="' + i + '"' + style +
+          ' aria-label="' + escHtml(aria) + '"' +
+          (pkr.phase === "hold" ? ' aria-pressed="' + (held ? "true" : "false") + '"' : " disabled") + ">" +
+          '<span class="rk' + (red ? " red" : "") + '">' + escHtml(PK_RANK_LABELS[rank] || "") + '<span class="su">' + (PK_SUIT_GLYPHS[suit] || "") + "</span></span>" +
+          '<span class="big' + (red ? " red" : "") + '" aria-hidden="true">' + (PK_SUIT_GLYPHS[suit] || "") + "</span>" +
+          '<span class="holdslot">' + (held ? '<span class="pkr-hold">HOLD</span>' : "") + "</span></button>";
+      }
+      function pkrMiniCardHtml(c) {
+        var suit = pkSuitOf(c);
+        var red = suit === 1 || suit === 2;
+        return '<span class="pkr-mini' + (red ? " red" : "") + '">' + escHtml((PK_RANK_LABELS[pkRankOf(c)] || "") + (PK_SUIT_GLYPHS[suit] || "")) + "</span>";
+      }
+      function pkrRender() {
+        if (!pkr) return;
+        $("pkr-title").textContent = T("にんじんポーカー");
+        $("pkr-quit").textContent = T("やめる");
+        $("pkr-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
+        var st = pkStats();
+        /* Live read of the hand on the table: its name as it
+           stands, the one-card draw note for the current hold
+           selection (or, before anything is held, for the best
+           4-card subset), and the plain warning that a pair
+           below Jacks pays nothing. */
+        var currentRank = pkr.cards.length === 5 ? pkEvaluate(pkr.cards) : 0;
+        var lowPairRank = pkr.cards.length === 5 ? pkSinglePairRank(pkr.cards) : -1;
+        var drawNote = null;
+        if (pkr.phase === "hold" && pkr.cards.length === 5) {
+          var keptIdx = pkr.holds.map(function (h, i) { return h ? i : -1; }).filter(function (i) { return i >= 0; });
+          if (keptIdx.length === 4) {
+            drawNote = pkDrawNote(keptIdx.map(function (i) { return pkr.cards[i]; }));
+          } else if (keptIdx.length === 0) {
+            var bestNote = null;
+            for (var drop = 0; drop < 5; drop++) {
+              var note = pkDrawNote(pkr.cards.filter(function (_, i) { return i !== drop; }));
+              if (note !== null && (bestNote === null || note > bestNote)) bestNote = note;
+            }
+            drawNote = bestNote;
+          }
+        }
+        var reachable = pkr.phase === "hold" && pkr.cards.length === 5 ? pkReachableRanks(pkr.cards, pkr.holds) : null;
+        var highlightRank = pkr.phase === "result" && pkr.outcome ? pkr.outcome.rank : pkr.phase === "hold" ? currentRank : -1;
+        /* status line */
+        var statusHtml = "";
+        if (pkr.phase === "bet") {
+          statusHtml = '<p class="st-main">' + escHtml(T("ベットを決めて「配る」を押そう")) + "</p>";
+        } else if (pkr.phase === "hold") {
+          statusHtml = '<p class="st-main">' + escHtml(currentRank > 0 ? pkHandName(currentRank) : T("役なし")) +
+            (drawNote !== null ? '<span class="pkr-note-chip">' + escHtml(T("{hand}まであと1枚", { hand: pkHandName(drawNote) })) + "</span>" : "") + "</p>" +
+            (lowPairRank >= 0 && lowPairRank < 9 && currentRank === 0
+              ? '<p class="st-sub warn">' + escHtml(T("そのペアはJ未満なので配当がありません")) + "</p>"
+              : '<p class="st-sub">' + escHtml(T("残すカードをタップして「交換する」")) + "</p>");
+        } else if (pkr.phase === "result" && pkr.outcome) {
+          if (pkr.outcome.payout > 0) {
+            statusHtml = '<p class="st-main win">' + escHtml(T("WIN {n} コイン！", { n: fmtNum(pkr.outcome.payout) })) +
+              (pkr.outcome.isBestHand ? '<span class="pkr-note-inline"> ' + escHtml(T("最高の役を更新！")) + "</span>" : "") +
+              (!pkr.outcome.isBestHand && pkr.outcome.isMaxWin ? '<span class="pkr-note-inline"> ' + escHtml(T("最大勝利を更新！")) + "</span>" : "") + "</p>";
+          } else {
+            statusHtml = '<p class="st-main">' + escHtml(pkHandName(pkr.outcome.rank)) + "</p>";
+          }
+          statusHtml += '<p class="st-sub">' + escHtml(pkr.outcome.sentence) + "</p>";
+        }
+        /* cards */
+        var cardsHtml = "";
+        if (pkr.phase === "bet") {
+          for (var bi = 0; bi < 5; bi++) cardsHtml += '<div class="pkr-cardback" aria-hidden="true">♦</div>';
+        } else {
+          cardsHtml = pkr.cards.map(function (c, i) { return pkrCardHtml(c, i); }).join("");
+        }
+        /* controls */
+        var controlsHtml = "";
+        if (pkr.phase === "bet") {
+          controlsHtml += '<span class="pkr-bet-group" role="group" aria-label="' + escHtml(T("ベット")) + '">' +
+            '<span class="pkr-bet-label">' + escHtml(T("ベット")) + "</span>" +
+            '<button type="button" class="pkr-step" data-pkr-bet="-1" aria-label="' + escHtml(T("ベットを減らす")) + '"' + (pkr.bet <= 1 ? " disabled" : "") + ">−</button>" +
+            '<span class="pkr-bet-num" aria-live="polite">' + pkr.bet + "</span>" +
+            '<button type="button" class="pkr-step" data-pkr-bet="1" aria-label="' + escHtml(T("ベットを増やす")) + '"' + (pkr.bet >= 5 ? " disabled" : "") + ">＋</button>" +
+            '<button type="button" class="pkr-max" data-pkr-bet="max" aria-label="' + escHtml(T("ベットを最大にする")) + '">MAX</button></span>';
+        } else {
+          controlsHtml += '<span class="pkr-bet-chip">' + escHtml(T("ベット {n} 枚", { n: pkr.bet })) + "</span>";
+        }
+        if (pkr.phase === "hold") {
+          controlsHtml += '<button type="button" class="pkr-hint-btn' + (pkr.hintOn ? " on" : "") + '" id="pkr-hint" aria-label="' + escHtml(T("ヒント：残すべきカードを示す")) + '">' + escHtml(T("ヒント")) + "</button>";
+        }
+        controlsHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
+          escHtml(pkr.phase === "bet" ? T("カードを配る") : pkr.phase === "hold" ? T("カードを交換する") : T("もう一度あそぶ")) + '">' +
+          escHtml(pkr.phase === "bet" ? T("配る") : pkr.phase === "hold" ? T("交換する") : T("もう一度")) + "</button>";
+        /* personal record strip: the best hand ever made (with
+           its cards and date), the biggest win, and the running
+           totals. No board — this is the whole record. */
+        var recordHtml = "";
+        if (st.hands > 0) {
+          var net = st.returned - st.wagered;
+          var rec = "";
+          if (st.bestHand) {
+            var atText = "";
+            if (st.bestHand.at) {
+              var d = new Date(st.bestHand.at);
+              if (!isNaN(d.getTime())) atText = d.toLocaleDateString(isEn() ? "en-US" : "ja-JP");
+            }
+            rec += '<span style="display:inline-flex;align-items:center;gap:0.35rem"><span class="k">' + escHtml(T("最高の役")) + '</span>' +
+              '<span class="pkr-minicards" aria-hidden="true">' + st.bestHand.cards.map(pkrMiniCardHtml).join("") + "</span>" +
+              '<span style="font-weight:900">' + escHtml(pkHandName(st.bestHand.rank)) + "</span>" +
+              (atText ? '<span class="dim">' + escHtml(atText) + "</span>" : "") + "</span>";
+          } else {
+            rec += '<span class="k">' + escHtml(T("最高の役 まだなし")) + "</span>";
+          }
+          if (st.maxWin.payout > 0) {
+            rec += '<span><span class="k">' + escHtml(T("最大勝利")) + "</span> " + escHtml(T("{n} コイン", { n: fmtNum(st.maxWin.payout) })) +
+              '<span class="dim">（' + escHtml(T("ベット {n} 枚", { n: st.maxWin.bet })) + "・" + escHtml(pkHandName(st.maxWin.rank)) + "）</span></span>";
+          }
+          rec += '<span><span class="k">' + escHtml(T("通算")) + "</span> " +
+            escHtml(T("{n} ハンド", { n: fmtNum(st.hands) })) + " ・ " +
+            escHtml(T("賭け総額 {n}", { n: fmtNum(st.wagered) })) + " ・ " +
+            escHtml(T("回収総額 {n}", { n: fmtNum(st.returned) })) + " ・ " +
+            '<span class="' + (net > 0 ? "net-pos" : net < 0 ? "net-neg" : "") + '">' + escHtml(T("ネット {n}", { n: (net > 0 ? "+" : "") + fmtNum(net) })) + "</span></span>";
+          recordHtml = '<div class="pkr-rec">' + rec + "</div>";
+        } else {
+          recordHtml = '<p style="margin:0;font-size:11px;font-weight:700;color:var(--dim)">' + escHtml(T("記録はまだありません。最高の役や最大勝利がここに残ります。")) + "</p>";
+        }
+        /* paytable: always on screen. The current hand's row
+           lights gold; rows still reachable from the current
+           hold carry a ●; each row keeps its make-count. */
+        var rowsHtml = PK_PAYTABLE_RANKS.map(function (rank) {
+          var isCurrent = rank === highlightRank && highlightRank > 0;
+          var isReachable = reachable !== null && reachable.has(rank);
+          var count = st.counts[rank] || 0;
+          var mult = PK_MULTIPLIERS[rank] || 0;
+          return '<tr' + (isCurrent ? ' class="cur"' : "") + '><td class="nm' + (isReachable && !isCurrent ? " reach" : "") + '">' +
+            (isReachable && !isCurrent ? '<span class="dot" aria-hidden="true">●</span>' : "") +
+            escHtml(rank === 1 ? T("J以上のワンペア") : pkHandName(rank)) +
+            (count > 0 ? '<span class="cnt">' + escHtml(T("{n}回達成", { n: count })) + "</span>" : "") +
+            '</td><td class="mult">×' + fmtNum(mult) + '</td><td class="pay">' + fmtNum(mult * pkr.bet) + "</td></tr>";
+        }).join("");
+        var body = $("pkr-body");
+        body.innerHTML =
+          '<div class="pkr-play">' +
+          '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
+          '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" +
+          '<div class="pkr-controls">' + controlsHtml + "</div>" +
+          (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
+          '<div class="pkr-record-wrap"><div class="pkr-panel">' + recordHtml + "</div></div>" +
+          "</div>" +
+          '<div class="pkr-side"><div class="pkr-panel">' +
+          '<div class="pkr-pay-head"><h3>' + escHtml(T("配当表")) + "</h3><span>" + escHtml(T("ベット {n} 枚の配当", { n: pkr.bet })) + "</span></div>" +
+          '<table class="pkr-pay"><tbody>' + rowsHtml + "</tbody></table>" +
+          (pkr.phase === "hold" ? '<p class="pkr-pay-note">' + escHtml(T("●は今のホールドで届く役")) + "</p>" : "") +
+          "</div></div>";
+        body.querySelectorAll("[data-pkr-card]").forEach(function (btn) {
+          btn.addEventListener("click", function () { pkrToggleHold(Number(btn.getAttribute("data-pkr-card"))); });
+        });
+        var cardsEl = $("pkr-cards");
+        if (cardsEl) cardsEl.addEventListener("click", function () { pkrSkipAnim(); });
+        body.querySelectorAll("[data-pkr-bet]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!pkr || pkr.phase !== "bet") return;
+            var v = btn.getAttribute("data-pkr-bet");
+            RA.sfx.click();
+            if (v === "max") pkr.bet = 5;
+            else pkr.bet = Math.max(1, Math.min(5, pkr.bet + Number(v)));
+            pkrRender();
+          });
+        });
+        var hintBtn = $("pkr-hint");
+        if (hintBtn) hintBtn.addEventListener("click", function () { pkrApplyHint(); });
+        var mainBtn = $("pkr-main-btn");
+        if (mainBtn) mainBtn.addEventListener("click", function () {
+          if (!pkr) return;
+          if (pkr.phase === "bet") pkrDeal();
+          else if (pkr.phase === "hold") pkrDraw();
+          else pkrAgain();
+        });
+      }
+      $("pkr-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+
       $("pin-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       try { renderTitle(); } catch (e) { /* static fallback label stays */ }
