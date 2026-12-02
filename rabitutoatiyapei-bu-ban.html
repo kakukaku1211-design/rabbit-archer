@@ -3267,7 +3267,7 @@
           <div class="rng-hud-box best"><span class="k">BEST</span><b id="rng-best">—</b></div>
         </div>
         <div class="rng-stage" id="rng-stage">
-          <canvas id="rng-canvas" width="960" height="540" aria-hidden="true"></canvas>
+          <canvas id="rng-canvas" width="960" height="480" aria-hidden="true"></canvas>
           <div id="rng-panel" class="rng-panel hidden"></div>
         </div>
         <div class="rng-pad hidden" id="rng-pad">
@@ -10755,9 +10755,9 @@
         var defs = {
           slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
           kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
-          bird: "assets/c5748cdb3187b643.png", slimeking: "assets/boss-slimeking.png",
-          rabbit: "assets/rabbit.png", coin: "assets/30d00cf2496af518.png", star: "assets/f520ea2503d0c871.png",
-          shard: "assets/item-shard.png"
+          bird: "assets/c5748cdb3187b643.png", slimeking: "assets/7c20db2cbe08d447.png",
+          rabbit: "assets/f8696dc139c276f5.png", coin: "assets/30d00cf2496af518.png", star: "assets/f520ea2503d0c871.png",
+          shard: "assets/f38a69197fc4e14e.png"
         };
         Object.keys(defs).forEach(function (k) {
           var im = new Image();
@@ -11116,7 +11116,9 @@
       function rngUpdateHud(sim) {
         var t = Math.max(0, Math.ceil(sim.timeLeft));
         var timeEl = $("rng-time");
-        if (timeEl) timeEl.textContent = T("残り {n}秒", { n: t });
+        if (timeEl) timeEl.textContent = String(t);
+        var timebox = $("rng-timebox");
+        if (timebox) timebox.classList.toggle("low", t <= 10);
         var scoreEl = $("rng-score");
         if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
         var chargeEl = $("rng-charge");
@@ -11181,10 +11183,31 @@
       }
       function renderRange() {
         if (!rng) return;
-        var body = $("rng-body");
+        /* The shell owns the chrome: the HUD boxes, the stage
+           and the touch pad are static markup, and the intro /
+           result panels render INTO the stage overlay
+           (#rng-panel), the same pattern the pinball shell
+           uses. (This used to render into a #rng-body element
+           the shell no longer has — the render threw, the
+           panel stayed hidden, and the range opened as an
+           empty blue stage with no start button.) */
+        var panel = $("rng-panel");
+        var pad = $("rng-pad");
         if (rng.phase === "intro") {
           var m = miniOf();
-          body.innerHTML =
+          var bestEl = $("rng-best");
+          if (bestEl) bestEl.textContent = m.range !== null && m.range !== undefined ? fmtNum(m.range) : "—";
+          var scoreEl0 = $("rng-score");
+          if (scoreEl0) scoreEl0.textContent = "0";
+          var timeEl0 = $("rng-time");
+          if (timeEl0) timeEl0.textContent = String(RANGE_SECONDS);
+          var timebox0 = $("rng-timebox");
+          if (timebox0) timebox0.classList.remove("low");
+          if (pad) pad.classList.add("hidden");
+          if (!rngCtx) { rngCanvas = $("rng-canvas"); rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null; }
+          if (rngCtx) rngDraw({ kx: 90, ky: 0, kv: 0, aiming: false, chargeT: 0, timeLeft: RANGE_SECONDS, targets: [], arrows: [], popups: [], combo: 0, comboPopT: 0 });
+          panel.classList.remove("hidden");
+          panel.innerHTML =
             '<div class="mini-panel"><img class="mp-art" src="assets/f520ea2503d0c871.png" alt="" draggable="false" />' +
             '<p class="mp-lead">' + escHtml(T("60秒の射的チャレンジ。弓を引いて離すと矢が右へまっすぐ飛びます。移動とジャンプで的の高さに合わせ、タメで強い矢に。2段階タメの光の矢は貫通します。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("輪の中の的を当てると100点、素早い小物は150点、金のスライムキングは300点。")) + "</p>" +
@@ -11198,7 +11221,11 @@
         if (rng.phase === "result" && rng.sim) {
           var sim = rng.sim;
           var acc = sim.shots > 0 ? Math.round((sim.hits / sim.shots) * 100) : 0;
-          body.innerHTML =
+          if (pad) pad.classList.add("hidden");
+          var bestEl2 = $("rng-best");
+          if (bestEl2 && rng.savedBest) bestEl2.textContent = fmtNum(rng.savedBest.best);
+          panel.classList.remove("hidden");
+          panel.innerHTML =
             '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
             '<p style="margin:0.35rem 0 0;font-size:2.4rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums">' + fmtNum(sim.score) + '<span style="font-size:1.1rem"> ' + escHtml(T("点")) + "</span></p>" +
             '<p class="mini-best-line">' + escHtml(T("命中 {h} / 発射 {s}（命中率 {a}%）", { h: sim.hits, s: sim.shots, a: acc })) + "</p>" +
@@ -11210,45 +11237,41 @@
             '<button type="button" class="btn" id="rng-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
           $("rng-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
           $("rng-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-          renderMiniRankBox(body.querySelector('[data-mini-rank-slot="range"]'), "range", sim.score);
+          renderMiniRankBox(panel.querySelector('[data-mini-rank-slot="range"]'), "range", sim.score);
           return;
         }
-        /* playing */
-        body.innerHTML =
-          '<div class="rng-hud"><span id="rng-time">' + escHtml(T("残り {n}秒", { n: RANGE_SECONDS })) + '</span>' +
-          '<span class="hidden" id="rng-combo" style="font-weight:900;color:#8a6410;font-variant-numeric:tabular-nums"></span>' +
-          '<span><span style="color:var(--dim);font-weight:700">' + escHtml(T("スコア")) + ' </span><span class="rng-hud-num" id="rng-score">0</span></span>' +
-          '<span class="rng-charge"><span id="rng-charge"></span></span></div>' +
-          '<div class="rng-stage"><canvas id="rng-canvas" width="960" height="480"></canvas>' +
-          '<div class="rng-pad">' +
-          '<span class="rng-pad-group"><button type="button" class="rng-pad-btn" data-rng-pad="left" aria-label="' + escHtml(T("左へ移動")) + '">◀</button>' +
-          '<button type="button" class="rng-pad-btn" data-rng-pad="right" aria-label="' + escHtml(T("右へ移動")) + '">▶</button></span>' +
-          '<span class="rng-pad-group"><button type="button" class="rng-pad-btn" data-rng-pad="jump" aria-label="' + escHtml(T("ジャンプ")) + '">⤒</button>' +
-          '<button type="button" class="rng-pad-btn fire" data-rng-pad="fire" aria-label="' + escHtml(T("長押しでタメて、離して発射")) + '">' + escHtml(T("弓")) + "</button></span>" +
-          "</div></div>" +
-          '<p class="mini-ctl-note">' + escHtml(T("←→ 移動 ／ ↑ ジャンプ ／ スペース長押しでタメて離す")) + "</p>";
-        rngCanvas = $("rng-canvas");
-        rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null;
-        body.querySelectorAll("[data-rng-pad]").forEach(function (btn) {
-          var act = btn.getAttribute("data-rng-pad");
-          var keyFor = { left: "ArrowLeft", right: "ArrowRight", jump: "ArrowUp" }[act];
-          btn.addEventListener("pointerdown", function (e) {
-            e.preventDefault();
-            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-            if (act === "fire") rngStartAim();
-            else if (keyFor) rng.keys[keyFor] = true;
-          });
-          var release = function (e) {
-            if (act === "fire") rngFire();
-            else if (keyFor) rng.keys[keyFor] = false;
-          };
-          btn.addEventListener("pointerup", release);
-          btn.addEventListener("pointercancel", release);
-          btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-        });
+        /* playing: the panel lifts, the touch pad appears, and
+           the loop drives the shell's own canvas */
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        if (pad) pad.classList.remove("hidden");
+        if (!rngCtx) { rngCanvas = $("rng-canvas"); rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null; }
         if (rng.sim) { rngDraw(rng.sim); rngUpdateHud(rng.sim); }
       }
       $("rng-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+      /* The shell's touch pad, wired once: ◀ ▶ hold to run,
+         ジャンプ hold to rise, 弓 press-and-hold to charge and
+         release to loose — the same gestures the keyboard
+         drives (keys map onto rng.keys / rngStartAim / rngFire). */
+      document.querySelectorAll(".rng-btn[data-rng]").forEach(function (btn) {
+        var act = btn.getAttribute("data-rng");
+        var keyFor = { left: "ArrowLeft", right: "ArrowRight", jump: "ArrowUp" }[act];
+        btn.addEventListener("pointerdown", function (e) {
+          if (!rng || rng.phase !== "playing" || !rng.sim) return;
+          e.preventDefault();
+          try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+          if (act === "bow") rngStartAim();
+          else if (keyFor) rng.keys[keyFor] = true;
+        });
+        var release = function () {
+          if (!rng) return;
+          if (act === "bow") rngFire();
+          else if (keyFor && rng.keys) rng.keys[keyFor] = false;
+        };
+        btn.addEventListener("pointerup", release);
+        btn.addEventListener("pointercancel", release);
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
 
       /* ----- にんじんスロット (coin slot machine) ----- */
       /* The classic machine (synced from the main build,
