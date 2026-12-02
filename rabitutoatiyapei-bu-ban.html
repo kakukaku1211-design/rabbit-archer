@@ -2451,6 +2451,25 @@
       .mini-btn-row .btn { min-height: 48px; }
       .mini-fail { margin: 0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 900; color: var(--accent); }
       .mini-newbest { display: inline-block; margin-top: 0.5rem; border-radius: 999px; background: #f2c14e; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 900; color: #2b2413; }
+      /* mini-game personal-record reset （記録リセット, synced
+         from the main build, 2026-12-03): a small, quiet text
+         button in the corner of a game's record display, and
+         its はい／いいえ confirmation — a fixed overlay in the
+         main build's colours, appended inside the game's own
+         mini-shell so the shell's selection lock covers it. */
+      .mini-reset-row { margin-top: 0.25rem; display: flex; justify-content: flex-end; }
+      .mini-reset-btn { border: none; background: none; padding: 0.15rem 0.1rem; font-family: inherit; font-size: 11px; font-weight: 700; color: #7a7261; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; opacity: 0.8; cursor: pointer; }
+      .mini-reset-btn:active { transform: scale(0.98); }
+      .mini-reset-overlay { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: rgba(38,35,28,0.45); padding: 1rem; }
+      .mini-reset-dialog { width: 100%; max-width: 20rem; border-radius: var(--radius); background: #fbf8ef; color: #26231c; padding: 1rem; text-align: center; box-shadow: 0 8px 28px rgba(38,35,28,0.3); }
+      .mini-reset-dialog .mr-q { margin: 0; font-size: 0.875rem; font-weight: 900; }
+      .mini-reset-dialog .mr-note { margin: 0.375rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.65; color: #7a7261; }
+      .mini-reset-dialog .mr-fail { margin: 0.5rem 0 0; font-size: 0.75rem; font-weight: 900; color: #b5443c; }
+      .mini-reset-btns { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .mini-reset-btns button { display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; font-family: inherit; font-size: 0.875rem; font-weight: 900; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.12); }
+      .mini-reset-btns button:active { transform: scale(0.99); }
+      .mini-reset-yes { background: #b5443c; border: 1px solid #b5443c; color: #fbf8ef; }
+      .mini-reset-no { background: #fbf8ef; border: 1px solid #ddd3ba; color: #26231c; }
       /* samurai duel stage */
       .sam-stage { position: relative; margin-top: 0.5rem; display: flex; min-height: 46dvh; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(to bottom, #a8d3e8, #cfe3c0 78%, #8a9a5b 78.2%, #77854c); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
       .sam-round { position: absolute; top: 0.6rem; left: 0.75rem; margin: 0; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em; color: rgba(38,35,28,0.65); }
@@ -4380,6 +4399,14 @@
         "ベット {n} 枚の配当": "Payouts at a {n}-coin bet",
         "{n}回達成": "made {n} times",
         "●は今のホールドで届く役": "● = reachable with the current hold",
+        "記録リセット": "Reset records",
+        "{name}の記録リセット": "Reset records for {name}",
+        "このゲームの記録を消しますか？": "Erase this game's records?",
+        "消えるのは、このゲームの自分の記録だけです。ランキングの順位は消えません。": "Only your own records for this game are erased. Your ranking positions stay.",
+        "ポットの中身とフリースピンは消えません。": "The coins in your pot and your free spins are kept.",
+        "記録を消せませんでした。もう一度ためしてみてね。": "Couldn't erase the records. Please try again.",
+        "はい、記録を消す": "Yes, erase the records",
+        "いいえ、消さない": "No, keep the records",
         "やめる": "Quit"
       };
       function T(jp, vars) {
@@ -11011,6 +11038,85 @@
         var saved = saveProgress();
         return { best: m[game], isBest: isBest, saved: saved };
       }
+      /* ----- personal-record reset （記録リセット, synced
+         from the main build, 2026-12-03) -----
+         One quiet text button in the corner of each game's
+         record display, rendered only while that game has a
+         record to erase. Tapping it opens a はい／いいえ
+         confirmation — nothing is ever erased without it —
+         and はい clears ONLY this game's own record in this
+         slot's save:
+           samurai / range / monster: the best goes back to
+             null (their whole record in this build — no play
+             counts are kept for them here);
+           slot: plays and biggest payout only — the pot, its
+             doubled flag, banked free spins and a spin in
+             flight are the player's money and survive (the
+             dialog says so via the note);
+           pinball: plays and best score (a game in progress
+             is untouched);
+           poker: hands / wagered / returned totals, the best
+             hand, the biggest win and the per-category
+             counts — a pending hand's bet and stored deck
+             survive, so the hand can still be settled.
+         The ranking boards are remote data, never local, so
+         they are untouched by construction. opts.onDone lets
+         a screen drop local result state that mirrors the
+         erased record and re-render. */
+      var MINI_RESET_OV = { samurai: "ov-mini-samurai", range: "ov-mini-range", monster: "ov-mini-monster", slot: "ov-mini-slot", pinball: "ov-mini-pinball", poker: "ov-mini-poker" };
+      function miniGameNameOf(id) {
+        for (var i = 0; i < MINI_GAMES.length; i++) if (MINI_GAMES[i].id === id) return T(MINI_GAMES[i].nameKey);
+        return id;
+      }
+      function miniResetRowHtml(game) {
+        return '<div class="mini-reset-row"><button type="button" class="mini-reset-btn" data-mini-reset="' + game + '" aria-label="' + escHtml(T("{name}の記録リセット", { name: miniGameNameOf(game) })) + '">' + escHtml(T("記録リセット")) + "</button></div>";
+      }
+      function bindMiniReset(scope, game, opts) {
+        if (!scope) return;
+        var btn = scope.querySelector('[data-mini-reset="' + game + '"]');
+        if (btn) btn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openMiniReset(game, opts || {}); });
+      }
+      function resetMiniRecordData(game) {
+        var m = miniOf();
+        if (game === "samurai") m.samurai = null;
+        else if (game === "range") m.range = null;
+        else if (game === "monster") m.monster = null;
+        else if (game === "slot") { m.slotPlays = 0; m.slotBest = 0; }
+        else if (game === "pinball") { m.pinPlays = 0; m.pinBest = 0; }
+        else if (game === "poker") {
+          var keep = m.poker && typeof m.poker === "object" && !Array.isArray(m.poker) ? m.poker.pending : null;
+          m.poker = emptyPokerStats();
+          m.poker.pending = keep;
+        }
+        return saveProgress();
+      }
+      function openMiniReset(game, opts) {
+        var host = $(MINI_RESET_OV[game]) || document.body;
+        if (host.querySelector(".mini-reset-overlay")) return;
+        var ov = document.createElement("div");
+        ov.className = "mini-reset-overlay";
+        ov.setAttribute("role", "dialog");
+        ov.setAttribute("aria-modal", "true");
+        ov.setAttribute("aria-label", T("記録リセット"));
+        ov.innerHTML =
+          '<div class="mini-reset-dialog"><p class="mr-q">' + escHtml(T("このゲームの記録を消しますか？")) + "</p>" +
+          '<p class="mr-note jp-wrap">' + escHtml(tjp("消えるのは、このゲームの自分の記録だけです。ランキングの順位は消えません。")) + (opts.note ? " " + escHtml(tjp(opts.note)) : "") + "</p>" +
+          '<p class="mr-fail hidden" role="alert">' + escHtml(T("記録を消せませんでした。もう一度ためしてみてね。")) + "</p>" +
+          '<div class="mini-reset-btns"><button type="button" class="mini-reset-yes" aria-label="' + escHtml(T("はい、記録を消す")) + '">' + escHtml(T("はい")) + "</button>" +
+          '<button type="button" class="mini-reset-no" aria-label="' + escHtml(T("いいえ、消さない")) + '">' + escHtml(T("いいえ")) + "</button></div></div>";
+        host.appendChild(ov);
+        var close = function () { if (ov.parentNode) ov.parentNode.removeChild(ov); };
+        ov.querySelector(".mini-reset-no").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); close(); });
+        ov.querySelector(".mini-reset-yes").addEventListener("click", function () {
+          RA.unlockAudio(); RA.sfx.click();
+          if (resetMiniRecordData(game)) {
+            close();
+            if (opts.onDone) opts.onDone();
+          } else {
+            ov.querySelector(".mr-fail").classList.remove("hidden");
+          }
+        });
+      }
       function miniRecordLine(g) {
         var m = miniOf();
         if (g.id === "samurai") return m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("まだ遊んでいません");
@@ -11297,8 +11403,10 @@
             '<p class="mp-sub">' + escHtml(T("撃ち方は、画面タップか弓ボタン。合図から遅れすぎてもペナルティになります。")) + "</p>" +
             '<p class="mp-sub" style="color:#b5443c">' + escHtml(T("相手がピクリと動いても、合図じゃない。釣られて撃つとフライングになるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("自己ベスト まだなし")) + "</p>" +
+            (m.samurai !== null && m.samurai !== undefined ? miniResetRowHtml("samurai") : "") +
             '<button type="button" class="mini-big-btn" id="sam-start" aria-label="' + escHtml(T("さむらいラビットをはじめる")) + '">' + escHtml(T("勝負をはじめる")) + "</button></div>";
           $("sam-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); samStartDuel(); });
+          bindMiniReset(body, "samurai", { onDone: function () { renderSamurai(); } });
           return;
         }
         if (sam.phase === "result") {
@@ -12606,8 +12714,10 @@
             '<p class="mp-sub">' + escHtml(T("的は小さな光の予告のあとにポンッと現れる。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("60秒は15秒ごとに4フェーズ：大きな的→高さが変わる的→動く的と小さな的→金の的フィナーレ。最後の5秒は大きな「ラストアロー」的（得点3倍）。約10秒ごとに的が横一列に並ぶので、光の矢の貫通を狙おう。チャージ中は軌道が点線で見え、フルチャージ直後の0.3秒は照準が静止する（その後は少しずつブレる）。外すとコンボは1段階だけ下がる。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("自己ベスト まだなし")) + "</p>" +
+            (m.range !== null && m.range !== undefined ? miniResetRowHtml("range") : "") +
             '<button type="button" class="mini-big-btn" id="rng-start" style="background:#b5443c" aria-label="' + escHtml(T("ゴールデンアロー射的をはじめる")) + '">' + escHtml(T("射的をはじめる")) + "</button></div>";
           $("rng-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
+          bindMiniReset(panel, "range", { onDone: function () { renderRange(); } });
           return;
         }
         if (rng.phase === "result" && rng.sim) {
@@ -13316,8 +13426,10 @@
             '<p class="mp-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプ長押しで上昇し続けます。▼ボタン（キー↓/S）で急降下。弓ボタン（スペース）も長押しで連射できます。矢を外すとコンボが途切れるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("自己ベスト まだなし")) + "</p>" +
+            (m.monster !== null && m.monster !== undefined ? miniResetRowHtml("monster") : "") +
             '<button type="button" class="mini-big-btn" id="mon-start" style="background:#b5443c" aria-label="' + escHtml(T("モンスター大量発生をはじめる")) + '">' + escHtml(T("退治をはじめる")) + "</button></div>";
           $("mon-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
+          bindMiniReset(panel, "monster", { onDone: function () { renderMonster(); } });
           return;
         }
         if (mon.phase === "result" && mon.sim) {
@@ -13732,6 +13844,7 @@
           '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div>" +
           '<div class="slt-status"><div class="slt-status-msg">' + msg + "</div>" +
           '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
+          (slt.phase !== "spinning" && miniOf().slotPlays > 0 ? miniResetRowHtml("slot") : "") +
           '<div class="slt-status-btns">' + under + "</div></div>" +
           stripHtml + "</div>" +
           '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + '</h3><ul>' +
@@ -13776,6 +13889,10 @@
         if (retryBtn) retryBtn.addEventListener("click", function () { sltRetrySettle(); });
         var backBtn = $("slt-back");
         if (backBtn) backBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        bindMiniReset(body, "slot", {
+          note: "ポットの中身とフリースピンは消えません。",
+          onDone: function () { if (slt && slt.outcome) slt.outcome.isBest = false; sltRender(); }
+        });
         var lever = $("slt-lever");
         if (lever) sltWireLever(lever);
       }
@@ -14569,9 +14686,11 @@
               ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
               : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
             (pin.failure ? '<p class="mini-fail" role="alert">' + escHtml(pin.failure) + "</p>" : "") +
-            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p></div>";
+            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p>" +
+            (miniOf().pinPlays > 0 ? miniResetRowHtml("pinball") : "") + "</div>";
           var st = $("pin-start");
           if (st) st.addEventListener("click", function () { pinStart(); });
+          bindMiniReset(box, "pinball", { onDone: function () { pinRenderPanel(); } });
           return;
         }
         /* result */
@@ -16475,7 +16594,7 @@
             escHtml(T("賭け総額 {n}", { n: fmtNum(st.wagered) })) + " ・ " +
             escHtml(T("回収総額 {n}", { n: fmtNum(st.returned) })) + " ・ " +
             '<span class="' + (net > 0 ? "net-pos" : net < 0 ? "net-neg" : "") + '">' + escHtml(T("ネット {n}", { n: (net > 0 ? "+" : "") + fmtNum(net) })) + "</span></span>";
-          recordHtml = '<div class="pkr-rec">' + rec + "</div>";
+          recordHtml = '<div class="pkr-rec">' + rec + "</div>" + miniResetRowHtml("poker");
         } else {
           recordHtml = '<p style="margin:0;font-size:11px;font-weight:700;color:var(--dim)">' + escHtml(T("記録はまだありません。最高の役や最大勝利がここに残ります。")) + "</p>";
         }
@@ -16531,6 +16650,7 @@
           else if (pkr.phase === "hold") pkrDraw();
           else pkrAgain();
         });
+        bindMiniReset(body, "poker", { onDone: function () { if (pkr) pkrRender(); } });
       }
       $("pkr-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
