@@ -2592,8 +2592,39 @@
       .pin-flip, .pin-launch { display: flex; min-height: 56px; flex: 1; align-items: center; justify-content: center; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); touch-action: none; user-select: none; -webkit-user-select: none; }
       .pin-flip { background: #b5443c; color: #fbf8ef; }
       .pin-flip:active { background: #93352f; }
-      .pin-launch { background: #c19a5b; color: #2b2413; }
-      .pin-launch:disabled { opacity: 0.4; }
+      /* The launch button wears the flippers' full-strength
+         colours at all times and is never disabled (synced from
+         the main build, 2026-12-02): it used to sit tan and
+         faded whenever no serve was waiting, which read as
+         "this button is broken" exactly when a first-time
+         player needed it. The press handlers gate on the phase
+         and pbLaunch gates on the serve state, so a stray press
+         is simply inert. While a charge is held, a gold power
+         strip fills the button's foot with the charge. */
+      .pin-launch { position: relative; overflow: hidden; background: #b5443c; color: #fbf8ef; }
+      .pin-launch:active { background: #93352f; }
+      .pin-launch-strip { position: absolute; bottom: 0; left: 0; height: 7px; background: #f2c14e; }
+      .pin-launch-label { position: relative; }
+      /* Launch guidance pill: a gentle bob beside the plunger
+         lane while a serve waits for its first launch, so the
+         eye lands on it without it shouting. Purely visual —
+         pointer-events: none, so it never eats a flipper tap. */
+      @keyframes pin-hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      .pin-launch-pill { position: absolute; bottom: 10%; right: 3%; z-index: 10; border-radius: 999px; background: #f2c14e; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 900; white-space: nowrap; color: #2b2413; box-shadow: 0 4px 10px rgba(0,0,0,0.35); outline: 2px solid rgba(43,36,19,0.25); pointer-events: none; animation: pin-hint-bob 1.1s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .pin-launch-pill { animation: none; } }
+      /* Portrait hint (synced from the main build,
+         2026-12-02): a one-time card over the playfield when
+         the table is OPENED in landscape — the table is
+         portrait-shaped, so it plays bigger upright. Closing
+         it leaves the game fully playable in landscape; the
+         dismissal is remembered on this device only. */
+      .pin-hint-veil { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(36,28,16,0.55); padding: 1rem; }
+      .pin-hint-card { width: 100%; max-width: 280px; border-radius: var(--radius); background: #fbf8ef; padding: 1rem; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+      .pin-hint-card svg { display: block; margin: 0 auto; }
+      .pin-hint-title { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 900; line-height: 1.4; color: #26231c; }
+      .pin-hint-sub { margin: 0.375rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.65; color: #7a7261; }
+      .pin-hint-close { margin-top: 0.75rem; display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #66704c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+      .pin-hint-close:active { transform: scale(0.99); }
       .pin-panel-card { margin: 0.75rem auto 0; max-width: 400px; border-radius: var(--radius); background: rgba(251,248,239,0.96); padding: 0.85rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
       .pin-panel-card .mp-lead { margin: 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: #7a7261; }
     </style>
@@ -3274,10 +3305,25 @@
           <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
           <div class="pin-stage" id="pin-stage">
             <canvas id="pin-canvas" width="800" height="1280" aria-label="にんじんピンボール"></canvas>
+            <div id="pin-hint" class="pin-hint-veil hidden">
+              <div class="pin-hint-card">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#66704c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8.5" y="5" width="9" height="15" rx="1.8" transform="rotate(24 13 12.5)" />
+                  <path d="M4.2 8.6a8.6 8.6 0 0 1 5.4-4.9" />
+                  <path d="M3.4 3.4v5.4h5.4" />
+                  <path d="M19.8 15.4a8.6 8.6 0 0 1-5.4 4.9" />
+                  <path d="M20.6 20.6v-5.4h-5.4" />
+                </svg>
+                <p class="pin-hint-title" id="pin-hint-title">ピンボールは縦画面だともっと大きく遊べるよ！</p>
+                <p class="pin-hint-sub" id="pin-hint-sub">端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。</p>
+                <button type="button" class="pin-hint-close" id="pin-hint-close" aria-label="縦画面のおすすめを表示しない">とじる</button>
+              </div>
+            </div>
+            <div id="pin-launch-pill" class="pin-launch-pill hidden" aria-hidden="true">長押しで発射！</div>
           </div>
           <div class="pin-btns">
             <button type="button" class="pin-flip" id="pin-flip-l">左フリッパー</button>
-            <button type="button" class="pin-launch" id="pin-launch">発射</button>
+            <button type="button" class="pin-launch" id="pin-launch" aria-label="ボールを発射（長押しで力をためる）"><span class="pin-launch-strip hidden" id="pin-launch-strip" aria-hidden="true"></span><span class="pin-launch-label" id="pin-launch-label">発射</span></button>
             <button type="button" class="pin-flip" id="pin-flip-r">右フリッパー</button>
           </div>
           <div id="pin-panel"></div>
@@ -3644,6 +3690,11 @@
         "右フリッパー": "Right flipper",
         "発射": "Launch",
         "ボールを発射（長押しで力をためる）": "Launch the ball (hold to charge power)",
+        "長押しで発射！": "Hold to launch!",
+        "離して発射！": "Release to launch!",
+        "ピンボールは縦画面だともっと大きく遊べるよ！": "Pinball plays much bigger in portrait!",
+        "端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。": "Try turning your device upright — or just keep playing in landscape.",
+        "縦画面のおすすめを表示しない": "Don't show the portrait tip again",
         "のこりボール {n} 球": "Balls left: {n}",
         "スコア {n}": "Score {n}",
         "プレイ（{n}コイン）": "Play ({n} coins)",
@@ -9074,8 +9125,13 @@
         });
         $("pin-flip-l").textContent = T("左フリッパー");
         $("pin-flip-r").textContent = T("右フリッパー");
-        $("pin-launch").textContent = T("発射");
+        $("pin-launch-label").textContent = T("発射");
         $("pin-launch").setAttribute("aria-label", T("ボールを発射（長押しで力をためる）"));
+        $("pin-launch-pill").textContent = T("長押しで発射！");
+        $("pin-hint-title").textContent = T("ピンボールは縦画面だともっと大きく遊べるよ！");
+        $("pin-hint-sub").textContent = T("端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。");
+        $("pin-hint-close").textContent = T("とじる");
+        $("pin-hint-close").setAttribute("aria-label", T("縦画面のおすすめを表示しない"));
         document.querySelectorAll(".rng-btn[data-rng='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-rng='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
@@ -11695,7 +11751,24 @@
          serve). Physics runs at a fixed 240Hz substep so the
          ball behaves the same at any refresh rate. Money moves
          through the shell's wallet token, exactly like the
-         slot machine. */
+         slot machine.
+         Launch-clarity + portrait-hint pass (synced from the
+         main build, 2026-12-02): the launch button wears the
+         flippers' full-strength red and is never disabled;
+         before a game's first launch it reads 「長押しで発射！」
+         with a matching pill by the plunger lane; while held,
+         the plunger pulls down, the gauge shows a percentage
+         and the button reads 「離して発射！」 over a gold power
+         strip. Opening the table in landscape also shows a
+         one-time portrait hint card, dismissed for good on
+         this device only (PB_PORTRAIT_HINT_KEY). */
+      /* Device-local flag for the landscape-open portrait
+         hint: set once the player closes the hint, so it never
+         shows again on this device. Like the locale and the
+         pad layout it lives in localStorage under its own key
+         — never in a save slot or the transfer code. (Same key
+         as the main build: rabbit-archer-pinball-portrait-hint-v1.) */
+      var PB_PORTRAIT_HINT_KEY = "rabbit-archer-pinball-portrait-hint-v1";
       var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1250, PB_MAXV = 1500, PB_FEE = 10;
       var PB_SERVE_X = 375, PB_SERVE_Y = 617;
       var PB_WALLS = (function () {
@@ -11766,7 +11839,24 @@
         if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
         if (!pinSlime) { pinSlime = new Image(); pinSlime.src = "assets/36bf98feaaf408d3.png"; }
         if (!pinPlayfield) { pinPlayfield = new Image(); pinPlayfield.src = "assets/41bacb60d5dda223.webp"; }
-        pin = { phase: "ready", sim: pbFreshSim(), input: { left: 0, right: 0, launchHeld: false }, pointers: {}, raf: 0, last: 0, acc: 0, token: null, outcome: null, failure: null, finalScore: 0, hudKey: "" };
+        /* Portrait hint (synced from the main build,
+           2026-12-02): the table is portrait-shaped, so
+           opening it in landscape shows a one-time overlay
+           over the playfield suggesting the player turn the
+           device upright. It never forces anything — closing
+           it leaves the game fully playable in landscape —
+           and closing is remembered on THIS DEVICE only,
+           under PB_PORTRAIT_HINT_KEY (never in a save slot or
+           the transfer code), so it never appears again here.
+           The orientation is judged once, at open; rotating
+           mid-play shows nothing, and opening in portrait
+           shows nothing. */
+        var showPortraitHint = false;
+        try {
+          showPortraitHint = localStorage.getItem(PB_PORTRAIT_HINT_KEY) !== "1" && window.matchMedia("(orientation: landscape)").matches;
+        } catch (e) { showPortraitHint = false; }
+        pin = { phase: "ready", sim: pbFreshSim(), input: { left: 0, right: 0, launchHeld: false }, pointers: {}, raf: 0, last: 0, acc: 0, token: null, outcome: null, failure: null, finalScore: 0, hudKey: "", hasLaunched: false, showPortraitHint: showPortraitHint };
+        $("pin-hint").classList.toggle("hidden", !showPortraitHint);
         $("ov-mini-pinball").classList.remove("hidden");
         document.addEventListener("keydown", pinKeyDown);
         document.addEventListener("keyup", pinKeyUp);
@@ -11799,6 +11889,7 @@
         }
         document.removeEventListener("keydown", pinKeyDown);
         document.removeEventListener("keyup", pinKeyUp);
+        $("pin-hint").classList.add("hidden");
         $("ov-mini-pinball").classList.add("hidden");
       }
       function pinUpdateHud(force) {
@@ -11808,7 +11899,11 @@
         var lettersMask = sim.letters.reduce(function (m, lit, i) { return lit ? m | (1 << i) : m; }, 0);
         var rush = Math.ceil(sim.rushT);
         var saver = sim.saverGraceT > 0 || sim.saverArmed;
-        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt;
+        /* The charge enters the key rounded to 1/25 steps:
+           fine enough for the launch label / power strip to
+           track a hold without re-rendering every frame. */
+        var chargeQ = Math.round(sim.charge * 25) / 25;
+        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt + "|" + chargeQ + "|" + pin.hasLaunched + "|" + pin.showPortraitHint;
         if (!force && key === pin.hudKey) return;
         pin.hudKey = key;
         $("pin-hud").innerHTML =
@@ -11822,7 +11917,29 @@
         else if (saver) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
         if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
         $("pin-letters").innerHTML = lettersHtml;
-        $("pin-launch").disabled = !(pin.phase === "play" && serving);
+        /* Launch guidance (synced from the main build,
+           2026-12-02): until this game's first successful
+           launch, the serve wears its instructions — the
+           launch button reads 「長押しで発射！」 and a pill
+           floats by the plunger lane saying the same. While a
+           charge is held the button says to release, over a
+           gold power strip that fills with the charge. The
+           button itself is never disabled; the handlers and
+           pbLaunch gate on the phase and the serve state. */
+        var servingNow = pin.phase === "play" && serving;
+        $("pin-launch-label").textContent = servingNow
+          ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
+          : T("発射");
+        var strip = $("pin-launch-strip");
+        if (servingNow && sim.charge > 0) {
+          strip.classList.remove("hidden");
+          strip.style.width = (sim.charge * 100) + "%";
+        } else {
+          strip.classList.add("hidden");
+        }
+        var pillOn = servingNow && !pin.hasLaunched && !pin.showPortraitHint;
+        $("pin-launch-pill").classList.toggle("hidden", !pillOn);
+        if (pillOn) $("pin-launch-pill").textContent = T("長押しで発射！");
       }
       function pinStatsLine() {
         var m = miniOf();
@@ -11883,6 +12000,7 @@
         if (!token) { pin.failure = T("記録を保存できませんでした"); pinRenderPanel(); return; }
         pin.token = token;
         pin.sim = pbFreshSim();
+        pin.hasLaunched = false;
         pin.phase = "play";
         RA.sfx.coin();
         pinRenderPanel();
@@ -12017,6 +12135,8 @@
         sim.charge = 0;
         sim.stuckT = 0;
         sim.trail = [];
+        /* The serve's launch guidance has done its job. */
+        if (pin) pin.hasLaunched = true;
         /* The ball saver covers the opening seconds of every ball. */
         sim.saverGraceT = PB_SAVER_GRACE_SEC;
         RA.sfx.jump();
@@ -12448,30 +12568,64 @@
           c.lineWidth = 2;
           c.stroke();
         }
+        /* Plunger: a plate under the resting ball on a rod,
+           with the spring below it. Holding the launch button
+           PULLS the whole plunger down by up to 8px (and
+           squeezes the spring flat), so the charge reads in
+           the mechanism itself, not only in the gauge beside
+           it. The power gauge stands while a serve waits —
+           wide, bordered, with the gold skill-shot zone marked
+           and a percentage readout while a charge is being
+           held. (Synced from the main build, 2026-12-02.) */
         var charge = sim.charge;
-        c.fillStyle = "#8a8f94";
-        c.fillRect(368, 626, 14, 10);
-        c.strokeStyle = "#5c6064";
-        c.lineWidth = 2;
+        var pull = charge * 8;
+        var plateY = 626 + pull;
+        c.fillStyle = "#5c6064";
+        c.fillRect(373, plateY + 5, 4, Math.max(0, 640 - (plateY + 5)));
         c.beginPath();
-        for (var ci = 0; ci <= 4; ci++) {
-          var yy = 636 - ci * (2.5 + charge * 0.9);
-          var xx = ci % 2 === 0 ? 368 : 382;
-          if (ci === 0) c.moveTo(375, 636);
-          c.lineTo(xx, yy);
+        if (c.roundRect) c.roundRect(364, plateY, 22, 5, 2.5); else c.rect(364, plateY, 22, 5);
+        c.fillStyle = "#aeb4b9";
+        c.fill();
+        c.strokeStyle = "#5c6064";
+        c.lineWidth = 1.5;
+        c.stroke();
+        c.strokeStyle = "#7d8489";
+        c.lineWidth = 2;
+        var coils = 4;
+        var springTop = plateY + 5;
+        var springBottom = 640;
+        c.beginPath();
+        c.moveTo(375, springTop);
+        for (var si = 1; si <= coils; si++) {
+          var sy = springTop + ((springBottom - springTop) * si) / coils;
+          var sx = si % 2 === 0 ? 368 : 382;
+          c.lineTo(si === coils ? 375 : sx, sy);
         }
         c.stroke();
         if (sim.ball.state === "serve" && pin.phase === "play") {
-          c.fillStyle = "rgba(38,35,28,0.45)";
-          c.fillRect(360, 470, 8, 140);
-          /* The skill-shot zone (charge band), under the fill. */
-          var zoneTop = 470 + 140 * (1 - PB_SKILL_MAX);
-          var zoneH = 140 * (PB_SKILL_MAX - PB_SKILL_MIN);
-          c.fillStyle = "rgba(242,193,78,0.55)";
-          c.fillRect(359, zoneTop, 10, zoneH);
+          var gX = 358, gY = 462, gW = 12, gH = 148;
+          c.fillStyle = "rgba(38,35,28,0.55)";
+          c.fillRect(gX, gY, gW, gH);
+          /* The skill-shot zone (charge band), drawn under the fill. */
+          var zoneTop = gY + gH * (1 - PB_SKILL_MAX);
+          var zoneH = gH * (PB_SKILL_MAX - PB_SKILL_MIN);
+          c.fillStyle = "rgba(242,193,78,0.6)";
+          c.fillRect(gX - 1, zoneTop, gW + 2, zoneH);
           var inZone = charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX;
           c.fillStyle = charge >= 1 ? "#f2c14e" : inZone ? "#ffe9a8" : "#e8762c";
-          c.fillRect(360, 470 + 140 * (1 - charge), 8, 140 * charge);
+          c.fillRect(gX, gY + gH * (1 - charge), gW, gH * charge);
+          c.strokeStyle = "rgba(251,248,239,0.75)";
+          c.lineWidth = 1.5;
+          c.strokeRect(gX, gY, gW, gH);
+          if (charge > 0) {
+            c.font = "900 13px sans-serif";
+            c.textAlign = "center";
+            var pct = Math.round(charge * 100) + "%";
+            c.fillStyle = "rgba(38,35,28,0.65)";
+            c.fillText(pct, 365, gY - 5);
+            c.fillStyle = inZone || charge >= 1 ? "#ffe9a8" : "#fbf8ef";
+            c.fillText(pct, 364, gY - 6);
+          }
         }
         /* The ball, with its faint trail behind it. */
         var b = sim.ball;
@@ -12564,6 +12718,23 @@
         stage.addEventListener("pointerup", release);
         stage.addEventListener("pointercancel", release);
         stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        /* The portrait hint swallows its own pointer events,
+           so a tap on the card never reaches the table
+           underneath (no stray flipper or nudge behind it).
+           Closing it is remembered on this device only, under
+           PB_PORTRAIT_HINT_KEY — never in a save slot or the
+           transfer code. */
+        var pinHint = $("pin-hint");
+        ["pointerdown", "pointerup", "pointercancel"].forEach(function (ev) {
+          pinHint.addEventListener(ev, function (e) { e.stopPropagation(); });
+        });
+        $("pin-hint-close").addEventListener("click", function () {
+          if (pin) pin.showPortraitHint = false;
+          pinHint.classList.add("hidden");
+          try { localStorage.setItem(PB_PORTRAIT_HINT_KEY, "1"); } catch (e) { /* storage unavailable — the hint simply returns next time */ }
+          RA.unlockAudio(); RA.sfx.click();
+          if (pin) pinUpdateHud(true);
+        });
         [["pin-flip-l", "l"], ["pin-flip-r", "r"]].forEach(function (pair) {
           var btn = $(pair[0]);
           btn.addEventListener("pointerdown", function (e) { e.preventDefault(); pinPressSide(pair[1], true); });
