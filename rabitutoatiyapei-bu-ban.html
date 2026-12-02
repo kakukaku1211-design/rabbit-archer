@@ -1151,6 +1151,11 @@
       .rush-card-name { font-size: 0.875rem; font-weight: 900; }
       .rush-card-meta { font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .rush-card-sub { margin-top: 0.125rem; font-size: 11px; font-weight: 700; color: var(--dim); }
+      /* what the course pays, named before the run (2026-12-02):
+         the per-boss defeat bonus plus the course bonus, gold */
+      .rush-card-bonus { margin-top: 0.125rem; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      .rush-card-bonus img { width: 12px; height: 12px; object-fit: contain; }
+      @media (prefers-color-scheme: dark) { .rush-card-bonus { color: #f2c14e; } }
       /* the member strip WRAPS (synced from the main build,
          2026-11-24: the 11-icon 全てコース row ran past the
          card's edge and its last boss was cut off). Every icon
@@ -1589,6 +1594,21 @@
         margin: 0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 900;
         color: var(--accent-ink); font-variant-numeric: tabular-nums;
       }
+      /* the boss detail's defeat-bonus line (2026-12-02): the
+         unbeaten popup names the first win's pay under its
+         status box; gold, coin first, tabular figures */
+      .cb-bonus {
+        margin: 0.375rem 0 0; display: flex; align-items: center; justify-content: center; gap: 0.25rem;
+        font-size: 0.75rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums;
+      }
+      .cb-bonus img { width: 14px; height: 14px; object-fit: contain; }
+      @media (prefers-color-scheme: dark) { .cb-bonus { color: #f2c14e; } }
+      /* the defeat-bonus chip inside a beaten boss's record
+         pill — the same gold line, riding in the pill so the
+         landscape popup gains no extra height */
+      .cb-rec-bonus { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 900; color: #8a6410; }
+      .cb-rec-bonus img { width: 14px; height: 14px; object-fit: contain; }
+      @media (prefers-color-scheme: dark) { .cb-rec-bonus { color: #f2c14e; } }
       /* the rush course cards' ranking button: bordered, beside
          挑戦する on an unlocked card and beside the lock note on
          a locked one (every course carries it, like the main
@@ -1984,19 +2004,32 @@
          dialog's overflow-y-auto stays only as a safety net for
          very short viewports. */
       @media (orientation: landscape) {
-        #ov-confirm-boss .confirm-dialog { max-width: 42rem; padding: 1rem; text-align: left; }
-        .cb-cols { display: flex; gap: 1.25rem; }
-        .cb-left { width: 11rem; flex-shrink: 0; text-align: center; }
+        /* Landscape fit, second pass (the user's report,
+           2026-12-02): the medal line pushed the panel past a
+           ~390px-tall landscape viewport and cut off the
+           順位表を見る button. The panel is now capped inside
+           the viewport, the portrait shrinks, margins compress,
+           ranks + medals share one wrapping row, and the
+           profile alone scrolls internally when a long one
+           still overflows — every button stays on screen. */
+        #ov-confirm-boss { padding: 0.5rem; }
+        #ov-confirm-boss .confirm-dialog { max-width: 42rem; max-height: calc(100dvh - 1rem); padding: 0.75rem; text-align: left; }
+        .cb-cols { display: flex; gap: 1rem; }
+        .cb-left { width: 10rem; flex-shrink: 0; text-align: center; }
         .cb-right { min-width: 0; flex: 1; }
-        #ov-confirm-boss .cb-icon-slot { height: 5rem; }
-        #ov-confirm-boss .c-desc { margin-top: 0.125rem; font-size: 13px; line-height: 1.375; }
-        #ov-confirm-boss .confirm-stats, #ov-confirm-boss .cb-status { margin-top: 0.5rem; }
-        #ov-confirm-boss .cb-ranks { text-align: left; }
-        #ov-confirm-boss .cb-medals { justify-content: flex-start; }
-        #ov-confirm-boss .confirm-q { margin-top: 0.75rem; }
-        #ov-confirm-boss .confirm-btns { margin-top: 0.5rem; }
-        #ov-confirm-boss .confirm-btns .btn { min-height: 44px; }
-        #ov-confirm-boss .cb-close-btn { margin-top: 0.75rem; min-height: 44px; }
+        #ov-confirm-boss .cb-icon-slot { height: 3.5rem; margin-top: 0.25rem; }
+        #ov-confirm-boss #cb-name { font-size: 1.125rem !important; line-height: 1.3; }
+        #ov-confirm-boss .c-desc { margin-top: 0; font-size: 12px; line-height: 1.45; max-height: 6.75rem; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+        #ov-confirm-boss .confirm-stats, #ov-confirm-boss .cb-status { margin-top: 0.375rem; padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        #ov-confirm-boss .cb-rankmedal-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; }
+        #ov-confirm-boss .cb-ranks { margin-top: 0.375rem; text-align: left; }
+        #ov-confirm-boss .cb-medals { margin-top: 0.375rem; justify-content: flex-start; }
+        #ov-confirm-boss .cb-bonus { justify-content: flex-start; }
+        #ov-confirm-boss .confirm-q { margin-top: 0.5rem; font-size: 0.875rem; }
+        #ov-confirm-boss .confirm-btns { margin-top: 0.375rem; gap: 0.5rem; }
+        #ov-confirm-boss .confirm-btns .btn { min-height: 40px; font-size: 0.875rem; }
+        #ov-confirm-boss .cb-rank-btn { margin-top: 0.375rem; min-height: 40px; font-size: 0.875rem; }
+        #ov-confirm-boss .cb-close-btn { margin-top: 0.5rem; min-height: 40px; font-size: 0.875rem; }
       }
 
       /* ---------- landscape (matches the main game's adjustments) ---------- */
@@ -2262,8 +2295,9 @@
         .map-col-side .map-note { display: none; }
         /* list view: the ten stages become a fixed 5x2 grid of
            compact cards filling the screen — number, name, key
-           tags and the best record stay; the description, boss
-           line and climb hints move to the confirmation */
+           tags, the boss defeat-bonus line and the best record
+           stay; the description, boss name and climb hints move
+           to the confirmation */
         #view-list { display: flex; flex-direction: column; }
         #view-list .stage-grid {
           flex: 1 1 auto; min-height: 0; margin-top: 0;
@@ -2274,6 +2308,8 @@
         #view-list .stage-name { margin-top: 0.3rem; font-size: 0.8rem; line-height: 1.3; }
         #view-list .stage-sub { font-size: 9px; }
         #view-list .stage-desc, #view-list .boss-name, #view-list .climb-chip { display: none; }
+        #view-list .boss-bonus-line { margin-top: 0.2rem; font-size: 9px; gap: 0.2rem; }
+        #view-list .boss-bonus-line img { width: 10px; height: 10px; }
         #view-list .stage-rec { margin-top: 0.3rem; font-size: 10px; line-height: 1.45; }
       }
       /* very short landscape screens (small phones, browser chrome
@@ -2292,6 +2328,29 @@
       .title-wallet-coin { width: 20px; height: 20px; object-fit: contain; }
       .clear-wallet { margin: 0.6rem 0 0; text-align: center; font-size: 0.8125rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       @media (prefers-color-scheme: dark) { .clear-wallet { color: #f2c14e; } }
+      /* pre-fight defeat-bonus displays (2026-12-02): the gold
+         chip on the stage confirmation and the map's standing
+         card, the gold line on stage-list cards, hub board
+         rows and the ranking board's header — what a boss
+         pays, named before the fight everywhere it is picked */
+      .bonus-chip { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 6px; background: #f2c14e; padding: 0.15rem 0.45rem; vertical-align: middle; font-size: 11px; font-weight: 900; color: #2b2413; font-variant-numeric: tabular-nums; }
+      .bonus-chip img { width: 13px; height: 13px; object-fit: contain; }
+      .boss-bonus-line { margin-top: 0.15rem; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      .boss-bonus-line img { width: 12px; height: 12px; object-fit: contain; }
+      @media (prefers-color-scheme: dark) { .boss-bonus-line { color: #f2c14e; } }
+      .rh-board-bonus { margin-left: 0.35rem; font-weight: 900; color: #8a6410; }
+      @media (prefers-color-scheme: dark) { .rh-board-bonus { color: #f2c14e; } }
+      .rh-board-bonus-line { margin-top: 1px; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      .rh-board-bonus-line img { width: 12px; height: 12px; object-fit: contain; }
+      @media (prefers-color-scheme: dark) { .rh-board-bonus-line { color: #f2c14e; } }
+      .rank-bonus { margin: 0.15rem 0 0; display: flex; align-items: center; gap: 0.25rem; font-size: 11px; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
+      .rank-bonus img { width: 14px; height: 14px; object-fit: contain; }
+      .rank-bonus.hidden { display: none; }
+      @media (prefers-color-scheme: dark) { .rank-bonus { color: #f2c14e; } }
+      .clear-boss-bonus { margin: 0.6rem 0 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; text-align: center; font-size: 0.8125rem; font-weight: 900; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+      .clear-boss-bonus img { width: 16px; height: 16px; object-fit: contain; }
+      .clear-boss-bonus.hidden { display: none; }
+      .clear-boss-bonus + .clear-wallet { margin-top: 0.2rem; }
       .mini-wallet-line { margin: 0.6rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #8a6410; font-variant-numeric: tabular-nums; }
       @media (prefers-color-scheme: dark) { .mini-wallet-line { color: #f2c14e; } }
       .mini-wallet-line img { width: 20px; height: 20px; object-fit: contain; }
@@ -2353,6 +2412,62 @@
       .sam-rounds li .who { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
       .sam-rounds li img { width: 28px; height: 28px; object-fit: contain; }
       .sam-rounds li .bad { color: var(--accent); }
+      /* samurai polish (synced from the main build, 2026-12-02):
+         round chips with grades, the VS card, the signal flash
+         and bang, the feint twitch, the slow-motion fall */
+      .sam-chips { margin-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+      .sam-chip { border-radius: 999px; padding: 0.25rem 0.6rem; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; background: rgba(251,248,239,0.6); color: rgba(38,35,28,0.6); }
+      .sam-chip.done { background: #26231c; color: #fbf8ef; }
+      .sam-chip.now { background: #fbf8ef; color: #26231c; box-shadow: 0 0 0 2px #b5443c; }
+      .sam-grade { display: inline-block; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 11px; font-weight: 900; vertical-align: middle; }
+      .sam-grade.big { font-size: 1rem; padding: 0.15rem 0.7rem; }
+      .sam-grade.S { background: #f2c14e; color: #2b2413; }
+      .sam-grade.A { background: #b5443c; color: #fbf8ef; }
+      .sam-grade.B { background: #3f6f9f; color: #fbf8ef; }
+      .sam-grade.C { background: #7a7261; color: #fbf8ef; }
+      .samurai-flash { position: absolute; inset: 0; z-index: 20; background: #fffdf4; pointer-events: none; animation: samurai-flash 0.45s ease-out both; }
+      @keyframes samurai-flash { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+      .samurai-bang { display: inline-block; animation: samurai-bang-in 0.32s cubic-bezier(0.34, 1.3, 0.64, 1) both; }
+      @keyframes samurai-bang-in {
+        0% { transform: scale(2.7) rotate(-7deg); opacity: 0; }
+        45% { transform: scale(0.94) rotate(1.5deg); opacity: 1; }
+        70% { transform: scale(1.07) rotate(0deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+      /* the foe stands flipped, facing K (as in the main build);
+         the feint is its small, quick twitch — a flinch, never
+         a signal */
+      .sam-foe { transform: scaleX(-1); }
+      .samurai-twitch { animation: samurai-twitch 0.38s ease-in-out; }
+      @keyframes samurai-twitch {
+        0%, 100% { transform: scaleX(-1) translateX(0) rotate(0deg); }
+        25% { transform: scaleX(-1) translateX(-5px) rotate(-2.5deg); }
+        55% { transform: scaleX(-1) translateX(3px) rotate(1.8deg); }
+        80% { transform: scaleX(-1) translateX(-2px) rotate(-1deg); }
+      }
+      /* a clean hit's slow-motion fall, played as a keyframe
+         because the shell re-renders the stage each phase */
+      .sam-foe.fallen-slow { animation: sam-fall-slow 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+      @keyframes sam-fall-slow {
+        from { transform: scaleX(-1) rotate(0deg) translateY(0); opacity: 1; }
+        to { transform: scaleX(-1) rotate(62deg) translateY(22px); opacity: 0.4; }
+      }
+      .sam-fighters.zoom { animation: sam-zoom 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+      @keyframes sam-zoom { from { transform: scale(1); } to { transform: scale(1.045); } }
+      .sam-vs { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(38,35,28,0.45); }
+      .sam-vs .vs-round { border-radius: 999px; background: #fbf8ef; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 900; color: #b5443c; font-variant-numeric: tabular-nums; }
+      .sam-vs .vs-faces { margin-top: 0.75rem; display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; }
+      .sam-vs .vs-faces img { width: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4)); }
+      .sam-vs .vs-k { height: 96px; }
+      .sam-vs .vs-foe { height: 80px; transform: scaleX(-1); }
+      .sam-vs .vs-x { padding-bottom: 2rem; font-size: 1.875rem; font-weight: 900; font-style: italic; color: #f2c14e; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+      .sam-vs .vs-name { margin: 0.5rem 0 0; font-size: 1.25rem; font-weight: 900; color: #fbf8ef; text-shadow: 0 2px 0 rgba(0,0,0,0.5); }
+      .sam-sparkles { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .samurai-flash, .samurai-bang, .samurai-twitch, .sam-foe.fallen-slow, .sam-fighters.zoom { animation: none; }
+        .samurai-flash { opacity: 0; }
+        .sam-foe.fallen-slow { transform: scaleX(-1) rotate(62deg) translateY(22px); opacity: 0.4; }
+      }
       /* golden arrow range */
       .range-shell { background: #79bfe0; }
       .range-shell .mini-quit { background: rgba(251,248,239,0.9); }
@@ -2390,36 +2505,67 @@
       .slot-shell { background: linear-gradient(to bottom, #6d5a30, #54452a 55%, #38301f); }
       .slot-shell .mini-quit { background: rgba(251,248,239,0.92); }
       .slt-machine { margin: 0.25rem auto 0; max-width: 26rem; border-radius: 20px; border: 4px solid #7a4a21; background: linear-gradient(to bottom, #fdf3d0, #f7e3ac); padding: 0.9rem 0.9rem 1rem; box-shadow: 0 4px 14px rgba(38,35,28,0.25); }
-      .slt-machine.shake { animation: slt-shake 0.45s ease; }
-      @keyframes slt-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
-      @media (prefers-reduced-motion: reduce) { .slt-machine.shake { animation: none; } }
-      .slt-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-      .slt-reel { position: relative; height: 118px; overflow: hidden; border-radius: 12px; border: 2px solid rgba(122,74,33,0.55); background: #fffdf4; }
-      .slt-reel .cell { position: absolute; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: center; }
-      .slt-reel .cell img { max-width: 76%; max-height: 76%; object-fit: contain; }
-      .slt-reel .cell.side { opacity: 0.35; }
-      .slt-reel .cell.main { top: 32px; }
-      .slt-reel .cell.above { top: -22px; }
-      .slt-reel .cell.below { top: 86px; }
-      .slt-reel.win { border-color: #f2c14e; box-shadow: 0 0 0 3px rgba(242,193,78,0.55), 0 0 18px rgba(242,193,78,0.5); }
+      /* the classic machine layout (2026-12-02): the window
+         and its stop row on the left, the lever on the right */
+      .slt-layout { display: flex; gap: 0.75rem; align-items: flex-start; }
+      .slt-window-wrap { flex: 1; min-width: 0; }
+      .slt-window { position: relative; display: flex; border-radius: 12px; border: 2px solid rgba(122,74,33,0.55); background: #fffdf4; overflow: hidden; }
+      .slt-reel { flex: 1; min-width: 0; display: flex; flex-direction: column; cursor: pointer; }
+      .slt-reel + .slt-reel { border-left: 2px solid rgba(122,74,33,0.3); }
+      .slt-cell { height: 54px; display: flex; align-items: center; justify-content: center; }
+      .slt-cell img { max-width: 76%; max-height: 76%; object-fit: contain; }
+      .slt-cell.mid { background: rgba(242,193,78,0.16); }
+      /* the spin blur: full speed blurs most, the deceleration
+         only a little, so a stop reads as the reel settling */
+      .slt-reel.st-spin .slt-cell img { filter: blur(1.6px); }
+      .slt-reel.st-stopping .slt-cell img { filter: blur(0.7px); }
+      .slt-reel.shaking { animation: slot-reel-shake 0.24s ease; }
+      @keyframes slot-reel-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 55% { transform: translateX(2px); } 80% { transform: translateX(-1px); } }
+      .slt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .slt-lines polyline { fill: none; stroke: #f2c14e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,0.8)); animation: slot-line-pulse 0.8s ease-in-out infinite alternate; }
+      @keyframes slot-line-pulse { from { opacity: 0.55; } to { opacity: 1; } }
       .slt-stop-row { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
       .slt-stop { display: flex; min-height: 48px; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #b5443c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
       .slt-stop:disabled { background: #a89a7d; cursor: default; }
-      .slt-result { margin: 0.7rem 0 0; min-height: 1.6em; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; }
-      .slt-result .jackpot { font-size: 1.35rem; color: #8a6410; }
-      .slt-result .win { font-size: 1.15rem; color: #8a6410; }
-      .slt-result .lose { font-size: 0.95rem; color: #7a7261; }
-      .slt-balance { margin: 0.35rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .slt-note { margin: 0.5rem 0 0; text-align: center; font-size: 11px; font-weight: 700; color: #7a4a21; }
+      .slt-lever-col { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 3.25rem; padding-top: 0.15rem; }
+      .slt-lever { position: relative; width: 2.75rem; height: 9.5rem; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+      .slt-lever-base { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 2.4rem; height: 1.1rem; border-radius: 8px; background: #7a4a21; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25); }
+      .slt-lever-arm { position: absolute; left: 50%; bottom: 0.9rem; width: 0.45rem; height: 6.4rem; transform: translateX(-50%); border-radius: 999px; background: linear-gradient(to right, #a89a7d, #e8e2d2, #a89a7d); }
+      .slt-lever-knob { position: absolute; left: 50%; top: 0; z-index: 2; width: 2.3rem; height: 2.3rem; transform: translate(-50%, 0); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0685f, #b5443c 60%, #8c332c); box-shadow: 0 3px 6px rgba(38,35,28,0.35); transition: transform 0.19s cubic-bezier(0.5, 0, 0.8, 0.4); }
+      .slt-lever.pulled .slt-lever-knob { transform: translate(-50%, 4rem); }
+      .slt-lever.dragging .slt-lever-knob { transition: none; transform: translate(-50%, var(--lever-dy, 0px)); }
+      .slt-lever.snapping .slt-lever-knob { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .slt-lever.off { opacity: 0.45; cursor: default; }
+      .slt-lever-label { font-size: 10px; font-weight: 900; color: #7a4a21; }
+      .slt-msg { margin: 0.7rem 0 0; min-height: 1.6em; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; color: #fbf8ef; }
+      .slt-msg.win { color: #f2c14e; }
+      .slt-msg.big { font-size: 1.3rem; }
+      .slt-msg.sub { margin-top: 0.15rem; min-height: 0; font-size: 0.8rem; color: #f2c14e; }
+      .slt-msg.reach { color: #ff8a7a; font-size: 1.35rem; animation: slot-reach-pulse 0.5s ease-in-out infinite alternate; }
+      @keyframes slot-reach-pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+      .slt-lines-chip { display: inline-block; border-radius: 999px; background: #f2c14e; color: #2b2413; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 900; vertical-align: middle; }
+      .slt-balance-line { margin: 0.35rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
       .slt-newbest { margin: 0.4rem 0 0; text-align: center; }
+      .slot-shell .mini-best-line { color: #f2c14e; }
+      .slt-shower { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+      .slt-shower img { position: absolute; top: -40px; width: 26px; height: 26px; object-fit: contain; animation-name: slot-coin-fall; animation-timing-function: ease-in; animation-fill-mode: both; }
+      @keyframes slot-coin-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 8% { opacity: 1; } 100% { transform: translateY(105vh) rotate(320deg); opacity: 0.9; } }
       .slt-paytable { margin: 0.9rem auto 0; max-width: 26rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 0.8rem 1rem; }
       .slt-paytable h3 { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 900; }
       .slt-paytable ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
       .slt-paytable li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
       .slt-paytable li img { width: 22px; height: 22px; object-fit: contain; }
       .slt-paytable li b { margin-left: auto; font-weight: 900; }
+      .slt-paytable li.gold { border-radius: 8px; background: rgba(242,193,78,0.25); padding: 0.25rem 0.4rem; color: #8a6410; font-weight: 900; }
+      .slt-pay-note { margin: 0.5rem 0 0; font-size: 11px; font-weight: 700; color: var(--dim); }
       .slt-nocoin { margin-top: 0.75rem; border-radius: 12px; background: rgba(242,193,78,0.4); padding: 0.6rem 0.75rem; text-align: center; font-size: 0.875rem; font-weight: 900; color: #8a6410; }
-      @media (prefers-color-scheme: dark) { .slt-nocoin { color: #f2c14e; } }
-      /* carrot pinball */
+      @media (prefers-color-scheme: dark) { .slt-nocoin { color: #f2c14e; } .slt-paytable li.gold { color: #f2c14e; } }
+      @media (prefers-reduced-motion: reduce) {
+        .slt-reel.shaking, .slt-lines polyline, .slt-msg.reach { animation: none; }
+        .slt-lever-knob { transition: none; }
+        .slt-shower { display: none; }
+      }
       .pin-shell { background: linear-gradient(to bottom, #4a3a1c, #33270f 55%, #1d1608); justify-content: center; }
       .pin-shell .mini-quit { background: rgba(251,248,239,0.92); }
       .pin-side { display: none; flex: 1; align-items: center; justify-content: center; }
@@ -2431,6 +2577,15 @@
       .pin-hud { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; font-size: 0.875rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
       .pin-hud .coins { display: inline-flex; align-items: center; gap: 0.35rem; color: #f2c14e; }
       .pin-hud .coins img { width: 20px; height: 20px; object-fit: contain; }
+      /* CARROT letters + rush / saver / tilt state (2026-12-02) */
+      .pin-letters { margin-top: 0.35rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 24px; }
+      .pin-letters-word { display: inline-flex; gap: 0.25rem; }
+      .pin-letter { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 6px; background: rgba(251,248,239,0.15); color: rgba(251,248,239,0.5); font-size: 13px; font-weight: 900; }
+      .pin-letter.lit { background: #f2c14e; color: #5a3d08; }
+      .pin-status { border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .pin-status.rush { background: #e8762c; color: #fff7ea; }
+      .pin-status.saver { background: rgba(242,193,78,0.85); color: #5a3d08; }
+      .pin-status.tilt { background: #b5443c; color: #fbf8ef; }
       .pin-stage { position: relative; margin: 0.5rem auto 0; width: min(92vw, 400px, max(240px, calc((100dvh - 215px) * 0.625))); overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
       .pin-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 400 / 640; }
       .pin-btns { margin: 0.5rem auto 0; display: flex; max-width: 400px; gap: 0.5rem; }
@@ -2857,6 +3012,10 @@
                into this slot by renderClearRanking — story clears
                leave it empty -->
           <div id="clear-ranking"></div>
+          <!-- a boss clear's defeat bonus gets its own gold
+               line above the banked total, so it never blurs
+               into the coins the run itself collected -->
+          <p id="clear-boss-bonus" class="clear-boss-bonus hidden"></p>
           <p id="clear-wallet" class="clear-wallet hidden"></p>
           <div class="stack">
             <button type="button" id="btn-exit-c" class="btn primary">マップへもどる</button>
@@ -2954,6 +3113,12 @@
           <div class="cb-right">
             <p class="c-desc" id="cb-desc"></p>
             <div class="confirm-stats hidden" id="cb-rec"></div>
+            <!-- ranks + medals share one wrapping row in
+                 landscape (the integration that bought back the
+                 height the medal line had added, 2026-12-02);
+                 in portrait the wrapper is a plain block and
+                 the two lines stack exactly as before -->
+            <div class="cb-rankmedal-row">
             <!-- the unified detail's own ranks （今週 / 通算）:
                  filled by showConfirmBoss when they could be
                  read from the boss's board; absent otherwise -->
@@ -2963,7 +3128,13 @@
                  the same board reads as the ranks line above;
                  absent otherwise (UI refresh, 2026-12-01) -->
             <p class="cb-medals hidden" id="cb-medals" role="status"></p>
+            </div>
             <p class="cb-status hidden" id="cb-status"></p>
+            <!-- the first win's pay, named before the fight
+                 (2026-12-02): shown on the unbeaten popup; a
+                 beaten boss carries the same line inside its
+                 record pill instead -->
+            <p class="cb-bonus hidden" id="cb-bonus"></p>
             <p class="confirm-q" id="cb-q">このボスと再戦する？</p>
             <div class="confirm-btns" id="cb-btns">
               <button type="button" id="cb-yes" class="btn primary">再戦する</button>
@@ -3005,6 +3176,11 @@
           <div style="min-width:0;flex:1">
             <p class="rank-kicker">ランキング</p>
             <h2 class="rank-title" id="rank-title"></h2>
+            <!-- what this board's fight pays, named before it
+                 (2026-12-02): a boss board names its boss's
+                 defeat bonus, a rush board the per-boss rate
+                 plus its course bonus; mini boards stay blank -->
+            <p id="rank-bonus" class="rank-bonus hidden"></p>
           </div>
           <button type="button" id="rank-close" class="rank-close-btn" aria-label="ランキングを閉じる">とじる</button>
         </div>
@@ -3095,6 +3271,7 @@
         </div>
         <div class="pin-scroll">
           <div class="pin-hud" id="pin-hud"></div>
+          <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
           <div class="pin-stage" id="pin-stage">
             <canvas id="pin-canvas" width="800" height="1280" aria-label="にんじんピンボール"></canvas>
           </div>
@@ -3410,6 +3587,13 @@
         "右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。": "A 60-second score attack: shoot the targets that appear on the range to the right. Rings score (center 100 / middle 60 / outer 30), and a gold target's center is worth 300. The bow is the main game's two-stage charge: the stage-2 light arrow flies straight and pierces, and every target past the first on one arrow earns a +50 bonus. Arrows are unlimited.",
         "操作は本編と同じ：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン長押しでチャージ、離して発射。Kは右の的を狙います。": "Controls match the main game: move and jump with the buttons or keys (hold jump to leap higher), hold the bow button to charge, release to loose. K always aims at the range on the right.",
         "射的をはじめる": "Start shooting",
+        "60秒の射的チャレンジ。弓を引いて離すと矢が右へまっすぐ飛びます。移動とジャンプで的の高さに合わせ、タメで強い矢に。2段階タメの光の矢は貫通します。": "A 60-second shooting challenge. Draw the bow and release to loose an arrow straight to the right. Move and jump to match each target's height, and charge for stronger arrows — the two-stage light arrow pierces.",
+        "輪の中の的を当てると100点、素早い小物は150点、金のスライムキングは300点。": "Targets in the rings score 100, the quick small fry 150, and the golden Slime King 300.",
+        "スタート（60秒）": "Start (60 sec)",
+        "もう一度射的をする": "Play the range again",
+        "長押しでタメて、離して発射": "Hold to charge, release to loose",
+        "←→ / A D：移動　↑ / W：ジャンプ　↓ / S：落下　スペース長押し：タメて離して発射（タップ操作も可）": "←→ / A D: move　↑ / W: jump　↓ / S: drop　Hold Space: charge, release to loose (touch controls work too)",
+        "←→ 移動 ／ ↑ ジャンプ ／ スペース長押しでタメて離す": "←→ move / ↑ jump / hold Space to charge, release to loose",
         "60秒のスコア": "60-second score",
         "当てた的：{n}": "Targets hit: {n}",
         "最大貫通：{n}つ": "Best pierce: {n} targets",
@@ -3638,7 +3822,7 @@
          coin machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { samurai: null, range: null, slotPlays: 0, slotBest: 0, pinPlays: 0, pinBest: 0 }; }
+      function emptyMini() { return { samurai: null, range: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0 }; }
       function migrateWalletMini(all) {
         [1, 2, 3].forEach(function (n) {
           var s = all.slots[n];
@@ -3648,7 +3832,7 @@
           var m = s.mini;
           if (typeof m.samurai !== "number") m.samurai = null;
           if (typeof m.range !== "number") m.range = null;
-          ["slotPlays", "slotBest", "pinPlays", "pinBest"].forEach(function (k) {
+          ["slotPlays", "slotBest", "slotFree", "pinPlays", "pinBest"].forEach(function (k) {
             if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
           });
         });
@@ -3764,6 +3948,25 @@
         for (var id = 101; id <= 120; id++) { var r = st[id]; if (r && r.clears > 0) return true; }
         return false;
       }
+      /* Boss-defeat coin bonuses （撃破ボーナス, 2026-12-02,
+         mirrors the main build): a boss stage's clear banks a
+         fixed bonus into the wallet on top of the run's own
+         coins — kings (the x5 bosses) 20, emperors (the x0,
+         EXTRA included) 40, Dark K (stage 121) 100. The tier
+         follows the stage number alone. Inside a boss rush the
+         rate is a flat RUSH_BOSS_BONUS per boss, banked the
+         moment each boss falls (see rushBossDown). The helpers
+         also price the pre-fight displays (stage confirmation,
+         map, stage list, boss popup, board screens, rush
+         course cards), so what a fight pays is named before
+         it starts. */
+      function bossBonusForStage(stage) {
+        if (stage === 121) return 100;
+        if (stage % 10 === 0) return 40;
+        if (stage % 5 === 0) return 20;
+        return 0;
+      }
+      var RUSH_BOSS_BONUS = 40;
       function recordClear(s) {
         var prev = recOf(s.stage);
         var isFirst = !prev;
@@ -3799,12 +4002,16 @@
         if (s.stage === 121) progress.extrasUnlocked = true;
         /* Coin wallet (2026-12-02, mirrors the main build): a
            clear banks the run's whole coin haul into this slot's
-           wallet, in the same save as the stage record. A game
-           over never reaches recordClear, so it banks nothing. */
+           wallet, in the same save as the stage record — plus
+           the boss-defeat bonus when the stage was a boss
+           stage (a hub rematch records through this same path,
+           so it pays the same bonus). A game over never
+           reaches recordClear, so it banks nothing. */
         if (typeof progress.wallet !== "number" || !(progress.wallet >= 0)) progress.wallet = 0;
-        progress.wallet += Math.max(0, Math.floor(s.coins || 0));
+        var bossBonus = bossBonusForStage(s.stage);
+        progress.wallet += Math.max(0, Math.floor(s.coins || 0)) + bossBonus;
         var saved = saveProgress();
-        return { isFirst: isFirst, isBestTime: isBestTime, isBestScore: isBestScore, saved: saved, walletCoins: progress.wallet };
+        return { isFirst: isFirst, isBestTime: isBestTime, isBestScore: isBestScore, saved: saved, walletCoins: progress.wallet, bossBonus: bossBonus };
       }
 
       /* ---------- helpers ---------- */
@@ -4711,6 +4918,27 @@
           rankBoard.challengeHint = ch.challengeHint;
         }
         $("rank-title").textContent = title;
+        /* What this board's fight pays, named before it
+           (2026-12-02, mirrors the main build's board header):
+           a boss board names the boss's defeat bonus; a rush
+           board names the per-boss rate plus the course bonus. */
+        var rankBonusEl = $("rank-bonus");
+        if (rankBonusEl) {
+          var rbText = "";
+          if (board.indexOf("boss:") === 0) {
+            rbText = T("撃破ボーナス {n} 枚", { n: bossBonusForStage(Number(board.slice(5))) });
+          } else if (board.indexOf("rush:") === 0) {
+            var rbCourse = { front: "first", back: "second", all: "all", extra: "extra" }[board.slice(5)];
+            if (rbCourse) rbText = T("撃破ボーナス 1体{n}枚 ＋ 制覇ボーナス {c}枚", { n: RUSH_BOSS_BONUS, c: RUSH_COIN_BONUS[rbCourse] });
+          }
+          if (rbText) {
+            rankBonusEl.innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(rbText);
+            rankBonusEl.classList.remove("hidden");
+          } else {
+            rankBonusEl.innerHTML = "";
+            rankBonusEl.classList.add("hidden");
+          }
+        }
         /* The board's face beside the title (design refresh,
            2026-11-29): the boss's own gallery icon — an unmet
            boss (title still ？？？) keeps the silhouette
@@ -5591,7 +5819,8 @@
             (isMet ? escHtml(T("{name}のランキングを開く", { name: bossName(s.boss.name) })) : T("まだ出会っていないボスのランキングを開く")) + '">' +
             face +
             '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(bossName(s.boss.name)) : "？？？") + "</span>" +
-            '<span class="rh-board-sub">' + (s.id === 121 ? T("ステージX") : "W" + s.world + "・" + stageNumLabel(s.id)) + "</span>" +
+            '<span class="rh-board-sub">' + (s.id === 121 ? T("ステージX") : "W" + s.world + "・" + stageNumLabel(s.id)) +
+            '<span class="rh-board-bonus">' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span></span>" +
             rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
@@ -5616,6 +5845,7 @@
             face +
             '<span class="rh-board-main"><span class="rh-board-name rushline"><span class="t">' + escHtml(courseName(c)) + "</span>" + rankRushChip("plain") + "</span>" +
             '<span class="rh-board-sub">' + courseSub(c, unlocked) + "</span>" +
+            '<span class="rh-board-bonus-line"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス 1体{n}枚 ＋ 制覇ボーナス {c}枚", { n: RUSH_BOSS_BONUS, c: RUSH_COIN_BONUS[c.id] })) + "</span>" +
             rankLeaderLineHtml(board) + "</span>" +
             '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
         });
@@ -6948,6 +7178,10 @@
           if (s.world <= 10 && !RA.shardHeld(clearedSet(), s.world)) {
             bossHtml += ' <span class="shard-chip" style="font-size:11px;padding:0.2rem 0.5rem">' + T("かけら持ち") + "</span>";
           }
+          /* What this boss pays, named BEFORE the fight (the
+             user's ask, 2026-12-02) — the same amount
+             recordClear banks on a win. */
+          bossHtml += ' <span class="bonus-chip"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span>";
         }
         $("cs-boss").innerHTML = bossHtml;
         $("cs-boss").style.display = s.boss ? "" : "none";
@@ -7240,7 +7474,8 @@
         }
         bar.innerHTML =
           '<div class="info-bar"><div class="info-main"><p class="info-title">' + T("ステージ{label}", { label: stageNoLabel(s) }) + " " + stageName(s) +
-          (s.boss ? ' <span class="boss-tag">' + tierLabel(s.boss.tierLabel) + "</span>" : "") + "</p>" +
+          (s.boss ? ' <span class="boss-tag">' + tierLabel(s.boss.tierLabel) + "</span>" : "") +
+          (s.boss && unlocked ? ' <span class="bonus-chip">' + escHtml(T("ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span>" : "") + "</p>" +
           '<p class="info-sub">' + subHtml + "</p></div>" +
           '<button type="button" class="info-play" id="map-play-btn"' + (unlocked ? "" : " disabled") + ">" + T("あそぶ") + "</button></div>";
         var btn = $("map-play-btn");
@@ -7347,6 +7582,7 @@
           html += "</span>";
           html += '<span class="stage-name">' + stageName(s) + '</span>' + (isEn() ? "" : '<span class="stage-sub">' + s.sub + "</span>");
           if (isBoss && unlocked) html += '<span class="boss-name">BOSS: ' + bossName(s.boss.name) + "</span>";
+          if (isBoss && unlocked) html += '<span class="boss-bonus-line"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span>";
           if (cleared && rec) {
             html += '<span class="stage-rec">' + starsSvg(rec.bestStars, 12) + "<br>" +
               (rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—") + T("／ {score}点 ／ {n}回", { score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>";
@@ -7783,10 +8019,18 @@
         var medalsEl = $("cb-medals");
         medalsEl.innerHTML = "";
         medalsEl.classList.add("hidden");
+        var bonusEl = $("cb-bonus");
+        bonusEl.innerHTML = "";
+        bonusEl.classList.add("hidden");
         cbRanksSeq++;
         if (isBeaten && rec) {
+          /* The rematch's pay, named BEFORE the fight (2026-12-
+             02): a rematch pays the same defeat bonus as the
+             first win, riding inside this pill so the landscape
+             popup gains no extra height. */
           recEl.innerHTML = starsSvg(rec.bestStars, 13) +
-            "<span>" + T("ベスト {time} ／ {score}点 ／ {n}回撃破", { time: rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—", score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>";
+            "<span>" + T("ベスト {time} ／ {score}点 ／ {n}回撃破", { time: rec.bestTimeSec !== null ? fmtTime(rec.bestTimeSec) : "—", score: rec.bestScore.toLocaleString(), n: rec.clears }) + "</span>" +
+            '<span class="cb-rec-bonus"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span>";
           recEl.classList.remove("hidden");
           statusEl.classList.add("hidden");
           /* Own ranks on this boss's board （今週 / 通算）,
@@ -7846,6 +8090,11 @@
             else setTText(statusEl, "まだ倒せていない。");
           }
           statusEl.classList.remove("hidden");
+          /* The first win's pay, named before the fight too —
+             the unbeaten popup has room the beaten one spends
+             on ranks and medals. */
+          bonusEl.innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) }));
+          bonusEl.classList.remove("hidden");
           $("cb-q").classList.add("hidden");
           $("cb-btns").classList.add("hidden");
           $("cb-ranking").classList.add("hidden");
@@ -7909,6 +8158,11 @@
            K), so the card says ？？？; once unlocked, every
            member has been beaten and the name is safe to print */
         html += '<p class="rush-card-sub">' + courseSub(c, unlocked) + "</p>";
+        /* What the course pays, named BEFORE the run (the
+           user's ask, 2026-12-02): the per-boss defeat bonus
+           (banked the moment each boss falls, kept even if the
+           run ends early) plus the fixed full-course bonus. */
+        html += '<p class="rush-card-bonus"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス 1体{n}枚 ＋ 制覇ボーナス {c}枚", { n: RUSH_BOSS_BONUS, c: RUSH_COIN_BONUS[c.id] })) + "</p>";
         html += '<div class="rush-members" aria-hidden="true">';
         c.stages.forEach(function (id) {
           var def = STAGES[id - 1];
@@ -7990,12 +8244,21 @@
         var course = rushCourseById(cid);
         if (!course) return;
         rushReturn = ret || { tab: "rush" };
-        rushRun = { course: course, index: 0, hp: 3, carrots: course.carrots, totalTime: 0, totalMs: 0, lastResult: null, recordFired: false, rankRanks: null, rankFired: false };
+        rushRun = { course: course, index: 0, hp: 3, carrots: course.carrots, totalTime: 0, totalMs: 0, lastResult: null, recordFired: false, rankRanks: null, rankFired: false, defeatedBonus: 0 };
         startGame(course.stages[0], { rush: true });
       }
       function rushBossDown(s) {
         if (!rushRun) return;
         if (game) { game.destroy(); game = null; }
+        /* The per-boss defeat bonus (2026-12-02, mirrors the
+           main build's recordRushBossDown): banked the moment
+           this boss falls, at the flat emperor rate — a run
+           that falls or is abandoned later keeps every bonus
+           it already earned; they are never taken back. */
+        if (typeof progress.wallet !== "number" || !(progress.wallet >= 0)) progress.wallet = 0;
+        progress.wallet += RUSH_BOSS_BONUS;
+        rushRun.defeatedBonus = (rushRun.defeatedBonus || 0) + RUSH_BOSS_BONUS;
+        saveProgress();
         rushRun.totalTime += s.timeSec;
         /* the ranking boards run on milliseconds: the course
            total is the sum of the fights' timeMs (the run's own
@@ -8133,8 +8396,15 @@
           if (res && res.saved) {
             html += '<p class="rush-record-note">' + (res.isBestTime ? '<span class="best">' + T("ベストタイム更新！") + "</span>" : T("記録しました")) +
               '<span class="count">' + T("{n}回目の制覇", { n: res.clears }) + "</span></p>";
+            /* Coin wallet, in two lines (mirrors the main
+               build): the per-boss defeat bonuses this run
+               banked boss by boss, then the course's fixed
+               clear bonus banked with the record. */
+            if (rushRun.defeatedBonus > 0) {
+              html += '<p class="rush-record-note" style="color:#8a6410">' + T("ボス撃破ボーナス 合計 +{n} 枚（{t}体 × {per}枚）", { n: rushRun.defeatedBonus, t: total, per: RUSH_BOSS_BONUS }) + "</p>";
+            }
             if (res.coinBonus) {
-              html += '<p class="rush-record-note" style="color:#8a6410">' + T("コインボーナス +{n} 枚（所持コイン {total} 枚）", { n: res.coinBonus, total: (res.walletCoins || 0).toLocaleString(isEn() ? "en-US" : "ja-JP") }) + "</p>";
+              html += '<p class="rush-record-note" style="color:#8a6410">' + T("コース制覇ボーナス +{n} 枚（所持コイン {total} 枚）", { n: res.coinBonus, total: (res.walletCoins || 0).toLocaleString(isEn() ? "en-US" : "ja-JP") }) + "</p>";
             }
           } else {
             html += '<div class="save-fail" role="alert" style="margin:0;max-width:none"><p class="t">' + T("記録を保存できませんでした") + "</p>" +
@@ -8160,6 +8430,13 @@
             T("{i}体目「{name}」で力尽きた", { i: index + 1, name: stageDef.boss ? bossName(stageDef.boss.name) : "" }) + " —— " + (index > 0 ? T("{n}体撃破", { n: index }) : T("まだ1体も倒せなかった")) + "</p>";
           html += '<p style="margin-top:0.25rem;font-size:0.875rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums">' +
             T("{course} ／ 経過タイム {time} ／ 金の人参 あと{c}個残っていた", { course: courseName(course), time: fmtTime(rushRun.totalTime), c: rushRun.carrots }) + "</p>";
+          /* A fallen run keeps what it earned: the per-boss
+             bonuses were banked as each boss fell, so they are
+             the player's even though the course bonus was not
+             reached (mirrors the main build). */
+          if (rushRun.defeatedBonus > 0) {
+            html += '<p class="rush-record-note" style="color:#8a6410">' + T("ボス撃破ボーナス 合計 +{n} 枚（{t}体 × {per}枚）", { n: rushRun.defeatedBonus, t: index, per: RUSH_BOSS_BONUS }) + "</p>";
+          }
           html += '<div class="rush-btns"><button type="button" id="rush-retry" class="rush-btn primary">' + T("もう一度挑戦") + "</button>" +
             '<button type="button" id="rush-quit" class="rush-btn">' + hubReturnLabel(rushReturn || { tab: "rush" }) + "</button></div>";
         }
@@ -9278,13 +9555,24 @@
            shard panel. */
         rankMaybeSubmitClear();
         renderClearRanking();
-        /* The wallet line (2026-12-02, mirrors the main build):
-           this run's coins were banked by recordClear — shown
-           only when the record actually saved, like the main
-           build's saved-gated line. */
+        /* The wallet lines (2026-12-02, mirrors the main
+           build): this run's coins were banked by recordClear —
+           shown only when the record actually saved, like the
+           main build's saved-gated lines. A boss clear's defeat
+           bonus gets its own gold line above the banked total,
+           and the total counts coins + bonus together. */
+        var cbEl = $("clear-boss-bonus");
+        var bossBonus = res && typeof res.bossBonus === "number" ? res.bossBonus : 0;
+        if (res && res.saved && bossBonus > 0) {
+          cbEl.innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("ボス撃破ボーナス +{n} 枚", { n: bossBonus }));
+          cbEl.classList.remove("hidden");
+        } else {
+          cbEl.innerHTML = "";
+          cbEl.classList.add("hidden");
+        }
         var cwEl = $("clear-wallet");
-        if (res && res.saved && typeof res.walletCoins === "number" && stats.coins > 0) {
-          cwEl.textContent = T("所持コインに +{n} 枚（合計 {total} 枚）", { n: Math.floor(stats.coins), total: res.walletCoins.toLocaleString(isEn() ? "en-US" : "ja-JP") });
+        if (res && res.saved && typeof res.walletCoins === "number" && (stats.coins > 0 || bossBonus > 0)) {
+          cwEl.textContent = T("所持コインに +{n} 枚（合計 {total} 枚）", { n: Math.floor(stats.coins) + bossBonus, total: res.walletCoins.toLocaleString(isEn() ? "en-US" : "ja-JP") });
           cwEl.classList.remove("hidden");
         } else {
           cwEl.textContent = "";
@@ -9887,8 +10175,8 @@
       var MINI_GAMES = [
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
-        { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて絵柄を揃えよう。かけら×3はジャックポット300コイン。" },
-        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ フリッパーではじいて きのこバンパーで得点を稼ごう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
+        { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
+        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ レーンとターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
       function miniOf() {
@@ -10024,6 +10312,7 @@
         { kind: "slime", img: "assets/36bf98feaaf408d3.png", nameKey: "スライム" },
         { kind: "boar", img: "assets/29faca5bdd9afbc1.png", nameKey: "イノシシ" },
         { kind: "hedgehog", img: "assets/75db426c778d198e.png", nameKey: "ハリネズミ" },
+        { kind: "kinoko", img: "assets/4007e0e4a9cfae49.png", nameKey: "キノコ" },
         { kind: "bee", img: "assets/f4f6fc83d7292928.png", nameKey: "ハチ" },
         { kind: "bat", img: "assets/4cdee9377e75ca44.png", nameKey: "コウモリ" },
         { kind: "bird", img: "assets/c5748cdb3187b643.png", nameKey: "とり" }
@@ -10031,6 +10320,16 @@
       var SAMURAI_ROUNDS = 3;
       var SAMURAI_PENALTY_MS = 2000;
       var SAMURAI_LIMIT_MS = 1200;
+      /* Per-round reaction grades (mirrors the main build):
+         ~200ms S / ~300ms A / ~450ms B / beyond that C — purely
+         a display of the measured time: fouls and timeouts bank
+         the 2000ms penalty, so they grade C without any
+         special-casing. */
+      function samGrade(ms) { return ms <= 200 ? "S" : ms <= 300 ? "A" : ms <= 450 ? "B" : "C"; }
+      function samGradeChip(ms, big) {
+        var g = samGrade(ms);
+        return '<span class="sam-grade ' + g + (big ? " big" : "") + '">' + g + "</span>";
+      }
       var sam = null;
       function samLater(fn, ms) {
         var id = setTimeout(fn, ms);
@@ -10044,7 +10343,7 @@
       }
       function openSamurai() {
         closeRange(); closeSlot(); closePinball();
-        sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null };
+        sam = { phase: "intro", foes: [], round: 0, results: [], timers: [], signalAt: 0, total: 0, savedBest: null, feintUntil: 0, hitFx: false };
         $("ov-mini-samurai").classList.remove("hidden");
         document.addEventListener("keydown", samKeyDown);
         renderSamurai();
@@ -10063,15 +10362,37 @@
         }
       }
       function samFoe() { return sam.foes[sam.round]; }
+      /* The result number's count-up (mirrors the main build):
+         rolls from 0 and brakes into the real value over
+         550ms, so the eye lands on the time with the shot. */
+      function samCountUp(el, value) {
+        if (!el) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          el.textContent = fmtNum(value);
+          return;
+        }
+        var t0 = performance.now();
+        var dur = 550;
+        var stepFn = function (t) {
+          if (!el.isConnected) return;
+          var p = Math.min(1, (t - t0) / dur);
+          el.textContent = fmtNum(Math.round(value * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(stepFn);
+        };
+        requestAnimationFrame(stepFn);
+      }
       function renderSamurai() {
         if (!sam) return;
         var body = $("sam-body");
         if (sam.phase === "intro") {
           var m = miniOf();
           body.innerHTML =
-            '<div class="mini-panel"><div style="display:flex;justify-content:center" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" style="height:96px;width:auto;object-fit:contain" /></div>' +
+            '<div class="mini-panel"><div style="display:flex;align-items:flex-end;justify-content:center;gap:1.5rem" aria-hidden="true"><img src="assets/f8696dc139c276f5.png" alt="" draggable="false" style="height:112px;width:auto;object-fit:contain" />' +
+            '<span style="padding-bottom:2.5rem;font-size:1.5rem;font-weight:900;color:#b5443c">VS</span>' +
+            '<img src="assets/29faca5bdd9afbc1.png" alt="" draggable="false" style="height:96px;width:auto;object-fit:contain;transform:scaleX(-1)" /></div>' +
             '<p class="mp-lead">' + escHtml(T("敵と向かい合う一騎打ち。「よーい…」のあと、合図の「！」が出た瞬間に撃とう。合図より先に撃つとフライングで、そのラウンドは2000msのペナルティ。3ラウンドの合計反応タイム（小さいほど良い）で競います。")) + "</p>" +
             '<p class="mp-sub">' + escHtml(T("撃ち方は、画面タップか弓ボタン。合図から遅れすぎてもペナルティになります。")) + "</p>" +
+            '<p class="mp-sub" style="color:#b5443c">' + escHtml(T("相手がピクリと動いても、合図じゃない。釣られて撃つとフライングになるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.samurai !== null && m.samurai !== undefined ? T("自己ベスト 合計{n}ms", { n: fmtNum(m.samurai) }) : T("自己ベスト まだなし")) + "</p>" +
             '<button type="button" class="mini-big-btn" id="sam-start" aria-label="' + escHtml(T("さむらいラビットをはじめる")) + '">' + escHtml(T("勝負をはじめる")) + "</button></div>";
           $("sam-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); samStartDuel(); });
@@ -10080,14 +10401,14 @@
         if (sam.phase === "result") {
           var rows = sam.results.map(function (r, i) {
             var right = r.kind === "hit"
-              ? "<span>" + fmtNum(r.ms) + " ms</span>"
-              : '<span class="bad">' + escHtml(T(r.kind === "foul" ? "フライング {n}ms" : "遅すぎ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</span>";
-            return '<li><span class="who"><img src="' + r.foe.img + '" alt="" draggable="false" /><span>' + escHtml(T(r.foe.nameKey)) + "</span></span>" + right + "</li>";
+              ? samGradeChip(r.ms) + "<span>" + fmtNum(r.ms) + " ms</span>"
+              : samGradeChip(r.ms) + '<span class="bad">' + escHtml(T(r.kind === "foul" ? "フライング {n}ms" : "遅すぎ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</span>";
+            return '<li><span class="who"><img src="' + r.foe.img + '" alt="" draggable="false" /><span>' + escHtml(T(r.foe.nameKey)) + "</span></span>" + '<span style="display:inline-flex;align-items:center;gap:0.45rem">' + right + "</span></li>";
           }).join("");
           body.innerHTML =
             '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
             '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("3ラウンド合計")) + "</p>" +
-            '<p class="sam-total">' + fmtNum(sam.total) + '<span style="font-size:1.25rem"> ms</span></p>' +
+            '<p class="sam-total"><span data-countup="' + sam.total + '">0</span><span style="font-size:1.25rem"> ms</span></p>' +
             (sam.savedBest && sam.savedBest.isBest ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
             '<ul class="sam-rounds">' + rows + "</ul>" +
             '<p class="mini-best-line">' + escHtml(sam.savedBest ? T("自己ベスト 合計{n}ms", { n: fmtNum(sam.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
@@ -10097,33 +10418,57 @@
           $("sam-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); samStartDuel(); });
           $("sam-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
           renderMiniRankBox(body.querySelector('[data-mini-rank-slot="samurai"]'), "samurai", sam.total);
+          samCountUp(body.querySelector("[data-countup]"), sam.total);
           return;
         }
-        /* duel phases: wait / signal / resolved */
+        /* duel phases: vs / wait / signal / resolved */
         var foe = samFoe();
-        var cue = sam.phase === "signal" ? "！" : (sam.phase === "wait" ? T("よーい…") : "");
-        var verdict = "";
-        if (sam.phase === "resolved") {
-          var r = sam.results[sam.results.length - 1];
-          if (r.kind === "hit") verdict = '<p class="ms">' + fmtNum(r.ms) + " ms</p>";
-          else verdict = '<p class="pen">' + escHtml(T(r.kind === "foul" ? "フライング！" : "遅すぎ…！")) + '</p><p class="pen" style="font-size:0.95rem">' + escHtml(T("ペナルティ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</p>";
+        var chips = "";
+        for (var ci = 0; ci < SAMURAI_ROUNDS; ci++) {
+          if (ci < sam.results.length) {
+            chips += '<span class="sam-chip done">' + fmtNum(sam.results[ci].ms) + "ms " + samGrade(sam.results[ci].ms) + "</span>";
+          } else if (ci === sam.round) {
+            chips += '<span class="sam-chip now">' + escHtml(T("{n}回戦", { n: ci + 1 })) + "</span>";
+          } else {
+            chips += '<span class="sam-chip">' + escHtml(T("{n}回戦", { n: ci + 1 })) + "</span>";
+          }
         }
-        var shot = sam.phase === "resolved" && sam.results[sam.results.length - 1].kind === "hit";
+        var cue = "";
+        if (sam.phase === "wait") cue = '<p class="sam-cue">' + escHtml(T("よーい…")) + "</p>";
+        else if (sam.phase === "signal") cue = '<p class="sam-cue bang"><span class="samurai-bang">！</span></p>';
+        var verdict = "";
+        var lastR = sam.results[sam.results.length - 1];
+        if (sam.phase === "resolved" && lastR) {
+          if (lastR.kind === "hit") {
+            verdict = '<div class="sam-verdict"><p class="ms"><span data-countup="' + lastR.ms + '">0</span> ms ' + samGradeChip(lastR.ms, true) + "</p></div>";
+          } else {
+            var penWord = lastR.kind === "foul" ? (lastR.feint ? T("フェイントに引っかかった！") : T("フライング！")) : T("遅すぎ…！");
+            verdict = '<div class="sam-verdict"><p class="pen">' + escHtml(penWord) + " " + samGradeChip(lastR.ms, true) + '</p><p class="pen" style="font-size:0.95rem">' + escHtml(T("ペナルティ {n}ms", { n: fmtNum(SAMURAI_PENALTY_MS) })) + "</p></div>";
+          }
+        }
+        var shot = sam.phase === "resolved" && lastR && lastR.kind === "hit";
         body.innerHTML =
-          '<div class="sam-stage" id="sam-stage" role="button" aria-label="' + escHtml(T("撃つ！")) + '">' +
-          '<p class="sam-round">' + escHtml(T("{n}回戦", { n: sam.round + 1 })) + " / " + SAMURAI_ROUNDS + "</p>" +
-          (cue ? '<p class="sam-cue' + (sam.phase === "signal" ? " bang" : "") + '">' + escHtml(cue) + "</p>" : "") +
-          (verdict ? '<div class="sam-verdict">' + verdict + "</div>" : "") +
-          '<div class="sam-fighters"><span class="sam-fighter"><img class="sam-k" src="' + (shot ? "assets/e459c6d6bf84590d.png" : "assets/f8696dc139c276f5.png") + '" alt="" draggable="false" /><span class="nm">K</span></span>' +
-          '<span class="sam-fighter"><img class="sam-foe' + (shot ? " fallen" : "") + '" src="' + foe.img + '" alt="" draggable="false" /><span class="nm">' + escHtml(T(foe.nameKey)) + "</span></span></div></div>" +
-          (sam.phase !== "resolved"
-            ? '<button type="button" class="mini-big-btn" id="sam-shoot" style="background:#b5443c" aria-label="' + escHtml(T("撃つ！")) + '">' + escHtml(T("撃つ！")) + "</button>" +
-              '<p class="sam-note">' + escHtml(T("画面タップでも撃てます")) + "</p>"
-            : "");
+          '<div class="sam-chips" aria-live="polite">' + chips + "</div>" +
+          '<div class="sam-stage" id="sam-stage" role="button" aria-label="' + escHtml(T("撃つ（画面タップでも撃てます）")) + '">' +
+          (sam.phase === "signal" ? '<div class="samurai-flash" aria-hidden="true"></div>' : "") +
+          (sam.phase === "vs"
+            ? '<div class="sam-vs" aria-live="polite"><span class="vs-round">' + escHtml(T("{n}回戦", { n: sam.round + 1 })) + '</span>' +
+              '<div class="vs-faces" aria-hidden="true"><img class="vs-k" src="assets/f8696dc139c276f5.png" alt="" draggable="false" /><span class="vs-x">VS</span>' +
+              '<img class="vs-foe" src="' + foe.img + '" alt="" draggable="false" /></div>' +
+              '<p class="vs-name">' + escHtml(T(foe.nameKey)) + "</p></div>"
+            : "") +
+          cue + verdict +
+          '<div class="sam-fighters' + (sam.hitFx ? " zoom" : "") + '"><span class="sam-fighter"><img class="sam-k" src="' + (shot ? "assets/e459c6d6bf84590d.png" : "assets/f8696dc139c276f5.png") + '" alt="" draggable="false" /><span class="nm">K</span></span>' +
+          '<span class="sam-fighter" style="position:relative">' +
+          (sam.hitFx ? '<span class="sam-sparkles" aria-hidden="true"><span class="unlock-sparkle" style="left:18%;top:6%">✦</span><span class="unlock-sparkle" style="left:62%;top:-4%;animation-delay:0.12s">✦</span><span class="unlock-sparkle" style="left:42%;top:26%;animation-delay:0.22s">✦</span></span>' : "") +
+          '<img class="sam-foe' + (shot ? " fallen-slow" : "") + '" src="' + foe.img + '" alt="" draggable="false" /><span class="nm">' + escHtml(T(foe.nameKey)) + "</span></span></div></div>" +
+          '<button type="button" class="mini-big-btn" id="sam-shoot" style="background:#b5443c" aria-label="' + escHtml(T("弓で撃つ")) + '">' + escHtml(T("撃つ！")) + "</button>" +
+          '<p class="sam-note">' + escHtml(T("画面タップでも撃てます")) + "</p>";
         var stage = $("sam-stage");
         stage.addEventListener("pointerdown", function (e) { e.preventDefault(); samShoot(); });
-        var shootBtn = $("sam-shoot");
-        if (shootBtn) shootBtn.addEventListener("click", function () { samShoot(); });
+        $("sam-shoot").addEventListener("click", function () { samShoot(); });
+        var cu = body.querySelector("[data-countup]");
+        if (cu) samCountUp(cu, Number(cu.getAttribute("data-countup")));
       }
       function samStartDuel() {
         if (!sam) return;
@@ -10135,20 +10480,68 @@
         }
         sam.foes = pool.slice(0, SAMURAI_ROUNDS);
         sam.results = [];
-        sam.round = 0;
         sam.savedBest = null;
         miniRankState.samurai = { fired: false, ranks: null };
-        samBeginRound();
+        samStartRound(0);
+      }
+      /* Every round opens with a VS card — K against this
+         round's opponent, face and name — held a beat before
+         「よーい…」 (mirrors the main build). */
+      function samStartRound(i) {
+        sam.round = i;
+        sam.feintUntil = 0;
+        sam.hitFx = false;
+        sam.phase = "vs";
+        RA.sfx.ready();
+        renderSamurai();
+        samLater(function () {
+          if (!sam || sam.phase !== "vs") return;
+          samBeginRound();
+        }, 1150);
       }
       function samBeginRound() {
         sam.phase = "wait";
         sam.signalAt = 0;
         renderSamurai();
         var waitMs = 1000 + Math.random() * 3000;
+        /* Tension SE: heartbeat ticks under the wait,
+           quickening and climbing the longer the signal holds
+           off. Pure staging — the chain dies with the round's
+           other timers. */
+        var beat = 0;
+        var scheduleTick = function () {
+          samLater(function () {
+            if (!sam || sam.phase !== "wait") return;
+            RA.sfx.tensionTick(beat);
+            beat += 1;
+            scheduleTick();
+          }, Math.max(300, 820 - beat * 70));
+        };
+        scheduleTick();
+        /* The feint: in roughly one round in six (and only
+           when the wait is long enough to hold one), the
+           opponent twitches before the real signal. It changes
+           neither the wait nor the signal — a shot drawn by it
+           lands in the same "wait" branch as any early shot
+           and takes the same penalty. */
+        if (waitMs > 1900 && Math.random() < 1 / 6) {
+          var feintAt = 500 + Math.random() * (waitMs - 1400);
+          samLater(function () {
+            if (!sam || sam.phase !== "wait") return;
+            sam.feintUntil = performance.now() + 420 + 400;
+            var img = document.querySelector("#sam-body .sam-foe");
+            if (img) img.classList.add("samurai-twitch");
+            samLater(function () {
+              var img2 = document.querySelector("#sam-body .sam-foe");
+              if (img2) img2.classList.remove("samurai-twitch");
+            }, 420);
+          }, feintAt);
+        }
         samLater(function () {
           if (!sam || sam.phase !== "wait") return;
           sam.phase = "signal";
           sam.signalAt = performance.now();
+          RA.sfx.signalBang();
           renderSamurai();
           samLater(function () {
             if (!sam || sam.phase !== "signal") return;
@@ -10163,21 +10556,26 @@
           samResolve("foul");
         } else if (sam.phase === "signal") {
           var ms = Math.max(1, Math.round(performance.now() - sam.signalAt));
-          if (ms > SAMURAI_LIMIT_MS) { samResolve("slow"); return; }
+          if (ms > SAMURAI_LIMIT_MS) { RA.sfx.hurt(); samResolve("slow"); return; }
           RA.sfx.shootBow();
-          samResolve("hit", ms);
+          RA.sfx.kill();
+          /* A clean hit gets the slow-motion beat: the fall
+             plays out long and the result holds a little longer
+             while the number counts up into place. */
+          sam.hitFx = true;
+          samResolve("hit", ms, 1650);
         }
       }
-      function samResolve(kind, ms) {
+      function samResolve(kind, ms, holdMs) {
         samClearTimers();
-        sam.results.push({ foe: samFoe(), kind: kind, ms: kind === "hit" ? ms : SAMURAI_PENALTY_MS });
+        var feint = kind === "foul" && performance.now() <= sam.feintUntil;
+        sam.results.push({ foe: samFoe(), kind: kind, ms: kind === "hit" ? ms : SAMURAI_PENALTY_MS, feint: feint });
         sam.phase = "resolved";
         renderSamurai();
         samLater(function () {
           if (!sam) return;
           if (sam.round + 1 < SAMURAI_ROUNDS) {
-            sam.round += 1;
-            samBeginRound();
+            samStartRound(sam.round + 1);
           } else {
             sam.total = sam.results.reduce(function (sum, r) { return sum + r.ms; }, 0);
             sam.savedBest = recordMiniBest("samurai", sam.total);
@@ -10185,553 +10583,749 @@
             renderSamurai();
             miniRankOnResult("samurai", sam.total);
           }
-        }, 1250);
+        }, holdMs || 1250);
       }
       $("sam-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       /* ----- ゴールデンアロー射的 (60-second range) ----- */
-      var RANGE_TIME_SEC = 60;
-      var RANGE_W = 960, RANGE_H = 540, RANGE_GY = 468;
-      var RANGE_CHARGE_1 = 0.55, RANGE_CHARGE_2 = 1.1, RANGE_PIERCE_BONUS = 50;
-      var RANGE_SANS = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
-      var rngSprites = null;
-      function rngSpr(name) {
-        if (!rngSprites) {
-          rngSprites = {};
-          var defs = { idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png", run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png", jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png", draw: "assets/f8696dc139c276f5.png", aim: "assets/29fd783442a361d7.png", shoot: "assets/e459c6d6bf84590d.png", light: "assets/aa9e3225598d7a79.png" };
-          Object.keys(defs).forEach(function (k) { var img = new Image(); img.src = defs[k]; rngSprites[k] = img; });
+      var RANGE_SECONDS = 60;
+      var RANGE_GY = 415;
+      /* A spawn's telegraph: the target announces itself as a
+         small converging ring of light for this long, then pops
+         in (mirrors the main build). A telegraphing target is
+         not hittable and does not age. */
+      var RANGE_TELE_SEC = 0.45;
+      /* Arrow physics per charge tier, used by the spawn
+         reachability simulation below — the SAME numbers the
+         live sim fires with (mirrors the main build): a plain
+         arrow leaves at 640px/s and falls at 620px/s², a
+         stage-1 arrow leaves faster and flatter, and the light
+         arrow flies straight at 1.45× for half the field. */
+      var RANGE_ARROW_SPECS = [
+        { vx: 640, vy: 0, grav: 620, maxDx: Infinity },
+        { vx: 720, vy: -50, grav: 380, maxDx: Infinity },
+        { vx: 928, vy: 0, grav: 0, maxDx: 480 }
+      ];
+      /* Can an arrow of this spec, fired from (ox, oy), pass
+         within r of (dx, dy)? Steps the exact trajectory at
+         240Hz until the arrow dies (field edge / ground /
+         range cap). */
+      function rangeArrowHits(spec, ox, oy, dx, dy, r) {
+        var x = ox, y = oy, vy = spec.vy, dt = 1 / 240;
+        var r2 = r * r;
+        for (var i = 0; i < 1200; i++) {
+          var ddx = x - dx, ddy = y - dy;
+          if (ddx * ddx + ddy * ddy <= r2) return true;
+          vy += spec.grav * dt;
+          x += spec.vx * dt;
+          y += vy * dt;
+          if (x > 960 || y > RANGE_GY + 30) return false;
+          if (spec.maxDx !== Infinity && x - ox > spec.maxDx) return false;
         }
-        return rngSprites[name];
+        return false;
       }
-      function rngFreshSim() {
-        return { kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0, chargeT: 0, chargeStage: 0, fireCd: 0, shootAnim: 0, chargeFlashT: 0,
-          arrows: [], targets: [], popups: [], particles: [], nextId: 1, spawnT: 0.45, goldCd: 5, elapsed: 0,
-          score: 0, hits: 0, bestPierce: 0, banner: null, bannerT: 0, over: false, overT: 0, finished: false };
+      /* The set of 36px cells ANY arrow from ANY stance can
+         reach: K's ground run (x 36..430), seven jump heights,
+         the bow riding 52px above his feet. Computed once,
+         lazily, and reused by every spawn check. */
+      var RANGE_REACH = null;
+      function rangeBuildReach() {
+        var reach = {};
+        var heights = [0, 22, 44, 66, 88, 110, 132, 152, 157];
+        for (var kx = 36; kx <= 430; kx += 12) {
+          for (var hi = 0; hi < heights.length; hi++) {
+            var ox = kx + 26, oy = RANGE_GY - heights[hi] - 52;
+            for (var si = 0; si < RANGE_ARROW_SPECS.length; si++) {
+              var spec = RANGE_ARROW_SPECS[si];
+              var x = ox, y = oy, vy = spec.vy, dt = 1 / 240;
+              for (var i = 0; i < 1200; i++) {
+                reach[Math.floor(x / 36) + "," + Math.floor(y / 36)] = true;
+                vy += spec.grav * dt;
+                x += spec.vx * dt;
+                y += vy * dt;
+                if (x > 960 || y > RANGE_GY + 30) break;
+                if (spec.maxDx !== Infinity && x - ox > spec.maxDx) break;
+              }
+            }
+          }
+        }
+        return reach;
+      }
+      /* Conservative on purpose: the whole target disc must sit
+         inside reached cells, so a spawn that passes is one a
+         real shot can always reach. */
+      function rangeReachOk(x, y, r) {
+        if (!RANGE_REACH) RANGE_REACH = rangeBuildReach();
+        var x0 = Math.floor((x - r) / 36), x1 = Math.floor((x + r) / 36);
+        var y0 = Math.floor((y - r) / 36), y1 = Math.floor((y + r) / 36);
+        for (var cx = x0; cx <= x1; cx++) {
+          for (var cy = y0; cy <= y1; cy++) {
+            if (!RANGE_REACH[cx + "," + cy]) return false;
+          }
+        }
+        return true;
+      }
+      /* The spawn gate: a target that no stance and no charge
+         tier can touch never appears. The spawn is first nudged
+         toward the field's reachable heartland in shrinking
+         steps; if even that fails, the spawn is skipped. */
+      function rangeReachableSpawn(bx, by, r) {
+        var steps = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.18, 0];
+        for (var i = 0; i < steps.length; i++) {
+          var f = steps[i];
+          var x = 660 + (bx - 660) * f, y = 330 + (by - 330) * f;
+          if (rangeReachOk(x, y, r)) return { x: x, y: y };
+        }
+        return null;
+      }
+      /* A row spawns as one piece or not at all: the whole row
+         is tried at a few vertical shifts before giving up. */
+      function rangeRowReachable(baseY, pts) {
+        var dys = [0, 26, 52, -26];
+        for (var di = 0; di < dys.length; di++) {
+          var dy = dys[di];
+          var ok = true;
+          for (var i = 0; i < pts.length; i++) {
+            if (!rangeReachOk(pts[i].x, baseY + dy + pts[i].dy, pts[i].r)) { ok = false; break; }
+          }
+          if (ok) return dy;
+        }
+        return null;
       }
       var rng = null;
+      var rngCanvas = null, rngCtx = null;
+      var rngImgs = {};
+      function rngLoadImages() {
+        var defs = {
+          slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
+          kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
+          bird: "assets/c5748cdb3187b643.png", slimeking: "assets/boss-slimeking.png",
+          rabbit: "assets/rabbit.png", coin: "assets/30d00cf2496af518.png", star: "assets/f520ea2503d0c871.png",
+          shard: "assets/item-shard.png"
+        };
+        Object.keys(defs).forEach(function (k) {
+          var im = new Image();
+          im.src = defs[k];
+          rngImgs[k] = im;
+        });
+      }
+      function rngTarget(kind, bx, by, r, pts, opts) {
+        opts = opts || {};
+        return {
+          kind: kind, bx: bx, by: by, baseY: by, r: r, pts: pts,
+          age: 0, life: opts.life || 6.5, phase: Math.random() * Math.PI * 2,
+          move: opts.move || "still", amp: opts.amp || 0,
+          gold: !!opts.gold, tele: RANGE_TELE_SEC, dead: false, hitT: 0
+        };
+      }
+      function rngSpawnPattern(sim) {
+        var p = Math.random();
+        /* Every pattern passes the reachability gate: a spawn
+           the simulation cannot place is skipped, never shown
+           out of reach (the field zones below were re-drawn
+           into the reachable band — high-and-far spawns the
+           downward-only bow could never touch are gone). */
+        if (p < 0.06) {
+          /* the gold slime king: rare, slow drift, big points */
+          var g = rangeReachableSpawn(540 + Math.random() * 300, 240 + Math.random() * 145, 44);
+          if (g) sim.targets.push(rngTarget("slimeking", g.x, g.y, 44, 300, { move: "drift", amp: 36, gold: true, life: 7 }));
+          return;
+        }
+        if (p < 0.36) {
+          /* a row of three */
+          var kinds = ["slime", "boar", "hedgehog", "kinoko"];
+          var kind = kinds[Math.floor(Math.random() * kinds.length)];
+          var slope = (Math.random() * 28 - 14) * (Math.random() < 0.5 ? -1 : 1);
+          var baseY0 = [262, 305, 348, 391][Math.floor(Math.random() * 4)];
+          var startX = 470 + Math.random() * 60;
+          var rowPts = [0, 1, 2].map(function (i) { return { x: startX + i * 118, dy: slope * i, r: 30 }; });
+          var rowDy = rangeRowReachable(baseY0, rowPts);
+          if (rowDy === null) return;
+          rowPts.forEach(function (pt) {
+            sim.targets.push(rngTarget(kind, pt.x, baseY0 + rowDy + pt.dy, 30, 100, {}));
+          });
+          return;
+        }
+        var single = [
+          { kind: "slime", r: 30, pts: 100 }, { kind: "boar", r: 30, pts: 100 },
+          { kind: "hedgehog", r: 30, pts: 100 }, { kind: "kinoko", r: 30, pts: 100 },
+          { kind: "bee", r: 26, pts: 150 }, { kind: "bat", r: 26, pts: 150 },
+          { kind: "bird", r: 26, pts: 150 }
+        ][Math.floor(Math.random() * 7)];
+        var moves = ["still", "vert", "horiz", "drift"];
+        var mv = moves[Math.floor(Math.random() * moves.length)];
+        var sbx = 540 + Math.random() * 320;
+        var sby = mv === "vert" ? 255 + Math.random() * 125 : 240 + Math.random() * 160;
+        if (mv === "horiz") sbx = 570 + Math.random() * 250;
+        var sg = rangeReachableSpawn(sbx, sby, single.r);
+        if (!sg) return;
+        sim.targets.push(rngTarget(single.kind, sg.x, sg.y, single.r, single.pts, {
+          move: mv, amp: mv === "still" ? 0 : 24 + Math.random() * 20
+        }));
+      }
+      function rngStep(sim, dt) {
+        sim.timeLeft -= dt;
+        if (sim.chargeT > 0) sim.chargeT = Math.max(0, sim.chargeT - dt * 1.6);
+        sim.spawnT -= dt;
+        if (sim.spawnT <= 0 && sim.timeLeft > 2) {
+          rngSpawnPattern(sim);
+          sim.spawnT = Math.max(0.62, 1.25 - (RANGE_SECONDS - sim.timeLeft) * 0.011);
+        }
+        sim.targets.forEach(function (t) {
+          if (t.dead) return;
+          if (t.tele > 0) { t.tele -= dt; return; }
+          t.age += dt;
+          if (t.age >= t.life) t.dead = true;
+        });
+        sim.targets = sim.targets.filter(function (t) { return !t.dead; });
+        sim.arrows.forEach(function (a) {
+          if (a.dead) return;
+          a.vy += (a.tier === 2 ? 0 : a.tier === 1 ? 380 : 620) * dt;
+          var steps = Math.max(1, Math.ceil((Math.abs(a.vx) * dt) / 6));
+          for (var si = 0; si < steps && !a.dead; si++) {
+            a.x += (a.vx * dt) / steps;
+            a.y += (a.vy * dt) / steps;
+            if (a.x > 960 || a.y > RANGE_GY + 24 || a.x < -20) { a.dead = true; break; }
+            for (var ti = 0; ti < sim.targets.length; ti++) {
+              var t = sim.targets[ti];
+              if (t.dead || t.tele > 0) continue;
+              var cx = t.bx + (t.move === "horiz" || t.move === "drift" ? Math.sin(t.age * 1.1 + t.phase) * t.amp : 0);
+              var cy = t.baseY + (t.move === "vert" || t.move === "drift" ? Math.sin(t.age * 1.4 + t.phase) * t.amp : 0);
+              var dx = a.x - cx, dy = a.y - cy;
+              if (dx * dx + dy * dy <= t.r * t.r) {
+                t.dead = true;
+                a.hits = (a.hits || 0) + 1;
+                /* The combo runs on hits: every target down adds
+                   one (a piercing light arrow adds for each), and
+                   only an arrow that hits nothing at all ends it. */
+                sim.combo += 1;
+                if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
+                sim.comboPopT = 0.3;
+                sim.score += t.pts;
+                sim.hits += 1;
+                sim.popups.push({ x: cx, y: cy, text: "+" + t.pts, sub: a.tier === 2 && a.hits > 1 ? "+" + a.hits : null, combo: sim.combo, t: 0, life: 0.95, gold: t.gold });
+                if (t.gold) RA.sfx.shard(); else RA.sfx.coin();
+                if (a.tier !== 2) a.dead = true;
+                break;
+              }
+            }
+          }
+          if (a.dead && !a.faded) {
+            a.faded = true;
+            if (!a.hits) { sim.combo = 0; sim.comboPopT = 0; }
+          }
+        });
+        sim.arrows = sim.arrows.filter(function (a) { return !a.dead; });
+        sim.popups.forEach(function (pp) { pp.t += dt; });
+        sim.popups = sim.popups.filter(function (pp) { return pp.t < pp.life; });
+        if (sim.comboPopT > 0) sim.comboPopT = Math.max(0, sim.comboPopT - dt);
+      }
+      function rngDraw(sim) {
+        var ctx = rngCtx;
+        if (!ctx) return;
+        var grad = ctx.createLinearGradient(0, 0, 0, 480);
+        grad.addColorStop(0, "#bfe3f2"); grad.addColorStop(0.72, "#e8f6ee"); grad.addColorStop(1, "#cdeecd");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 960, 480);
+        ctx.fillStyle = "#8fce7d";
+        ctx.fillRect(0, RANGE_GY, 960, 480 - RANGE_GY);
+        ctx.fillStyle = "#79c168";
+        ctx.fillRect(0, RANGE_GY, 960, 6);
+        ctx.strokeStyle = "rgba(43,36,19,0.16)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 10]);
+        ctx.beginPath(); ctx.moveTo(500, 30); ctx.lineTo(500, RANGE_GY); ctx.stroke();
+        ctx.setLineDash([]);
+        sim.targets.forEach(function (t) {
+          if (t.dead) return;
+          var cx = t.bx + (t.move === "horiz" || t.move === "drift" ? Math.sin(t.age * 1.1 + t.phase) * t.amp : 0);
+          var cy = t.baseY + (t.move === "vert" || t.move === "drift" ? Math.sin(t.age * 1.4 + t.phase) * t.amp : 0);
+          if (t.tele > 0) {
+            /* The telegraph: a ring of light closing in, three
+               motes spiralling toward the centre, and the
+               target's own ghost at half strength — something
+               is about to appear HERE. */
+            var p = 1 - t.tele / RANGE_TELE_SEC;
+            ctx.save();
+            ctx.globalAlpha = 0.28 + 0.3 * p;
+            var gim = rngImgs[t.kind];
+            if (gim && gim.complete && gim.naturalWidth > 0) ctx.drawImage(gim, cx - t.r, cy - t.r, t.r * 2, t.r * 2);
+            ctx.restore();
+            ctx.save();
+            ctx.strokeStyle = t.gold ? "#f2c14e" : "#fffdf4";
+            ctx.globalAlpha = 0.35 + 0.55 * p;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, t.r + 26 - 24 * p, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = t.gold ? "#f2c14e" : "#fffdf4";
+            for (var mi = 0; mi < 3; mi++) {
+              var ang = p * 4.2 + (mi * Math.PI * 2) / 3;
+              var rad = t.r + 30 - 28 * p;
+              ctx.beginPath();
+              ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+            return;
+          }
+          var remain = t.life - t.age;
+          var blink = remain < 1.2 ? (Math.sin(t.age * 16) > 0 ? 1 : 0.35) : 1;
+          var pop = t.age < 0.22 ? (function (x) { var c = 1.70158; var u = x - 1; return 1 + (c + 1) * u * u * u + c * u * u; })(t.age / 0.22) : 1;
+          ctx.save();
+          ctx.globalAlpha = blink;
+          ctx.translate(cx, cy);
+          ctx.scale(pop, pop);
+          if (t.gold) {
+            ctx.save();
+            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 22;
+            ctx.fillStyle = "rgba(242,193,78,0.3)";
+            ctx.beginPath(); ctx.arc(0, 0, t.r + 6, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+          var im = rngImgs[t.kind];
+          if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, -t.r, -t.r, t.r * 2, t.r * 2);
+          else { ctx.fillStyle = "#b5443c"; ctx.beginPath(); ctx.arc(0, 0, t.r, 0, Math.PI * 2); ctx.fill(); }
+          ctx.strokeStyle = t.gold ? "#f2c14e" : "rgba(43,36,19,0.35)";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, t.r - 8, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2);
+          ctx.fillStyle = t.gold ? "#f2c14e" : "#b5443c"; ctx.fill();
+          ctx.restore();
+        });
+        /* K, standing on the left */
+        var kx = sim.kx, ky = sim.ky;
+        ctx.fillStyle = "rgba(43,36,19,0.18)";
+        ctx.beginPath(); ctx.ellipse(kx + 8, RANGE_GY + 8, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
+        var rim = rngImgs.rabbit;
+        if (rim && rim.complete && rim.naturalWidth > 0) ctx.drawImage(rim, kx - 30, RANGE_GY - ky - 62, 76, 62);
+        var tier = sim.chargeT >= 1 ? 2 : sim.chargeT > 0.45 ? 1 : 0;
+        if (sim.aiming) {
+          var bx = kx + 26, by = RANGE_GY - ky - 52;
+          ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 4; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(bx, by - 22); ctx.quadraticCurveTo(bx + 16, by, bx, by + 22); ctx.stroke();
+          ctx.strokeStyle = "rgba(251,248,239,0.9)"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(bx, by - 22); ctx.lineTo(bx + 4, by); ctx.lineTo(bx, by + 22); ctx.stroke();
+          if (tier === 2) {
+            ctx.save();
+            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 14;
+            ctx.fillStyle = "#f2c14e";
+            ctx.beginPath(); ctx.moveTo(bx + 2, by); ctx.lineTo(bx + 22, by - 4); ctx.lineTo(bx + 22, by + 4); ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
+        }
+        sim.arrows.forEach(function (a) {
+          var ang = Math.atan2(a.vy, a.vx);
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(ang);
+          if (a.tier === 2) {
+            ctx.shadowColor = "#f2c14e"; ctx.shadowBlur = 12;
+            ctx.fillStyle = "#f2c14e";
+            ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, -4.5); ctx.lineTo(-5, 0); ctx.lineTo(-10, 4.5); ctx.closePath(); ctx.fill();
+          } else {
+            ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 3; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(10, 0); ctx.stroke();
+            ctx.fillStyle = a.tier === 1 ? "#ffd968" : "#d8d2c2";
+            ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(8, -4); ctx.lineTo(8, 4); ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+        });
+        sim.popups.forEach(function (pp) {
+          /* The score pop, LARGE (it is the shot's receipt):
+             the value at 29px (34 for gold), rising and fading;
+             a piercing arrow's extra row under it, and the
+             running combo under that. */
+          var p = pp.t / pp.life;
+          var scale = pp.t < 0.14 ? 0.6 + (pp.t / 0.14) * 0.5 : 1.1 - Math.min(1, Math.max(0, (pp.t - 0.14) / 0.2)) * 0.1;
+          ctx.save();
+          ctx.globalAlpha = p < 0.7 ? 1 : 1 - (p - 0.7) / 0.3;
+          ctx.translate(pp.x, pp.y - 14 - p * 30);
+          ctx.scale(scale, scale);
+          ctx.font = "900 " + (pp.gold ? 34 : 29) + "px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 5; ctx.strokeStyle = "rgba(43,36,19,0.85)";
+          ctx.strokeText(pp.text, 0, 0);
+          ctx.fillStyle = pp.gold ? "#f2c14e" : "#fffdf4";
+          ctx.fillText(pp.text, 0, 0);
+          var rowY = 24;
+          if (pp.sub) {
+            ctx.font = "900 17px system-ui, sans-serif";
+            ctx.lineWidth = 4;
+            ctx.strokeText(pp.sub, 0, rowY);
+            ctx.fillStyle = "#ffd968";
+            ctx.fillText(pp.sub, 0, rowY);
+            rowY += 22;
+          }
+          if (pp.combo && pp.combo >= 2) {
+            ctx.font = "900 16px system-ui, sans-serif";
+            ctx.lineWidth = 4;
+            ctx.strokeText(T("{n}コンボ！", { n: pp.combo }), 0, rowY);
+            ctx.fillStyle = "#f2c14e";
+            ctx.fillText(T("{n}コンボ！", { n: pp.combo }), 0, rowY);
+          }
+          ctx.restore();
+        });
+        /* The live combo, centre-top: appears at 2 and pulses
+           on every further hit, so a streak is felt while it
+           is still running. */
+        if (sim.combo >= 2) {
+          var cs = 1 + 0.35 * Math.min(1, sim.comboPopT / 0.3);
+          ctx.save();
+          ctx.translate(480, 64);
+          ctx.scale(cs, cs);
+          ctx.font = "900 30px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 6; ctx.strokeStyle = "rgba(43,36,19,0.85)";
+          var ctext = T("{n}コンボ！", { n: sim.combo });
+          ctx.strokeText(ctext, 0, 0);
+          ctx.fillStyle = "#f2c14e";
+          ctx.fillText(ctext, 0, 0);
+          ctx.restore();
+        }
+        if (sim.timeLeft <= 5.2 && sim.timeLeft > 0) {
+          ctx.save();
+          ctx.font = "900 44px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.globalAlpha = 0.85;
+          ctx.lineWidth = 7; ctx.strokeStyle = "rgba(43,36,19,0.7)";
+          var ttext = String(Math.ceil(sim.timeLeft));
+          ctx.strokeText(ttext, 480, 120);
+          ctx.fillStyle = "#fffdf4";
+          ctx.fillText(ttext, 480, 120);
+          ctx.restore();
+        }
+      }
       function openRange() {
         closeSamurai(); closeSlot(); closePinball();
-        rngSpr("idle0");
-        rng = { phase: "intro", sim: rngFreshSim(), input: { left: false, right: false, jump: false, bow: false }, raf: 0, last: 0, hudScore: -1, hudTime: -1, stats: null, savedBest: null };
-        miniRankState.range = { fired: false, ranks: null };
+        rng = { phase: "intro", raf: 0, lastTs: 0, sim: null, keys: {}, savedBest: null, aiming: false };
+        rngLoadImages();
         $("ov-mini-range").classList.remove("hidden");
         document.addEventListener("keydown", rngKeyDown);
         document.addEventListener("keyup", rngKeyUp);
-        rngRenderPanel();
-        rngUpdateHud(true);
-        rng.last = performance.now();
-        var loop = function (t) {
-          if (!rng) return;
-          rng.raf = requestAnimationFrame(loop);
-          var dt = Math.min(0.033, Math.max(0, (t - rng.last) / 1000));
-          rng.last = t;
-          if (rng.phase === "play" || rng.phase === "result") rngStep(dt);
-          rngDraw(t / 1000);
-          rngUpdateHud(false);
-        };
-        rng.raf = requestAnimationFrame(loop);
+        rngCanvas = $("rng-canvas");
+        rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null;
+        renderRange();
       }
       function closeRange() {
-        if (rng) { cancelAnimationFrame(rng.raf); rng = null; }
+        if (rng) {
+          if (rng.raf) cancelAnimationFrame(rng.raf);
+          rng = null;
+        }
         document.removeEventListener("keydown", rngKeyDown);
         document.removeEventListener("keyup", rngKeyUp);
         $("ov-mini-range").classList.add("hidden");
       }
       function rngKeyDown(e) {
-        if (!rng || rng.phase !== "play") return;
-        var i = rng.input;
-        if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
-        else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
-        else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
-        else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
+        if (!rng) return;
+        var k = e.key;
+        if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === " ") e.preventDefault();
+        if (k === " ") {
+          if (!e.repeat && rng.phase === "playing" && rng.sim) rngStartAim();
+          return;
+        }
+        rng.keys[k.length === 1 ? k.toLowerCase() : k] = true;
       }
       function rngKeyUp(e) {
         if (!rng) return;
-        var i = rng.input;
-        if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
-        else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
-        else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
-        else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
-      }
-      function rngUpdateHud(force) {
-        if (!rng) return;
-        var score = rng.sim.score;
-        var timeLeft = Math.max(0, Math.ceil(RANGE_TIME_SEC - rng.sim.elapsed));
-        if (force || score !== rng.hudScore) { rng.hudScore = score; $("rng-score").textContent = fmtNum(score); }
-        if (force || timeLeft !== rng.hudTime) {
-          rng.hudTime = timeLeft;
-          $("rng-time").textContent = String(timeLeft);
-          $("rng-timebox").classList.toggle("low", timeLeft <= 10 && rng.phase === "play");
-          var m = miniOf();
-          $("rng-best").textContent = m.range !== null && m.range !== undefined ? rankFmtBoardValue("mini:range", m.range) : "—";
-        }
-      }
-      function rngRenderPanel() {
-        var panel = $("rng-panel");
-        var pad = $("rng-pad");
-        if (rng.phase === "play") {
-          panel.classList.add("hidden");
-          panel.innerHTML = "";
-          pad.classList.remove("hidden");
+        var k = e.key;
+        if (k === " ") {
+          if (rng.phase === "playing" && rng.sim) rngFire();
           return;
         }
-        pad.classList.add("hidden");
-        panel.classList.remove("hidden");
+        rng.keys[k.length === 1 ? k.toLowerCase() : k] = false;
+      }
+      function rngStartAim() {
+        if (!rng || !rng.sim) return;
+        rng.sim.aiming = true;
+        rng.sim.chargeT = 0;
+        rng.aiming = true;
+      }
+      function rngFire() {
+        if (!rng || !rng.sim || !rng.sim.aiming) return;
+        var sim = rng.sim;
+        var tier = sim.chargeT >= 1 ? 2 : sim.chargeT > 0.45 ? 1 : 0;
+        sim.arrows.push({
+          x: sim.kx + 26, y: RANGE_GY - sim.ky - 52,
+          vx: tier === 2 ? 928 : tier === 1 ? 720 : 640,
+          vy: tier === 1 ? -50 : 0,
+          tier: tier, dead: false, faded: false, hits: 0
+        });
+        sim.shots += 1;
+        sim.aiming = false;
+        sim.chargeT = 0;
+        rng.aiming = false;
+        if (tier === 2) RA.sfx.shootLight(); else RA.sfx.shootBow();
+      }
+      function rngUpdateHud(sim) {
+        var t = Math.max(0, Math.ceil(sim.timeLeft));
+        var timeEl = $("rng-time");
+        if (timeEl) timeEl.textContent = T("残り {n}秒", { n: t });
+        var scoreEl = $("rng-score");
+        if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
+        var chargeEl = $("rng-charge");
+        if (chargeEl) {
+          var pct = Math.round(Math.min(1, sim.chargeT) * 100);
+          chargeEl.style.width = pct + "%";
+          chargeEl.style.background = sim.chargeT >= 1 ? "#f2c14e" : sim.chargeT > 0.45 ? "#ffd968" : "#8fce7d";
+        }
+        var comboEl = $("rng-combo");
+        if (comboEl) {
+          if (sim.combo >= 2) {
+            comboEl.textContent = T("{n}コンボ！", { n: sim.combo });
+            comboEl.classList.remove("hidden");
+          } else {
+            comboEl.classList.add("hidden");
+          }
+        }
+      }
+      function rngLoop(ts) {
+        if (!rng || rng.phase !== "playing" || !rng.sim) return;
+        var sim = rng.sim;
+        var dt = rng.lastTs ? Math.min(0.05, (ts - rng.lastTs) / 1000) : 0.016;
+        rng.lastTs = ts;
+        var keys = rng.keys;
+        var left = keys["ArrowLeft"] || keys["a"], right = keys["ArrowRight"] || keys["d"];
+        var up = keys["ArrowUp"] || keys["w"], down = keys["ArrowDown"] || keys["s"];
+        if (left) sim.kx = Math.max(36, sim.kx - 380 * dt);
+        if (right) sim.kx = Math.min(430, sim.kx + 380 * dt);
+        if (up) sim.kv = 560;
+        sim.kv -= 1500 * dt;
+        sim.ky += sim.kv * dt;
+        if (sim.ky <= 0) { sim.ky = 0; sim.kv = 0; }
+        if (down && sim.ky > 0) sim.ky = Math.max(0, sim.ky - 700 * dt);
+        if (sim.aiming) sim.chargeT = Math.min(1.15, sim.chargeT + dt);
+        rngStep(sim, dt);
+        rngDraw(sim);
+        rngUpdateHud(sim);
+        if (sim.timeLeft <= 0) {
+          rng.phase = "result";
+          rng.savedBest = recordMiniBest("range", sim.score);
+          RA.sfx.clear();
+          renderRange();
+          miniRankOnResult("range", sim.score);
+          return;
+        }
+        rng.raf = requestAnimationFrame(rngLoop);
+      }
+      function rngStart() {
+        if (!rng) return;
+        rng.sim = {
+          kx: 90, ky: 0, kv: 0, aiming: false, chargeT: 0,
+          timeLeft: RANGE_SECONDS, spawnT: 0.3,
+          targets: [], arrows: [], popups: [],
+          score: 0, shots: 0, hits: 0,
+          combo: 0, bestCombo: 0, comboPopT: 0
+        };
+        rng.phase = "playing";
+        rng.lastTs = 0;
+        miniRankState.range = { fired: false, ranks: null };
+        renderRange();
+        rng.raf = requestAnimationFrame(rngLoop);
+      }
+      function renderRange() {
+        if (!rng) return;
+        var body = $("rng-body");
         if (rng.phase === "intro") {
           var m = miniOf();
-          panel.innerHTML =
-            '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/f8696dc139c276f5.png" alt="" draggable="false" />' +
-            '<span class="rng-disc"><span class="mid"></span><span class="core"></span><span class="dot"></span></span></div>' +
-            '<p class="mp-lead">' + escHtml(T("右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("操作は本編と同じ：ボタンかキーで左右移動とジャンプ（長押しで高く跳ぶ）、弓ボタン長押しでチャージ、離して発射。Kは右の的を狙います。")) + "</p>" +
+          body.innerHTML =
+            '<div class="mini-panel"><img class="mp-art" src="assets/f520ea2503d0c871.png" alt="" draggable="false" />' +
+            '<p class="mp-lead">' + escHtml(T("60秒の射的チャレンジ。弓を引いて離すと矢が右へまっすぐ飛びます。移動とジャンプで的の高さに合わせ、タメで強い矢に。2段階タメの光の矢は貫通します。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("輪の中の的を当てると100点、素早い小物は150点、金のスライムキングは300点。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("的は小さな光の予告のあとにポンッと現れる。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.range !== null && m.range !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.range) }) : T("自己ベスト まだなし")) + "</p>" +
-            '<button type="button" class="mini-big-btn" id="rng-start" aria-label="' + escHtml(T("ゴールデンアロー射的をはじめる")) + '">' + escHtml(T("射的をはじめる")) + "</button></div>";
-          $("rng-start").addEventListener("click", function () { rngStartRun(); });
+            '<button type="button" class="mini-big-btn" id="rng-start" aria-label="' + escHtml(T("射的をはじめる")) + '">' + escHtml(T("スタート（60秒）")) + "</button>" +
+            '<p class="mini-ctl-note">' + escHtml(T("←→ / A D：移動　↑ / W：ジャンプ　↓ / S：落下　スペース長押し：タメて離して発射（タップ操作も可）")) + "</p></div>";
+          $("rng-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
           return;
         }
-        /* result */
-        var st = rng.stats;
-        panel.innerHTML =
-          '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
-          '<p style="margin:0.35rem 0 0;font-size:0.875rem;font-weight:900">' + escHtml(T("60秒のスコア")) + "</p>" +
-          '<p class="rng-score-big">' + fmtNum(st.score) + "<small>" + (isEn() ? " pts" : "点") + "</small></p>" +
-          (rng.savedBest && rng.savedBest.isBest && st.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
-          '<p style="margin:0.6rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0.25rem 1rem;font-size:0.75rem;font-weight:900;color:var(--dim)"><span>' + escHtml(T("当てた的：{n}", { n: st.hits })) + "</span><span>" + escHtml(T("最大貫通：{n}つ", { n: st.bestPierce })) + "</span></p>" +
-          '<p class="mini-best-line">' + escHtml(rng.savedBest ? T("自己ベスト {n}点", { n: fmtNum(rng.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
-          '<div data-mini-rank-slot="range"></div>' +
-          '<div class="mini-btn-row"><button type="button" class="btn primary" id="rng-again" aria-label="' + escHtml(T("もう一度撃つ")) + '">' + escHtml(T("もう一度")) + "</button>" +
-          '<button type="button" class="btn" id="rng-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
-        $("rng-again").addEventListener("click", function () { rngStartRun(); });
-        $("rng-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-        renderMiniRankBox(panel.querySelector('[data-mini-rank-slot="range"]'), "range", st.score);
-      }
-      function rngStartRun() {
-        if (!rng) return;
-        RA.unlockAudio(); RA.sfx.click();
-        rng.sim = rngFreshSim();
-        rng.sim.banner = T("スタート！");
-        rng.sim.bannerT = 0.75;
-        rng.stats = null;
-        rng.savedBest = null;
-        rng.phase = "play";
-        miniRankState.range = { fired: false, ranks: null };
-        rngRenderPanel();
-        rngUpdateHud(true);
-      }
-      function rngFinishRun() {
-        var sim = rng.sim;
-        if (sim.finished) return;
-        sim.finished = true;
-        rng.stats = { score: sim.score, hits: sim.hits, bestPierce: sim.bestPierce };
-        rng.savedBest = recordMiniBest("range", rng.stats.score);
-        rng.phase = "result";
-        rngRenderPanel();
-        rngUpdateHud(true);
-        miniRankOnResult("range", rng.stats.score);
-      }
-      function rngSpawnTarget(sim, init) {
-        var t = { id: sim.nextId++, x: init.bx, y: init.by, bx: init.bx, by: init.by,
-          r: init.gold ? 32 : 34, gold: !!init.gold, kind: init.kind || "still",
-          phase: Math.random() * Math.PI * 2, speed: 1.4 + Math.random() * 0.9,
-          amp: init.amp || 0, age: 0, life: init.life || 6 };
-        sim.targets.push(t);
-      }
-      function rngDirector(sim, dt) {
-        sim.spawnT -= dt;
-        sim.goldCd -= dt;
-        if (sim.spawnT > 0) return;
-        var pace = 1.25 - 0.3 * Math.min(1, sim.elapsed / RANGE_TIME_SEC);
-        sim.spawnT = pace * (0.85 + Math.random() * 0.4);
-        if (sim.targets.length >= 7) { sim.spawnT = 0.3; return; }
-        var roll = Math.random();
-        if (sim.goldCd <= 0 && roll < 0.1) {
-          sim.goldCd = 9 + Math.random() * 5;
-          rngSpawnTarget(sim, { bx: 560 + Math.random() * 320, by: 120 + Math.random() * 260, gold: true, kind: Math.random() < 0.5 ? "vert" : "still", amp: 40, life: 3.4 });
+        if (rng.phase === "result" && rng.sim) {
+          var sim = rng.sim;
+          var acc = sim.shots > 0 ? Math.round((sim.hits / sim.shots) * 100) : 0;
+          body.innerHTML =
+            '<div class="mini-panel" style="text-align:center"><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.25em;color:var(--dim)">RESULT</p>' +
+            '<p style="margin:0.35rem 0 0;font-size:2.4rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums">' + fmtNum(sim.score) + '<span style="font-size:1.1rem"> ' + escHtml(T("点")) + "</span></p>" +
+            '<p class="mini-best-line">' + escHtml(T("命中 {h} / 発射 {s}（命中率 {a}%）", { h: sim.hits, s: sim.shots, a: acc })) + "</p>" +
+            (sim.bestCombo > 0 ? '<p class="mini-best-line" style="margin-top:0.15rem;color:#8a6410;font-weight:900">' + escHtml(T("最大コンボ：{n}", { n: sim.bestCombo })) + "</p>" : "") +
+            (rng.savedBest && rng.savedBest.isBest ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
+            '<p class="mini-best-line">' + escHtml(rng.savedBest ? T("自己ベスト {n}点", { n: fmtNum(rng.savedBest.best) }) : T("記録を保存中…")) + "</p>" +
+            '<div data-mini-rank-slot="range"></div>' +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="rng-again" aria-label="' + escHtml(T("もう一度射的をする")) + '">' + escHtml(T("もう一度")) + "</button>" +
+            '<button type="button" class="btn" id="rng-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+          $("rng-again").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); rngStart(); });
+          $("rng-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+          renderMiniRankBox(body.querySelector('[data-mini-rank-slot="range"]'), "range", sim.score);
           return;
         }
-        if (roll < 0.32) {
-          var n = 3 + Math.floor(Math.random() * 2);
-          var y = [150, 225, 300, 375][Math.floor(Math.random() * 4)];
-          var slope = Math.random() < 0.4 ? (Math.random() < 0.5 ? -18 : 18) : 0;
-          var x0 = 520 + Math.random() * 50;
-          for (var i = 0; i < n; i++) rngSpawnTarget(sim, { bx: x0 + i * 84, by: y + slope * i, life: 6.5 });
-          return;
-        }
-        var kindRoll = Math.random();
-        var kind = kindRoll < 0.45 ? "still" : kindRoll < 0.73 ? "vert" : "horiz";
-        rngSpawnTarget(sim, {
-          bx: kind === "horiz" ? 580 + Math.random() * 260 : 545 + Math.random() * 345,
-          by: kind === "vert" ? 150 + Math.random() * 240 : 115 + Math.random() * 295,
-          kind: kind, amp: kind === "vert" ? 48 : kind === "horiz" ? 62 : 0, life: 5.5 + Math.random() * 1.5
+        /* playing */
+        body.innerHTML =
+          '<div class="rng-hud"><span id="rng-time">' + escHtml(T("残り {n}秒", { n: RANGE_SECONDS })) + '</span>' +
+          '<span class="hidden" id="rng-combo" style="font-weight:900;color:#8a6410;font-variant-numeric:tabular-nums"></span>' +
+          '<span><span style="color:var(--dim);font-weight:700">' + escHtml(T("スコア")) + ' </span><span class="rng-hud-num" id="rng-score">0</span></span>' +
+          '<span class="rng-charge"><span id="rng-charge"></span></span></div>' +
+          '<div class="rng-stage"><canvas id="rng-canvas" width="960" height="480"></canvas>' +
+          '<div class="rng-pad">' +
+          '<span class="rng-pad-group"><button type="button" class="rng-pad-btn" data-rng-pad="left" aria-label="' + escHtml(T("左へ移動")) + '">◀</button>' +
+          '<button type="button" class="rng-pad-btn" data-rng-pad="right" aria-label="' + escHtml(T("右へ移動")) + '">▶</button></span>' +
+          '<span class="rng-pad-group"><button type="button" class="rng-pad-btn" data-rng-pad="jump" aria-label="' + escHtml(T("ジャンプ")) + '">⤒</button>' +
+          '<button type="button" class="rng-pad-btn fire" data-rng-pad="fire" aria-label="' + escHtml(T("長押しでタメて、離して発射")) + '">' + escHtml(T("弓")) + "</button></span>" +
+          "</div></div>" +
+          '<p class="mini-ctl-note">' + escHtml(T("←→ 移動 ／ ↑ ジャンプ ／ スペース長押しでタメて離す")) + "</p>";
+        rngCanvas = $("rng-canvas");
+        rngCtx = rngCanvas ? rngCanvas.getContext("2d") : null;
+        body.querySelectorAll("[data-rng-pad]").forEach(function (btn) {
+          var act = btn.getAttribute("data-rng-pad");
+          var keyFor = { left: "ArrowLeft", right: "ArrowRight", jump: "ArrowUp" }[act];
+          btn.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
+            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+            if (act === "fire") rngStartAim();
+            else if (keyFor) rng.keys[keyFor] = true;
+          });
+          var release = function (e) {
+            if (act === "fire") rngFire();
+            else if (keyFor) rng.keys[keyFor] = false;
+          };
+          btn.addEventListener("pointerup", release);
+          btn.addEventListener("pointercancel", release);
+          btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         });
+        if (rng.sim) { rngDraw(rng.sim); rngUpdateHud(rng.sim); }
       }
-      function rngFireArrow(sim, level) {
-        var x = sim.kx + 26;
-        var y = RANGE_GY - sim.ky - 52;
-        if (level === 2) { RA.sfx.shootLight(); sim.arrows.push({ x: x, y: y, vx: 928, vy: 0, grav: 0, level: level, pierce: true, spawnX: x, life: 3, hits: {}, trail: [] }); }
-        else if (level === 1) { RA.sfx.shootCharged(); sim.arrows.push({ x: x, y: y, vx: 720, vy: -50, grav: 380, level: level, pierce: false, spawnX: x, life: 10, hits: {}, trail: [] }); }
-        else { RA.sfx.shootBow(); sim.arrows.push({ x: x, y: y, vx: 640, vy: 0, grav: 620, level: level, pierce: false, spawnX: x, life: 6, hits: {}, trail: [] }); }
-        sim.fireCd = 0.27;
-        sim.shootAnim = 0.18;
-      }
-      function rngBurst(sim, x, y, colors, n, power) {
-        for (var i = 0; i < n; i++) {
-          var a = Math.random() * Math.PI * 2;
-          var sp = (40 + Math.random() * 130) * power;
-          sim.particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, t: 0, life: 0.35 + Math.random() * 0.3, color: colors[i % colors.length], r: 2 + Math.random() * 3 });
-        }
-      }
-      function rngStep(dt) {
-        var sim = rng.sim;
-        var input = rng.input;
-        var playing = rng.phase === "play" && !sim.over;
-        if (rng.phase === "play") {
-          sim.elapsed += dt;
-          if (sim.elapsed >= RANGE_TIME_SEC && !sim.over) {
-            sim.over = true;
-            sim.overT = 0.9;
-            sim.banner = T("終了！");
-            sim.bannerT = 0.9;
-            rng.input = { left: false, right: false, jump: false, bow: false };
-            input = rng.input;
-          }
-        }
-        if (sim.over) {
-          sim.overT -= dt;
-          if (sim.overT <= 0) { rngFinishRun(); return; }
-        }
-        if (sim.bannerT > 0) sim.bannerT -= dt;
-        if (sim.chargeFlashT > 0) sim.chargeFlashT -= dt;
-        if (sim.shootAnim > 0) sim.shootAnim -= dt;
-        if (sim.fireCd > 0) sim.fireCd -= dt;
-        if (playing) {
-          rngDirector(sim, dt);
-          var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          sim.kx = Math.max(36, Math.min(430, sim.kx + move * 246 * dt));
-          if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
-          if (input.jump && sim.onGround) { sim.vy = 782; sim.onGround = false; RA.sfx.jump(); }
-          if (!sim.onGround) {
-            if (!input.jump && sim.vy > 270) sim.vy = 270;
-            sim.vy -= 1950 * dt;
-            sim.ky += sim.vy * dt;
-            if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
-          }
-          if (input.bow) {
-            sim.chargeT += dt;
-            var stage = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
-            if (stage > sim.chargeStage) {
-              sim.chargeStage = stage;
-              if (stage === 1) RA.sfx.charge();
-              if (stage === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
-            }
-          } else if (sim.chargeT > 0) {
-            var level = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
-            if (sim.fireCd <= 0) rngFireArrow(sim, level);
-            sim.chargeT = 0;
-            sim.chargeStage = 0;
-          }
-        }
-        sim.targets.forEach(function (t) {
-          t.age += dt;
-          if (t.kind === "vert") t.y = t.by + Math.sin(t.phase + t.age * t.speed) * t.amp;
-          else if (t.kind === "horiz") t.x = t.bx + Math.sin(t.phase + t.age * t.speed) * t.amp;
-        });
-        sim.targets = sim.targets.filter(function (t) { return t.age < t.life; });
-        var deadArrows = [];
-        sim.arrows.forEach(function (a) {
-          var px = a.x, py = a.y;
-          a.vy += a.grav * dt;
-          a.x += a.vx * dt;
-          a.y += a.vy * dt;
-          a.life -= dt;
-          if (a.level >= 1) { a.trail.push({ x: a.x, y: a.y }); if (a.trail.length > 14) a.trail.shift(); }
-          var dead = a.life <= 0 || a.x > RANGE_W + 30 || a.y > RANGE_GY + 6;
-          if (a.level === 2 && a.x - a.spawnX > RANGE_W / 2) dead = true;
-          for (var ti = 0; ti < sim.targets.length; ti++) {
-            var t = sim.targets[ti];
-            if (a.hits[t.id]) continue;
-            var d = Math.min(Math.hypot(px - t.x, py - t.y), Math.hypot(a.x - t.x, a.y - t.y));
-            if (d > t.r) continue;
-            a.hits[t.id] = true;
-            var hitCount = Object.keys(a.hits).length;
-            var ring = d <= t.r * 0.36 ? 0 : d <= t.r * 0.68 ? 1 : 2;
-            var pts = t.gold ? [300, 150, 80][ring] : [100, 60, 30][ring];
-            var bonus = a.pierce && hitCount > 1 ? RANGE_PIERCE_BONUS : 0;
-            sim.score += pts + bonus;
-            sim.hits += 1;
-            sim.bestPierce = Math.max(sim.bestPierce, hitCount);
-            sim.popups.push({ x: t.x, y: t.y - t.r - 6, t: 0, pts: pts + bonus, bonus: bonus, gold: t.gold });
-            rngBurst(sim, t.x, t.y, t.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
-            RA.sfx.coin();
-            sim.targets.splice(ti, 1);
-            ti--;
-            if (!a.pierce) { dead = true; break; }
-          }
-          if (dead) deadArrows.push(a);
-        });
-        if (deadArrows.length) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
-        sim.popups.forEach(function (p) { p.t += dt; });
-        sim.popups = sim.popups.filter(function (p) { return p.t < 0.85; });
-        sim.particles.forEach(function (p) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; });
-        sim.particles = sim.particles.filter(function (p) { return p.t < p.life; });
-      }
-      function rngDrawTarget(c, t, now) {
-        var pop = t.age < 0.18 ? 0.55 + (t.age / 0.18) * 0.45 : 1;
-        var fade = t.age > t.life - 0.6 ? Math.max(0, (t.life - t.age) / 0.6) : 1;
-        c.save();
-        c.globalAlpha = fade;
-        c.translate(t.x, t.y);
-        c.scale(pop, pop);
-        c.fillStyle = "rgba(24,32,14,0.16)";
-        c.beginPath();
-        c.ellipse(0, RANGE_GY - t.y + 10, t.r * 0.85, 5, 0, 0, Math.PI * 2);
-        c.fill();
-        if (t.gold) { c.shadowColor = "rgba(242, 193, 78, 0.9)"; c.shadowBlur = 16 + Math.sin(now * 6) * 5; }
-        var rings = t.gold ? [[1, "#ffe9a8"], [0.68, "#f2c14e"], [0.36, "#fff6d8"]] : [[1, "#f7f1de"], [0.68, "#d84a35"], [0.36, "#f2c14e"]];
-        rings.forEach(function (rk) {
-          c.beginPath();
-          c.arc(0, 0, t.r * rk[0], 0, Math.PI * 2);
-          c.fillStyle = rk[1];
-          c.fill();
-          c.shadowBlur = 0;
-          c.lineWidth = 2;
-          c.strokeStyle = t.gold ? "#a97b1e" : "rgba(38,35,28,0.5)";
-          c.stroke();
-        });
-        c.beginPath();
-        c.arc(0, 0, 3.2, 0, Math.PI * 2);
-        c.fillStyle = t.gold ? "#d9a441" : "#a92c1e";
-        c.fill();
-        if (t.gold) {
-          for (var i = 0; i < 2; i++) {
-            var ph = (now * 1.4 + i * 0.5) % 1;
-            var ang = i * 2.2 + 0.6;
-            c.save();
-            c.translate(Math.cos(ang) * t.r * 1.05, Math.sin(ang) * t.r * 1.05);
-            c.rotate(ph * 1.2);
-            c.globalAlpha = fade * Math.sin(ph * Math.PI) * 0.95;
-            c.fillStyle = "#fff3cf";
-            var s = 5 + ph * 3;
-            c.beginPath();
-            c.moveTo(0, -s); c.lineTo(s * 0.28, -s * 0.28); c.lineTo(s, 0); c.lineTo(s * 0.28, s * 0.28);
-            c.lineTo(0, s); c.lineTo(-s * 0.28, s * 0.28); c.lineTo(-s, 0); c.lineTo(-s * 0.28, -s * 0.28);
-            c.closePath();
-            c.fill();
-            c.restore();
-          }
-        }
-        c.restore();
-      }
-      function rngDraw(now) {
-        if (!rng) return;
-        var canvas = $("rng-canvas");
-        var wrap = $("rng-stage");
-        if (!canvas || !wrap) return;
-        var ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        var cw = wrap.clientWidth, ch = wrap.clientHeight;
-        if (cw === 0 || ch === 0) return;
-        var dpr = Math.min(2, window.devicePixelRatio || 1);
-        var bw = Math.round(cw * dpr), bh = Math.round(ch * dpr);
-        if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
-        var c = ctx;
-        c.setTransform(1, 0, 0, 1, 0, 0);
-        var sky = c.createLinearGradient(0, 0, 0, bh);
-        sky.addColorStop(0, "#79bfe0"); sky.addColorStop(0.7, "#a8d3e8"); sky.addColorStop(1, "#cfe3c0");
-        c.fillStyle = sky;
-        c.fillRect(0, 0, bw, bh);
-        var scale = Math.min(cw / RANGE_W, ch / RANGE_H);
-        c.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (cw - RANGE_W * scale) / 2, dpr * (ch - RANGE_H * scale) / 2);
-        var sim = rng.sim;
-        c.fillStyle = "rgba(102, 112, 76, 0.35)";
-        c.beginPath();
-        c.ellipse(240, RANGE_GY + 6, 330, 92, 0, Math.PI, Math.PI * 2);
-        c.ellipse(760, RANGE_GY + 6, 380, 120, 0, Math.PI, Math.PI * 2);
-        c.fill();
-        var ground = c.createLinearGradient(0, RANGE_GY, 0, RANGE_H + 160);
-        ground.addColorStop(0, "#8fae62"); ground.addColorStop(1, "#66704c");
-        c.fillStyle = ground;
-        c.fillRect(-80, RANGE_GY, RANGE_W + 160, RANGE_H - RANGE_GY + 200);
-        c.fillStyle = "rgba(38,35,28,0.18)";
-        c.fillRect(-80, RANGE_GY, RANGE_W + 160, 3);
-        c.fillStyle = "rgba(90, 66, 38, 0.5)";
-        for (var fx = 492; fx <= 940; fx += 64) c.fillRect(fx, RANGE_GY - 8, 5, 10);
-        sim.targets.forEach(function (t) { rngDrawTarget(c, t, now); });
-        sim.arrows.forEach(function (a) {
-          var ang = Math.atan2(a.vy, a.vx);
-          if (a.level >= 1 && a.trail.length > 1) {
-            c.save();
-            c.lineCap = "round";
-            for (var i = a.trail.length - 1; i > 0; i--) {
-              var p0 = a.trail[i], p1 = a.trail[i - 1];
-              var k = 1 - i / a.trail.length;
-              c.globalAlpha = (a.level === 2 ? 0.05 + k * 0.4 : 0.04 + k * 0.3);
-              c.strokeStyle = a.level === 2 ? "#f2c14e" : "#ffd97a";
-              c.lineWidth = a.level === 2 ? 1.2 + k * 8 : 0.9 + k * 4;
-              c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.stroke();
-            }
-            c.restore();
-          }
-          c.save();
-          c.translate(a.x, a.y);
-          c.rotate(ang);
-          if (a.level === 2) {
-            var img = rngSpr("light");
-            c.shadowColor = "rgba(242, 193, 78, 0.95)";
-            c.shadowBlur = 14;
-            if (img && img.complete && img.naturalWidth > 0) {
-              var w = 54, h = (w * img.naturalHeight) / img.naturalWidth;
-              c.drawImage(img, -w / 2, -h / 2, w, h);
-            } else {
-              c.fillStyle = "#f2c14e";
-              c.beginPath(); c.moveTo(14, 0); c.lineTo(-8, -4); c.lineTo(-8, 4); c.closePath(); c.fill();
-            }
-          } else {
-            c.strokeStyle = a.level === 1 ? "#8a5a22" : "#5d4a2a";
-            c.lineWidth = a.level === 1 ? 3.4 : 2.6;
-            c.beginPath(); c.moveTo(-13, 0); c.lineTo(9, 0); c.stroke();
-            c.fillStyle = a.level === 1 ? "#ffe9a8" : "#e8e2d0";
-            c.beginPath(); c.moveTo(16, 0); c.lineTo(6, -4.4); c.lineTo(6, 4.4); c.closePath(); c.fill();
-            c.fillStyle = a.level === 1 ? "#ffd97a" : "#c8402f";
-            c.beginPath(); c.moveTo(-13, 0); c.lineTo(-19, -5); c.lineTo(-17, 0); c.lineTo(-19, 5); c.closePath(); c.fill();
-          }
-          c.restore();
-        });
-        var feetY = RANGE_GY - sim.ky;
-        var input = rng.input;
-        var moving = sim.onGround && (input.left || input.right) && rng.phase === "play";
-        var poseName = "idle0";
-        if (sim.shootAnim > 0) poseName = "shoot";
-        else if (sim.chargeT > 0.04 && !moving) poseName = sim.chargeT >= RANGE_CHARGE_1 ? "aim" : "draw";
-        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
-        else if (moving) poseName = ["run0", "run1", "run2", "run1"][Math.floor(sim.walkPhase / (Math.PI / 2)) % 4];
-        else poseName = Math.floor(now / 0.55) % 2 === 0 ? "idle0" : "idle1";
-        c.fillStyle = "rgba(24,32,14,0.28)";
-        c.beginPath();
-        c.ellipse(sim.kx, RANGE_GY + 4, 15, 4.5, 0, 0, Math.PI * 2);
-        c.fill();
-        var kImg = rngSpr(poseName);
-        if (kImg && kImg.complete && kImg.naturalWidth > 0) {
-          var kh = 92, kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
-          c.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
-        }
-        if (sim.chargeT > 0.02) {
-          var stage2 = sim.chargeT >= RANGE_CHARGE_2 ? 2 : sim.chargeT >= RANGE_CHARGE_1 ? 1 : 0;
-          c.save();
-          c.beginPath();
-          c.arc(sim.kx, feetY - 48, 27, 0, Math.PI * 2);
-          c.strokeStyle = "rgba(251,248,239,0.5)";
-          c.lineWidth = 3.5;
-          c.stroke();
-          c.beginPath();
-          c.arc(sim.kx, feetY - 48, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, sim.chargeT / RANGE_CHARGE_2));
-          c.strokeStyle = stage2 === 2 ? "#f2c14e" : stage2 === 1 ? "#ffd97a" : "#fbf8ef";
-          if (stage2 === 2) { c.shadowColor = "rgba(242, 193, 78, 0.95)"; c.shadowBlur = 10; }
-          c.lineWidth = 3.5;
-          c.stroke();
-          c.restore();
-        }
-        if (sim.chargeFlashT > 0) {
-          c.save();
-          c.globalAlpha = Math.min(1, sim.chargeFlashT / 0.4);
-          c.font = "900 17px " + RANGE_SANS;
-          c.textAlign = "center";
-          c.lineWidth = 4;
-          c.strokeStyle = "rgba(251,248,239,0.85)";
-          var label = T("光の矢 チャージ完了！");
-          c.strokeText(label, sim.kx + 30, feetY - 116);
-          c.fillStyle = "#a97b1e";
-          c.fillText(label, sim.kx + 30, feetY - 116);
-          c.restore();
-        }
-        sim.particles.forEach(function (p) {
-          c.save();
-          c.globalAlpha = Math.max(0, 1 - p.t / p.life);
-          c.fillStyle = p.color;
-          c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
-          c.restore();
-        });
-        sim.popups.forEach(function (p) {
-          var k = p.t / 0.85;
-          c.save();
-          c.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
-          c.font = "900 22px " + RANGE_SANS;
-          c.textAlign = "center";
-          var y = p.y - k * 36;
-          c.lineWidth = 5;
-          c.strokeStyle = "rgba(251,248,239,0.9)";
-          c.strokeText("+" + p.pts, p.x, y);
-          c.fillStyle = p.gold ? "#a97b1e" : "#26231c";
-          c.fillText("+" + p.pts, p.x, y);
-          if (p.bonus > 0) {
-            c.font = "900 14px " + RANGE_SANS;
-            c.lineWidth = 4;
-            var bl = T("貫通+{n}", { n: p.bonus });
-            c.strokeText(bl, p.x, y + 19);
-            c.fillStyle = "#b5443c";
-            c.fillText(bl, p.x, y + 19);
-          }
-          c.restore();
-        });
-        if (sim.bannerT > 0 && sim.banner) {
-          var bk = sim.bannerT / 0.75;
-          c.save();
-          c.globalAlpha = Math.min(1, bk * 1.6);
-          c.font = "900 54px " + RANGE_SANS;
-          c.textAlign = "center";
-          var bs = 1 + Math.max(0, bk - 0.8) * 1.4;
-          c.translate(RANGE_W / 2, 190);
-          c.scale(bs, bs);
-          c.lineWidth = 9;
-          c.strokeStyle = "rgba(251,248,239,0.9)";
-          c.strokeText(sim.banner, 0, 0);
-          c.fillStyle = "#26231c";
-          c.fillText(sim.banner, 0, 0);
-          c.restore();
-        }
-      }
-      document.querySelectorAll(".rng-btn").forEach(function (btn) {
-        var key = btn.getAttribute("data-rng");
-        var set = function (v) { return function (e) { if (e) e.preventDefault(); if (rng) rng.input[key] = v; }; };
-        btn.addEventListener("pointerdown", set(true));
-        btn.addEventListener("pointerup", set(false));
-        btn.addEventListener("pointerleave", set(false));
-        btn.addEventListener("pointercancel", set(false));
-        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-      });
       $("rng-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       /* ----- にんじんスロット (coin slot machine) ----- */
-      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "carrot", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "carrot", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
+      /* The classic machine (synced from the main build,
+         2026-12-02): pull the lever on the right (drag it down
+         or tap it), three reels blur-spin, each stop lands with
+         a clunk and a little shake. Five lines pay — top,
+         middle, bottom and both diagonals — and a lit line
+         glows over the window. When two stopped reels can still
+         complete a line, the machine calls リーチ！: the call,
+         the chime, and the last reel's stop stretches into a
+         long slow-down. Three crystal shards down the MIDDLE
+         line are the BIG BONUS: fanfare, a coin shower, and
+         three free spins that never count as plays. The reel
+         strip and the per-line table are the main build's
+         exactly; the honest return is the same ≈88.1%
+         (computed over every stop combination and every line,
+         the free-spin chain included).
+         Money still moves through the shell's wallet token:
+         the fee is banked out before the spin, the payout
+         lands exactly once at the settle. */
       var SLOT_BET = 10;
-      var SLOT_IMG = { shard: "assets/f38a69197fc4e14e.png", star: "assets/f520ea2503d0c871.png", carrot: "assets/62d83c3c8bd31b24.png", coin: "assets/30d00cf2496af518.png", heart: "assets/2758cc5287e84a00.png", slime: "assets/36bf98feaaf408d3.png" };
-      var SLOT_LABEL = { shard: "クリスタルのかけら", star: "星", carrot: "にんじん", coin: "コイン", heart: "ハート", slime: "スライム" };
-      var SLOT_TRIPLE = { shard: 300, star: 100, carrot: 50, coin: 40, heart: 35, slime: 30 };
-      var SLOT_PAIR = 5;
-      var SLOT_TICK_MS = [55, 48, 42];
+      var SLOT_PAYOUTS = { shard: 300, star: 110, coin: 70, heart: 50, slime: 40, carrot: 9 };
+      var SLOT_PAIR_PAY = 5;
+      var SLOT_PAIR_KINDS = { star: true, shard: true };
+      /* the five paylines as (row, reel) triples */
+      var SLOT_LINES = [
+        [[0, 0], [0, 1], [0, 2]],
+        [[1, 0], [1, 1], [1, 2]],
+        [[2, 0], [2, 1], [2, 2]],
+        [[0, 0], [1, 1], [2, 2]],
+        [[2, 0], [1, 1], [0, 2]]
+      ];
+      /* One physical strip, the same on all three reels (each
+         reel starts at its own offset) — the main build's
+         strip exactly: carrot 16, coin 6, heart 4, slime 3,
+         star 2, shard 2 over 33 stops. */
+      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "carrot", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "carrot", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
+      var SLOT_SYMBOLS = {
+        carrot: { img: "assets/62d83c3c8bd31b24.png", labelKey: "にんじん" },
+        slime: { img: "assets/36bf98feaaf408d3.png", labelKey: "スライム" },
+        coin: { img: "assets/30d00cf2496af518.png", labelKey: "コイン" },
+        heart: { img: "assets/2758cc5287e84a00.png", labelKey: "ハート" },
+        star: { img: "assets/f520ea2503d0c871.png", labelKey: "星" },
+        shard: { img: "assets/f38a69197fc4e14e.png", labelKey: "クリスタルのかけら" }
+      };
+      var SLOT_STEP_MS = 70;
+      var SLOT_STOP_DELAYS = [1400, 2100, 2800];
       var SLOT_DECEL_MS = [85, 130, 195, 285];
+      var SLOT_DECEL_REACH_MS = [110, 165, 235, 325, 445, 600];
+      /* The winning-line overlay's geometry, matched to this
+         shell's window: three gapless reel columns (centres at
+         50 / 150 / 250 of 300) and three 54px rows (centres at
+         27 / 81 / 135 of 162). */
+      var SLOT_LINE_POINTS = ["50,27 150,27 250,27", "50,81 150,81 250,81", "50,135 150,135 250,135", "50,27 150,81 250,135", "50,135 150,81 250,27"];
+      function sltSym(reel, idx) {
+        void reel;
+        return SLOT_STRIP[((idx % SLOT_STRIP.length) + SLOT_STRIP.length) % SLOT_STRIP.length];
+      }
+      function sltRowOf(reel, idx) { return [sltSym(reel, idx - 1), sltSym(reel, idx), sltSym(reel, idx + 1)]; }
+      /* The five-line price of a stopped grid (grid[reel][row]):
+         every line pays independently — three of a kind at the
+         table, or a paid pair (star / shard only) wherever the
+         two sit on the line. The jackpot is the MIDDLE line's
+         three shards, which ALSO pays its 300 like any line. */
+      function sltPrice(grid) {
+        var total = 0;
+        var winLines = [];
+        SLOT_LINES.forEach(function (cells, li) {
+          var kinds = cells.map(function (c) { return grid[c[1]][c[0]]; });
+          var a = kinds[0], b = kinds[1], cc = kinds[2];
+          if (a === b && b === cc) {
+            total += SLOT_PAYOUTS[a];
+            winLines.push(li);
+          } else if (SLOT_PAIR_KINDS[a] && (a === b || a === cc)) {
+            total += SLOT_PAIR_PAY;
+            winLines.push(li);
+          } else if (SLOT_PAIR_KINDS[b] && b === cc) {
+            total += SLOT_PAIR_PAY;
+            winLines.push(li);
+          }
+        });
+        var jackpot = grid[0][1] === "shard" && grid[1][1] === "shard" && grid[2][1] === "shard";
+        return { total: total, winLines: winLines, jackpot: jackpot };
+      }
+      /* リーチ: with two reels stopped, could the third still
+         complete a line? Any line whose two stopped symbols
+         agree (and whose third cell is on the spinning reel)
+         qualifies — the same pair that pays 5, or two of a
+         three-of-a-kind. */
+      function sltReachCheck(stoppedIdx) {
+        for (var li = 0; li < SLOT_LINES.length; li++) {
+          var cells = SLOT_LINES[li];
+          var stoppedKinds = [];
+          var spinningReel = -1;
+          for (var ci = 0; ci < cells.length; ci++) {
+            var row = cells[ci][0], reel = cells[ci][1];
+            if (stoppedIdx[reel] !== null && stoppedIdx[reel] !== undefined) {
+              stoppedKinds.push(sltRowOf(reel, stoppedIdx[reel])[row]);
+            } else spinningReel = reel;
+          }
+          if (spinningReel >= 0 && stoppedKinds.length === 2 && stoppedKinds[0] === stoppedKinds[1]) return true;
+        }
+        return false;
+      }
       var slt = null;
-      function sltLater(fn, ms) { var id = setTimeout(fn, ms); if (slt) slt.timers.push(id); return id; }
+      function sltLater(fn, ms) {
+        var id = setTimeout(fn, ms);
+        if (slt) slt.timers.push(id);
+        return id;
+      }
       function sltClearTimers() {
         if (!slt) return;
         slt.timers.forEach(function (t) { clearTimeout(t); });
+        slt.autoTimers.forEach(function (t) { clearTimeout(t); });
         slt.timers = [];
-        slt.spinTimers.forEach(function (t) { if (t !== null) clearTimeout(t); });
+        slt.autoTimers = [];
+        slt.spinTimers.forEach(function (t) { if (t) clearInterval(t); });
         slt.spinTimers = [null, null, null];
       }
       function openSlot() {
         closeSamurai(); closeRange(); closePinball();
-        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null };
+        slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, leverPull: false, leverSnapping: false, shaking: [false, false, false] };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
       }
       function closeSlot() {
         if (slt) {
-          /* Leaving mid-spin settles the paid play as a loss —
-             the fee was already banked out, so the play is
-             counted and closed exactly once (never re-priced). */
+          /* Leaving mid-spin settles the play as a loss — the
+             fee was already banked out, so a paid play is
+             counted and closed exactly once (never re-priced);
+             a free spin in flight simply ends. */
           if (slt.phase === "spinning" && slt.token && !slt.token.added) {
-            miniOf().slotPlays += 1;
+            if (!slt.freeSpin) miniOf().slotPlays += 1;
             walletSettlePlay(slt.token, 0);
           }
           sltClearTimers();
@@ -10739,205 +11333,369 @@
         }
         $("ov-mini-slot").classList.add("hidden");
       }
+      function sltGrid() {
+        return [0, 1, 2].map(function (r) { return sltRowOf(r, slt.idx[r]); });
+      }
       function sltStatsLine() {
         var m = miniOf();
-        if (slt && slt.outcome) return T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) });
-        return m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
-      }
-      function sltPaintReel(i) {
-        var reel = $("slt-body").querySelector('[data-reel="' + i + '"]');
-        if (!reel || !slt) return;
-        var idx = slt.idx[i];
-        var cur = SLOT_STRIP[idx % SLOT_STRIP.length];
-        var prev = SLOT_STRIP[(idx + SLOT_STRIP.length - 1) % SLOT_STRIP.length];
-        var next = SLOT_STRIP[(idx + 1) % SLOT_STRIP.length];
-        var imgs = reel.querySelectorAll("img");
-        if (imgs[0]) imgs[0].src = SLOT_IMG[prev];
-        if (imgs[1]) { imgs[1].src = SLOT_IMG[cur]; imgs[1].alt = T(SLOT_LABEL[cur]); }
-        if (imgs[2]) imgs[2].src = SLOT_IMG[next];
-        var btn = $("slt-body").querySelector('[data-stop="' + i + '"]');
-        if (btn) btn.disabled = slt.state[i] !== "spin";
+        var base = m.slotPlays > 0 ? T("プレイ {n}回 ・ 最大当選 {m} コイン", { n: m.slotPlays, m: fmtNum(m.slotBest) }) : T("まだ遊んでいません");
+        return m.slotFree > 0 ? base + " ・ " + T("フリースピン あと{n}回", { n: m.slotFree }) : base;
       }
       function sltRender() {
         if (!slt) return;
         var body = $("slt-body");
         var bal = walletBalance();
-        var reelsHtml = "";
-        for (var i = 0; i < 3; i++) {
-          reelsHtml += '<div class="slt-reel" data-reel="' + i + '" role="button" aria-label="' + escHtml(T("リール{n}を止める", { n: i + 1 })) + '">' +
-            '<span class="cell above side"><img alt="" draggable="false" /></span>' +
-            '<span class="cell main"><img alt="" draggable="false" /></span>' +
-            '<span class="cell below side"><img alt="" draggable="false" /></span></div>';
+        var freeAvail = miniOf().slotFree > 0;
+        var reelsHtml = [0, 1, 2].map(function (r) {
+          var rows = sltRowOf(r, slt.idx[r]);
+          var cls = "slt-reel st-" + slt.state[r] + (slt.shaking[r] ? " shaking" : "");
+          return '<div class="' + cls + '" data-reel="' + r + '" role="button" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '">' + rows.map(function (k, ri) {
+            return '<span class="slt-cell' + (ri === 1 ? " mid" : "") + '"><img src="' + SLOT_SYMBOLS[k].img + '" alt="' + (ri === 1 ? escHtml(T(SLOT_SYMBOLS[k].labelKey)) : "") + '" draggable="false" /></span>';
+          }).join("") + "</div>";
+        }).join("");
+        var stopsHtml = [0, 1, 2].map(function (r) {
+          return '<button type="button" class="slt-stop" data-slt-stop="' + r + '" aria-label="' + escHtml(T("リール{n}を止める", { n: r + 1 })) + '" ' + (slt.state[r] === "spin" ? "" : "disabled") + ">" + escHtml(T("とめる")) + "</button>";
+        }).join("");
+        var winOverlay = "";
+        if (slt.phase === "result" && slt.outcome && slt.winLines.length) {
+          winOverlay = '<svg class="slt-lines" viewBox="0 0 300 162" preserveAspectRatio="none" aria-hidden="true">' +
+            slt.winLines.map(function (li) { return '<polyline points="' + SLOT_LINE_POINTS[li] + '" />'; }).join("") + "</svg>";
         }
-        var stopsHtml = "";
-        for (var j = 0; j < 3; j++) {
-          stopsHtml += '<button type="button" class="slt-stop" data-stop="' + j + '" aria-label="' + escHtml(T("リール{n}を止める", { n: j + 1 })) + '" disabled>' + escHtml(T("とめる")) + "</button>";
+        var msg = "";
+        if (slt.phase === "ready") {
+          msg = freeAvail
+            ? '<p class="slt-msg win">' + escHtml(T("フリースピン あと{n}回", { n: miniOf().slotFree })) + "</p>"
+            : bal >= SLOT_BET
+              ? '<p class="slt-msg sub" style="font-weight:700;line-height:1.6">' + escHtml(T("1プレイ10コイン（フリースピンは無料）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、上・中・下＋斜め2本の5ラインで絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>"
+              : '<p class="slt-msg">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>";
+        } else if (slt.phase === "spinning") {
+          msg = slt.reach
+            ? '<p class="slt-msg reach" aria-live="polite">' + escHtml(T("リーチ！")) + "</p>"
+            : '<p class="slt-msg">' + escHtml(T("スピン中…")) + "</p>";
+        } else if (slt.phase === "result" && slt.outcome) {
+          if (slt.outcome.jackpot) {
+            msg = '<p class="slt-msg win big">BIG BONUS</p>' +
+              '<p class="slt-msg win">' + escHtml(T("当選 {n} コイン！", { n: fmtNum(slt.outcome.payout) })) +
+              ' <span class="slt-lines-chip" style="background:#b5443c;color:#fbf8ef">' + escHtml(T("フリースピン {n}回ゲット！", { n: 3 })) + "</span></p>";
+          } else if (slt.outcome.payout > 0) {
+            msg = '<p class="slt-msg win">' + escHtml(T("当選 {n} コイン！", { n: fmtNum(slt.outcome.payout) })) +
+              (slt.winLines.length > 1 ? ' <span class="slt-lines-chip">' + escHtml(T("{n}ライン当選！", { n: slt.winLines.length })) + "</span>" : "") + "</p>";
+          } else {
+            msg = '<p class="slt-msg">' + escHtml(T("はずれ…")) + "</p>";
+          }
+          msg += '<p class="slt-balance-line">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(slt.token ? slt.token.before : 0), b: fmtNum(slt.outcome.walletAfter) })) + "</p>";
+          if (slt.freeSpin) msg += '<p class="slt-msg sub">' + escHtml(T("フリースピン中！")) + "</p>";
+          if (slt.outcome.isBest && slt.outcome.payout > 0) msg += '<p class="slt-newbest"><span class="mini-newbest">' + escHtml(T("最大当選更新！")) + "</span></p>";
+        } else if (slt.phase === "error") {
+          msg = '<p class="mini-fail" role="alert" style="text-align:center">' + escHtml(T("記録を保存できませんでした")) + "</p>";
         }
+        var canSpin = (slt.phase === "ready" || slt.phase === "result") && (freeAvail || bal >= SLOT_BET);
+        var leverCls = "slt-lever" + (slt.leverPull ? " pulled" : "") + (slt.leverSnapping ? " snapping" : "") + (canSpin ? "" : " off");
         var under = "";
         if (slt.phase === "ready") {
-          under = '<p class="mp-sub" style="margin-top:0.75rem">' + escHtml(T("1プレイ10コイン。スピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>" +
-            (bal >= SLOT_BET
-              ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(T("スピン（{n}コイン）", { n: SLOT_BET })) + "</button>"
-              : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
-            '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
+          under = (canSpin
+            ? '<button type="button" class="mini-big-btn" id="slt-spin" style="background:#b5443c" aria-label="' + escHtml(T("にんじんスロットをはじめる")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("スピン（{n}コイン）", { n: SLOT_BET })) + "</button>"
+            : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
             (slt.failure ? '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>" : "");
         } else if (slt.phase === "spinning") {
-          under = '<p class="sam-note" aria-live="polite">' + escHtml(T("スピン中…")) + "</p>";
-        } else {
-          var o = slt.outcome;
-          if (o) {
-            under = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-again" ' + (o.walletAfter < SLOT_BET ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度スピン")) + '">' + escHtml(T("もう一度スピン")) + "</button>" +
-              '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
-              (o.walletAfter < SLOT_BET ? '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>" : "");
-          } else if (slt.failure) {
-            under = '<p class="mini-fail" role="alert">' + escHtml(slt.failure) + "</p>" +
-              '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-retry">' + escHtml(T("もう一度送る")) + "</button>" +
-              '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>";
-          }
+          under = '<button type="button" class="mini-big-btn" disabled style="opacity:0.55">' + escHtml(T("スピン中…")) + "</button>";
+        } else if (slt.phase === "result" && slt.outcome) {
+          var canAgain = freeAvail || slt.outcome.walletAfter >= SLOT_BET;
+          under = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-again" ' + (canAgain ? "" : "disabled") + ' aria-label="' + escHtml(T("もう一度スピン")) + '">' + escHtml(freeAvail ? T("フリースピン（あと{n}回）", { n: miniOf().slotFree }) : T("もう一度スピン")) + "</button>" +
+            '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
+            (canAgain ? "" : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>");
+        } else if (slt.phase === "error") {
+          under = '<div class="mini-btn-row"><button type="button" class="btn primary" id="slt-retry">' + escHtml(T("もう一度送る")) + "</button>" +
+            '<button type="button" class="btn" id="slt-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>";
         }
-        var payRows = ["shard", "star", "carrot", "coin", "heart", "slime"].map(function (sym) {
-          return '<li><img src="' + SLOT_IMG[sym] + '" alt="" draggable="false" /><span>' + escHtml(T(SLOT_LABEL[sym])) + " ×3</span><b>" + SLOT_TRIPLE[sym] + "</b></li>";
+        var payRows = ["shard", "star", "coin", "heart", "slime", "carrot"].map(function (k) {
+          return '<li><img src="' + SLOT_SYMBOLS[k].img + '" alt="" draggable="false" /><span>' + escHtml(T(SLOT_SYMBOLS[k].labelKey)) + " ×3</span><b>" + SLOT_PAYOUTS[k] + "</b></li>";
         }).join("");
         body.innerHTML =
-          '<div class="mini-panel"><div style="display:flex;align-items:center;justify-content:center;gap:0.5rem" aria-live="polite"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" style="width:20px;height:20px;object-fit:contain" />' +
-          '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#8a6410;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p></div>" +
-          '<div class="slt-machine" id="slt-machine"><div class="slt-reels">' + reelsHtml + '</div><div class="slt-stop-row">' + stopsHtml + "</div>" +
-          '<p class="slt-result" id="slt-result" aria-live="polite"></p><p class="slt-balance" id="slt-balance"></p><p class="slt-newbest" id="slt-newbest"></p></div>' +
-          '<div id="slt-under">' + under + "</div></div>" +
-          '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + "</h3><ul>" + payRows +
-          '<li><span style="width:22px;text-align:center" aria-hidden="true">✦</span><span>' + escHtml(T("どれか2つ揃い")) + "</span><b>" + SLOT_PAIR + "</b></li></ul></div>";
-        for (var k = 0; k < 3; k++) sltPaintReel(k);
-        body.querySelectorAll("[data-stop]").forEach(function (b) {
-          b.addEventListener("click", function () { sltBeginStop(Number(b.getAttribute("data-stop"))); });
+          '<div style="display:flex;align-items:center;justify-content:center;gap:0.5rem" aria-live="polite"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" style="width:20px;height:20px;object-fit:contain" />' +
+          '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p></div>" +
+          '<div class="slt-machine"><div class="slt-layout"><div class="slt-window-wrap"><div class="slt-window">' + reelsHtml + winOverlay + "</div>" +
+          '<div class="slt-stop-row">' + stopsHtml + "</div></div>" +
+          '<div class="slt-lever-col"><div class="' + leverCls + '" id="slt-lever" role="button" aria-label="' + escHtml(T("レバーを引く")) + '"><span class="slt-lever-knob"></span><span class="slt-lever-arm"></span><span class="slt-lever-base"></span></div>' +
+          '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div>" +
+          msg +
+          '<div style="margin-top:0.6rem">' + under + "</div>" +
+          '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
+          '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + '</h3><ul>' +
+          '<li class="gold"><img src="assets/f38a69197fc4e14e.png" alt="" draggable="false" /><span>' + escHtml(T("中段のかけら×3（BIG BONUS）")) + "</span><b>300＋" + escHtml(T("フリースピン3回")) + "</b></li>" +
+          payRows +
+          '<li><img src="assets/f520ea2503d0c871.png" alt="" draggable="false" /><span>' + escHtml(T("星・かけら 2つ揃い")) + "</span><b>" + SLOT_PAIR_PAY + "</b></li>" +
+          "</ul>" +
+          '<p class="slt-pay-note">' + escHtml(T("5ライン判定（上・中・下・斜め2本）・1ラインあたり")) + "</p></div>";
+        body.querySelectorAll("[data-slt-stop]").forEach(function (btn) {
+          btn.addEventListener("click", function () { sltStopReel(Number(btn.getAttribute("data-slt-stop"))); });
         });
-        body.querySelectorAll("[data-reel]").forEach(function (r) {
-          r.addEventListener("click", function () { sltBeginStop(Number(r.getAttribute("data-reel"))); });
+        body.querySelectorAll("[data-reel]").forEach(function (el) {
+          el.addEventListener("pointerdown", function () {
+            var r = Number(el.getAttribute("data-reel"));
+            if (slt && slt.state[r] === "spin") sltStopReel(r);
+          });
         });
         var spinBtn = $("slt-spin");
-        if (spinBtn) spinBtn.addEventListener("click", function () { sltStart(); });
+        if (spinBtn) spinBtn.addEventListener("click", function () { sltSpin(); });
         var againBtn = $("slt-again");
-        if (againBtn) againBtn.addEventListener("click", function () { sltStart(); });
+        if (againBtn) againBtn.addEventListener("click", function () { sltSpin(); });
         var retryBtn = $("slt-retry");
         if (retryBtn) retryBtn.addEventListener("click", function () { sltRetrySettle(); });
         var backBtn = $("slt-back");
         if (backBtn) backBtn.addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-        if (slt.phase === "result" && slt.outcome) sltPaintResult();
+        var lever = $("slt-lever");
+        if (lever) sltWireLever(lever);
       }
-      function sltPaintResult() {
-        var o = slt.outcome;
-        var resEl = $("slt-result");
-        if (!resEl) return;
-        if (o.payout >= 300) resEl.innerHTML = '<span class="jackpot">' + escHtml(T("ジャックポット！")) + "</span>";
-        else if (o.payout > 0) resEl.innerHTML = '<span class="win">' + escHtml(T("当選 {n} コイン！", { n: fmtNum(o.payout) })) + "</span>";
-        else resEl.innerHTML = '<span class="lose">' + escHtml(T("はずれ…")) + "</span>";
-        $("slt-balance").textContent = T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(slt.token ? slt.token.before : 0), b: fmtNum(o.walletAfter) });
-        if (o.isBest && o.payout > 0) $("slt-newbest").innerHTML = '<span class="mini-newbest">' + escHtml(T("最大当選更新！")) + "</span>";
-        var statsEl = $("slt-under");
-        if (o.triple) {
-          $("slt-body").querySelectorAll(".slt-reel").forEach(function (r) { r.classList.add("win"); });
-        }
-        if (o.payout >= 300) {
-          var machine = $("slt-machine");
-          if (machine) machine.classList.add("shake");
-        }
-        void statsEl;
-      }
-      function sltPrice(symbols) {
-        if (symbols[0] === symbols[1] && symbols[1] === symbols[2]) return { payout: SLOT_TRIPLE[symbols[0]], triple: true };
-        if (symbols[0] === symbols[1] || symbols[1] === symbols[2] || symbols[0] === symbols[2]) return { payout: SLOT_PAIR, triple: false };
-        return { payout: 0, triple: false };
-      }
-      function sltStart() {
-        if (!slt || slt.phase === "spinning") return;
-        RA.unlockAudio(); RA.sfx.click();
-        slt.failure = null;
-        slt.outcome = null;
-        if (walletBalance() < SLOT_BET) { sltRender(); return; }
-        var token = walletBeginPlay(SLOT_BET);
-        if (!token) { slt.failure = T("記録を保存できませんでした"); sltRender(); return; }
-        slt.token = token;
-        RA.sfx.coin();
-        sltBeginReels();
-      }
-      function sltBeginReels() {
-        slt.stopped = 0;
-        slt.idx = slt.idx.map(function () { return Math.floor(Math.random() * SLOT_STRIP.length); });
-        slt.state = ["spin", "spin", "spin"];
-        slt.phase = "spinning";
-        sltRender();
-        for (var i = 0; i < 3; i++) {
-          (function (reel) {
-            var loop = function () {
-              if (!slt || slt.state[reel] !== "spin") return;
-              slt.idx[reel] = (slt.idx[reel] + 1) % SLOT_STRIP.length;
-              sltPaintReel(reel);
-              slt.spinTimers[reel] = setTimeout(loop, SLOT_TICK_MS[reel]);
-            };
-            slt.spinTimers[reel] = setTimeout(loop, SLOT_TICK_MS[reel]);
-            sltLater(function () { sltBeginStop(reel); }, 2400 + reel * 900);
-          })(i);
-        }
-      }
-      function sltBeginStop(i) {
-        if (!slt || slt.state[i] !== "spin") return;
-        RA.sfx.click();
-        slt.state[i] = "stopping";
-        if (slt.spinTimers[i] !== null) { clearTimeout(slt.spinTimers[i]); slt.spinTimers[i] = null; }
-        sltPaintReel(i);
-        var delay = 0;
-        SLOT_DECEL_MS.forEach(function (step, k) {
-          delay += step;
+      /* The lever (mirrors the main build): pull it down at
+         least 24px, or simply tap it; the machine starts as it
+         reaches the bottom, and the lever snaps back with a
+         spring. A 600ms guard swallows the click a tap also
+         fires, so one pull is always one spin. */
+      function sltWireLever(lever) {
+        var startY = null;
+        var lastPullAt = 0;
+        var pull = function () {
+          var now = performance.now();
+          if (now - lastPullAt < 600) return;
+          lastPullAt = now;
+          if (!slt || (slt.phase !== "ready" && slt.phase !== "result")) return;
+          if (!(miniOf().slotFree > 0 || walletBalance() >= SLOT_BET)) return;
+          slt.leverPull = true;
+          slt.leverSnapping = false;
+          lever.classList.add("pulled");
+          lever.classList.remove("snapping");
+          RA.sfx.leverPull();
           sltLater(function () {
             if (!slt) return;
-            slt.idx[i] = (slt.idx[i] + 1) % SLOT_STRIP.length;
-            sltPaintReel(i);
-            if (k === SLOT_DECEL_MS.length - 1) {
-              slt.state[i] = "stopped";
-              sltPaintReel(i);
-              slt.stopped += 1;
-              if (slt.stopped >= 3) sltFinishSpin();
-            }
-          }, delay);
+            slt.leverPull = false;
+            slt.leverSnapping = true;
+            var lv = $("slt-lever");
+            if (lv) { lv.classList.remove("pulled"); lv.classList.add("snapping"); }
+            sltSpin();
+            sltLater(function () {
+              if (!slt) return;
+              slt.leverSnapping = false;
+              var lv2 = $("slt-lever");
+              if (lv2) lv2.classList.remove("snapping");
+            }, 220);
+          }, 190);
+        };
+        lever.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          startY = e.clientY;
+          try { lever.setPointerCapture(e.pointerId); } catch (err) {}
         });
+        lever.addEventListener("pointermove", function (e) {
+          if (startY === null || !slt || (slt.phase !== "ready" && slt.phase !== "result")) return;
+          var dy = e.clientY - startY;
+          if (dy > 6) lever.classList.add("dragging");
+          lever.style.setProperty("--lever-dy", Math.max(0, Math.min(64, dy)) + "px");
+          if (dy >= 24) { startY = null; lever.classList.remove("dragging"); lever.style.removeProperty("--lever-dy"); pull(); }
+        });
+        var endDrag = function (e) {
+          if (startY === null) return;
+          var dy = e.clientY - startY;
+          startY = null;
+          lever.classList.remove("dragging");
+          lever.style.removeProperty("--lever-dy");
+          if (dy < 24) pull();
+        };
+        lever.addEventListener("pointerup", endDrag);
+        lever.addEventListener("pointercancel", function () { startY = null; lever.classList.remove("dragging"); lever.style.removeProperty("--lever-dy"); });
+        lever.addEventListener("click", function () { pull(); });
+      }
+      function sltSpin() {
+        if (!slt || slt.phase === "spinning") return;
+        RA.unlockAudio();
+        slt.failure = null;
+        slt.outcome = null;
+        var free = miniOf().slotFree > 0;
+        if (!free && walletBalance() < SLOT_BET) { sltRender(); return; }
+        var token = walletBeginPlay(free ? 0 : SLOT_BET);
+        if (!token) { slt.failure = T("記録を保存できませんでした"); sltRender(); return; }
+        if (free) {
+          /* the banked spin is spent as it starts; a jackpot
+             mid-spin banks three more for later */
+          progress.mini.slotFree = Math.max(0, miniOf().slotFree - 1);
+          saveProgress();
+          slt.freeSpin = true;
+        } else {
+          slt.freeSpin = false;
+          RA.sfx.coin();
+        }
+        slt.token = token;
+        slt.counted = false;
+        slt.pendingPrice = null;
+        slt.reach = false;
+        slt.winLines = [];
+        slt.stopped = 0;
+        slt.phase = "spinning";
+        slt.idx = slt.idx.map(function () { return Math.floor(Math.random() * SLOT_STRIP.length); });
+        for (var r = 0; r < 3; r++) {
+          (function (reel) {
+            slt.state[reel] = "spin";
+            slt.spinTimers[reel] = setInterval(function () {
+              if (!slt) return;
+              slt.idx[reel] = (slt.idx[reel] + 1) % SLOT_STRIP.length;
+              var el = document.querySelector('.slt-reel[data-reel="' + reel + '"]');
+              if (el) {
+                var rows = sltRowOf(reel, slt.idx[reel]);
+                var cells = el.querySelectorAll(".slt-cell img");
+                rows.forEach(function (k, i) { if (cells[i]) cells[i].src = SLOT_SYMBOLS[k].img; });
+              }
+            }, SLOT_STEP_MS);
+            var at = setTimeout(function () { sltStopReel(reel); }, SLOT_STOP_DELAYS[reel]);
+            slt.autoTimers.push(at);
+          })(r);
+        }
+        sltRender();
+      }
+      function sltStopReel(r) {
+        if (!slt || slt.phase !== "spinning" || slt.state[r] !== "spin") return;
+        /* Stopping plays out as a short deceleration — a
+           staircase of slowing steps onto the symbol the reel
+           was already going to show: the outcome never changes,
+           only the landing softens. Under リーチ the last reel
+           stretches the staircase, holding the breath. */
+        slt.state[r] = "stopping";
+        if (slt.spinTimers[r]) { clearInterval(slt.spinTimers[r]); slt.spinTimers[r] = null; }
+        var steps = slt.reach ? SLOT_DECEL_REACH_MS : SLOT_DECEL_MS;
+        var finalIdx = slt.idx[r];
+        var pos = -steps.length;
+        var advance = function () {
+          if (!slt) return;
+          pos += 1;
+          if (pos >= 0) {
+            slt.idx[r] = finalIdx;
+            slt.state[r] = "stopped";
+            slt.stopped += 1;
+            RA.sfx.reelStop();
+            slt.shaking[r] = true;
+            sltRender();
+            sltLater(function () {
+              if (!slt) return;
+              slt.shaking[r] = false;
+              var el = document.querySelector('.slt-reel[data-reel="' + r + '"]');
+              if (el) el.classList.remove("shaking");
+            }, 240);
+            if (slt.stopped === 2) sltCheckReach();
+            if (slt.stopped === 3) sltFinishSpin();
+            return;
+          }
+          slt.idx[r] = (finalIdx + pos + SLOT_STRIP.length * 2) % SLOT_STRIP.length;
+          var el = document.querySelector('.slt-reel[data-reel="' + r + '"]');
+          if (el) {
+            el.classList.remove("st-spin");
+            el.classList.add("st-stopping");
+            var rows = sltRowOf(r, slt.idx[r]);
+            var cells = el.querySelectorAll(".slt-cell img");
+            rows.forEach(function (k, i) { if (cells[i]) cells[i].src = SLOT_SYMBOLS[k].img; });
+          }
+          sltLater(advance, steps[steps.length + pos]);
+        };
+        sltLater(advance, steps[0]);
+      }
+      /* With two reels down, a pair that can still complete a
+         line lights the リーチ: the call and the chime now, and
+         the last reel's automatic stop pushed out so the
+         slow-down gets its moment. */
+      function sltCheckReach() {
+        if (!slt || slt.reach) return;
+        var stoppedIdx = [null, null, null];
+        for (var r = 0; r < 3; r++) if (slt.state[r] === "stopped") stoppedIdx[r] = slt.idx[r];
+        if (!sltReachCheck(stoppedIdx)) return;
+        slt.reach = true;
+        RA.sfx.reach();
+        sltRender();
+        if (slt.state[2] === "spin") {
+          slt.autoTimers.forEach(function (t) { clearTimeout(t); });
+          slt.autoTimers = [setTimeout(function () { sltStopReel(2); }, 3000)];
+          slt.timers.push(slt.autoTimers[0]);
+        }
       }
       function sltFinishSpin() {
-        var symbols = slt.idx.map(function (idx) { return SLOT_STRIP[idx % SLOT_STRIP.length]; });
-        var priced = sltPrice(symbols);
+        var price = sltPrice(sltGrid());
+        slt.pendingPrice = price;
+        slt.winLines = price.winLines;
         var m = miniOf();
-        m.slotPlays += 1;
-        var isBest = priced.payout > m.slotBest;
-        if (isBest) m.slotBest = priced.payout;
-        var res = walletSettlePlay(slt.token, priced.payout);
-        slt.phase = "result";
+        var isBest = price.total > m.slotBest;
+        if (!slt.counted) {
+          slt.counted = true;
+          if (!slt.freeSpin) m.slotPlays += 1;
+          if (isBest) m.slotBest = price.total;
+          if (price.jackpot) m.slotFree += 3;
+        }
+        var res = walletSettlePlay(slt.token, price.total);
         if (res && res.saved) {
-          slt.outcome = { payout: priced.payout, walletAfter: res.walletAfter, isBest: isBest, triple: priced.triple };
+          slt.outcome = { payout: price.total, jackpot: price.jackpot, walletAfter: res.walletAfter, isBest: isBest };
           slt.failure = null;
-          if (priced.payout >= 300) { RA.sfx.shard(); RA.sfx.clear(); }
-          else if (priced.payout > 0) RA.sfx.coin();
+          slt.phase = "result";
+          if (price.jackpot) { RA.sfx.slotFanfare(); sltCoinShower(); }
+          else if (price.total > 0) RA.sfx.coin();
         } else {
           slt.outcome = null;
           slt.failure = T("記録を保存できませんでした");
+          slt.phase = "error";
         }
         sltRender();
       }
       function sltRetrySettle() {
-        if (!slt || !slt.token) return;
-        var res = walletSettlePlay(slt.token, 0);
+        if (!slt || !slt.token || !slt.pendingPrice) return;
+        /* The price is already fixed and counted; re-presenting
+           the same settle lands the same payout (the token
+           guard keeps it single) — never a re-roll, never a
+           second charge. */
+        var price = slt.pendingPrice;
+        var res = walletSettlePlay(slt.token, price.total);
         if (res && res.saved) {
-          /* the payout was already added by the first settle
-             attempt (the token guard kept it single); just
-             re-present the outcome */
-          var symbols = slt.idx.map(function (idx) { return SLOT_STRIP[idx % SLOT_STRIP.length]; });
-          var priced = sltPrice(symbols);
-          var m = miniOf();
-          slt.outcome = { payout: priced.payout, walletAfter: res.walletAfter, isBest: priced.payout > 0 && priced.payout >= m.slotBest, triple: priced.triple };
+          slt.outcome = { payout: price.total, jackpot: price.jackpot, walletAfter: res.walletAfter, isBest: price.total > 0 && price.total >= miniOf().slotBest };
+          slt.winLines = price.winLines;
           slt.failure = null;
+          slt.phase = "result";
         }
         sltRender();
+      }
+      /* The BIG BONUS coin shower: sixteen coins rain over the
+         machine, each on its own fall line and timing. */
+      function sltCoinShower() {
+        var shell = $("ov-mini-slot");
+        if (!shell) return;
+        var layer = document.createElement("div");
+        layer.className = "slt-shower";
+        layer.setAttribute("aria-hidden", "true");
+        for (var i = 0; i < 16; i++) {
+          var c = document.createElement("img");
+          c.src = "assets/30d00cf2496af518.png";
+          c.alt = "";
+          c.draggable = false;
+          c.style.left = (4 + Math.random() * 88) + "%";
+          c.style.animationDelay = (Math.random() * 0.45) + "s";
+          c.style.animationDuration = (0.9 + Math.random() * 0.5) + "s";
+          layer.appendChild(c);
+        }
+        shell.appendChild(layer);
+        setTimeout(function () { layer.remove(); }, 2200);
       }
       $("slt-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       /* ----- にんじんピンボール (coin pinball) ----- */
+      /* The themed table (synced from the main build,
+         2026-12-02): snappier flippers with a harder strike,
+         the approved playfield sheet under a thin veil, bumper
+         faces (kinoko / slime / kinoko) that squash on a hit
+         with a pitch-climbing chime, the CARROT letters on the
+         lanes and drop targets — all six lit starts a 20-second
+         にんじんラッシュ (bumpers pay triple) — a right ramp
+         worth 150 that lights the ball saver, a saver that also
+         covers the first seconds after every launch, a gold
+         skill-shot zone on the plunger gauge (+300), and the
+         nudge: tap the table's top to knock the cabinet, too
+         often and the table TILTS (flippers dead until the next
+         serve). Physics runs at a fixed 240Hz substep so the
+         ball behaves the same at any refresh rate. Money moves
+         through the shell's wallet token, exactly like the
+         slot machine. */
       var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1250, PB_MAXV = 1500, PB_FEE = 10;
       var PB_SERVE_X = 375, PB_SERVE_Y = 617;
       var PB_WALLS = (function () {
@@ -10959,8 +11717,28 @@
       })();
       var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }];
       var PB_BUMPERS = [{ x: 105, y: 258, r: 27 }, { x: 256, y: 218, r: 27 }, { x: 180, y: 332, r: 27 }];
-      var PB_TARGETS = [{ x: 70, y: 418, r: 12 }, { x: 140, y: 434, r: 12 }, { x: 232, y: 434, r: 12 }, { x: 302, y: 418, r: 12 }];
+      var PB_BUMPER_SCORE = 80;
+      var PB_LETTERS = ["C", "A", "R", "R", "O", "T"];
+      var PB_RUSH_SECONDS = 20;
+      var PB_RUSH_BUMPER_MULT = 3;
+      var PB_TARGETS = [{ x: 78, y: 420, r: 12 }, { x: 186, y: 436, r: 12 }, { x: 294, y: 420, r: 12 }];
+      var PB_TARGET_SCORE = 150;
+      var PB_TARGET_SET_BONUS = 500;
       var PB_LANES = [{ x: 86, y: 150, r: 14 }, { x: 170, y: 150, r: 14 }, { x: 254, y: 150, r: 14 }];
+      var PB_LANE_SCORE = 50;
+      var PB_SAVER_GRACE_SEC = 6;
+      var PB_SKILL_MIN = 0.6;
+      var PB_SKILL_MAX = 0.76;
+      var PB_SKILL_SCORE = 300;
+      var PB_RAMP_MOUTH = { x: 322, y: 452 };
+      var PB_RAMP_PATH = [
+        { x: 322, y: 452 }, { x: 300, y: 388 }, { x: 258, y: 336 },
+        { x: 196, y: 306 }, { x: 128, y: 296 }, { x: 84, y: 318 }
+      ];
+      var PB_RAMP_SCORE = 150;
+      var PB_RAMP_SECONDS = 0.85;
+      var PB_NUDGE_WINDOW_SEC = 3;
+      var PB_NUDGE_TILT_AT = 4;
       function pbFreshSim() {
         function mkFlipper(px, leftSide) {
           return leftSide
@@ -10973,14 +11751,21 @@
           targetsDown: PB_TARGETS.map(function () { return false; }), targetsResetT: 0,
           bumperFlash: PB_BUMPERS.map(function () { return 0; }),
           laneFlash: PB_LANES.map(function () { return 0; }), laneCd: PB_LANES.map(function () { return 0; }),
-          popups: [], left: mkFlipper(140, true), right: mkFlipper(260, false), charge: 0, stuckT: 0, over: false
+          popups: [], left: mkFlipper(140, true), right: mkFlipper(260, false), charge: 0, stuckT: 0, over: false,
+          letters: PB_LETTERS.map(function () { return false; }),
+          rushT: 0, saverGraceT: 0, saverArmed: false,
+          bumperCombo: 0, bumperComboT: 0,
+          rampT: -1, simT: 0, nudgeTimes: [], tilt: false, shakeT: 0,
+          banner: null, trail: []
         };
       }
       var pin = null;
-      var pinKinoko = null;
+      var pinKinoko = null, pinSlime = null, pinPlayfield = null;
       function openPinball() {
         closeSamurai(); closeRange(); closeSlot();
         if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
+        if (!pinSlime) { pinSlime = new Image(); pinSlime.src = "assets/36bf98feaaf408d3.png"; }
+        if (!pinPlayfield) { pinPlayfield = new Image(); pinPlayfield.src = "assets/41bacb60d5dda223.webp"; }
         pin = { phase: "ready", sim: pbFreshSim(), input: { left: 0, right: 0, launchHeld: false }, pointers: {}, raf: 0, last: 0, acc: 0, token: null, outcome: null, failure: null, finalScore: 0, hudKey: "" };
         $("ov-mini-pinball").classList.remove("hidden");
         document.addEventListener("keydown", pinKeyDown);
@@ -11020,13 +11805,23 @@
         if (!pin) return;
         var sim = pin.sim;
         var serving = sim.ball.state === "serve";
-        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance();
+        var lettersMask = sim.letters.reduce(function (m, lit, i) { return lit ? m | (1 << i) : m; }, 0);
+        var rush = Math.ceil(sim.rushT);
+        var saver = sim.saverGraceT > 0 || sim.saverArmed;
+        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt;
         if (!force && key === pin.hudKey) return;
         pin.hudKey = key;
         $("pin-hud").innerHTML =
           '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) })) + "</span>" +
           "<span>" + escHtml(T("スコア {n}", { n: fmtNum(sim.score) })) + "</span>" +
           "<span style=\"opacity:0.85\">" + escHtml(T("のこりボール {n} 球", { n: sim.ballsLeft })) + "</span>";
+        var lettersHtml = '<span class="pin-letters-word" role="img" aria-label="CARROT">' + PB_LETTERS.map(function (ch, i) {
+          return '<span class="pin-letter' + (sim.letters[i] ? " lit" : "") + '">' + ch + "</span>";
+        }).join("") + "</span>";
+        if (rush > 0) lettersHtml += '<span class="pin-status rush">' + escHtml(T("にんじんラッシュ {n}秒", { n: rush })) + "</span>";
+        else if (saver) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
+        if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
+        $("pin-letters").innerHTML = lettersHtml;
         $("pin-launch").disabled = !(pin.phase === "play" && serving);
       }
       function pinStatsLine() {
@@ -11040,7 +11835,7 @@
         if (pin.phase === "ready") {
           var bal = walletBalance();
           box.innerHTML =
-            '<div class="pin-panel-card"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー。発射はボタンを長押しして力をため、離して発射！ きのこバンパー80点、ドロップターゲット150点（4つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
+            '<div class="pin-panel-card"><p class="mp-lead">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点！ レーンとターゲットで C・A・R・R・O・T を全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。右のランプを通ると+150点＆ボールセーバー点灯。発射直後の早い落下もセーバーが1回救ってくれます。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>" +
             (bal >= PB_FEE
               ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
               : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
@@ -11199,14 +11994,14 @@
         b.vy += pvy;
         if (f.omega * f.dir > 0.5) {
           var out = b.vx * dx + b.vy * dy;
-          if (out < 640) { b.vx += dx * (640 - out); b.vy += dy * (640 - out); }
+          if (out < 800) { b.vx += dx * (800 - out); b.vy += dy * (800 - out); }
         }
         var sp = Math.hypot(b.vx, b.vy);
         if (sp > PB_MAXV) { b.vx = (b.vx / sp) * PB_MAXV; b.vy = (b.vy / sp) * PB_MAXV; }
       }
       function pbStepFlipper(f, pressed, dt) {
         var target = pressed ? f.up : f.rest;
-        var speed = pressed ? 17 : 11;
+        var speed = pressed ? 27 : 15;
         var prev = f.angle;
         var diff = target - f.angle;
         var move = Math.max(-speed * dt, Math.min(speed * dt, diff));
@@ -11215,19 +12010,71 @@
       }
       function pbLaunch(sim) {
         if (sim.ball.state !== "serve") return;
-        sim.ball.vy = -(780 + 640 * sim.charge);
+        var charge = sim.charge;
+        sim.ball.vy = -(860 + 700 * charge);
         sim.ball.vx = 0;
         sim.ball.state = "play";
         sim.charge = 0;
         sim.stuckT = 0;
+        sim.trail = [];
+        /* The ball saver covers the opening seconds of every ball. */
+        sim.saverGraceT = PB_SAVER_GRACE_SEC;
         RA.sfx.jump();
+        /* Skill shot: the release landed in the gauge's gold zone. */
+        if (charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
+          pbAddScore(sim, PB_SKILL_SCORE, 200, 120);
+          sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2 });
+          RA.sfx.shard();
+        }
+      }
+      /* Light one CARROT letter (index 0–5); completing the
+         word starts the rush. Letters already lit stay lit — a
+         repeat hit still scores through the normal path, it
+         just does not advance the word. */
+      function pbLightLetter(sim, idx) {
+        if (sim.letters[idx]) return;
+        sim.letters[idx] = true;
+        if (sim.letters.every(function (v) { return v; }) && sim.rushT <= 0) {
+          sim.rushT = PB_RUSH_SECONDS;
+          sim.banner = { text: "にんじんラッシュ！", t: 1.6 };
+          RA.sfx.shard();
+        }
+      }
+      /* Nudge the cabinet: a small sideways shove to the ball
+         and a shake of the whole table. dir: -1 pushes left,
+         +1 right. Nudges inside a short window count up — the
+         third warns, the fourth TILTS: flippers stay dead
+         until the next serve. */
+      function pbNudge(dir) {
+        if (!pin || pin.phase !== "play") return;
+        var sim = pin.sim;
+        if (sim.over || sim.ball.state !== "play" || sim.rampT >= 0) return;
+        sim.shakeT = 0.22;
+        RA.sfx.nudge();
+        sim.nudgeTimes = sim.nudgeTimes.filter(function (t) { return sim.simT - t < PB_NUDGE_WINDOW_SEC; });
+        sim.nudgeTimes.push(sim.simT);
+        if (sim.tilt) return;
+        if (sim.nudgeTimes.length >= PB_NUDGE_TILT_AT) {
+          sim.tilt = true;
+          sim.banner = { text: "チルト！", t: 1.4 };
+          RA.sfx.hurt();
+          return;
+        }
+        if (sim.nudgeTimes.length === PB_NUDGE_TILT_AT - 1) {
+          sim.banner = { text: "チルト注意！", t: 1.1 };
+        }
+        sim.ball.vx += dir * 120;
+        sim.ball.vy -= 36;
       }
       function pbStep(dt) {
         if (!pin) return;
         var sim = pin.sim;
         var input = pin.input;
-        pbStepFlipper(sim.left, input.left > 0, dt);
-        pbStepFlipper(sim.right, input.right > 0, dt);
+        sim.simT += dt;
+        /* A tilted table ignores the flipper buttons until the
+           next ball is served. */
+        pbStepFlipper(sim.left, input.left > 0 && !sim.tilt, dt);
+        pbStepFlipper(sim.right, input.right > 0 && !sim.tilt, dt);
         var i;
         for (i = 0; i < sim.bumperFlash.length; i++) sim.bumperFlash[i] = Math.max(0, sim.bumperFlash[i] - dt);
         for (i = 0; i < sim.laneFlash.length; i++) {
@@ -11235,15 +12082,67 @@
           sim.laneCd[i] = Math.max(0, sim.laneCd[i] - dt);
         }
         sim.popups = sim.popups.filter(function (p) { return (p.t -= dt) > 0; });
+        if (sim.banner) {
+          sim.banner.t -= dt;
+          if (sim.banner.t <= 0) sim.banner = null;
+        }
+        sim.shakeT = Math.max(0, sim.shakeT - dt);
+        if (sim.bumperComboT > 0) {
+          sim.bumperComboT -= dt;
+          if (sim.bumperComboT <= 0) sim.bumperCombo = 0;
+        }
         if (sim.targetsResetT > 0) {
           sim.targetsResetT -= dt;
           if (sim.targetsResetT <= 0) sim.targetsDown = PB_TARGETS.map(function () { return false; });
         }
         if (pin.phase !== "play" || sim.over) return;
         var b = sim.ball;
+        /* CARROT RUSH countdown: when it runs out the word
+           unlights (and the target bank stands back up) so it
+           can be earned again within the same game. */
+        if (sim.rushT > 0) {
+          sim.rushT -= dt;
+          if (sim.rushT <= 0) {
+            sim.rushT = 0;
+            sim.letters = PB_LETTERS.map(function () { return false; });
+            sim.targetsDown = PB_TARGETS.map(function () { return false; });
+            sim.targetsResetT = 0;
+          }
+        }
+        if (sim.saverGraceT > 0) sim.saverGraceT = Math.max(0, sim.saverGraceT - dt);
         if (b.state === "serve") {
           b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
           if (input.launchHeld) sim.charge = Math.min(1, sim.charge + dt / 1.05);
+          return;
+        }
+        /* On the ramp: the ball rides the chute on a fixed
+           path — no physics, no drain — and drops out at the
+           top, paying the ramp bonus and lighting the saver. */
+        if (sim.rampT >= 0) {
+          sim.rampT += dt / PB_RAMP_SECONDS;
+          if (sim.rampT >= 1) {
+            var exit = PB_RAMP_PATH[PB_RAMP_PATH.length - 1];
+            b.x = exit.x; b.y = exit.y;
+            b.vx = -170; b.vy = 30;
+            sim.rampT = -1;
+            pbAddScore(sim, PB_RAMP_SCORE, exit.x, exit.y - 18);
+            if (!sim.saverArmed && sim.saverGraceT <= 0) {
+              sim.saverArmed = true;
+              sim.popups.push({ x: 200, y: 84, text: "ボールセーバー点灯！", t: 1.1 });
+            }
+            RA.sfx.spring();
+          } else {
+            var totalSegs = PB_RAMP_PATH.length - 1;
+            var pos = sim.rampT * totalSegs;
+            var segIdx = Math.min(totalSegs - 1, Math.floor(pos));
+            var frac = pos - segIdx;
+            var p0 = PB_RAMP_PATH[segIdx], p1 = PB_RAMP_PATH[segIdx + 1];
+            b.x = p0.x + (p1.x - p0.x) * frac;
+            b.y = p0.y + (p1.y - p0.y) * frac;
+            b.vx = 0; b.vy = 0;
+          }
+          sim.trail.unshift({ x: b.x, y: b.y });
+          if (sim.trail.length > 7) sim.trail.pop();
           return;
         }
         b.vy += PB_GRAV * dt;
@@ -11251,6 +12150,8 @@
         if (sp0 > PB_MAXV) { b.vx = (b.vx / sp0) * PB_MAXV; b.vy = (b.vy / sp0) * PB_MAXV; }
         b.x += b.vx * dt;
         b.y += b.vy * dt;
+        sim.trail.unshift({ x: b.x, y: b.y });
+        if (sim.trail.length > 7) sim.trail.pop();
         for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(sim, PB_WALLS[wi], 0.42);
         PB_POSTS.forEach(function (p) { pbCollideCircle(sim, p, 0.5); });
         PB_BUMPERS.forEach(function (bp, bi) {
@@ -11262,7 +12163,15 @@
             var kick = Math.max(560, before * 0.95);
             b.vx = dx * kick + (Math.random() * 60 - 30);
             b.vy = dy * kick + (Math.random() * 60 - 30);
-            if (sim.bumperFlash[bi] <= 0.05) { pbAddScore(sim, 80, bp.x, bp.y - bp.r - 6); RA.sfx.spring(); }
+            if (sim.bumperFlash[bi] <= 0.05) {
+              /* Chained hits climb the chime's scale; during
+                 CARROT RUSH the bumper pays triple. */
+              sim.bumperCombo = sim.bumperComboT > 0 ? sim.bumperCombo + 1 : 0;
+              sim.bumperComboT = 1.4;
+              var mult = sim.rushT > 0 ? PB_RUSH_BUMPER_MULT : 1;
+              pbAddScore(sim, PB_BUMPER_SCORE * mult, bp.x, bp.y - bp.r - 6);
+              RA.sfx.bumper(sim.bumperCombo);
+            }
             sim.bumperFlash[bi] = 0.25;
           }
         });
@@ -11270,10 +12179,11 @@
           if (sim.targetsDown[ti]) return;
           if (pbCollideCircle(sim, tg, 0.55)) {
             sim.targetsDown[ti] = true;
-            pbAddScore(sim, 150, tg.x, tg.y - 18);
+            pbAddScore(sim, PB_TARGET_SCORE, tg.x, tg.y - 18);
+            pbLightLetter(sim, ti + 3);
             RA.sfx.coin();
             if (sim.targetsDown.every(function (v) { return v; })) {
-              pbAddScore(sim, 500, 186, 396);
+              pbAddScore(sim, PB_TARGET_SET_BONUS, 186, 396);
               sim.targetsResetT = 0.8;
               RA.sfx.shard();
             }
@@ -11287,13 +12197,23 @@
           if (d < ln.r + PB_BALL_R * 0.4) {
             sim.laneCd[li] = 0.8;
             sim.laneFlash[li] = 0.4;
-            pbAddScore(sim, 50, ln.x, ln.y - 20);
+            pbAddScore(sim, PB_LANE_SCORE, ln.x, ln.y - 20);
+            pbLightLetter(sim, li);
             RA.sfx.click();
           }
         });
+        /* Ramp capture: a ball reaching the chute mouth rides it up. */
+        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 20) {
+          sim.rampT = 0;
+          RA.sfx.click();
+          return;
+        }
+        /* A weak launch that falls back down the lane settles
+           on the plunger again — the ball is not lost. */
         if (b.x > 362 && b.y > 596 && Math.hypot(b.vx, b.vy) < 140) {
           b.state = "serve";
           sim.charge = 0;
+          sim.saverGraceT = 0;
           return;
         }
         var speed = Math.hypot(b.vx, b.vy);
@@ -11306,12 +12226,30 @@
           }
         } else sim.stuckT = 0;
         if (b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30) {
+          /* Ball saver: a lit saver returns the ball to the
+             plunger once, without spending one of the 3 balls. */
+          if (sim.saverGraceT > 0 || sim.saverArmed) {
+            sim.saverGraceT = 0;
+            sim.saverArmed = false;
+            sim.banner = { text: "ボールセーバー！", t: 1.4 };
+            RA.sfx.shard();
+            b.state = "serve";
+            b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
+            sim.charge = 0;
+            sim.tilt = false;
+            sim.nudgeTimes = [];
+            sim.trail = [];
+            return;
+          }
           RA.sfx.hurt();
           if (sim.ballsLeft > 1) {
             sim.ballsLeft -= 1;
             b.state = "serve";
             b.x = PB_SERVE_X; b.y = PB_SERVE_Y; b.vx = 0; b.vy = 0;
             sim.charge = 0;
+            sim.tilt = false;
+            sim.nudgeTimes = [];
+            sim.trail = [];
           } else {
             pinFinish();
           }
@@ -11326,10 +12264,32 @@
         var sim = pin.sim;
         c.setTransform(2, 0, 0, 2, 0, 0);
         c.clearRect(0, 0, PB_W, PB_H);
-        c.fillStyle = "#2f6b3c";
-        c.fillRect(0, 0, PB_W, PB_H);
-        c.fillStyle = "rgba(255,255,255,0.05)";
-        c.fillRect(0, 0, PB_W, PB_H / 2);
+        /* A nudge shakes the whole playfield for a beat. */
+        if (sim.shakeT > 0) {
+          var sm = sim.shakeT * 26;
+          c.translate((Math.random() - 0.5) * 2 * sm * 0.14, (Math.random() - 0.5) * 2 * sm * 0.1);
+        }
+        /* Playfield art and rails: the approved sheet (pale-
+           green hills, carrots and orange crystals around the
+           rim) lies at the very bottom, cover-fit over the
+           whole table. A thin veil over it keeps the letters,
+           lamps and the silver ball readable against its pale
+           centre (deeper gold while the rush runs). Until the
+           sheet loads — or if it ever fails — the solid felt
+           stands in underneath. */
+        if (pinPlayfield && pinPlayfield.complete && pinPlayfield.naturalWidth > 0) {
+          var iw = pinPlayfield.naturalWidth, ih = pinPlayfield.naturalHeight;
+          var scale = Math.max((PB_W + 16) / iw, (PB_H + 16) / ih);
+          var dw = iw * scale, dh = ih * scale;
+          c.drawImage(pinPlayfield, -8 + (PB_W + 16 - dw) / 2, -8 + (PB_H + 16 - dh) / 2, dw, dh);
+          c.fillStyle = sim.rushT > 0 ? "rgba(122,90,30,0.38)" : "rgba(23,48,28,0.30)";
+          c.fillRect(-8, -8, PB_W + 16, PB_H + 16);
+        } else {
+          c.fillStyle = sim.rushT > 0 ? "#7a5a1e" : "#2f6b3c";
+          c.fillRect(-8, -8, PB_W + 16, PB_H + 16);
+          c.fillStyle = "rgba(255,255,255,0.05)";
+          c.fillRect(0, 0, PB_W, PB_H / 2);
+        }
         c.strokeStyle = "#7a4a21";
         c.lineWidth = 11;
         c.lineCap = "round";
@@ -11337,16 +12297,47 @@
         c.beginPath();
         PB_WALLS.forEach(function (w) { c.moveTo(w.ax, w.ay); c.lineTo(w.bx, w.by); });
         c.stroke();
+        /* The right ramp: a cream chute climbing the right
+           side, with a ringed mouth the ball drops into. */
+        c.beginPath();
+        PB_RAMP_PATH.forEach(function (p, i) { if (i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
+        c.strokeStyle = "rgba(122,74,33,0.85)";
+        c.lineWidth = 17;
+        c.stroke();
+        c.beginPath();
+        PB_RAMP_PATH.forEach(function (p, i) { if (i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
+        c.strokeStyle = "rgba(245,239,224,0.75)";
+        c.lineWidth = 11;
+        c.stroke();
+        c.beginPath();
+        c.arc(PB_RAMP_MOUTH.x, PB_RAMP_MOUTH.y, 13, 0, Math.PI * 2);
+        c.fillStyle = "#3d2c14";
+        c.fill();
+        c.strokeStyle = "#f2c14e";
+        c.lineWidth = 2.5;
+        c.stroke();
+        /* Rollover lanes: each wears its CARROT letter. An
+           unlit lamp joins the idle chase (the lamps light in
+           turn); a lit letter stays gold. */
+        var chaseIdx = Math.floor(performance.now() / 260) % 3;
         PB_LANES.forEach(function (ln, i) {
-          var lit = sim.laneFlash[i] > 0;
+          var flash = sim.laneFlash[i] > 0;
+          var letterLit = sim.letters[i];
+          var chasing = !letterLit && !flash && i === chaseIdx;
           c.beginPath();
           c.arc(ln.x, ln.y, ln.r, 0, Math.PI * 2);
-          c.fillStyle = lit ? "#f2c14e" : "rgba(251,248,239,0.16)";
+          c.fillStyle = letterLit || flash ? "#f2c14e" : chasing ? "rgba(242,193,78,0.45)" : "rgba(251,248,239,0.16)";
           c.fill();
-          c.strokeStyle = lit ? "#ffe9a8" : "rgba(251,248,239,0.55)";
+          c.strokeStyle = letterLit || flash ? "#ffe9a8" : "rgba(251,248,239,0.55)";
           c.lineWidth = 2;
           c.stroke();
+          c.font = "900 13px sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillStyle = letterLit || flash ? "#5a3d08" : "rgba(251,248,239,0.75)";
+          c.fillText(PB_LETTERS[i], ln.x, ln.y + 0.5);
         });
+        c.textBaseline = "alphabetic";
         PB_POSTS.forEach(function (p) {
           c.beginPath();
           c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -11356,6 +12347,9 @@
           c.lineWidth = 1.5;
           c.stroke();
         });
+        /* Drop targets: little carrots standing in a row, each
+           wearing its CARROT letter; a dropped one fades to a
+           ghost outline until the set resets. */
         PB_TARGETS.forEach(function (tg, i) {
           var down = sim.targetsDown[i];
           c.beginPath();
@@ -11374,19 +12368,35 @@
             c.lineWidth = 2.5;
             c.stroke();
           }
+          c.font = "900 11px sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillStyle = down ? "rgba(251,248,239,0.45)" : "#fff7ea";
+          c.fillText(PB_LETTERS[i + 3], tg.x, tg.y + 0.5);
         });
+        c.textBaseline = "alphabetic";
+        /* Bumpers: the game's own faces (kinoko, slime,
+           kinoko) on cream rings; a hit squashes the face for
+           a beat and flashes an expanding gold ring. */
+        var bumperImgs = [pinKinoko, pinSlime, pinKinoko];
         PB_BUMPERS.forEach(function (bp, i) {
           var flash = sim.bumperFlash[i];
           c.beginPath();
           c.arc(bp.x, bp.y, bp.r + 3, 0, Math.PI * 2);
           c.fillStyle = flash > 0 ? "#ffe9a8" : "#f5efe0";
           c.fill();
-          c.strokeStyle = "#b5443c";
+          c.strokeStyle = sim.rushT > 0 ? "#f2c14e" : "#b5443c";
           c.lineWidth = 2.5;
           c.stroke();
-          if (pinKinoko && pinKinoko.complete && pinKinoko.naturalWidth > 0) {
+          var img = bumperImgs[i];
+          if (img && img.complete && img.naturalWidth > 0) {
             var s = bp.r * 2.05;
-            c.drawImage(pinKinoko, bp.x - s / 2, bp.y - s / 2, s, s);
+            var q = flash > 0 ? Math.sin((flash / 0.25) * Math.PI) * 0.22 : 0;
+            c.save();
+            c.translate(bp.x, bp.y);
+            c.scale(1 + q, 1 - q);
+            c.drawImage(img, -s / 2, -s / 2, s, s);
+            c.restore();
           } else {
             c.beginPath();
             c.arc(bp.x, bp.y, bp.r * 0.62, Math.PI, Math.PI * 2);
@@ -11401,23 +12411,43 @@
             c.stroke();
           }
         });
+        /* Flippers (greyed while the table is tilted). */
         [sim.left, sim.right].forEach(function (f) {
           c.save();
           c.translate(f.px, f.py);
           c.rotate(f.angle);
           c.beginPath();
           if (c.roundRect) c.roundRect(0, -6, f.len, 12, 6); else c.rect(0, -6, f.len, 12);
-          c.fillStyle = "#fdf6d8";
+          c.fillStyle = sim.tilt ? "#b9b2a2" : "#fdf6d8";
           c.fill();
-          c.strokeStyle = "#b5443c";
+          c.strokeStyle = sim.tilt ? "#6e675a" : "#b5443c";
           c.lineWidth = 2;
           c.stroke();
           c.restore();
           c.beginPath();
           c.arc(f.px, f.py, 6, 0, Math.PI * 2);
-          c.fillStyle = "#b5443c";
+          c.fillStyle = sim.tilt ? "#6e675a" : "#b5443c";
           c.fill();
         });
+        /* Ball saver lamp: a small carrot lamp over the
+           drain, glowing while a saver is live. */
+        var saverOn = sim.saverGraceT > 0 || sim.saverArmed;
+        c.beginPath();
+        c.arc(200, 626, 7, 0, Math.PI * 2);
+        c.fillStyle = saverOn ? "#f2c14e" : "rgba(251,248,239,0.18)";
+        c.fill();
+        c.strokeStyle = saverOn ? "#ffe9a8" : "rgba(251,248,239,0.4)";
+        c.lineWidth = 1.5;
+        c.stroke();
+        if (saverOn) {
+          c.beginPath();
+          c.moveTo(197, 619);
+          c.lineTo(200, 613);
+          c.lineTo(203, 619);
+          c.strokeStyle = "#3f9e4d";
+          c.lineWidth = 2;
+          c.stroke();
+        }
         var charge = sim.charge;
         c.fillStyle = "#8a8f94";
         c.fillRect(368, 626, 14, 10);
@@ -11434,10 +12464,24 @@
         if (sim.ball.state === "serve" && pin.phase === "play") {
           c.fillStyle = "rgba(38,35,28,0.45)";
           c.fillRect(360, 470, 8, 140);
-          c.fillStyle = charge >= 1 ? "#f2c14e" : "#e8762c";
+          /* The skill-shot zone (charge band), under the fill. */
+          var zoneTop = 470 + 140 * (1 - PB_SKILL_MAX);
+          var zoneH = 140 * (PB_SKILL_MAX - PB_SKILL_MIN);
+          c.fillStyle = "rgba(242,193,78,0.55)";
+          c.fillRect(359, zoneTop, 10, zoneH);
+          var inZone = charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX;
+          c.fillStyle = charge >= 1 ? "#f2c14e" : inZone ? "#ffe9a8" : "#e8762c";
           c.fillRect(360, 470 + 140 * (1 - charge), 8, 140 * charge);
         }
+        /* The ball, with its faint trail behind it. */
         var b = sim.ball;
+        sim.trail.forEach(function (tp, ti) {
+          if (ti === 0) return;
+          c.beginPath();
+          c.arc(tp.x, tp.y, PB_BALL_R * (1 - ti * 0.1), 0, Math.PI * 2);
+          c.fillStyle = "rgba(255,255,255," + (0.16 - ti * 0.02) + ")";
+          c.fill();
+        });
         var grad = c.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, PB_BALL_R + 1);
         grad.addColorStop(0, "#ffffff");
         grad.addColorStop(0.55, "#dfe3e6");
@@ -11449,12 +12493,24 @@
         c.strokeStyle = "rgba(38,35,28,0.35)";
         c.lineWidth = 1;
         c.stroke();
+        /* Score popups (JA source strings, localized here). */
         c.font = "900 15px sans-serif";
         c.textAlign = "center";
         sim.popups.forEach(function (p) {
           c.fillStyle = "rgba(255,233,168," + Math.min(1, p.t / 0.5) + ")";
-          c.fillText(p.text, p.x, p.y - (0.9 - p.t) * 34);
+          c.fillText(T(p.text), p.x, p.y - (0.9 - Math.min(0.9, p.t)) * 34);
         });
+        /* Centre announcements. */
+        if (sim.banner) {
+          var bt = sim.banner.t;
+          var alpha = Math.min(1, bt / 0.4);
+          c.font = "900 30px sans-serif";
+          c.textAlign = "center";
+          c.fillStyle = "rgba(38,35,28," + 0.55 * alpha + ")";
+          c.fillText(T(sim.banner.text), 187, 303);
+          c.fillStyle = "rgba(255,233,168," + alpha + ")";
+          c.fillText(T(sim.banner.text), 185, 300);
+        }
       }
       function pinPressSide(side, down) {
         if (!pin) return;
@@ -11471,6 +12527,7 @@
         if (!pin || e.repeat) return;
         if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", true);
         else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", true);
+        else if (e.key === "ArrowUp") pbNudge(pin.sim.ball.x < 200 ? 1 : -1);
         else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); pin.input.launchHeld = true; }
       }
       function pinKeyUp(e) {
@@ -11488,6 +12545,13 @@
         stage.addEventListener("pointerdown", function (e) {
           if (!pin || pin.phase !== "play") return;
           var rect = stage.getBoundingClientRect();
+          /* A tap on the table's upper area knocks the cabinet
+             (nudge) instead of flipping: left half shoves the
+             ball right, right half shoves it left. */
+          if (e.clientY - rect.top < rect.height * 0.28) {
+            pbNudge(e.clientX - rect.left < rect.width / 2 ? 1 : -1);
+            return;
+          }
           var side = e.clientX - rect.left < rect.width / 2 ? "l" : "r";
           pin.pointers[e.pointerId] = side;
           pinPressSide(side, true);
