@@ -11216,15 +11216,27 @@
          spawns are walked toward it until they can be hit. */
       var RANGE_ANCHOR_X = 620;
       var RANGE_ANCHOR_Y = 277;
+      /* How far the light arrow flies in THIS range. The
+         main game's half-screen cap does not carry over:
+         this field is one fixed screen, K never moves, and
+         targets spawn as far back as x≈766 (a horizontal
+         drifter at 710 + its 56px rail) — a 480px cap died
+         at x=626, short of every rear target and of the
+         last disc in the pierce rows the light arrow exists
+         for, so those could never be hit by a charge-2 shot
+         at all. 840px from the bow (x=146) carries it to
+         x=986, past the far fence and every spawn, and the
+         field-edge kill in rngStep is what ends the flight. */
+      var RANGE_LIGHT_MAX_DX = 840;
       /* The three arrows exactly as rngFireArrow looses them
          and rngStep flies them: a plain arrow leaves at
          640px/s and falls at 620px/s², a stage-1 arrow leaves
          faster and flatter, and the light arrow flies straight
-         for half the field. */
+         across the whole lane. */
       var RANGE_ARROW_SPECS = [
         { vx: 640, vy: 0, grav: 620, maxDx: Infinity },
         { vx: 720, vy: -50, grav: 380, maxDx: Infinity },
-        { vx: 928, vy: 0, grav: 0, maxDx: 480 }
+        { vx: 928, vy: 0, grav: 0, maxDx: RANGE_LIGHT_MAX_DX }
       ];
       var RANGE_TRAJ_CELL = 36; /* ≥ the biggest target radius (34) */
       var RANGE_TRAJ = null;
@@ -11417,9 +11429,10 @@
         var kind = kindRoll < 0.45 ? "still" : kindRoll < 0.73 ? "vert" : "horiz";
         /* Zones inside the reachable envelope FROM THE ONE
            STANDING SPOT: low enough for a jump-apex loose to
-           matter, near enough for the light arrow's half-screen
-           reach (it dies 480px out from the bow at x=146, so
-           nothing spawns past x≈760). The gate in
+           matter, and every one of them inside the light
+           arrow's whole-lane reach (RANGE_LIGHT_MAX_DX from
+           the bow at x=146, so even the rearmost spawn at
+           x≈766 can be pierced by a charge-2 shot). The gate in
            rngSpawnTarget still has the final say on each one. */
         rngSpawnTarget(sim, {
           bx: kind === "horiz" ? 480 + Math.random() * 230 : 460 + Math.random() * 300,
@@ -11538,7 +11551,7 @@
             if (a.trail.length > 14) a.trail.shift();
           }
           var dead = a.life <= 0 || a.x > RANGE_W + 30 || a.y > RANGE_GY + 6;
-          if (a.level === 2 && a.x - a.spawnX > RANGE_W / 2) dead = true;
+          if (a.level === 2 && a.x - a.spawnX > RANGE_LIGHT_MAX_DX) dead = true;
           for (var ti = 0; ti < sim.targets.length; ti++) {
             var t = sim.targets[ti];
             if (t.tele > 0) continue; /* still just a telegraph of light */
