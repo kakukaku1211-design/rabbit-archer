@@ -2356,19 +2356,21 @@
       .mini-rank-btn .sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 11px; font-weight: 700; color: var(--dim); }
       .mini-rank-btn .arrow { flex-shrink: 0; font-size: 1rem; font-weight: 900; color: var(--dim); }
       .mini-rank-overlay { z-index: 65; }
-      /* the mini-game menu's fixed ranking band (fix, synced
-         from the main build, 2026-12-02): the header and the
-         ランキング band live OUTSIDE the scroll area — the
-         menu is a fixed full-screen column on its own solid
-         background, the band is a fully opaque strip inside
-         that fixed header, and only the cards below it
-         scroll, so a card can never slip under the band or
-         show through it (the video showed card text shining
-         through the band while scrolling). */
-      #screen-mini { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--bg); }
-      #screen-mini .wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 0; }
-      #screen-mini .wrap > *:not(.mini-cards) { flex: none; }
-      #screen-mini .mini-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: max(1rem, env(safe-area-inset-bottom)); background: var(--bg); }
+      /* the mini-game menu scrolls as one page (synced from
+         the main build, 2026-12-02): the header, the
+         ランキング band, the wallet line and the cards all
+         flow together in a single scroll — nothing is
+         pinned above an inner card scroller. The screen
+         itself is the one scroll container, on its own
+         solid background, so a card can never show through
+         anything while scrolling. (This replaces the
+         earlier same-day fix that pinned the header/band
+         above an inner card scroller; the
+         no-vertical-scroll rule is for landscape GAME
+         screens, while menus and lists like this one
+         scroll as a whole page.) */
+      #screen-mini { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--bg); }
+      #screen-mini .mini-cards { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
       @media (orientation: landscape) { #screen-mini .wrap { max-width: 36rem; } }
       .mr-lead { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       #mr-body { min-height: 0; overflow-y: auto; padding-bottom: 0.25rem; }
@@ -2593,7 +2595,16 @@
          top can never be pushed out of reach. */
       .rng-panel { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: rgba(38,35,28,0.25); display: flex; padding: 0.75rem; }
       .rng-panel.hidden { display: none; }
-      .rng-panel .mini-panel { margin: auto; width: 100%; max-width: 28rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: rgba(251,248,239,0.96); }
+      /* The card pins its own dark ink and a solid ground
+         (real-device report, 2026-12-02): the monster shell
+         sets near-white text for its dark-green chrome, and
+         that colour inherited straight into this cream card —
+         the result's score heading, the big score itself, the
+         intro lead and the medal names all rendered white on
+         cream and could not be read. The old 0.96-alpha ground
+         also let the HUD's score boxes ghost through the card
+         right where the result score sits. */
+      .rng-panel .mini-panel { margin: auto; width: 100%; max-width: 28rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); color: var(--text); }
       .rng-panel .mp-art { display: block; height: 56px; width: auto; margin: 0 auto 0.5rem; }
       .rng-panel .mini-ctl-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.72rem; font-weight: 700; line-height: 1.6; color: var(--dim); }
       /* landscape compaction for the range shell: slimmer
@@ -2629,7 +2640,13 @@
       .rng-disc .mid { position: absolute; inset: 16%; border-radius: 50%; border: 1px solid rgba(38,35,28,0.3); background: #d84a35; }
       .rng-disc .core { position: absolute; inset: 32%; border-radius: 50%; border: 1px solid rgba(38,35,28,0.3); background: #f2c14e; }
       .rng-disc .dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%,-50%); border-radius: 50%; background: #a92c1e; }
-      .rng-score-big { margin: 0.15rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .rng-score-big { margin: 0.15rem 0 0; text-align: center; font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--text); }
+      /* the rank line's standing text wears the pale
+         accent-ink on the other result screens; on this
+         card it sat at the edge of readability next to the
+         score, so the card deepens it to the slot gold's
+         dark tone */
+      .rng-panel .rank-line .txt { color: #8a6410; }
       .rng-score-big small { font-size: 1.25rem; }
       /* The touch pad OVERLAYS the bottom of the stage, the
          way the main game's controls overlay its canvas,
@@ -3665,10 +3682,10 @@
          enemy-target range, promoted to its own mini-game —
          run-and-gun with no charge, against monsters that
          never fight back. Its chrome reuses the range shell's
-         classes; the pad is the movement game's: ◀ ▶ on
+         classes; the pad is the movement game's: ◀ ▶ ▼ on
          the left, 弓・ジャンプ on the right in the shell's
-         order (no ▼ fast fall — jump and bow are both one
-         press, one action). -->
+         order (jump and bow are both hold actions — see the
+         monster module's header note). -->
     <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
       <div class="mini-col range-col">
         <div class="mini-head">
@@ -3678,7 +3695,6 @@
         <div class="rng-hud">
           <div class="rng-hud-box score"><span class="k">SCORE</span><b id="mon-score">0</b></div>
           <div class="rng-hud-box" id="mon-timebox"><span class="k">TIME</span><b id="mon-time">60</b></div>
-          <div class="rng-hud-box" id="mon-bonusbox" hidden><span class="k">BONUS</span><b id="mon-bonus">+0</b></div>
           <div class="rng-hud-box best"><span class="k">BEST</span><b id="mon-best">—</b></div>
         </div>
         <div class="rng-stage" id="mon-stage">
@@ -3689,6 +3705,7 @@
           <div class="rng-pad-group">
             <button type="button" class="rng-btn" data-mon="left" aria-label="左へ移動">◀</button>
             <button type="button" class="rng-btn" data-mon="right" aria-label="右へ移動">▶</button>
+            <button type="button" class="rng-btn" data-mon="down" aria-label="下へ急降下">▼</button>
           </div>
           <div class="rng-pad-group">
             <button type="button" class="rng-btn wide bow" data-mon="bow">弓</button>
@@ -4092,6 +4109,11 @@
         "倒した敵：{n}": "Monsters down: {n}",
         "もう一度退治する": "Hunt again",
         "弓（押して発射）": "Bow (tap to loose)",
+        "右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。": "A 60-second hunting score attack: monsters pour in from the right, one after another. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: hold it down for rapid fire. Arrows are unlimited.",
+        "操作：ボタンかキーで左右移動、ジャンプ長押しで上昇し続けます。▼ボタン（キー↓/S）で急降下。弓ボタン（スペース）も長押しで連射できます。矢を外すとコンボが途切れるよ。": "Controls: move with the buttons or keys; hold jump to keep rising, and dive with the ▼ button (or the ↓/S key). Hold the bow button (Space) for rapid fire. A missed arrow breaks your combo.",
+        "下へ急降下": "Dive down",
+        "ジャンプ（長押しで上昇）": "Jump (hold to rise)",
+        "弓（長押しで連射）": "Bow (hold for rapid fire)" ,
         "右へ移動": "Move right",
         "次のメダルまで あと{gap}点": "{gap} pts to the next medal",
         "メダルの目安（1位のスコア比）": "Medal guide (ratio to the No. 1 score)",
@@ -9617,8 +9639,9 @@
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-mon='right']").forEach(function (b) { b.setAttribute("aria-label", T("右へ移動")); });
-        document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ")); });
-        document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（押して発射）")); });
+        document.querySelectorAll(".rng-btn[data-mon='down']").forEach(function (b) { b.setAttribute("aria-label", T("下へ急降下")); });
+        document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで上昇）")); });
+        document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しで連射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
         /* save-notes popup (title ? button) */
         setAria($("btn-save-help"), "セーブについての説明を開く");
@@ -12406,65 +12429,42 @@
       });
 
       /* ----- モンスター大量発生 (Monster Outbreak) -----
-         The fifth mini-game (the split, 2026-12-02, synced
-         from the main build): the enemy-target shooting game
-         that used to live in this shell AS the range,
-         promoted to its own game when the range became the
-         ring game. Where the ring range is a standing sniper's
-         game (no movement, charged shots), this one is
-         run-and-gun: full horizontal movement, NO charge — the
-         bow looses the instant it is tapped, one arrow per
-         press — for 60 seconds against waves of the game's
-         own enemies pouring in from the right. Ground
-         monsters (slime / boar / hedgehog / kinoko) score 100,
-         flyers (bee / bat / bird) 150, and the rare golden
-         slime king 300.
-         OLD-BUILD FEEL RESTORED (the user's call, 2026-12-02,
-         synced from the main build): an interim build gave K
-         the main game's stage physics and let the monsters
-         fight back (telegraphed charges, stingers and dives,
-         -100 and a broken combo on a hit) — the user played
-         both and asked for the ORIGINAL distribution-build
-         feel back, so that layer is gone again. What stands
-         now is the old spec, exactly:
-           - K: run 380. NOT the stage numbers (246 / 782 /
-             1950, variable jump) — those stay in the stages
-             and the ring range only.
+         The fifth mini-game (the split, 2026-12-02): the
+         enemy-target shooting game that used to live in this
+         shell AS the range, promoted to its own game when
+         the range became the ring game. Where the ring range
+         is a standing sniper's game (no movement, charged
+         shots), this one is run-and-gun for 60 seconds
+         against waves of the game's own enemies pouring in
+         from the right. Ground monsters (slime / boar /
+         hedgehog / kinoko) score 100, flyers (bee / bat /
+         bird) 150, and the rare golden slime king 300.
+         RESTORED OLD SPEC (the user's call, 2026-12-02):
+         this game is the distribution build's original
+         version again, exactly — the press-edge inputs and
+         the P0 pass (four waves, the decoy carrot, the
+         finale brute, the combo bank, the gold monsters
+         with their sound cue) are all gone:
+           - K: run 380. While ジャンプ is held, vy is reset
+             to 560 every frame, so K keeps rising (gravity
+             1500 applies the moment the button is let go);
+             ▼ (or ↓/S) slams vy to −1250 for a fast fall.
+           - The bow: NO charge — hold it down and it looses
+             an arrow every 0.22 seconds for as long as it
+             is held.
            - Spawns: one column of 3 of a kind, 118px apart,
              every 1.25s at first, the interval shrinking
              linearly to 0.62s by the end of the minute, with
              NO cap on how many monsters share the field. The
              golden slime king is a flat 6% lottery on each
-             spawn instead of a column, and lives only 7s.
+             spawn instead of a column, and lives only 7s
+             (blinking through its last two).
            - Movement: still / vert / horiz / drift rails
              with a 24–44px amplitude, like the old targets.
            - The monsters never attack and touching one costs
              nothing. The combo is the old one: it breaks
              only when an arrow leaves play having hit
              nothing.
-         NO MORE HOLD-TO-WIN (the user's call, 2026-12-02,
-         synced from the main build): holding jump + bow
-         together used to be the whole game (rise forever,
-         rapid-fire forever), so both inputs are now
-         press-edge actions, like a normal platformer:
-           - The bow looses ONE arrow per press. Holding it
-             down fires nothing more; the next shot needs a
-             release and a fresh press. There is no
-             rapid-fire cooldown either — the press edge is
-             the only gate.
-           - The jump is a single ballistic leap per press:
-             one impulse (900) under gravity 1500, apex
-             ≈270px. Holding never re-triggers it — not
-             mid-air, and not on landing either; the button
-             must come up first. The ▼ fast-fall button is
-             gone entirely.
-           - So no enemy is out of reach, the flyers' band
-             moved down to match the fixed leap: centres
-             spawn at y 162–272 (the main build's 215–325,
-             shifted up 53px like every height here; rail
-             sway ±44 on top), and an arrow loosed at the
-             jump's apex leaves at y≈93, right at the
-             topmost flyer's hit band (centre 118, r≥20).
          The plain arrow is unchanged (640 speed under 620
          gravity), as are the scores and the 60 seconds. The
          field is a real stage, not a bare range: a forest
@@ -12476,12 +12476,14 @@
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
-      /* K's physics (see the note above): run from the old
-         build; the jump is now one impulse per press. */
+      /* K's physics (see the note above): run, held rise and
+         fast fall are the old build's numbers. */
       var MONSTER_K_SPEED = 380;
-      var MONSTER_K_JUMP_VY = 900; /* the single jump impulse (apex ≈270px) */
+      var MONSTER_K_RISE_VY = 560; /* re-set every frame while jump is held */
+      var MONSTER_K_FALL_VY = -1250; /* ▼ fast fall */
       var MONSTER_K_GRAVITY = 1500;
       var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
+      var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
       /* Spawning, old-build numbers. */
       var MONSTER_SPAWN_FIRST = 1.25; /* seconds between columns at t=0 */
       var MONSTER_SPAWN_LAST = 0.62; /* …and at t=60 (linear between) */
@@ -12497,12 +12499,7 @@
         bee: { pts: 150, h: 44, r: 20, fly: true, speed: 105 },
         bat: { pts: 150, h: 46, r: 21, fly: true, speed: 92 },
         bird: { pts: 150, h: 48, r: 22, fly: true, speed: 128 },
-        king: { pts: 300, h: 108, r: 48, fly: false, speed: 34 },
-        /* The decoy (P0 pass, synced from the main build):
-           not a monster at all — a carrot marching with the
-           horde from wave 3. Shooting it costs points and
-           force-banks the combo (see the hit code). */
-        carrot: { pts: -150, h: 46, r: 22, fly: false, speed: 58 }
+        king: { pts: 300, h: 108, r: 48, fly: false, speed: 34 }
       };
       var MONSTER_GROUND_KINDS = ["slime", "boar", "hedgehog", "kinoko"];
       var MONSTER_FLY_KINDS = ["bee", "bat", "bird"];
@@ -12520,18 +12517,13 @@
       function monFreshSim() {
         return {
           kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
-          jumpPrev: false, bowPrev: false, shootAnim: 0,
+          bowT: 0, shootAnim: 0,
           arrows: [], monsters: [], popups: [], particles: [],
           nextId: 1, spawnT: 0.5,
           elapsed: 0, score: 0, kills: 0,
           combo: 0, bestCombo: 0, comboPopT: 0,
           banner: null, bannerT: 0,
-          over: false, overT: 0, finished: false,
-          /* P0 pass fields (synced from the main build): the
-             Wii Play combo bank, the named-wave director's
-             state, the gold monster's sound-cue timer, and
-             the one finale brute. */
-          pendingBonus: 0, waveIdx: 0, pendingGoldT: -1, nextGoldAt: 18, finaleSpawned: false
+          over: false, overT: 0, finished: false
         };
       }
       var mon = null;
@@ -12555,7 +12547,6 @@
           slime: "assets/36bf98feaaf408d3.png", boar: "assets/29faca5bdd9afbc1.png", hedgehog: "assets/75db426c778d198e.png",
           kinoko: "assets/4007e0e4a9cfae49.png", bee: "assets/f4f6fc83d7292928.png", bat: "assets/4cdee9377e75ca44.png",
           bird: "assets/c5748cdb3187b643.png", king: "assets/7c20db2cbe08d447.png",
-          carrot: "assets/62d83c3c8bd31b24.png",
           idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
           run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png",
           jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
@@ -12578,16 +12569,14 @@
         var def = MONSTER_DEFS[m.kind];
         var sway = m.move === "vert" || m.move === "drift" ? Math.sin(m.phase + m.age * m.speed) * m.amp : 0;
         if (def.fly) return m.baseY + sway;
-        return MONSTER_GY - (def.h * (m.scale || 1)) / 2 + 4 - Math.abs(sway);
+        return MONSTER_GY - def.h / 2 + 4 - Math.abs(sway);
       }
-      function monSpawn(sim, kind, xOff, opts) {
-        opts = opts || {};
+      function monSpawn(sim, kind, xOff) {
         var def = MONSTER_DEFS[kind];
         var fly = def.fly;
-        /* Flyers cruise at y 162–272 (before rail sway): low
-           enough that one fixed jump (apex ≈270) puts K's
-           bow in reach of every one of them — see the
-           header note. */
+        /* Flyers cruise at y 162–272 (before rail sway); the
+           held jump's rise puts K's bow in reach of every
+           one of them — see the header note. */
         var y = fly ? 162 + Math.random() * 110 : 0;
         var moveRoll = Math.random();
         var move = kind === "king" ? "still" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
@@ -12601,97 +12590,31 @@
           amp: 24 + Math.random() * 20,
           speed: 1.5 + Math.random() * 1.1,
           age: 0,
-          life: kind === "king" && !opts.hp ? MONSTER_KING_LIFE : Infinity,
-          /* P0 pass fields: a golden monster pays ×5;
-             hp/maxHp above 1 is the finale brute (HP pips
-             drawn over it); flashT is the white hit flash;
-             scale enlarges the finale's sprite. */
-          gold: !!opts.gold,
-          hp: opts.hp || 1,
-          maxHp: opts.hp || 1,
-          flashT: 0,
-          scale: opts.scale || 1
+          life: kind === "king" ? MONSTER_KING_LIFE : Infinity
         });
       }
-      /* Bank the pending combo bonus into the score (Wii
-         Play rule, P0 pass — synced from the main build): a
-         miss — or the final whistle — CASHES what the streak
-         built instead of erasing it, says so on the field,
-         and only the streak counter resets. */
-      function monBankBonus(sim, x, y) {
-        if (sim.pendingBonus <= 0) return;
-        var banked = sim.pendingBonus;
-        sim.pendingBonus = 0;
-        sim.score += banked;
-        sim.popups.push({ x: x, y: y, t: 0, pts: banked, gold: true, combo: 0 });
-        RA.sfx.shard();
-      }
       function monDirector(sim, dt) {
-        /* The four named waves of the minute (P0 pass,
-           synced from the main build): the horde's
-           composition is the wave's, and each wave is
-           announced as it lands. */
-        var wave = Math.min(3, Math.floor(sim.elapsed / 15));
-        if (wave !== sim.waveIdx) {
-          sim.waveIdx = wave;
-          sim.banner = ["", T("ウェーブ2：空の群れと金のモンスター！"), T("ウェーブ3：ニセモノに注意！"), T("ウェーブ4：ラッシュ！")][wave] || "";
-          sim.bannerT = 1.3;
-        }
-        /* The gold monster's sound cue comes BEFORE it
-           appears: a chime, a beat of warning, then gold
-           marches in (×5 points). */
-        if (sim.pendingGoldT >= 0) {
-          sim.pendingGoldT -= dt;
-          if (sim.pendingGoldT < 0) {
-            var gkinds = Math.random() < 0.5 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS;
-            monSpawn(sim, gkinds[Math.floor(Math.random() * gkinds.length)], 0, { gold: true });
-          }
-        } else if (wave >= 1 && sim.elapsed >= sim.nextGoldAt) {
-          sim.nextGoldAt = sim.elapsed + 9 + Math.random() * 4;
-          sim.pendingGoldT = 0.6;
-          RA.sfx.shard();
-        }
-        /* The finale: one huge brute with HP pips closes
-           the minute (wave 4, from ~48s so the fight fits). */
-        if (wave === 3 && !sim.finaleSpawned && sim.elapsed >= 48) {
-          sim.finaleSpawned = true;
-          sim.banner = T("大型モンスター出現！");
-          sim.bannerT = 1.3;
-          monSpawn(sim, "king", 0, { hp: 6, scale: 1.7 });
-          RA.sfx.reach();
-        }
         sim.spawnT -= dt;
         if (sim.spawnT > 0) return;
-        /* The old outbreak pace: the interval between columns
-           shrinks in a straight line from 1.25s to 0.62s
-           across the minute — and wave 4 squeezes it further
-           （ラッシュ), with nothing capping how full the
-           field gets. */
+        /* The old outbreak pace: the interval between
+           columns shrinks in a straight line from 1.25s to
+           0.62s across the minute, with nothing capping how
+           full the field gets. */
         var pace = MONSTER_SPAWN_FIRST - (MONSTER_SPAWN_FIRST - MONSTER_SPAWN_LAST) * Math.min(1, sim.elapsed / MONSTER_SECONDS);
-        sim.spawnT = wave === 3 ? pace * 0.72 : pace;
-        if (wave >= 1 && Math.random() < MONSTER_KING_CHANCE) {
+        sim.spawnT = pace;
+        if (Math.random() < MONSTER_KING_CHANCE) {
           /* The golden slime king: a flat 6% lottery on every
-             spawn — rare, slow, huge, 300 points, gone in 7s. */
+             spawn instead of a column — rare, slow, huge,
+             300 points, gone in 7s. */
           monSpawn(sim, "king");
           return;
         }
         /* A column: three of a kind, 118px apart, marching
-           in. The wave picks the mix: wave 1 is ground only,
-           wave 2 leans to the air, waves 3–4 mix freely. */
-        var kinds = wave === 0
-          ? MONSTER_GROUND_KINDS
-          : wave === 1
-            ? (Math.random() < 0.65 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS)
-            : (Math.random() < 0.5 ? MONSTER_FLY_KINDS : MONSTER_GROUND_KINDS);
+           in — ground and air kinds drawn from one pool. */
+        var kinds = MONSTER_GROUND_KINDS.concat(MONSTER_FLY_KINDS);
         var kind = kinds[Math.floor(Math.random() * kinds.length)];
         for (var i = 0; i < MONSTER_COLUMN_N; i++) {
           monSpawn(sim, kind, i * MONSTER_COLUMN_GAP);
-        }
-        /* Wave 3+: a decoy carrot sometimes marches behind
-           the column — shooting it costs 150 and force-banks
-           the combo. */
-        if (wave >= 2 && Math.random() < 0.3) {
-          monSpawn(sim, "carrot", MONSTER_COLUMN_GAP * MONSTER_COLUMN_N + 30);
         }
         RA.sfx.click();
       }
@@ -12717,11 +12640,7 @@
             sim.overT = 0.9;
             sim.banner = T("終了！");
             sim.bannerT = 0.9;
-            /* The whistle banks whatever the streak had
-               built (P0 pass) — the bonus is never lost,
-               only cashed. */
-            monBankBonus(sim, MONSTER_W / 2, 97);
-            mon.input = { left: false, right: false, jump: false, bow: false };
+            mon.input = { left: false, right: false, down: false, jump: false, bow: false };
             input = mon.input;
           }
         }
@@ -12732,33 +12651,25 @@
         if (sim.bannerT > 0) sim.bannerT -= dt;
         if (sim.comboPopT > 0) sim.comboPopT -= dt;
         if (sim.shootAnim > 0) sim.shootAnim -= dt;
-        /* Press edges, latched every frame (playing or not)
-           so a button held through a phase change can never
-           fire a stale edge on the next run's first frame. */
-        var jumpEdge = input.jump && !sim.jumpPrev;
-        sim.jumpPrev = input.jump;
-        var bowEdge = input.bow && !sim.bowPrev;
-        sim.bowPrev = input.bow;
-
         if (playing) {
           monDirector(sim, dt);
-          /* --- K: run 380; the jump is ONE ballistic leap
-             per press — a single impulse, then gravity 1500
-             for the whole arc. Holding the button changes
-             nothing: no powered rise, and no second jump on
-             landing until the button has been released and
-             pressed again (the edge above is what fires
-             it) --- */
+          /* --- K: run 380. The jump is the old held rise:
+             while the button is down, vy is reset to 560
+             every frame, so K keeps climbing until the
+             ceiling; let go and gravity 1500 takes the arc
+             over. ▼ forces vy to −1250 — a fast fall that
+             ends the moment it is released or K lands --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
           sim.kx = Math.max(36, Math.min(880, sim.kx + move * MONSTER_K_SPEED * dt));
           if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
-          if (jumpEdge && sim.onGround) {
-            sim.vy = MONSTER_K_JUMP_VY;
+          if (input.jump) {
+            sim.vy = MONSTER_K_RISE_VY;
             sim.onGround = false;
-            RA.sfx.jump();
+          } else if (input.down && !sim.onGround) {
+            sim.vy = MONSTER_K_FALL_VY;
           }
           if (!sim.onGround) {
-            sim.vy -= MONSTER_K_GRAVITY * dt;
+            if (!input.jump && !input.down) sim.vy -= MONSTER_K_GRAVITY * dt;
             sim.ky += sim.vy * dt;
             if (sim.ky >= MONSTER_K_MAX_RISE) {
               sim.ky = MONSTER_K_MAX_RISE;
@@ -12766,14 +12677,16 @@
             }
             if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
           }
-          /* --- the bow: NO charge and NO rapid fire — one
-             press looses exactly one arrow, and holding the
-             button down never looses another --- */
-          if (bowEdge) {
+          /* --- the bow: NO charge — hold it down and it
+             looses an arrow every 0.22 seconds, the first
+             one the instant it is pressed --- */
+          if (sim.bowT > 0) sim.bowT -= dt;
+          if (input.bow && sim.bowT <= 0) {
             sim.arrows.push({
               x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
               vx: 640, vy: 0, grav: 620, life: 6, hitAny: false
             });
+            sim.bowT = MONSTER_BOW_INTERVAL;
             sim.shootAnim = 0.14;
             RA.sfx.shootBow();
           }
@@ -12787,7 +12700,6 @@
         sim.monsters.forEach(function (m) {
           m.age += dt;
           m.x += m.vx * dt;
-          if (m.flashT > 0) m.flashT -= dt;
         });
         sim.monsters = sim.monsters.filter(function (m) { return m.age < m.life && monX(m) > -70 && m.x < MONSTER_W + 320; });
 
@@ -12806,60 +12718,31 @@
             var mx = monX(m);
             var cy = monCenterY(m);
             var d = Math.min(Math.hypot(px - mx, py - cy), Math.hypot(a.x - mx, a.y - cy));
-            if (d > def.r * (m.scale || 1)) continue;
+            if (d > def.r) continue;
             a.hitAny = true;
             dead = true;
-            if (m.kind === "carrot") {
-              /* The decoy (P0 pass): -150 (never below zero)
-                 and the combo is force-banked — what the
-                 streak built is cashed, then the counter
-                 resets. */
-              sim.score = Math.max(0, sim.score + def.pts);
-              sim.popups.push({ x: mx, y: cy - def.r - 8, t: 0, pts: def.pts, gold: false, combo: 0 });
-              monBurst(sim, mx, cy, ["#e8762c", "#f7f1de", "#3f9e4d"], 10, 1);
-              RA.sfx.hurt();
-              monBankBonus(sim, mx, cy - def.r - 34);
-              sim.combo = 0;
-              sim.monsters.splice(mi, 1);
-              break;
-            }
-            /* Every clean hit feeds the streak; from 5
-               straight hits the combo bonus is ARMED and each
-               further hit adds +20 to the pending pool
-               (banked on a miss — the Wii Play rule). */
+            /* Every clean hit feeds the streak; the streak
+               itself is the only bonus — a miss is what
+               breaks it (see the dead-arrow sweep below). */
             sim.combo += 1;
             if (sim.combo > sim.bestCombo) sim.bestCombo = sim.combo;
             sim.comboPopT = 0.3;
-            if (sim.combo >= 5) sim.pendingBonus += 20;
-            m.hp -= 1;
-            m.flashT = 0.13;
-            if (m.hp > 0) {
-              /* A multi-HP brute takes the hit and marches
-                 on: white flash, a knock sound, no score yet. */
-              RA.sfx.hit();
-              monBurst(sim, mx, cy, ["#f7f1de", "#f2c14e"], 5, 0.7);
-              break;
-            }
-            var pts = m.gold ? def.pts * 5 : (m.maxHp > 1 ? 1000 : def.pts);
+            var pts = def.pts;
             sim.score += pts;
             sim.kills += 1;
-            sim.popups.push({ x: mx, y: cy - def.r * (m.scale || 1) - 8, t: 0, pts: pts, gold: m.kind === "king" || m.gold, combo: sim.combo });
-            monBurst(sim, mx, cy, m.kind === "king" || m.gold ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
+            sim.popups.push({ x: mx, y: cy - def.r - 8, t: 0, pts: pts, gold: m.kind === "king", combo: sim.combo });
+            monBurst(sim, mx, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
             RA.sfx.coin();
             sim.monsters.splice(mi, 1);
             break;
           }
           if (dead) deadArrows.push(a);
         });
-        /* The Wii Play combo rule (P0 pass): an arrow that
-           leaves play having hit nothing BANKS the pending
-           bonus into the score and resets the streak counter
-           — the bonus is cashed, never vaporised. */
+        /* The old combo rule: an arrow that leaves play
+           having hit nothing breaks the streak — the
+           counter resets and nothing is banked. */
         deadArrows.forEach(function (a) {
-          if (!a.hitAny) {
-            monBankBonus(sim, Math.min(a.x, MONSTER_W - 60), 117);
-            sim.combo = 0;
-          }
+          if (!a.hitAny) sim.combo = 0;
         });
         if (deadArrows.length > 0) sim.arrows = sim.arrows.filter(function (a) { return deadArrows.indexOf(a) < 0; });
 
@@ -12922,78 +12805,29 @@
           var cy = monCenterY(m);
           var frame = Math.floor(m.age * (def.fly ? 10 : 6)) % 2;
           var img = monImgs[m.kind];
-          var mscale = m.scale || 1;
           if (!def.fly) {
             ctx.fillStyle = "rgba(24,32,14,0.25)";
             ctx.beginPath();
-            ctx.ellipse(mx, MONSTER_GY + 4, def.r * mscale * 0.95, 4.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(mx, MONSTER_GY + 4, def.r * 0.95, 4.5, 0, 0, Math.PI * 2);
             ctx.fill();
           }
-          /* Spawn pop (P0 pass, synced from the main build):
-             a fresh monster swells in with the same
-             ease-out-back the range's discs use. */
-          var popT = Math.min(1, m.age / 0.22);
-          var pop = popT >= 1 ? 1 : Math.max(0.05, 1 + 2.70158 * Math.pow(popT - 1, 3) + 1.70158 * Math.pow(popT - 1, 2));
           ctx.save();
           ctx.translate(mx, cy);
-          ctx.scale(-pop * mscale, pop * mscale * (def.fly ? 1 : (frame ? 0.95 : 1))); /* the sprites face right; the horde comes from the right */
-          if (m.kind === "king" || m.gold) {
+          ctx.scale(-1, def.fly ? 1 : (frame ? 0.95 : 1)); /* the sprites face right; the horde comes from the right */
+          if (m.kind === "king") {
             ctx.shadowColor = "rgba(242, 193, 78, 0.9)";
             ctx.shadowBlur = 16 + Math.sin(now * 6) * 5;
             /* The king's 7 seconds are short: in its last two
                seconds it starts to blink away, so the deadline
-               reads before it vanishes. (The finale brute has
-               no such clock — maxHp above 1 — and never
-               blinks.) */
-            if (m.kind === "king" && m.maxHp <= 1 && m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
+               reads before it vanishes. */
+            if (m.life - m.age < 2) ctx.globalAlpha = Math.floor(now / 0.14) % 2 === 0 ? 0.35 : 0.9;
           }
           if (img && img.complete && img.naturalWidth > 0) {
             var mh = def.h;
             var mw = (mh * img.naturalWidth) / img.naturalHeight;
             ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
-            /* The white hit flash (P0 pass): the same sprite
-               blown out bright over itself for a beat after a
-               hit lands. */
-            if (m.flashT > 0) {
-              ctx.save();
-              ctx.globalAlpha = Math.min(0.8, m.flashT * 6);
-              try { ctx.filter = "brightness(3.2) saturate(0.2)"; } catch (e) { /* filter unsupported — the burst still marks the hit */ }
-              ctx.drawImage(img, -mw / 2, -mh / 2, mw, mh);
-              ctx.restore();
-            }
           }
           ctx.restore();
-          /* A gold monster wears its price on its sleeve: ×5. */
-          if (m.gold) {
-            ctx.save();
-            ctx.font = "900 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
-            ctx.textAlign = "center";
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = "rgba(251,248,239,0.92)";
-            ctx.strokeText("×5", mx, cy - def.r * mscale - 6);
-            ctx.fillStyle = "#a97b1e";
-            ctx.fillText("×5", mx, cy - def.r * mscale - 6);
-            ctx.restore();
-          }
-          /* HP pips over a multi-HP brute (P0 pass): one pip
-             per hit point, filled while it stands. */
-          if (m.maxHp > 1) {
-            var pipW = 11;
-            var totalW = m.maxHp * pipW - 3;
-            ctx.save();
-            for (var pi = 0; pi < m.maxHp; pi++) {
-              ctx.fillStyle = pi < m.hp ? "#b5443c" : "rgba(251,248,239,0.45)";
-              ctx.strokeStyle = "rgba(38,35,28,0.6)";
-              ctx.lineWidth = 1;
-              var x0 = mx - totalW / 2 + pi * pipW;
-              var y0 = cy - def.r * mscale - 14;
-              ctx.beginPath();
-              ctx.rect(x0, y0, 8, 5);
-              ctx.fill();
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
         });
 
         /* --- arrows --- */
@@ -13123,7 +12957,7 @@
       }
       function openMonster() {
         closeSamurai(); closeRange(); closeSlot(); closePinball();
-        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
+        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, down: false, jump: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
         document.addEventListener("keydown", monKeyDown);
@@ -13148,16 +12982,16 @@
         monFitW = 0; monFitH = 0;
         $("ov-mini-monster").classList.add("hidden");
       }
-      /* Keyboard: arrows / WASD to move and jump, Space
-         (or J) for the bow — one press, one action for
-         both jump and bow; holding either does nothing
-         more. */
+      /* Keyboard: arrows / WASD to move, hold ↑/W to rise,
+         ↓/S to dive, and hold Space (or J) for rapid fire —
+         the same hold gestures the touch pad drives. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
         var i = mon.input;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
         else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
         else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
+        else if (e.code === "ArrowDown" || e.code === "KeyS") { i.down = true; e.preventDefault(); }
         else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
       }
       function monKeyUp(e) {
@@ -13166,6 +13000,7 @@
         if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
         else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
         else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
+        else if (e.code === "ArrowDown" || e.code === "KeyS") i.down = false;
         else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
       }
       function monUpdateHud(sim) {
@@ -13176,18 +13011,6 @@
         if (timebox) timebox.classList.toggle("low", t <= 10 && mon && mon.phase === "playing");
         var scoreEl = $("mon-score");
         if (scoreEl) scoreEl.textContent = fmtNum(sim.score);
-        /* The pending combo bonus rides in its own chip
-           while it builds (P0 pass) — the player can see
-           what a miss would bank before it happens. */
-        var bonusBox = $("mon-bonusbox");
-        if (bonusBox) {
-          var showBonus = sim.pendingBonus > 0;
-          if (bonusBox.hidden === showBonus) bonusBox.hidden = !showBonus;
-          if (showBonus) {
-            var bonusEl = $("mon-bonus");
-            if (bonusEl) bonusEl.textContent = "+" + fmtNum(sim.pendingBonus);
-          }
-        }
         var bestEl = $("mon-best");
         if (bestEl) {
           var m = miniOf();
@@ -13211,7 +13034,7 @@
         mon.sim = monFreshSim();
         mon.sim.banner = T("スタート！");
         mon.sim.bannerT = 0.75;
-        mon.input = { left: false, right: false, jump: false, bow: false };
+        mon.input = { left: false, right: false, down: false, jump: false, bow: false };
         mon.savedBest = null;
         mon.phase = "playing";
         miniRankState.monster = { fired: false, ranks: null };
@@ -13247,10 +13070,8 @@
           panel.innerHTML =
             '<div class="mini-panel"><div class="rng-intro-faces" aria-hidden="true"><img src="assets/e459c6d6bf84590d.png" alt="" draggable="false" />' +
             '<img src="assets/36bf98feaaf408d3.png" alt="" draggable="false" style="height:64px;transform:scaleX(-1)" /></div>' +
-            '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：1回押して1発だけ発射します。矢は無制限です。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプは押したときに1回だけ跳びます。弓ボタン（スペース）は1回押して1発。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("コンボのルール：5連続ヒットでコンボボーナスが発動し、当てるたびに+20ずつ貯まります。外すと、貯めたボーナスは消えずにその場で確定（スコアに加算）して、カウンタだけがリセットされます。")) + "</p>" +
-            '<p class="mp-sub">' + escHtml(T("60秒は4ウェーブ制。後半は金のモンスター（得点5倍）や、撃つと-150点のにんじん（ニセモノ）も混ざります。最後は大型モンスターがフィナーレ！")) + "</p>" +
+            '<p class="mp-lead">' + escHtml(T("右からモンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。")) + "</p>" +
+            '<p class="mp-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプ長押しで上昇し続けます。▼ボタン（キー↓/S）で急降下。弓ボタン（スペース）も長押しで連射できます。矢を外すとコンボが途切れるよ。")) + "</p>" +
             '<p class="mini-best-line">' + escHtml(m.monster !== null && m.monster !== undefined ? T("自己ベスト {n}点", { n: fmtNum(m.monster) }) : T("自己ベスト まだなし")) + "</p>" +
             '<button type="button" class="mini-big-btn" id="mon-start" style="background:#b5443c" aria-label="' + escHtml(T("モンスター大量発生をはじめる")) + '">' + escHtml(T("退治をはじめる")) + "</button></div>";
           $("mon-start").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); monStart(); });
@@ -13284,10 +13105,10 @@
         if (mon.sim) { monDraw(mon.sim, performance.now() / 1000); monUpdateHud(mon.sim); }
       }
       $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-      /* The shell's touch pad, wired once: ◀ ▶ hold to run
-         on the left, 弓 and ジャンプ on the right — jump
-         and bow are one press, one action (holding either
-         does nothing more), the same gestures the keyboard
+      /* The shell's touch pad, wired once: ◀ ▶ ▼ hold on
+         the left, 弓 and ジャンプ on the right — jump and
+         bow are hold actions (rise while held, rapid fire
+         while held), the same gestures the keyboard
          drives. */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
