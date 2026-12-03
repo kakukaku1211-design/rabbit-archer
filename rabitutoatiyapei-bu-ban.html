@@ -3127,15 +3127,15 @@
       .pkr-card .mid .face.q { width: 86%; border-radius: 4px; }
       .pkr-card .holdslot { height: 1rem; display: flex; align-items: flex-end; justify-content: center; }
       .pkr-hold { border-radius: 3px; background: #b5443c; padding: 0 0.4rem; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; color: #fbf8ef; }
-      .pkr-card.small { max-width: 62px; padding: 0.15rem 0.25rem; }
+      .pkr-card.small { max-width: 46px; padding: 0.15rem 0.25rem; }
       .pkr-card.small .rk { font-size: 11px; }
       .pkr-card.small .rk img { width: 12px; height: 12px; }
-      .pkr-card.small .mid .big-suit { height: 28px; }
+      .pkr-card.small .mid .big-suit { height: 20px; }
       .pkr-card.small .holdslot { height: 0.75rem; }
       .pkr-cardback { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       .pkr-cardback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .pkr-cardback.small { max-width: 62px; }
-      @media (orientation: landscape) { .pkr-card, .pkr-cardback { max-width: 64px; } .pkr-card.small, .pkr-cardback.small { max-width: 54px; } }
+      .pkr-cardback.small { max-width: 46px; }
+      @media (orientation: landscape) { .pkr-card, .pkr-cardback { max-width: 64px; } .pkr-card.small, .pkr-cardback.small { max-width: 40px; } }
       @keyframes pkr-deal-in { 0% { opacity: 0; transform: translate(44px, -30px) rotate(7deg) rotateY(80deg) scale(0.82); } 55% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) rotate(0deg) rotateY(0deg) scale(1); } }
       .pkr-deal-in { animation: pkr-deal-in 0.34s ease-out both; }
       @keyframes pkr-flip-in { 0% { transform: rotateY(88deg) scale(0.94); } 100% { transform: rotateY(0deg) scale(1); } }
@@ -3174,19 +3174,30 @@
       @media (orientation: landscape) { .pkr-side { width: 308px; } }
       /* The scene itself, no frame: the illustration IS the
          top of the screen. It alone flexes (min-height
-         132px portrait / 96px landscape); her cards overlay
-         the felt at its lower centre, and the two chips ride
-         its top corners. */
+         132px portrait / 104px landscape); her cards —
+         shrunk a size in both orientations — overlay the
+         felt along its bottom edge, clear of her face and
+         body, and the two chips ride its top corners (in
+         landscape the chips shrink a size too, so they
+         never reach her face). The crop anchor differs per
+         composition: the tall scenes ride high (50% 25% —
+         her ears and face lead, the felt meets the frame's
+         bottom edge), the wide scenes sit at 50% 46%, the
+         band that keeps her whole face in the short
+         landscape frame. */
       .pkr-scene { position: relative; min-height: 132px; width: 100%; flex: 1; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
-      @media (orientation: landscape) { .pkr-scene { min-height: 96px; } }
-      .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+      @media (orientation: landscape) { .pkr-scene { min-height: 104px; } }
+      .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+      @media (orientation: landscape) { .pkr-scene-img { object-position: 50% 46%; } }
       @keyframes pkr-scene-in { from { opacity: 0.25; } to { opacity: 1; } }
       .pkr-scene-in { animation: pkr-scene-in 0.35s ease-out both; }
       @media (prefers-reduced-motion: reduce) { .pkr-scene-in { animation: none; } }
       .pkr-scene-chips { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; padding: 0.5rem; }
       .pkr-scene-label { margin: 0; border-radius: 999px; background: rgba(20,38,26,0.7); padding: 0.25rem 0.625rem; font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: #fbf8ef; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
       .pkr-scene-status { border-radius: 999px; background: rgba(20,38,26,0.7); padding: 0.25rem 0.625rem; font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.9); font-variant-numeric: tabular-nums; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+      @media (orientation: landscape) { .pkr-scene-label, .pkr-scene-status { padding: 0.125rem 0.5rem; font-size: 10px; } }
       .pkr-scene-cards { position: absolute; left: 0; right: 0; bottom: 0.375rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0 0.5rem; }
+      @media (orientation: landscape) { .pkr-scene-cards { bottom: 0.25rem; } }
       @media (orientation: landscape) and (max-height: 430px) {
         #ov-mini-poker .mini-h { font-size: 1.05rem; }
         .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
@@ -3885,7 +3896,7 @@
          enemy-target range, promoted to its own mini-game —
          run-and-gun with no charge, against monsters that
          never fight back. Its chrome reuses the range shell's
-         classes; the pad is the movement game's: ◀ ▶ ▼ on
+         classes; the pad is the movement game's: ◀ ▶ on
          the left, 弓・ジャンプ on the right (a brief swap to
          ジャンプ・弓 on 2026-12-03 was reverted the same day
          at the owner's word; jump and bow are both hold
@@ -3909,7 +3920,6 @@
           <div class="rng-pad-group">
             <button type="button" class="rng-btn" data-mon="left" aria-label="左へ移動">◀</button>
             <button type="button" class="rng-btn" data-mon="right" aria-label="右へ移動">▶</button>
-            <button type="button" class="rng-btn" data-mon="down" aria-label="下へ急降下">▼</button>
           </div>
           <div class="rng-pad-group">
             <button type="button" class="rng-btn wide bow" data-mon="bow">弓</button>
@@ -4335,8 +4345,7 @@
         "もう一度退治する": "Hunt again",
         "弓（押して発射）": "Bow (tap to loose)",
         "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: hold it down to rapid-fire. Arrows are unlimited.",
-        "操作：ボタンかキーで左右移動、ジャンプ長押しで上昇し続けます。▼ボタン（キー↓/S）で急降下。弓ボタン（スペース）も長押しで連射できます。矢を外すとコンボが途切れるよ。": "Controls: move with the buttons or keys; hold jump to keep rising, and dive with the ▼ button (or the ↓/S key). Hold the bow button (Space) for rapid fire. A missed arrow breaks your combo.",
-        "下へ急降下": "Dive down",
+        "操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; hold the jump button to keep rising. Hold the bow to rapid-fire. Keep hitting without a miss to build your combo.",
         "ジャンプ（長押しで上昇）": "Jump (hold to rise)",
         "弓（長押しで連射）": "Bow (hold for rapid fire)" ,
         "右へ移動": "Move right",
@@ -10009,7 +10018,6 @@
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
         document.querySelectorAll(".rng-btn[data-mon='right']").forEach(function (b) { b.setAttribute("aria-label", T("右へ移動")); });
-        document.querySelectorAll(".rng-btn[data-mon='down']").forEach(function (b) { b.setAttribute("aria-label", T("下へ急降下")); });
         document.querySelectorAll(".rng-btn[data-mon='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで上昇）")); });
         document.querySelectorAll(".rng-btn[data-mon='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しで連射）")); });
         setTText($("tab-hint"), "ブラウザで開くと上下にバーが出ます。全画面で遊ぶには、共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開いてね。追加済みでもバーが出るときは、アイコンを消してもう一度追加し直してみてください。※iPhoneではブラウザとホーム画面アプリで記録の保存場所が別になることがあります。追加する前に「データ」の「引き継ぎコード」でコードを作っておくと、ホーム画面版へそのまま移せます。");
@@ -11259,7 +11267,7 @@
         }
         if (game === "monster") {
           return '<p class="mh-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。")) + "</p>" +
-            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。▼ボタン（↓キー）で急降下。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mh-sub">' + escHtml(T("コンボのルール：矢が何にも当たらずに消えるとコンボは途切れます。当て続けてコンボを伸ばそう。")) + "</p>";
         }
         if (game === "slot") {
@@ -12970,8 +12978,11 @@
          with their sound cue) are all gone:
            - K: run 380. While ジャンプ is held, vy is reset
              to 560 every frame, so K keeps rising (gravity
-             1500 applies the moment the button is let go);
-             ▼ (or ↓/S) slams vy to −1250 for a fast fall.
+             1500 applies the moment the button is let go).
+             (The ▼ fast fall was removed 2026-12-03 at the
+             user's request — no ▼ pad button, and ↓ / S do
+             nothing; letting go of jump is the only way back
+             down.)
            - The bow: NO charge — hold it down and it looses
              an arrow every 0.22 seconds for as long as it
              is held.
@@ -13013,11 +13024,10 @@
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
-      /* K's physics (see the note above): run, held rise and
-         fast fall are the old build's numbers. */
+      /* K's physics (see the note above): run and the held
+         rise are the old build's numbers. */
       var MONSTER_K_SPEED = 380;
       var MONSTER_K_RISE_VY = 560; /* re-set every frame while jump is held */
-      var MONSTER_K_FALL_VY = -1250; /* ▼ fast fall */
       var MONSTER_K_GRAVITY = 1500;
       var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
       var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
@@ -13190,7 +13200,7 @@
             sim.overT = 0.9;
             sim.banner = T("終了！");
             sim.bannerT = 0.9;
-            mon.input = { left: false, right: false, down: false, jump: false, bow: false };
+            mon.input = { left: false, right: false, jump: false, bow: false };
             input = mon.input;
           }
         }
@@ -13207,19 +13217,18 @@
              while the button is down, vy is reset to 560
              every frame, so K keeps climbing until the
              ceiling; let go and gravity 1500 takes the arc
-             over. ▼ forces vy to −1250 — a fast fall that
-             ends the moment it is released or K lands --- */
+             over. There is no fast fall (removed
+             2026-12-03) — letting go of jump is the only
+             way back down --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
           sim.kx = Math.max(36, Math.min(430, sim.kx + move * MONSTER_K_SPEED * dt));
           if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
           if (input.jump) {
             sim.vy = MONSTER_K_RISE_VY;
             sim.onGround = false;
-          } else if (input.down && !sim.onGround) {
-            sim.vy = MONSTER_K_FALL_VY;
           }
           if (!sim.onGround) {
-            if (!input.jump && !input.down) sim.vy -= MONSTER_K_GRAVITY * dt;
+            if (!input.jump) sim.vy -= MONSTER_K_GRAVITY * dt;
             sim.ky += sim.vy * dt;
             if (sim.ky >= MONSTER_K_MAX_RISE) {
               sim.ky = MONSTER_K_MAX_RISE;
@@ -13506,7 +13515,7 @@
       }
       function openMonster() {
         closeSamurai(); closeRange(); closeSlot(); closePinball(); closePoker();
-        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, down: false, jump: false, bow: false }, savedBest: null };
+        mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
         document.addEventListener("keydown", monKeyDown);
@@ -13531,16 +13540,19 @@
         monFitW = 0; monFitH = 0;
         $("ov-mini-monster").classList.add("hidden");
       }
-      /* Keyboard: arrows / WASD to move, hold ↑/W to rise,
-         ↓/S to dive, and hold Space (or J) for rapid fire —
-         the same hold gestures the touch pad drives. */
+      /* Keyboard: arrows / WASD to move and jump, Space
+         (or J) for the bow. ↓ / S do nothing — the fast
+         fall is gone (2026-12-03), matching the pad, which
+         has no ▼ button. Everything is hold-based in the
+         sim (powered rise, bow rapid-fire), so key
+         auto-repeat — which just re-sets the same flag —
+         changes nothing. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
         var i = mon.input;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
         else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
         else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
-        else if (e.code === "ArrowDown" || e.code === "KeyS") { i.down = true; e.preventDefault(); }
         else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
       }
       function monKeyUp(e) {
@@ -13549,7 +13561,6 @@
         if (e.code === "ArrowLeft" || e.code === "KeyA") i.left = false;
         else if (e.code === "ArrowRight" || e.code === "KeyD") i.right = false;
         else if (e.code === "ArrowUp" || e.code === "KeyW") i.jump = false;
-        else if (e.code === "ArrowDown" || e.code === "KeyS") i.down = false;
         else if (e.code === "Space" || e.code === "KeyJ") i.bow = false;
       }
       function monUpdateHud(sim) {
@@ -13583,7 +13594,7 @@
         mon.sim = monFreshSim();
         mon.sim.banner = T("スタート！");
         mon.sim.bannerT = 0.75;
-        mon.input = { left: false, right: false, down: false, jump: false, bow: false };
+        mon.input = { left: false, right: false, jump: false, bow: false };
         mon.savedBest = null;
         mon.phase = "playing";
         miniRankState.monster = { fired: false, ranks: null };
@@ -13654,11 +13665,12 @@
         if (mon.sim) { monDraw(mon.sim, performance.now() / 1000); monUpdateHud(mon.sim); }
       }
       $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-      /* The shell's touch pad, wired once: ◀ ▶ ▼ hold on
+      /* The shell's touch pad, wired once: ◀ ▶ hold on
          the left, 弓 and ジャンプ on the right — jump and
          bow are hold actions (rise while held, rapid fire
          while held), the same gestures the keyboard
-         drives. */
+         drives. No ▼ button: the fast fall was removed
+         2026-12-03. */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
         btn.addEventListener("pointerdown", function (e) {
@@ -16340,13 +16352,27 @@
       /* The scenes: she sits across the table in the bar —
          waiting, dealing, and her three showdown reactions
          (frustrated with drooping ears on a player win, smug
-         on a player loss, hands up on a tie). */
+         on a player loss, hands up on a tie). Every state
+         exists in two compositions — tall for portrait (she
+         sits large, the felt along the bottom) and wide for
+         landscape — and the orientation picks which set
+         shows (synced from the main build, 2026-12-03: the
+         wide scene cropped into a portrait frame hid her
+         behind her own cards, and the landscape frame was
+         never tuned). */
       var PK_SCENE_IMGS = {
         idle: "assets/60ff6002eae91d2a.webp",
         deal: "assets/9b918d329fa1f2d1.webp",
         win: "assets/237519e5f5068a70.webp",
         lose: "assets/34c2f9ee4e0298d6.webp",
         draw: "assets/fb7683ec0f877754.webp"
+      };
+      var PK_SCENE_PORTRAIT_IMGS = {
+        idle: "assets/ea30ce95f40e7592.webp",
+        deal: "assets/e3bc6dcc0cf1349a.webp",
+        win: "assets/3c6ad561d18b66ca.webp",
+        lose: "assets/7d033759a69c9277.webp",
+        draw: "assets/9faccffe235ee7dd.webp"
       };
       var PK_HAND_NAMES_JA = ["役なし", "ワンペア", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード", "ストレートフラッシュ", "ロイヤルフラッシュ"];
       function pkHandName(rank) { return T(PK_HAND_NAMES_JA[rank] || "役なし"); }
@@ -16676,9 +16702,37 @@
         pkr.timers = [];
         if (pkr.animTimer) { clearTimeout(pkr.animTimer); pkr.animTimer = null; }
       }
+      /* The rotation squash (synced from the main build,
+         2026-12-03): turning the phone landscape → portrait
+         left the scene image squeezed into its old shape
+         until the page was reopened — the webview kept the
+         stale object-fit geometry. Every orientation change
+         / resize (debounced past the rotation's own resize
+         burst) re-renders the table, and the render rebuilds
+         the scene <img> from scratch, so the browser lays
+         the image out again in the new box and cover-fit is
+         exact in both orientations. */
+      var pkrFitTimer = null;
+      function pkrOnViewportChange() {
+        if (pkrFitTimer) clearTimeout(pkrFitTimer);
+        pkrFitTimer = setTimeout(function () {
+          pkrFitTimer = null;
+          if (pkr) pkrRender();
+        }, 140);
+      }
       function openPoker() {
         closeSamurai(); closeRange(); closeMonster(); closeSlot(); closePinball();
         pkr = { phase: "bet", bet: 10, cards: [], holds: [false, false, false, false, false], fresh: [], animating: false, animTimer: null, showdown: null, revealed: 0, frozen: null, failure: null, hintOn: false, timers: [], sceneShown: null };
+        /* Preload all ten scenes (both compositions of
+           every state) once the table opens, so a rotation —
+           or the result moment — never waits on the other
+           set loading. */
+        [PK_SCENE_IMGS, PK_SCENE_PORTRAIT_IMGS].forEach(function (set) {
+          Object.keys(set).forEach(function (k) {
+            var im = new Image();
+            im.src = set[k];
+          });
+        });
         /* Resume a match in progress (bet paid, cards dealt,
            draw not yet taken) exactly where it left off — the
            reload-proofing the stored pending deck exists for.
@@ -16689,10 +16743,15 @@
           pkr.bet = pending.bet;
           pkr.phase = "hold";
         }
+        window.addEventListener("resize", pkrOnViewportChange);
+        window.addEventListener("orientationchange", pkrOnViewportChange);
         $("ov-mini-poker").classList.remove("hidden");
         pkrRender();
       }
       function closePoker() {
+        window.removeEventListener("resize", pkrOnViewportChange);
+        window.removeEventListener("orientationchange", pkrOnViewportChange);
+        if (pkrFitTimer) { clearTimeout(pkrFitTimer); pkrFitTimer = null; }
         if (pkr) { pkrClearTimers(); pkr = null; }
         $("ov-mini-poker").classList.add("hidden");
       }
@@ -17105,15 +17164,19 @@
            the showdown flips — and the waiting scene the rest
            of the time. The reaction waits for the result
            moment itself, the same gate her 役 and the result
-           line keep. The fade-in class rides only when the
-           scene actually changes (this render rebuilds the
-           whole body, so an unconditional class would replay
-           the fade on every card flip). */
-        var sceneImg = PK_SCENE_IMGS.idle;
+           line keep. The set is picked live from the
+           orientation, so a rotation swaps to the composition
+           drawn for that shape; the state and its timing are
+           exactly as before. The fade-in class rides only
+           when the scene actually changes (this render
+           rebuilds the whole body, so an unconditional class
+           would replay the fade on every card flip). */
+        var sceneSet = window.matchMedia("(orientation: landscape)").matches ? PK_SCENE_IMGS : PK_SCENE_PORTRAIT_IMGS;
+        var sceneImg = sceneSet.idle;
         if (pkr.phase === "result" && pkr.showdown) {
-          sceneImg = pkr.showdown.outcome === "win" ? PK_SCENE_IMGS.win : pkr.showdown.outcome === "lose" ? PK_SCENE_IMGS.lose : PK_SCENE_IMGS.draw;
+          sceneImg = pkr.showdown.outcome === "win" ? sceneSet.win : pkr.showdown.outcome === "lose" ? sceneSet.lose : sceneSet.draw;
         } else if (pkr.animating || pkr.phase === "dealer" || pkr.phase === "reveal") {
-          sceneImg = PK_SCENE_IMGS.deal;
+          sceneImg = sceneSet.deal;
         }
         var sceneCls = "pkr-scene-img" + (pkr.sceneShown !== sceneImg ? " pkr-scene-in" : "");
         pkr.sceneShown = sceneImg;
