@@ -3096,21 +3096,34 @@
          in its own reserved strip (76px portrait / 64px
          landscape), so the result text can never slide over
          the player's cards, and the controls sit at the
-         bottom. The personal record is the bottom block in
+         bottom in landscape — over the scene's own bottom
+         edge in portrait (see below). The personal record
+         is the bottom block in
          portrait and the right rail in landscape, every
          entry on its own full-width row. One screen in
          both orientations with no scrolling: every strip
-         keeps its reserved height and the portrait scene
-         frame alone gives — its height is whatever the
-         rest of the screen leaves it, capped at the
-         full-width 3:4 height, its width following from
-         the aspect ratio — so even a full record panel
-         fits inside 100dvh (the earlier fixed dvh formula
-         under-budgeted the chrome and pushed the record
-         off the bottom; synced from the main build's
-         rebuild, 2026-12-03). In portrait the record
-         panel also tightens its padding and row gaps a
-         notch; every entry stays.
+         keeps its reserved height and the scene alone
+         gives. Portrait rebuild (synced from the main
+         build, 2026-12-04): the scene frame fills the
+         full width and every pixel of height the header,
+         the status band and the record panel leave it,
+         cover-cropped around a point just above centre,
+         and the bet / draw controls ride the frame's
+         bottom edge over the table legs and the floor on
+         a translucent gradient band whose two lines keep
+         a fixed height in every phase, so the layout
+         never jumps between phases — the height the
+         controls row used to take under the scene is the
+         scene's now, which is what lets the whole screen,
+         record panel included, fit inside 100dvh. The
+         header's title block never shrinks and never
+         wraps either: in portrait the title text, the
+         wallet line and the quit button give up a size
+         instead, so MINI-GAME and 「にんじんポーカー」
+         each stay on one line beside the coins, ？ and
+         やめる. In portrait the record panel also
+         tightens its padding and row gaps a notch; every
+         entry stays.
          The deck is the game's own:
          cream-faced cards whose suits are the heart, the
          crystal shard, the star and the carrot; the face
@@ -3123,6 +3136,28 @@
          unreadable. */
       .poker-shell { background: linear-gradient(to bottom, #2e5a3c, #274e33 55%, #1b3323); }
       .poker-shell .mini-quit { background: rgba(251,248,239,0.92); }
+      /* The header title block never shrinks and never
+         wraps (synced from the main build, 2026-12-04):
+         the flex row used to squeeze it until
+         「にんじんポーカー」 broke one character per line
+         and MINI-GAME split at its hyphen (the user's
+         portrait screenshot). In portrait the title, the
+         wallet line and the quit button give up a size
+         instead, so the whole row — coins, ？ and やめる
+         included — stays on one line; landscape keeps the
+         shared mini-game header sizes as they are. */
+      #ov-mini-poker .mini-head-text { flex: none; }
+      #ov-mini-poker .mini-kicker, #ov-mini-poker .mini-h { white-space: nowrap; }
+      @media (orientation: portrait) {
+        #ov-mini-poker .pkr-col { padding-left: 0.75rem; padding-right: 0.75rem; }
+        #ov-mini-poker .mini-head { gap: 0.375rem; }
+        #ov-mini-poker .mini-kicker { letter-spacing: 0.18em; }
+        #ov-mini-poker .mini-h { font-size: 0.875rem; }
+        #ov-mini-poker .pkr-wallet { font-size: 0.75rem; gap: 0.25rem; }
+        #ov-mini-poker .pkr-wallet img { width: 16px; height: 16px; }
+        #ov-mini-poker .mini-head-btns { gap: 0.375rem; }
+        #ov-mini-poker .mini-quit { min-height: 40px; padding: 0 0.625rem; }
+      }
       .pkr-col { max-width: 28rem; }
       @media (orientation: landscape) { .pkr-col { max-width: 64rem; } }
       .pkr-wallet { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -3213,38 +3248,34 @@
       /* The scene itself, no frame: the illustration IS the
          top of the screen. The frame sits in a wrapper that
          takes whatever height the rest of the screen leaves
-         it (under the header, above the status band, the
-         controls and the record panel). In landscape her
-         cards — shrunk a size — overlay the felt along the
-         scene's bottom edge, clear of her face and body, the
-         scene alone flexes (min-height 104px), and the wide
-         scenes sit at 50% 46%, the band that keeps her whole
-         face in the short landscape frame. In portrait the
-         extended tall scenes (drawn downward past the table
-         to the floor, 2026-12-03) sit in a 3:4 frame whose
-         height is that leftover height capped at the
-         full-width 3:4 height — the column is padded 1rem a
-         side and capped at 28rem, hence the cap
-         (min(100vw, 28rem) - 2rem) * 4/3 — its width
-         following from the aspect ratio, centred by the
-         wrapper, showing the whole pulled-back composition
-         as drawn; the frame shrinks as the record panel
-         fills, so nothing ever overflows. BOTH hands move
-         onto the felt, face to face: hers on the felt's far
-         side (top 41%), the player's on the near side (top
-         50%), the same tappable cards the landscape row
-         under the scene renders. In both orientations two
-         small chips ride the scene's top corners (in
-         landscape the chips shrink a size too, so they never
-         reach her face). */
+         it (under the header, above the status band and the
+         record panel). In landscape her cards — shrunk a
+         size — overlay the felt along the scene's bottom
+         edge, clear of her face and body, the scene alone
+         flexes (min-height 104px), and the wide scenes sit
+         at 50% 46%, the band that keeps her whole face in
+         the short landscape frame. In portrait the extended
+         tall scenes (drawn downward past the table to the
+         floor, 2026-12-03) fill the whole leftover frame —
+         full width, and every pixel of height the header,
+         status band and record panel leave — cover-cropped
+         around a point just above centre (50% 42%), so her
+         face and both hands stay put while the floor gives
+         way first; the bet / draw controls ride the frame's
+         bottom edge (see .pkr-scene-controls below), which
+         is what frees that height. BOTH hands move onto the
+         felt, face to face: hers on the felt's far side
+         (top 41%), the player's on the near side (top 50%),
+         the same tappable cards the landscape row under the
+         scene renders. In both orientations two small chips
+         ride the scene's top corners (in landscape the chips
+         shrink a size too, so they never reach her face). */
       .pkr-scene-wrap { display: flex; width: 100%; flex: 1; min-height: 0; }
-      @media (orientation: portrait) { .pkr-scene-wrap { justify-content: center; } }
       @media (orientation: landscape) { .pkr-scene-wrap { flex-direction: column; } }
       .pkr-scene { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       @media (orientation: landscape) { .pkr-scene { min-height: 104px; } }
-      @media (orientation: portrait) { .pkr-scene { flex: none; width: auto; aspect-ratio: 3 / 4; height: min(100%, calc((min(100vw, 28rem) - 2rem) * 4 / 3)); max-width: 100%; } }
       .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-      @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 50%; } }
+      @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 42%; } }
       @media (orientation: landscape) { .pkr-scene-img { object-position: 50% 46%; } }
       @keyframes pkr-scene-in { from { opacity: 0.25; } to { opacity: 1; } }
       .pkr-scene-in { animation: pkr-scene-in 0.35s ease-out both; }
@@ -3260,6 +3291,24 @@
          own hand on the felt's near side inside the scene,
          across the table from hers. */
       .pkr-scene-player { position: absolute; left: 0; right: 0; top: 50%; display: flex; align-items: flex-start; justify-content: center; gap: 0.375rem; padding: 0 0.5rem; }
+      /* Portrait only (rendered only then): the controls
+         ride the scene's bottom edge, over the table legs
+         and the floor, on a translucent gradient band that
+         keeps the chips and the main button readable over
+         the art (synced from the main build, 2026-12-04).
+         The band stacks two lines — the bet chips (or the
+         bet pill) over the main action — and both lines
+         keep a fixed height in every phase (ベット /
+         ヒント＋交換する / もう一度 / 対決中…), so the
+         layout never jumps between phases; the height the
+         controls row used to take under the scene belongs
+         to the scene itself now. */
+      .pkr-scene-controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 1.75rem 0.75rem 0.625rem; background: linear-gradient(to top, rgba(13,31,19,0.85), rgba(13,31,19,0.5) 55%, rgba(13,31,19,0)); }
+      .pkr-scene-controls .pkr-bet-group { gap: 0.375rem; }
+      .pkr-ov-line1 { display: flex; height: 44px; align-items: center; justify-content: center; }
+      .pkr-ov-line2 { display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; }
+      .pkr-ov-line2 .pkr-main-btn { max-width: none; }
+      .pkr-dueling { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 1rem; font-size: 0.875rem; font-weight: 900; color: rgba(251,248,239,0.8); }
       @media (orientation: landscape) and (max-height: 430px) {
         #ov-mini-poker .mini-h { font-size: 1.05rem; }
         .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
@@ -4055,9 +4104,10 @@
          of them, face to face, in portrait; hers alone in
          landscape, the player's in a row below), the status
          band in its own strip through the middle, the
-         controls at the bottom, the match record at the
-         very bottom in portrait and on the right rail in
-         landscape. -->
+         controls at the bottom in landscape and over the
+         scene's bottom edge in portrait, the match record
+         at the very bottom in portrait and on the right
+         rail in landscape. -->
     <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
       <div class="mini-col pkr-col">
         <div class="mini-head">
@@ -17557,27 +17607,45 @@
             });
           }).join("");
         }
-        /* controls */
-        var controlsHtml = "";
+        /* The bet / draw controls: one set of pieces, two
+           homes (synced from the main build, 2026-12-04).
+           In landscape they form the flat row under the
+           status band exactly as before. In portrait the
+           same pieces stack into two fixed-height lines on
+           the gradient band over the scene's bottom edge —
+           the bet chips (or, past the bet, the bet pill)
+           above, ヒント + the main button (or the 対決中…
+           marker) below — so the band is the same height in
+           every phase and the layout never jumps. The
+           portrait chip group drops the ベット label the
+           landscape row keeps, as the main build's stacked
+           row does. */
+        var isLs = window.matchMedia("(orientation: landscape)").matches;
+        var betLineHtml = "";
         if (pkr.phase === "bet") {
-          controlsHtml += '<span class="pkr-bet-group" role="group" aria-label="' + escHtml(T("ベット")) + '">' +
-            '<span class="pkr-bet-label">' + escHtml(T("ベット")) + "</span>" +
+          betLineHtml = '<span class="pkr-bet-group" role="group" aria-label="' + escHtml(T("ベット")) + '">' +
+            (isLs ? '<span class="pkr-bet-label">' + escHtml(T("ベット")) + "</span>" : "") +
             PK_BET_TIERS.map(function (tier) {
               return '<button type="button" class="pkr-chip' + (pkr.bet === tier ? " sel" : "") + '" data-pkr-tier="' + tier + '" aria-pressed="' + (pkr.bet === tier ? "true" : "false") + '" aria-label="' + escHtml(T("ベットを{n}枚にする", { n: tier })) + '">' + tier + "</button>";
             }).join("") + "</span>";
         } else {
-          controlsHtml += '<span class="pkr-bet-chip">' + escHtml(T("ベット {n} 枚", { n: pkr.bet })) + "</span>";
+          betLineHtml = '<span class="pkr-bet-chip">' + escHtml(T("ベット {n} 枚", { n: pkr.bet })) + "</span>";
         }
+        var actionHtml = "";
         if (pkr.phase === "hold") {
-          controlsHtml += '<button type="button" class="pkr-hint-btn' + (pkr.hintOn ? " on" : "") + '" id="pkr-hint" aria-label="' + escHtml(T("ヒント：残すべきカードを示す")) + '">' + escHtml(T("ヒント")) + "</button>";
+          actionHtml += '<button type="button" class="pkr-hint-btn' + (pkr.hintOn ? " on" : "") + '" id="pkr-hint" aria-label="' + escHtml(T("ヒント：残すべきカードを示す")) + '">' + escHtml(T("ヒント")) + "</button>";
         }
         if (pkr.phase === "bet" || pkr.phase === "hold" || pkr.phase === "result") {
-          controlsHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
+          actionHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
             escHtml(pkr.phase === "bet" ? T("カードを配る") : pkr.phase === "hold" ? T("カードを交換する") : T("もう一度あそぶ")) + '">' +
             escHtml(pkr.phase === "bet" ? T("配る") : pkr.phase === "hold" ? T("交換する") : T("もう一度")) + "</button>";
+        } else if (isLs) {
+          actionHtml += '<span class="pkr-bet-chip">' + escHtml(T("対決中…")) + "</span>";
         } else {
-          controlsHtml += '<span class="pkr-bet-chip">' + escHtml(T("対決中…")) + "</span>";
+          actionHtml += '<span class="pkr-dueling">' + escHtml(T("対決中…")) + "</span>";
         }
+        var controlsHtml = betLineHtml + actionHtml;
+        var overlayControlsHtml = '<div class="pkr-ov-line1">' + betLineHtml + '</div><div class="pkr-ov-line2">' + actionHtml + "</div>";
         /* The scene for the moment: her reaction scene once
            the result lands (frustrated on a player win, smug
            on a player loss, hands up on a tie), the dealing
@@ -17592,7 +17660,6 @@
            when the scene actually changes (this render
            rebuilds the whole body, so an unconditional class
            would replay the fade on every card flip). */
-        var isLs = window.matchMedia("(orientation: landscape)").matches;
         var sceneSet = isLs ? PK_SCENE_IMGS : PK_SCENE_PORTRAIT_IMGS;
         var sceneImg = sceneSet.idle;
         if (pkr.phase === "result" && pkr.showdown) {
@@ -17674,19 +17741,24 @@
            across the table in the bar, two chips riding its
            top corners — the status band runs through the
            middle in its own reserved strip, and the controls
-           sit at the bottom. Her hand overlays the felt: on
-           its far side inside the scene in portrait, along
-           its bottom edge in landscape. The player's own
-           hand joins the felt too in portrait — the near
-           side, face to face with hers, the very same
-           tappable cards — while in landscape it keeps its
-           own row under the scene. The record block
+           sit at the bottom in landscape. In portrait the
+           scene frame fills the full width and all the
+           height left to it (see the .pkr-scene CSS), and
+           the controls ride its bottom edge instead, over
+           the table legs and the floor. Her hand overlays
+           the felt: on its far side inside the scene in
+           portrait, along its bottom edge in landscape. The
+           player's own hand joins the felt too in portrait —
+           the near side, face to face with hers, the very
+           same tappable cards — while in landscape it keeps
+           its own row under the scene. The record block
            follows: the very bottom in portrait, the right
            rail in landscape. The scene's wrapper takes
-           whatever height is left over, and the portrait
-           3:4 frame sizes to it (see the .pkr-scene CSS),
-           so the whole screen fits without scrolling.
-           Tapping the scene skips the showdown, as before. */
+           whatever height is left over, so the whole screen
+           fits without scrolling. Tapping the scene skips
+           the showdown, as before — taps on the portrait
+           controls band are stopped below, so they never
+           fall through to that skip. */
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
@@ -17696,11 +17768,11 @@
           '<div class="pkr-scene-chips"><h3 class="pkr-scene-label">' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-scene-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
           '<div class="pkr-scene-cards">' + herCardsHtml + "</div>" +
           (isLs ? "" : '<div class="pkr-scene-player" id="pkr-cards">' + cardsHtml + "</div>") +
+          (isLs ? "" : '<div class="pkr-scene-controls" id="pkr-scene-controls">' + overlayControlsHtml + "</div>") +
           "</div>" +
           "</div>" +
           '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
-          (isLs ? '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" : "") +
-          '<div class="pkr-controls">' + controlsHtml + "</div>" +
+          (isLs ? '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" + '<div class="pkr-controls">' + controlsHtml + "</div>" : "") +
           (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
           "</div>" +
           '<div class="pkr-side">' +
@@ -17713,6 +17785,11 @@
         if (cardsEl) cardsEl.addEventListener("click", function () { pkrSkipAnim(); });
         var dealerPanel = $("pkr-dealer-panel");
         if (dealerPanel) dealerPanel.addEventListener("click", function () { pkrSkipShowdown(); });
+        /* Taps on the portrait controls band are the
+           controls' own — they never fall through to the
+           scene's showdown skip. */
+        var sceneControls = $("pkr-scene-controls");
+        if (sceneControls) sceneControls.addEventListener("click", function (e) { e.stopPropagation(); });
         body.querySelectorAll("[data-pkr-tier]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             if (!pkr || pkr.phase !== "bet") return;
