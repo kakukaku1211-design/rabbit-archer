@@ -3033,11 +3033,20 @@
          by a simple AI, and the two hands are compared with
          full tie-breaking. Win pays 2× the bet, a draw refunds
          it, a loss pays nothing; the old video-poker paytable
-         is gone. One landscape screen, no scrolling: the play
-         area on the left, her framed portrait, her hand, the
-         match status and the personal record on the right;
-         portrait stacks her side underneath, compacted so it
-         still fits one screen. The deck is the game's own:
+         is gone. Face-to-face layout (synced from the main
+         build, 2026-12-03): she sits across the table at the
+         TOP of the play area — a tall portrait panel (176px
+         portrait / 112px × 290px landscape, cover, top-
+         anchored, so her head and upper body show) with her
+         hand right under it in portrait, beside it in
+         landscape — the match status runs through the
+         middle, and the player's own hand and controls sit
+         at the bottom. The personal record is the bottom
+         block in portrait and the right rail in landscape.
+         One landscape screen, no scrolling (landscape card
+         caps: 64px the player's, 54px hers; the status line
+         keeps a 40px minimum there); portrait may scroll.
+         The deck is the game's own:
          cream-faced cards whose suits are the heart, the
          crystal shard, the star and the carrot; the face
          cards wear K himself (K), the dealer girl (Q) and the
@@ -3054,9 +3063,11 @@
       .pkr-wallet { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .pkr-wallet img { width: 20px; height: 20px; object-fit: contain; }
       .pkr-main { margin-top: 0.5rem; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+      @media (orientation: portrait) { .pkr-main { overflow-y: auto; overscroll-behavior: contain; } }
       @media (orientation: landscape) { .pkr-main { flex-direction: row; } }
       .pkr-play { flex: 1; min-width: 0; display: flex; flex-direction: column; }
       .pkr-status { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      @media (orientation: landscape) { .pkr-status { min-height: 40px; } }
       .pkr-status .st-main { margin: 0; font-size: 1rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
       .pkr-status .st-main.win { font-size: 1.25rem; color: #f2c14e; text-shadow: 0 1px 0 rgba(38,35,28,0.6); }
       .pkr-status .st-sub { margin: 0.15rem 0 0; font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.75); }
@@ -3088,6 +3099,7 @@
       .pkr-cardback { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       .pkr-cardback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .pkr-cardback.small { max-width: 62px; }
+      @media (orientation: landscape) { .pkr-card, .pkr-cardback { max-width: 64px; } .pkr-card.small, .pkr-cardback.small { max-width: 54px; } }
       @keyframes pkr-deal-in { 0% { opacity: 0; transform: translate(44px, -30px) rotate(7deg) rotateY(80deg) scale(0.82); } 55% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) rotate(0deg) rotateY(0deg) scale(1); } }
       .pkr-deal-in { animation: pkr-deal-in 0.34s ease-out both; }
       @keyframes pkr-flip-in { 0% { transform: rotateY(88deg) scale(0.94); } 100% { transform: rotateY(0deg) scale(1); } }
@@ -3122,33 +3134,21 @@
       .pkr-mini img { width: 10px; height: 10px; object-fit: contain; }
       .pkr-side { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
       @media (orientation: landscape) { .pkr-side { width: 264px; } }
-      .pkr-dealer { border-radius: var(--radius); background: rgba(27,51,35,0.6); padding: 0.6rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
-      .pkr-frame { overflow: hidden; border-radius: 8px; border: 2px solid rgba(193,154,91,0.8); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
-      .pkr-dealer-img { display: block; width: 100%; height: 118px; object-fit: cover; object-position: center 18%; }
-      @media (orientation: landscape) { .pkr-dealer-img { height: 104px; } }
-      .pkr-her-head { margin-top: 0.5rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .pkr-dealer { border-radius: var(--radius); background: rgba(27,51,35,0.6); padding: 0.625rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
+      .pkr-dealer-row { display: flex; flex-direction: column; gap: 0.5rem; }
+      @media (orientation: landscape) { .pkr-dealer-row { flex-direction: row; gap: 0.75rem; } }
+      .pkr-frame { flex: none; overflow: hidden; border-radius: 8px; border: 2px solid rgba(193,154,91,0.8); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
+      @media (orientation: landscape) { .pkr-frame { width: 290px; } }
+      .pkr-dealer-img { display: block; width: 100%; height: 176px; object-fit: cover; object-position: top; }
+      @media (orientation: landscape) { .pkr-dealer-img { height: 112px; } }
+      .pkr-her { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+      .pkr-her-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
       .pkr-her-head h3 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: #fbf8ef; }
       .pkr-her-status { font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.75); font-variant-numeric: tabular-nums; }
-      .pkr-her-cards { margin-top: 0.35rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; }
-      @media (orientation: portrait) {
-        .pkr-card, .pkr-cardback { max-width: 64px; }
-        .pkr-card .mid .big-suit { height: 30px; }
-        .pkr-status { min-height: 46px; }
-        .pkr-dealer-img { height: 92px; }
-        .pkr-card.small, .pkr-cardback.small { max-width: 52px; }
-      }
-      @media (orientation: portrait) and (max-height: 700px) {
-        .pkr-dealer-img { height: 68px; }
-        .pkr-card, .pkr-cardback { max-width: 56px; }
-        .pkr-status { min-height: 42px; }
-      }
+      .pkr-her-cards { margin-top: 0.375rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; }
       @media (orientation: landscape) and (max-height: 430px) {
         #ov-mini-poker .mini-h { font-size: 1.05rem; }
         .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-        .pkr-status { min-height: 44px; }
-        .pkr-card, .pkr-cardback { max-width: 76px; }
-        .pkr-dealer-img { height: 84px; }
-        .pkr-card.small, .pkr-cardback.small { max-width: 52px; }
       }
     </style>
   </head>
@@ -3933,8 +3933,11 @@
          synced from the main build; versus rework the same
          day): a head-to-head poker match against the dealer
          girl. The body is rendered by the poker module in
-         the script — play area on the left, her portrait,
-         her hand and the match record on the right. -->
+         the script — face-to-face: her zone across the
+         table at the top of the play area, the status in
+         the middle, the player's hand and controls at the
+         bottom, the match record at the very bottom in
+         portrait and on the right rail in landscape. -->
     <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
       <div class="mini-col pkr-col">
         <div class="mini-head">
@@ -16889,20 +16892,33 @@
         } else {
           recordHtml = '<p style="margin:0;font-size:11px;font-weight:700;color:var(--dim)">' + escHtml(T("記録はまだありません。彼女との対戦記録がここに残ります。")) + "</p>";
         }
+        /* Face-to-face layout (synced from the main build):
+           her zone across the table at the TOP of the play
+           area — the tall portrait panel with her hand right
+           under it (beside it in landscape) — the status
+           line through the middle, then the player's own
+           hand and controls at the bottom. The record block
+           follows: the very bottom in portrait, the right
+           rail in landscape. Tapping her zone skips the
+           showdown, as before. */
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
+          '<div class="pkr-dealer" id="pkr-dealer-panel">' +
+          '<div class="pkr-dealer-row">' +
+          '<div class="pkr-frame"><img class="pkr-dealer-img" src="' + dealerImg + '" alt="' + escHtml(T("ディーラーの彼女")) + '" draggable="false" /></div>' +
+          '<div class="pkr-her">' +
+          '<div class="pkr-her-head"><h3>' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-her-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
+          '<div class="pkr-her-cards">' + herCardsHtml + "</div>" +
+          "</div>" +
+          "</div>" +
+          "</div>" +
           '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
           '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" +
           '<div class="pkr-controls">' + controlsHtml + "</div>" +
           (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
           "</div>" +
           '<div class="pkr-side">' +
-          '<div class="pkr-dealer" id="pkr-dealer-panel">' +
-          '<div class="pkr-frame"><img class="pkr-dealer-img" src="' + dealerImg + '" alt="' + escHtml(T("ディーラーの彼女")) + '" draggable="false" /></div>' +
-          '<div class="pkr-her-head"><h3>' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-her-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
-          '<div class="pkr-her-cards">' + herCardsHtml + "</div>" +
-          "</div>" +
           '<div class="pkr-panel">' + recordHtml + "</div>" +
           "</div>";
         body.querySelectorAll("[data-pkr-card]").forEach(function (btn) {
