@@ -3099,8 +3099,18 @@
          bottom. The personal record is the bottom block in
          portrait and the right rail in landscape, every
          entry on its own full-width row. One screen in
-         landscape with no scrolling there; the scene alone
-         flexes to whatever height is left.
+         both orientations with no scrolling: every strip
+         keeps its reserved height and the portrait scene
+         frame alone gives — its height is whatever the
+         rest of the screen leaves it, capped at the
+         full-width 3:4 height, its width following from
+         the aspect ratio — so even a full record panel
+         fits inside 100dvh (the earlier fixed dvh formula
+         under-budgeted the chrome and pushed the record
+         off the bottom; synced from the main build's
+         rebuild, 2026-12-03). In portrait the record
+         panel also tightens its padding and row gaps a
+         notch; every entry stays.
          The deck is the game's own:
          cream-faced cards whose suits are the heart, the
          crystal shard, the star and the carrot; the face
@@ -3118,9 +3128,8 @@
       .pkr-wallet { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 900; color: #f2c14e; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .pkr-wallet img { width: 20px; height: 20px; object-fit: contain; }
       .pkr-main { margin-top: 0.5rem; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-      @media (orientation: portrait) { .pkr-main { overflow-y: auto; overscroll-behavior: contain; } }
       @media (orientation: landscape) { .pkr-main { flex-direction: row; } }
-      .pkr-play { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      .pkr-play { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
       .pkr-status { height: 76px; flex: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
       @media (orientation: landscape) { .pkr-status { height: 64px; } }
       .pkr-status .st-main { margin: 0; font-size: 1rem; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; }
@@ -3129,7 +3138,7 @@
       .pkr-status .st-sub.warn { color: #f2c14e; }
       .pkr-note-chip { display: inline-block; margin-left: 0.5rem; border-radius: 999px; background: #f2c14e; padding: 0.1rem 0.55rem; font-size: 11px; font-weight: 900; color: #2b2413; vertical-align: middle; }
       .pkr-note-inline { font-size: 11px; color: #fbf8ef; }
-      .pkr-cards { display: flex; align-items: flex-start; justify-content: center; gap: 0.4rem; }
+      .pkr-cards { flex: none; display: flex; align-items: flex-start; justify-content: center; gap: 0.4rem; }
       @media (min-width: 420px) { .pkr-cards { gap: 0.5rem; } }
       .pkr-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); background: #faf3df; color: #26231c; padding: 0.3rem 0.4rem; box-shadow: 0 4px 10px rgba(20,16,10,0.3); font-family: inherit; transition: transform 0.12s ease; }
       button.pkr-card { cursor: pointer; }
@@ -3162,7 +3171,7 @@
       @keyframes pkr-win-lift { 0% { transform: translateY(0); } 40% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
       .pkr-win-lift { animation: pkr-win-lift 0.45s ease-out; }
       @media (prefers-reduced-motion: reduce) { .pkr-deal-in, .pkr-flip-in, .pkr-win-lift { animation: none; } }
-      .pkr-controls { margin-top: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+      .pkr-controls { flex: none; margin-top: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
       .pkr-bet-group { display: flex; align-items: center; gap: 0.35rem; }
       .pkr-bet-label { font-size: 11px; font-weight: 900; color: rgba(251,248,239,0.8); }
       .pkr-chip { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 4px dashed rgba(251,248,239,0.5); background: #8c4a3a; color: #fbf8ef; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; font-family: inherit; cursor: pointer; box-shadow: 0 4px 10px rgba(20,16,10,0.3); transition: transform 0.12s ease; }
@@ -3176,7 +3185,7 @@
       @media (orientation: landscape) { .pkr-main-btn { flex: none; padding: 0 2rem; } }
       .pkr-main-btn:active { transform: scale(0.98); }
       .pkr-main-btn:disabled { opacity: 0.5; }
-      .pkr-fail { margin: 0.4rem 0 0; text-align: center; font-size: 12px; font-weight: 700; color: #f0a49c; }
+      .pkr-fail { flex: none; margin: 0.4rem 0 0; text-align: center; font-size: 12px; font-weight: 700; color: #f0a49c; }
       .pkr-panel { border-radius: var(--radius); background: rgba(251,248,239,0.95); color: var(--text); padding: 0.5rem 0.75rem; box-shadow: 0 1px 3px rgba(20,16,10,0.3); }
       .pkr-rec { display: flex; flex-direction: column; gap: 0.25rem; font-size: 11px; font-weight: 700; color: #4a4436; font-variant-numeric: tabular-nums; }
       .pkr-rec p { margin: 0; }
@@ -3185,6 +3194,16 @@
       .pkr-rec .dim { color: var(--dim); }
       .pkr-rec .net-pos { font-weight: 900; color: #66704c; }
       .pkr-rec .net-neg { font-weight: 900; color: #b5443c; }
+      /* Portrait only: the record panel tightens its
+         padding and row gaps a notch (the values above
+         stay for the landscape rail), so a full record
+         leaves the scene more of the screen; every entry
+         is still shown. */
+      @media (orientation: portrait) {
+        .pkr-panel { padding: 0.375rem 0.625rem; }
+        .pkr-rec { gap: 0.125rem; }
+        #ov-mini-poker .mini-reset-row { margin-top: 0.125rem; }
+      }
       .pkr-minicards { display: inline-flex; gap: 2px; vertical-align: middle; }
       .pkr-mini { display: inline-flex; align-items: center; gap: 1px; border-radius: 3px; border: 1px solid rgba(38,35,28,0.2); background: #faf3df; padding: 0 0.2rem; font-size: 9px; font-weight: 900; line-height: 1.5; color: #26231c; }
       .pkr-mini.red { color: #b5443c; }
@@ -3192,27 +3211,38 @@
       .pkr-side { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
       @media (orientation: landscape) { .pkr-side { width: 308px; } }
       /* The scene itself, no frame: the illustration IS the
-         top of the screen. In landscape her cards — shrunk
-         a size — overlay the felt along the scene's bottom
-         edge, clear of her face and body, the scene alone
-         flexes (min-height 104px), and the wide scenes sit
-         at 50% 46%, the band that keeps her whole face in
-         the short landscape frame. In portrait the extended
-         tall scenes (drawn downward past the table to the
-         floor, 2026-12-03) sit in a fixed 3:4 frame —
-         width capped at calc(75dvh - 260px), centred, so
-         the rest of the table still fits below — showing
-         the whole pulled-back composition as drawn, and
-         BOTH hands move onto the felt, face to face: hers
-         on the felt's far side (top 41%), the player's on
-         the near side (top 50%), the same tappable cards
-         the landscape row under the scene renders. In both
-         orientations two small chips ride the scene's top
-         corners (in landscape the chips shrink a size too,
-         so they never reach her face). */
-      .pkr-scene { position: relative; min-height: 132px; width: 100%; flex: 1; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
+         top of the screen. The frame sits in a wrapper that
+         takes whatever height the rest of the screen leaves
+         it (under the header, above the status band, the
+         controls and the record panel). In landscape her
+         cards — shrunk a size — overlay the felt along the
+         scene's bottom edge, clear of her face and body, the
+         scene alone flexes (min-height 104px), and the wide
+         scenes sit at 50% 46%, the band that keeps her whole
+         face in the short landscape frame. In portrait the
+         extended tall scenes (drawn downward past the table
+         to the floor, 2026-12-03) sit in a 3:4 frame whose
+         height is that leftover height capped at the
+         full-width 3:4 height — the column is padded 1rem a
+         side and capped at 28rem, hence the cap
+         (min(100vw, 28rem) - 2rem) * 4/3 — its width
+         following from the aspect ratio, centred by the
+         wrapper, showing the whole pulled-back composition
+         as drawn; the frame shrinks as the record panel
+         fills, so nothing ever overflows. BOTH hands move
+         onto the felt, face to face: hers on the felt's far
+         side (top 41%), the player's on the near side (top
+         50%), the same tappable cards the landscape row
+         under the scene renders. In both orientations two
+         small chips ride the scene's top corners (in
+         landscape the chips shrink a size too, so they never
+         reach her face). */
+      .pkr-scene-wrap { display: flex; width: 100%; flex: 1; min-height: 0; }
+      @media (orientation: portrait) { .pkr-scene-wrap { justify-content: center; } }
+      @media (orientation: landscape) { .pkr-scene-wrap { flex-direction: column; } }
+      .pkr-scene { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       @media (orientation: landscape) { .pkr-scene { min-height: 104px; } }
-      @media (orientation: portrait) { .pkr-scene { flex: none; aspect-ratio: 3 / 4; width: min(100%, calc(75dvh - 260px)); margin-left: auto; margin-right: auto; } }
+      @media (orientation: portrait) { .pkr-scene { flex: none; width: auto; aspect-ratio: 3 / 4; height: min(100%, calc((min(100vw, 28rem) - 2rem) * 4 / 3)); max-width: 100%; } }
       .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
       @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 50%; } }
       @media (orientation: landscape) { .pkr-scene-img { object-position: 50% 46%; } }
@@ -17652,16 +17682,21 @@
            tappable cards — while in landscape it keeps its
            own row under the scene. The record block
            follows: the very bottom in portrait, the right
-           rail in landscape. Tapping the scene skips the
-           showdown, as before. */
+           rail in landscape. The scene's wrapper takes
+           whatever height is left over, and the portrait
+           3:4 frame sizes to it (see the .pkr-scene CSS),
+           so the whole screen fits without scrolling.
+           Tapping the scene skips the showdown, as before. */
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
+          '<div class="pkr-scene-wrap">' +
           '<div class="pkr-scene" id="pkr-dealer-panel">' +
           '<img class="' + sceneCls + '" src="' + sceneImg + '" alt="' + escHtml(T("テーブルの向こうに座るディーラーの彼女")) + '" draggable="false" />' +
           '<div class="pkr-scene-chips"><h3 class="pkr-scene-label">' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-scene-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
           '<div class="pkr-scene-cards">' + herCardsHtml + "</div>" +
           (isLs ? "" : '<div class="pkr-scene-player" id="pkr-cards">' + cardsHtml + "</div>") +
+          "</div>" +
           "</div>" +
           '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
           (isLs ? '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" : "") +
