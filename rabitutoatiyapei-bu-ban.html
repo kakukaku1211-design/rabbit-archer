@@ -3173,21 +3173,32 @@
       .pkr-side { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
       @media (orientation: landscape) { .pkr-side { width: 308px; } }
       /* The scene itself, no frame: the illustration IS the
-         top of the screen. It alone flexes (min-height
-         132px portrait / 104px landscape); her cards —
-         shrunk a size in both orientations — overlay the
-         felt along its bottom edge, clear of her face and
-         body, and the two chips ride its top corners (in
-         landscape the chips shrink a size too, so they
-         never reach her face). The crop anchor differs per
-         composition: the tall scenes ride high (50% 25% —
-         her ears and face lead, the felt meets the frame's
-         bottom edge), the wide scenes sit at 50% 46%, the
-         band that keeps her whole face in the short
-         landscape frame. */
+         top of the screen. Her cards — shrunk a size in both
+         orientations — overlay the felt along its bottom
+         edge, clear of her face and body, and the two chips
+         ride its top corners (in landscape the chips shrink
+         a size too, so they never reach her face). In
+         landscape the scene alone flexes (min-height 104px)
+         and the wide scenes sit at 50% 46%, the band that
+         keeps her whole face in the short landscape frame.
+         In portrait the frame is a fixed 3:4 box instead of
+         a flexed leftover strip: flexing squeezed it to a
+         wide ~200px band between the status strip and the
+         record panel, and cover-cropping the tall (1:2)
+         compositions into that band showed only a zoomed
+         slice across her hat — her face never entered the
+         frame (the user's real-device screenshot,
+         2026-12-03). At 3:4 with the anchor at 50% 8%,
+         every tall composition shows her ears, face and
+         torso, and her cards land on the table edge at the
+         frame's bottom; the portrait column scrolls for
+         the rest (the record panel rides below, as
+         .pkr-main already scrolls in portrait). */
       .pkr-scene { position: relative; min-height: 132px; width: 100%; flex: 1; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       @media (orientation: landscape) { .pkr-scene { min-height: 104px; } }
+      @media (orientation: portrait) { .pkr-scene { flex: none; aspect-ratio: 3 / 4; } }
       .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+      @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 8%; } }
       @media (orientation: landscape) { .pkr-scene-img { object-position: 50% 46%; } }
       @keyframes pkr-scene-in { from { opacity: 0.25; } to { opacity: 1; } }
       .pkr-scene-in { animation: pkr-scene-in 0.35s ease-out both; }
