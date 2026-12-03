@@ -3894,13 +3894,15 @@
 
     <!-- モンスター大量発生 (the split, 2026-12-02): the old
          enemy-target range, promoted to its own mini-game —
-         run-and-gun with no charge, against monsters that
-         never fight back. Its chrome reuses the range shell's
-         classes; the pad is the movement game's: ◀ ▶ on
-         the left, 弓・ジャンプ on the right (a brief swap to
-         ジャンプ・弓 on 2026-12-03 was reverted the same day
-         at the owner's word; jump and bow are both hold
-         actions — see the monster module's header note). -->
+         run-and-gun against monsters that never fight back.
+         Its chrome reuses the range shell's classes; the pad
+         is the movement game's: ◀ ▶ on the left, 弓・ジャンプ
+         on the right (a brief swap to ジャンプ・弓 on
+         2026-12-03 was reverted the same day at the owner's
+         word). The pad PLACEMENT is this game's own — the
+         user kept it as the one exception — while movement,
+         the jump and the bow are the main game's, exactly
+         (2026-12-03): see the monster module's header note. -->
     <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
       <div class="mini-col range-col">
         <div class="mini-head">
@@ -4332,7 +4334,7 @@
         "Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。": "K stands his ground and fights with jumps and the bow alone (no sideways movement). Hold the jump button on the left (or ↑/W — hold for a higher leap) and the bow button on the right (or Space) to charge, release to loose. How long you charge and how high you jump decide how high your arrows reach.",
         "モンスター大量発生": "Monster Outbreak",
         "モンスター大量発生をはじめる": "Start Monster Outbreak",
-        "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — loose one arrow per press, no charging.",
+        "60秒のモンスター退治！ 次々現れる敵を、本編そのままの弓とジャンプで撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — hunt them with the main game's own bow and jump.",
         "モンスター退治・60秒スコアアタック": "Monster hunt — 60-second score attack",
         "さむらいラビット、ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。": "Leaderboards for Samurai Rabbit, Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
         "さむらい・射的・モンスターの順位表": "Samurai, Range & Outbreak leaderboards",
@@ -4344,8 +4346,8 @@
         "倒した敵：{n}": "Monsters down: {n}",
         "もう一度退治する": "Hunt again",
         "弓（押して発射）": "Bow (tap to loose)",
-        "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: hold it down to rapid-fire. Arrows are unlimited.",
-        "操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; hold the jump button to keep rising. Hold the bow to rapid-fire. Keep hitting without a miss to build your combo.",
+        "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓は本編そのままの2段チャージ：長押しでためて、離して発射。1.1秒ためると光の矢（まっすぐ飛んで貫通）。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow is the main game's two-stage charge: hold to draw, release to loose — hold 1.1 seconds for the light arrow, which flies straight and pierces. Arrows are unlimited.",
+        "操作：ボタンかキーで左右移動とジャンプ（本編と同じ走りとジャンプ：長押しで高く跳ぶ）。弓は向いている方向へ飛びます。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move and jump with the buttons or keys — the main game's own run and jump (hold for a higher leap). Arrows fly the way K is facing. Keep hitting without a miss to build your combo.",
         "ジャンプ（長押しで上昇）": "Jump (hold to rise)",
         "弓（長押しで連射）": "Bow (hold for rapid fire)" ,
         "右へ移動": "Move right",
@@ -11122,7 +11124,7 @@
       var MINI_GAMES = [
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
-        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
+        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、本編そのままの弓とジャンプで撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
         { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。" }
@@ -11266,8 +11268,8 @@
             '<p class="mh-sub">' + escHtml(T("60秒は15秒ごとに4フェーズ：大きな的→高さが変わる的→動く的と小さな的→金の的フィナーレ。最後の5秒は大きな「ラストアロー」的（得点3倍）。約10秒ごとに的が横一列に並ぶので、光の矢の貫通を狙おう。チャージ中は軌道が点線で見え、フルチャージ直後の0.3秒は照準が静止する（その後は少しずつブレる）。外すとコンボは1段階だけ下がる。")) + "</p>";
         }
         if (game === "monster") {
-          return '<p class="mh-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。")) + "</p>" +
-            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+          return '<p class="mh-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓は本編そのままの2段チャージ：長押しでためて、離して発射。1.1秒ためると光の矢（まっすぐ飛んで貫通）。矢は無制限です。")) + "</p>" +
+            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動とジャンプ（本編と同じ走りとジャンプ：長押しで高く跳ぶ）。弓は向いている方向へ飛びます。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mh-sub">' + escHtml(T("コンボのルール：矢が何にも当たらずに消えるとコンボは途切れます。当て続けてコンボを伸ばそう。")) + "</p>";
         }
         if (game === "slot") {
@@ -12970,67 +12972,74 @@
          the field. Ground monsters (slime / boar /
          hedgehog / kinoko) score 100, flyers (bee / bat /
          bird) 150, and the rare golden slime king 300.
-         RESTORED OLD SPEC (the user's call, 2026-12-02):
-         this game is the distribution build's original
-         version again, exactly — the press-edge inputs and
-         the P0 pass (four waves, the decoy carrot, the
-         finale brute, the combo bank, the gold monsters
-         with their sound cue) are all gone:
-           - K: run 380. While ジャンプ is held, vy is reset
-             to 560 every frame, so K keeps rising (gravity
-             1500 applies the moment the button is let go).
-             (The ▼ fast fall was removed 2026-12-03 at the
-             user's request — no ▼ pad button, and ↓ / S do
-             nothing; letting go of jump is the only way back
-             down.)
-           - The bow: NO charge — hold it down and it looses
-             an arrow every 0.22 seconds for as long as it
-             is held.
-           - Spawns: a lottery on every spawn tick (the
-             2026-12-02 13:20 build's table, restored
-             2026-12-03 after the all-columns pass flooded
-             the field): 6% the golden slime king alone (300
-             points, drift rail, 7s life), 30% a ground
-             column of 3 of a kind 118px apart (100 points
-             each), and the remaining 64% a single monster
-             (ground kinds 100, flyers 150). The interval is
-             every 1.25s at first, shrinking linearly to
-             0.62s by the end of the minute. EVERY monster
-             lives only 6.5s (the king 7s) and slips away
-             when its life runs out, blinking through its
-             last two seconds — that lifetime, not a field
-             cap, is what keeps the field from filling up.
-           - Movement: NONE toward the player (rolled back
-             2026-12-03 to the earliest build's feel). A
-             monster stays where it appeared; the only motion
-             is an in-place sway around that point on the old
-             still / vert / horiz / drift rails (24–44px
-             amplitude). The old march — ground kinds walking
-             left, flyers closing in on their rails — is gone.
-           - The monsters never attack and touching one costs
-             nothing. The combo is the old one: it breaks
-             only when an arrow leaves play having hit
-             nothing.
-         The plain arrow is unchanged (640 speed under 620
-         gravity), as are the scores and the 60 seconds. The
-         field wears the 13:20 build's look (restored
-         2026-12-03 with the spawn table): no scenery art —
-         a sky gradient fills the world down to a solid
-         green ground band with its edge line under the
-         action. The world is the shell's 960×480 at
-         GY 415, the main build's 960×540 field folded onto
-         the fitted 2:1 stage (heights shifted up 53px). */
+MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
+         配置以外は本編の操作感がベスト」 — the outbreak's old
+         private physics are gone; apart from the pad
+         PLACEMENT, which stays this game's own, K moves,
+         jumps and shoots exactly as he does in the stages):
+           - K: run 246 with the main game's acceleration
+             (2400 on the ground; in the air 1080 building
+             speed, 880 turning, 520 of drift with the stick
+             released), so a leap keeps its momentum. Facing
+             follows the last sideways input and arrows fly
+             the way K faces. The ground run stays fenced to
+             x 36–430 (this game's field rule, dashed line
+             and all — not a control-feel item).
+           - The jump: the main game's — buffered (0.12s)
+             and coyote-timed (0.09s), 782 off the ground
+             under 1950 gravity (apex ≈157px), variable
+             height: letting go early cuts the rise to 270.
+             No powered rise, no fast fall.
+           - The bow: the main game's two-stage charge —
+             hold to draw, release to loose. A tap looses a
+             plain arrow (640 under 620 gravity, flies until
+             it lands); 0.55s readies stage 1 (720, vy −50,
+             gravity 380, a flatter arc); 1.10s readies the
+             light arrow (928, dead straight, piercing,
+             3-damage class in the stages — every monster
+             here still falls to one hit — with the main
+             game's range: half the 960 field, 480px).
+             Release on cooldown (0.27s) is spent, as in
+             the stages.
+           - Flyers cruise at y 195–300 (before rail sway):
+             the band the main-game jump arc's bow line
+             (apex ≈206 in this field) can actually reach —
+             the old 162–272 band belonged to the powered
+             rise and would strand its top monsters.
+         UNCHANGED from the restored old spec (2026-12-02 /
+         2026-12-03): the spawn lottery (6% the golden slime
+         king alone, 300 points, drift rail, 7s life; 30% a
+         ground column of 3 of a kind 118px apart, 100 points
+         each; the rest a single monster, ground 100 / flyers
+         150; the interval shrinking 1.25s → 0.62s across the
+         minute), every monster's 6.5s life (the king's 7s)
+         with the last-two-seconds blink, the in-place sway
+         rails (no march, no attacks, touching one costs
+         nothing), and the combo that breaks only when an
+         arrow leaves play having hit nothing. The field
+         keeps the 13:20 build's look: no scenery art — a sky
+         gradient down to a solid green ground band. The
+         world is the shell's 960×480 at GY 415, the main
+         build's 960×540 field folded onto the fitted 2:1
+         stage (heights shifted up 53px). */
       var MONSTER_SECONDS = 60;
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
-      /* K's physics (see the note above): run and the held
-         rise are the old build's numbers. */
-      var MONSTER_K_SPEED = 380;
-      var MONSTER_K_RISE_VY = 560; /* re-set every frame while jump is held */
-      var MONSTER_K_GRAVITY = 1500;
-      var MONSTER_K_MAX_RISE = 320; /* ky ceiling: head stays in the world */
-      var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
+      /* K's physics (see the note above): the main game's
+         numbers, exactly — run, gravity, jump and charge. */
+      var MONSTER_K_SPEED = 246; /* the stages' MOVE_SPEED */
+      var MONSTER_K_GRAVITY = 1950; /* the stages' GRAV */
+      var MONSTER_K_JUMP_VEL = 782; /* apex = 782²/(2·1950) ≈ 157px */
+      var MONSTER_K_JUMP_CUT = 270; /* release early and the rise is cut to this */
+      var MONSTER_K_MAX_FALL = 1500; /* the stages' fall-speed cap */
+      var MONSTER_K_COYOTE = 0.09; /* seconds of coyote time */
+      var MONSTER_K_JUMP_BUFFER = 0.12; /* seconds a jump press is buffered */
+      var MONSTER_CHARGE_1 = 0.55; /* seconds of draw for stage 1 */
+      var MONSTER_CHARGE_2 = 1.1; /* seconds of draw for the light arrow */
+      var MONSTER_FIRE_CD = 0.27; /* seconds between looses */
+      var MONSTER_LIGHT_SPEED = 928; /* 640 × 1.45, the stages' light arrow */
+      var MONSTER_LIGHT_RANGE = 480; /* half the 960 field — the stages' range rule */
       /* Spawning, old-build numbers. */
       var MONSTER_SPAWN_FIRST = 1.25; /* seconds between spawn ticks at t=0 */
       var MONSTER_SPAWN_LAST = 0.62; /* …and at t=60 (linear between) */
@@ -13062,8 +13071,9 @@
          the vertical half (see monCenterY). */
       function monFreshSim() {
         return {
-          kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
-          bowT: 0, shootAnim: 0,
+          kx: 120, ky: 0, vx: 0, vy: 0, face: 1, onGround: true, walkPhase: 0,
+          jumpBuffer: 0, coyote: 0, prevJump: false,
+          chargeT: 0, chargeStage: 0, fireCd: 0, shootAnim: 0, chargeFlashT: 0,
           arrows: [], monsters: [], popups: [], particles: [],
           nextId: 1, spawnT: 0.5,
           elapsed: 0, score: 0, kills: 0,
@@ -13096,7 +13106,8 @@
           idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
           run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png",
           jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
-          shoot: "assets/e459c6d6bf84590d.png"
+          draw: "assets/f8696dc139c276f5.png", aim: "assets/29fd783442a361d7.png", shoot: "assets/e459c6d6bf84590d.png",
+          light: "assets/aa9e3225598d7a79.png"
         };
         Object.keys(defs).forEach(function (k) {
           var im = new Image();
@@ -13124,10 +13135,10 @@
       function monSpawn(sim, kind, x) {
         var def = MONSTER_DEFS[kind];
         var fly = def.fly;
-        /* Flyers cruise at y 162–272 (before rail sway); the
-           held jump's rise puts K's bow in reach of every
-           one of them — see the header note. */
-        var y = fly ? 162 + Math.random() * 110 : 0;
+        /* Flyers cruise at y 195–300 (before rail sway):
+           the band the main-game jump arc can reach — see
+           the header note. */
+        var y = fly ? 195 + Math.random() * 105 : 0;
         var moveRoll = Math.random();
         var move = kind === "king" ? "drift" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
         sim.monsters.push({
@@ -13190,6 +13201,29 @@
           });
         }
       }
+      /* The bow, loosed on release (the main game's
+         fireArrow, folded onto this field): a tap is a plain
+         arrow that arcs until it lands, stage 1 flies
+         flatter and farther, and the light arrow flies dead
+         straight, pierces, and dies after half the field —
+         its lifetime is derived from its speed, exactly as
+         in the stages, so the range rule survives intact. */
+      function monFireArrow(sim, level) {
+        var x = sim.kx + sim.face * 26;
+        var y = MONSTER_GY - sim.ky - 52;
+        if (level === 2) {
+          RA.sfx.shootLight();
+          sim.arrows.push({ x: x, y: y, vx: sim.face * MONSTER_LIGHT_SPEED, vy: 0, grav: 0, life: MONSTER_LIGHT_RANGE / MONSTER_LIGHT_SPEED, level: 2, pierce: true, hitAny: false, hits: {}, trail: [] });
+        } else if (level === 1) {
+          RA.sfx.shootCharged();
+          sim.arrows.push({ x: x, y: y, vx: sim.face * 720, vy: -50, grav: 380, life: 10, level: 1, pierce: false, hitAny: false, hits: null, trail: [] });
+        } else {
+          RA.sfx.shootBow();
+          sim.arrows.push({ x: x, y: y, vx: sim.face * 640, vy: 0, grav: 620, life: 6, level: 0, pierce: false, hitAny: false, hits: null, trail: null });
+        }
+        sim.fireCd = MONSTER_FIRE_CD;
+        sim.shootAnim = 0.18;
+      }
       function monStep(sim, dt) {
         var input = mon.input;
         var playing = mon.phase === "playing" && !sim.over;
@@ -13213,41 +13247,76 @@
         if (sim.shootAnim > 0) sim.shootAnim -= dt;
         if (playing) {
           monDirector(sim, dt);
-          /* --- K: run 380. The jump is the old held rise:
-             while the button is down, vy is reset to 560
-             every frame, so K keeps climbing until the
-             ceiling; let go and gravity 1500 takes the arc
-             over. There is no fast fall (removed
-             2026-12-03) — letting go of jump is the only
-             way back down --- */
+          /* --- K: the main game's movement, exactly (the
+             user's call, 2026-12-03 — only the pad layout
+             stays this game's own). Run 246 with the main
+             game's acceleration: 2400 on the ground, and in
+             the air 1080 building speed along the motion,
+             880 turning against it, and 520 of drift when
+             the stick is released, so a leap keeps its arc
+             and glides to a stop. Facing follows the last
+             sideways input, and arrows fly the way K
+             faces. The x 36–430 fence is this field's own
+             rule (the dashed line), not a control-feel
+             item, so it stays. --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          sim.kx = Math.max(36, Math.min(430, sim.kx + move * MONSTER_K_SPEED * dt));
-          if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
-          if (input.jump) {
-            sim.vy = MONSTER_K_RISE_VY;
+          var targetVx = move * MONSTER_K_SPEED;
+          var accel = sim.onGround ? 2400 : move === 0 ? 520 : (sim.vx !== 0 && Math.sign(sim.vx) !== move ? 880 : 1080);
+          var dvx = targetVx - sim.vx;
+          var maxDvx = accel * dt;
+          sim.vx += dvx > maxDvx ? maxDvx : dvx < -maxDvx ? -maxDvx : dvx;
+          sim.kx += sim.vx * dt;
+          if (sim.kx <= 36) { sim.kx = 36; if (sim.vx < 0) sim.vx = 0; }
+          if (sim.kx >= 430) { sim.kx = 430; if (sim.vx > 0) sim.vx = 0; }
+          if (move !== 0) {
+            sim.face = move;
+            if (sim.onGround) sim.walkPhase += dt * 11;
+          }
+          /* --- the jump: the main game's — buffered
+             (0.12s) + coyote (0.09s) + variable height.
+             vy is up-positive in this field: 782 off the
+             ground under 1950 gravity (apex ≈157px), and
+             letting go early cuts the rise to 270, exactly
+             as in the stages. There is no powered rise and
+             no fast fall. --- */
+          if (input.jump && !sim.prevJump) sim.jumpBuffer = MONSTER_K_JUMP_BUFFER;
+          sim.prevJump = !!input.jump;
+          if (sim.jumpBuffer > 0) sim.jumpBuffer -= dt;
+          if (sim.onGround) sim.coyote = MONSTER_K_COYOTE;
+          else if (sim.coyote > 0) sim.coyote -= dt;
+          if (sim.jumpBuffer > 0 && (sim.onGround || sim.coyote > 0)) {
+            sim.vy = MONSTER_K_JUMP_VEL;
             sim.onGround = false;
+            sim.coyote = 0;
+            sim.jumpBuffer = 0;
+            RA.sfx.jump();
           }
           if (!sim.onGround) {
-            if (!input.jump) sim.vy -= MONSTER_K_GRAVITY * dt;
+            if (!input.jump && sim.vy > MONSTER_K_JUMP_CUT) sim.vy = MONSTER_K_JUMP_CUT;
+            sim.vy = Math.max(-MONSTER_K_MAX_FALL, sim.vy - MONSTER_K_GRAVITY * dt);
             sim.ky += sim.vy * dt;
-            if (sim.ky >= MONSTER_K_MAX_RISE) {
-              sim.ky = MONSTER_K_MAX_RISE;
-              if (sim.vy > 0) sim.vy = 0;
-            }
             if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
           }
-          /* --- the bow: NO charge — hold it down and it
-             looses an arrow every 0.22 seconds, the first
-             one the instant it is pressed --- */
-          if (sim.bowT > 0) sim.bowT -= dt;
-          if (input.bow && sim.bowT <= 0) {
-            sim.arrows.push({
-              x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
-              vx: 640, vy: 0, grav: 620, life: 6, hitAny: false
-            });
-            sim.bowT = MONSTER_BOW_INTERVAL;
-            sim.shootAnim = 0.14;
-            RA.sfx.shootBow();
+          /* --- the bow: the main game's two-stage charge
+             — hold to draw, release to loose (see
+             monFireArrow). Each stage pings as it readies;
+             a release that lands on the 0.27s cooldown is
+             spent without a shot, as in the stages. --- */
+          if (sim.fireCd > 0) sim.fireCd -= dt;
+          if (sim.chargeFlashT > 0) sim.chargeFlashT -= dt;
+          if (input.bow) {
+            sim.chargeT += dt;
+            var cstageNow = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
+            if (cstageNow > sim.chargeStage) {
+              sim.chargeStage = cstageNow;
+              if (cstageNow === 1) RA.sfx.charge();
+              if (cstageNow === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
+            }
+          } else if (sim.chargeT > 0) {
+            var fireLevel = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
+            if (sim.fireCd <= 0) monFireArrow(sim, fireLevel);
+            sim.chargeT = 0;
+            sim.chargeStage = 0;
           }
         }
 
@@ -13262,7 +13331,10 @@
         });
         sim.monsters = sim.monsters.filter(function (m) { return m.age < m.life; });
 
-        /* --- arrows: fly and hunt --- */
+        /* --- arrows: fly and hunt (charged arrows trail
+           light, and the light arrow pierces — it flies on
+           through every monster on its line, each one
+           scored, until its half-field range runs out) --- */
         var deadArrows = [];
         sim.arrows.forEach(function (a) {
           var px = a.x, py = a.y;
@@ -13270,16 +13342,22 @@
           a.x += a.vx * dt;
           a.y += a.vy * dt;
           a.life -= dt;
-          var dead = a.life <= 0 || a.x > MONSTER_W + 30 || a.y > MONSTER_GY + 6;
+          if (a.trail) {
+            a.trail.push({ x: a.x, y: a.y });
+            if (a.trail.length > (a.level === 2 ? 34 : 13)) a.trail.shift();
+          }
+          var dead = a.life <= 0 || a.x > MONSTER_W + 30 || a.x < -30 || a.y > MONSTER_GY + 6;
           for (var mi = 0; mi < sim.monsters.length; mi++) {
             var m = sim.monsters[mi];
+            if (a.hits && a.hits[m.id]) continue;
             var def = MONSTER_DEFS[m.kind];
             var mx = monX(m);
             var cy = monCenterY(m);
             var d = Math.min(Math.hypot(px - mx, py - cy), Math.hypot(a.x - mx, a.y - cy));
             if (d > def.r) continue;
             a.hitAny = true;
-            dead = true;
+            if (a.hits) a.hits[m.id] = true;
+            if (!a.pierce) dead = true;
             /* Every clean hit feeds the streak; the streak
                itself is the only bonus — a miss is what
                breaks it (see the dead-arrow sweep below). */
@@ -13293,7 +13371,8 @@
             monBurst(sim, mx, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
             RA.sfx.coin();
             sim.monsters.splice(mi, 1);
-            break;
+            if (!a.pierce) break;
+            mi--; /* the piercing arrow flies on to the next monster on its line */
           }
           if (dead) deadArrows.push(a);
         });
@@ -13388,43 +13467,87 @@
           ctx.restore();
         });
 
-        /* --- arrows --- */
+        /* --- arrows (drawn the main game's way, like the
+           range: charged arrows trail light, and the light
+           arrow is the sheet art itself, glowing) --- */
         sim.arrows.forEach(function (a) {
           var ang = Math.atan2(a.vy, a.vx);
+          if (a.trail && a.trail.length > 1) {
+            ctx.save();
+            ctx.lineCap = "round";
+            for (var ti2 = a.trail.length - 1; ti2 > 0; ti2--) {
+              var tp0 = a.trail[ti2], tp1 = a.trail[ti2 - 1];
+              var tk = 1 - ti2 / a.trail.length;
+              ctx.globalAlpha = a.level === 2 ? 0.05 + tk * 0.4 : 0.04 + tk * 0.3;
+              ctx.strokeStyle = a.level === 2 ? "#f2c14e" : "#ffd97a";
+              ctx.lineWidth = a.level === 2 ? 1.2 + tk * 8 : 0.9 + tk * 4;
+              ctx.beginPath();
+              ctx.moveTo(tp0.x, tp0.y);
+              ctx.lineTo(tp1.x, tp1.y);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
           ctx.save();
           ctx.translate(a.x, a.y);
           ctx.rotate(ang);
-          ctx.strokeStyle = "#5d4a2a";
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.moveTo(-13, 0);
-          ctx.lineTo(9, 0);
-          ctx.stroke();
-          ctx.fillStyle = "#e8e2d0";
-          ctx.beginPath();
-          ctx.moveTo(16, 0);
-          ctx.lineTo(6, -4.4);
-          ctx.lineTo(6, 4.4);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = "#c8402f";
-          ctx.beginPath();
-          ctx.moveTo(-13, 0);
-          ctx.lineTo(-19, -5);
-          ctx.lineTo(-17, 0);
-          ctx.lineTo(-19, 5);
-          ctx.closePath();
-          ctx.fill();
+          if (a.level === 2) {
+            var limg = monImgs.light;
+            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
+            ctx.shadowBlur = 14;
+            if (limg && limg.complete && limg.naturalWidth > 0) {
+              var lw = 54;
+              var lh = (lw * limg.naturalHeight) / limg.naturalWidth;
+              ctx.drawImage(limg, -lw / 2, -lh / 2, lw, lh);
+            } else {
+              ctx.fillStyle = "#f2c14e";
+              ctx.beginPath();
+              ctx.moveTo(14, 0);
+              ctx.lineTo(-8, -4);
+              ctx.lineTo(-8, 4);
+              ctx.closePath();
+              ctx.fill();
+            }
+          } else {
+            ctx.strokeStyle = a.level === 1 ? "#8a5a22" : "#5d4a2a";
+            ctx.lineWidth = a.level === 1 ? 3.4 : 2.6;
+            ctx.beginPath();
+            ctx.moveTo(-13, 0);
+            ctx.lineTo(9, 0);
+            ctx.stroke();
+            ctx.fillStyle = a.level === 1 ? "#ffe9a8" : "#e8e2d0";
+            ctx.beginPath();
+            ctx.moveTo(16, 0);
+            ctx.lineTo(6, -4.4);
+            ctx.lineTo(6, 4.4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = a.level === 1 ? "#ffd97a" : "#c8402f";
+            ctx.beginPath();
+            ctx.moveTo(-13, 0);
+            ctx.lineTo(-19, -5);
+            ctx.lineTo(-17, 0);
+            ctx.lineTo(-19, 5);
+            ctx.closePath();
+            ctx.fill();
+          }
           ctx.restore();
         });
 
-        /* --- K --- */
+        /* --- K (the main game's pose order, like the range:
+           shoot, then the drawn bow while a charge builds —
+           draw, then aim once stage 1 is ready — then the
+           air poses, the run cycle, and idle; the whole
+           figure flips with his facing, as in the stages.
+           vy is up-positive here, so the air thresholds are
+           the stages' mirrored: rising fast is the jump
+           pose, falling fast the fall pose) --- */
         var feetY = MONSTER_GY - sim.ky;
-        var input = mon.input;
-        var moving = sim.onGround && (input.left || input.right) && mon.phase === "playing";
+        var moving = sim.onGround && Math.abs(sim.vx) > 30 && mon.phase === "playing";
         var poseName = "idle0";
         if (sim.shootAnim > 0) poseName = "shoot";
-        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
+        else if (sim.chargeT > 0.04 && !(sim.onGround && Math.abs(sim.vx) > 90)) poseName = sim.chargeT >= MONSTER_CHARGE_1 ? "aim" : "draw";
+        else if (!sim.onGround) poseName = sim.vy > 40 ? "jump" : sim.vy < -170 ? "fall" : "air";
         else if (moving) {
           var seq = ["run0", "run1", "run2", "run1"];
           poseName = seq[Math.floor(sim.walkPhase / (Math.PI / 2)) % 4];
@@ -13439,7 +13562,47 @@
         if (kImg && kImg.complete && kImg.naturalWidth > 0) {
           var kh = 92;
           var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
-          ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
+          ctx.save();
+          ctx.translate(sim.kx, 0);
+          ctx.scale(sim.face, 1);
+          ctx.drawImage(kImg, -kw * 0.5, feetY - kh, kw, kh);
+          ctx.restore();
+        }
+        /* the charge ring: fills toward stage 2, gold when
+           the light arrow is ready (the stages' own gauge,
+           drawn the range's way) */
+        if (sim.chargeT > 0.02) {
+          var rcx = sim.kx, rcy = feetY - 48;
+          var rcstage = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(rcx, rcy, 27, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(251,248,239,0.5)";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(rcx, rcy, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, sim.chargeT / MONSTER_CHARGE_2));
+          ctx.strokeStyle = rcstage === 2 ? "#f2c14e" : rcstage === 1 ? "#ffd97a" : "#fbf8ef";
+          if (rcstage === 2) {
+            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
+            ctx.shadowBlur = 10;
+          }
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (sim.chargeFlashT > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, sim.chargeFlashT / 0.4);
+          ctx.font = "900 17px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(251,248,239,0.85)";
+          var mflabel = T("光の矢 チャージ完了！");
+          ctx.strokeText(mflabel, sim.kx + 30, feetY - 116);
+          ctx.fillStyle = "#a97b1e";
+          ctx.fillText(mflabel, sim.kx + 30, feetY - 116);
+          ctx.restore();
         }
 
         /* --- particles & score popups --- */
@@ -13541,11 +13704,13 @@
         $("ov-mini-monster").classList.add("hidden");
       }
       /* Keyboard: arrows / WASD to move and jump, Space
-         (or J) for the bow. ↓ / S do nothing — the fast
-         fall is gone (2026-12-03), matching the pad, which
-         has no ▼ button. Everything is hold-based in the
-         sim (powered rise, bow rapid-fire), so key
-         auto-repeat — which just re-sets the same flag —
+         (or J) for the bow. ↓ / S do nothing — there is
+         no fast fall, matching the pad, which has no ▼
+         button. The sim reads the held flags the main
+         game's way: a jump press is buffered and holding
+         it only sets the jump's height, and the bow
+         charges while held and looses on release — key
+         auto-repeat just re-sets the same flags and
          changes nothing. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
@@ -13666,11 +13831,13 @@
       }
       $("mon-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
       /* The shell's touch pad, wired once: ◀ ▶ hold on
-         the left, 弓 and ジャンプ on the right — jump and
-         bow are hold actions (rise while held, rapid fire
-         while held), the same gestures the keyboard
-         drives. No ▼ button: the fast fall was removed
-         2026-12-03. */
+         the left, 弓 and ジャンプ on the right — the pad
+         PLACEMENT is unchanged (the user's one exception);
+         the gestures behind it are the main game's now:
+         hold ジャンプ for a higher leap, hold 弓 to charge
+         and release to loose, the same gestures the
+         keyboard drives. No ▼ button: there is no fast
+         fall. */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
         btn.addEventListener("pointerdown", function (e) {
