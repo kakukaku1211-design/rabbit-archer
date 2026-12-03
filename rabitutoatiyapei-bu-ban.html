@@ -163,7 +163,7 @@
          is the SINGLE entrance to the boss hub (the old
          ボス図鑑 / ランキング chips are gone): inside, the
          kings bands head the screen and the ボスラッシュ /
-         一騎打ち / ランキング / 訓練場 tabs switch the content — the title carries
+         一騎打ち / 訓練場 / ランキング tabs switch the content — the title carries
          no champions or medals, only this入口. This shell's
          データ chip merges what used to be
          two separate entrances — save-slot switching and the
@@ -1635,11 +1635,14 @@
          ランキング screens: the kings bands （先週の王者 /
          今週の暫定王者） head it as a shared header, visible
          whichever tab is active, and below them the
-         ボスラッシュ / 一騎打ち / ランキング / 訓練場 tabs switch
+         ボスラッシュ / 一騎打ち / 訓練場 / ランキング tabs switch
          between the boss rush courses, the gallery (tiles
          only — the duel tab, renamed from ボス図鑑 on
-         2026-12-01), the ranking content (board list) and
-         the training ground. The honors strip (medal counts
+         2026-12-01), the training ground and the ranking
+         content (board list) — 訓練場 moved between 一騎打ち
+         and ランキング on the user's word, 2026-12-04 (synced
+         from the main build); the rush tab still opens the
+         hub. The honors strip (medal counts
          as one line + the certificate pickup) lives in the
          shared header under the kings bands — its own 勲章
          tab folded away on 2026-12-04 when the training
@@ -1693,8 +1696,9 @@
       .hub-honors-line .m .n { font-weight: 900; color: var(--accent-ink); }
       /* the training tab （訓練場， 2026-12-04, synced from
          the main build): the survival mode's entrance — its
-         face, the mode's two notes, the slot's best strip
-         and the start / board buttons */
+         face, the ？ help button beside the title (the
+         mode's two notes live in its popup, 2026-12-04), the
+         slot's best strip and the start / board buttons */
       .train-head { display: flex; align-items: center; gap: 0.625rem; }
       .train-face {
         display: flex; width: 44px; height: 44px; flex-shrink: 0; align-items: flex-end; justify-content: center;
@@ -1703,7 +1707,6 @@
       .train-face img { max-width: 100%; max-height: 100%; object-fit: contain; }
       .train-head .t { margin: 0; font-size: 1rem; font-weight: 900; }
       .train-head .s { margin: 0; font-size: 11px; font-weight: 700; color: var(--dim); }
-      .train-note { margin: 0.5rem 0 0; font-size: 0.75rem; font-weight: 700; line-height: 1.7; color: var(--dim); }
       .train-best {
         margin-top: 0.625rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem;
         border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
@@ -3543,8 +3546,8 @@
         <div class="hub-tabs" role="tablist" aria-label="ボスバトルのタブ">
           <button type="button" id="hub-tab-rush" class="hub-tab active" role="tab" aria-selected="true">ボスラッシュ</button>
           <button type="button" id="hub-tab-gallery" class="hub-tab" role="tab" aria-selected="false">一騎打ち</button>
-          <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
           <button type="button" id="hub-tab-training" class="hub-tab" role="tab" aria-selected="false">訓練場</button>
+          <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
         </div>
         <div id="hub-pane-rush">
           <div id="boss-rush"></div>
@@ -3553,11 +3556,11 @@
           <p id="boss-gallery-sub" style="margin:0.75rem 0 0;font-size:0.75rem;font-weight:700;color:var(--dim)"></p>
           <div id="boss-gallery"></div>
         </div>
-        <div id="hub-pane-ranking" class="hidden">
-          <div id="rank-home-body"></div>
-        </div>
         <div id="hub-pane-training" class="hidden">
           <div id="training-home-body"></div>
+        </div>
+        <div id="hub-pane-ranking" class="hidden">
+          <div id="rank-home-body"></div>
         </div>
       </main>
     </div>
@@ -4502,6 +4505,7 @@
         "1プレイ10コインの運試し！ リールを止めて絵柄を揃えよう。かけら×3はジャックポット300コイン。": "A 10-coin game of luck! Stop the reels and line up the pictures — three crystal shards is the 300-coin jackpot.",
         "プレイ {n}回 ・ 最大当選 {m} コイン": "Plays: {n} · Biggest win: {m} coins",
         "1プレイ10コイン。スピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。": "10 coins a play. Press Spin and the three reels turn. Stop them one at a time — tap a reel or its button — and line up the pictures. When you stop them is the skill in it — and if you just wait, they stop on their own.",
+        "ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。": "Bets are 2 coins per line (1/3/5 lines = 2/6/10 coins; free spins are free and always play 5 lines). Pull the lever or press Spin and the three reels turn. Stop them one by one — reel or button — and match symbols on the lines you bet on. Winnings land in the Pot first: collect them, or stake the pot on a Double Spin (wins pay double, a blank spin wipes the pot — once per pot). Timing your stops is the skill — the reels keep turning until you stop them yourself.",
         "配当表": "Payouts",
         "どれか2つ揃い": "Any pair",
         "クリスタルのかけら": "Crystal shard",
@@ -6440,13 +6444,13 @@
          visible whichever tab is active, the honors strip
          (renderHubHonors, into #hub-honors) sits under them,
          and below them the ボスラッシュ / 一騎打ち /
-         ランキング / 訓練場 tabs switch
+         訓練場 / ランキング tabs switch
          between the rush courses, the gallery (the duel tab —
          the old ボス図鑑 tab renamed 一騎打ち on 2026-12-01,
          content unchanged, internal id still "gallery"), the
-         ranking content (renderRankingHome, into
-         #rank-home-body) and the training ground
-         (renderTrainingHome, into #training-home-body). The
+         training ground (renderTrainingHome, into
+         #training-home-body) and the ranking content
+         (renderRankingHome, into #rank-home-body). The
          rush tab is the hub's opening view (the reorder of
          2026-12-01).
          The hub's state object below still
@@ -7469,13 +7473,15 @@
       }
       /* The hub's 訓練場 tab (2026-12-04, synced from the main
          build's TrainingTab): the survival mode's entrance —
-         what the mode is, this slot's best survival and run
-         count, the start button, and the way to its ranking
-         board. The mode itself is the real engine in a fixed
-         arena (startTrainingRun; Game.startTraining). It
-         pays no coins by design — a pure skill mode — and
-         the tab says so plainly, so nobody grinds it
-         expecting a wallet payout. */
+         this slot's best survival and run count, the start
+         button, and the way to its ranking board. What the
+         mode is lives in the ？ help popup beside the title
+         (2026-12-04, synced from the main build), so the
+         pane stays short. The mode itself is the real engine
+         in a fixed arena (startTrainingRun;
+         Game.startTraining). It pays no coins by design — a
+         pure skill mode — and the popup says so plainly, so
+         nobody grinds it expecting a wallet payout. */
       function renderTrainingHome() {
         var rh = rankHome;
         var body = $("training-home-body");
@@ -7486,9 +7492,15 @@
         var leader = rh.leaders ? rh.leaders[RANK_SURVIVAL_BOARD] : null;
         var html = '<section aria-label="' + T("訓練場") + '">' +
           '<div class="train-head"><span class="train-face" aria-hidden="true"><img src="assets/29fd783442a361d7.png" alt="" draggable="false" /></span>' +
-          '<div><h3 class="t">' + T("訓練場") + '</h3><p class="s">' + T("固定アリーナの時間耐久モード") + "</p></div></div>" +
-          '<p class="train-note jp-wrap">' + tjp("画面いっぱいの固定アリーナに、全ワールドの敵が赤い予告とともに次々に湧いてきます。時間がたつほど敵は速く・多く・強くなり、金色の強敵も混ざります。ハート3つで、どこまで生き延びられるか。倒した敵がたまに落とす人参が、唯一の回復です。") + "</p>" +
-          '<p class="train-note jp-wrap">' + tjp("コイン報酬はありません。腕だけが記録になる、実力勝負のモードです。") + "</p>" +
+          '<div style="flex:1;min-width:0"><h3 class="t">' + T("訓練場") + '</h3><p class="s">' + T("固定アリーナの時間耐久モード") + "</p></div>" +
+          /* The how-to prose lives in the ？ popup, like the
+             mini-games' (2026-12-04, synced from the main
+             build): the pane itself keeps only the title,
+             the record and the buttons. The paragraphs moved
+             verbatim into miniHelpBodyHtml("training") —
+             their tjp() keys and English renderings are
+             unchanged. */
+          '<button type="button" class="mini-help-btn" id="train-help" aria-label="' + T("{name}の遊び方", { name: T("訓練場") }) + '">？</button></div>' +
           '<div class="train-best" role="status" aria-label="' + T("訓練場の自己ベスト") + '">' +
           '<span>' + T("自己ベスト") + ' <span class="v">' + (best !== null ? fmtTimeMs(best) : "—") + "</span></span>" +
           '<span class="dim">' + T("挑戦回数") + ' <span class="v">' + plays + "</span></span>" +
@@ -7505,6 +7517,10 @@
         $("train-board").addEventListener("click", function () {
           RA.unlockAudio(); RA.sfx.click();
           openHubBoard(RANK_SURVIVAL_BOARD);
+        });
+        $("train-help").addEventListener("click", function () {
+          RA.unlockAudio(); RA.sfx.click();
+          openMiniHelp("training");
         });
       }
       /* The certificate viewer: the generated image at full
@@ -7546,10 +7562,11 @@
       }
       /* the hub's four tabs, in display order:
          ボスラッシュ (the rush courses), 一騎打ち (the
-         gallery tiles; internal id "gallery"), ランキング
-         (boards only) and 訓練場 (the survival mode's
-         entrance — it took the folded 勲章 tab's slot on
-         2026-12-04) */
+         gallery tiles; internal id "gallery"), 訓練場 (the
+         survival mode's entrance — it took the folded 勲章
+         tab's slot on 2026-12-04, then moved between
+         一騎打ち and ランキング on the user's word the
+         same day) and ランキング (boards only) */
       $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("gallery");
@@ -11827,7 +11844,11 @@
          texts, and the poker popup adds the match flow and
          the hand rankings. Opened by the round ？ button in
          each game's header; the overlay is appended inside
-         the game's own shell, like the record reset's. */
+         the game's own shell, like the record reset's.
+         The boss hub's 訓練場 pane shares the mechanism
+         (2026-12-04, synced from the main build): its ？
+         button sits beside the pane's title and its overlay
+         is appended inside the hub screen. */
       function miniHelpBodyHtml(game) {
         if (game === "range") {
           return '<p class="mh-lead">' + escHtml(T("右の射的場に現れる的を60秒で撃ち抜くスコアアタック。的の輪で得点（中心100点／中60点／外30点）で、金の的は中心300点。弓は本編と同じ2段階チャージ：2段階目の光の矢は真っ直ぐ貫通し、1本で複数の的を抜くと2つ目から1つごとに+50点のボーナス。矢は無制限です。")) + "</p>" +
@@ -11841,10 +11862,19 @@
             '<p class="mh-sub">' + escHtml(T("コンボのルール：矢が何にも当たらずに消えるとコンボは途切れます。当て続けてコンボを伸ばそう。")) + "</p>";
         }
         if (game === "slot") {
-          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。")) + "</p>";
+          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。")) + "</p>";
         }
         if (game === "pinball") {
           return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーン（点滅）で離すとスキルショット＆セーバー+5秒！ スキルショットは球の番号×300点（1球目300／2球目600／3球目900）。3球目が20秒未満で落ちてスコアが低いと、1回だけ「ラストチャンス」で再発射できます。 バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>";
+        }
+        if (game === "training") {
+          /* The training ground's how-to (2026-12-04, synced
+             from the main build): the two paragraphs that
+             used to stand in the hub's 訓練場 pane, moved
+             verbatim — the same tjp() dictionary keys, so
+             the JA/EN renderings are unchanged. */
+          return '<p class="mh-sub jp-wrap" style="margin-top:0">' + tjp("画面いっぱいの固定アリーナに、全ワールドの敵が赤い予告とともに次々に湧いてきます。時間がたつほど敵は速く・多く・強くなり、金色の強敵も混ざります。ハート3つで、どこまで生き延びられるか。倒した敵がたまに落とす人参が、唯一の回復です。") + "</p>" +
+            '<p class="mh-sub jp-wrap">' + tjp("コイン報酬はありません。腕だけが記録になる、実力勝負のモードです。") + "</p>";
         }
         if (game === "poker") {
           var ranks = "";
@@ -11862,9 +11892,13 @@
         return "";
       }
       function openMiniHelp(game) {
-        var host = $(MINI_RESET_OV[game]) || document.body;
+        /* The training ground's popup (2026-12-04, synced
+           from the main build) rides the same mechanism: its
+           host is the boss hub screen and its name is the
+           hub tab's own, not a mini-game's. */
+        var host = $(MINI_RESET_OV[game]) || (game === "training" ? $("screen-bosses") : null) || document.body;
         if (host.querySelector(".mini-help-overlay")) return;
-        var label = T("{name}の遊び方", { name: miniGameNameOf(game) });
+        var label = T("{name}の遊び方", { name: game === "training" ? T("訓練場") : miniGameNameOf(game) });
         var ov = document.createElement("div");
         ov.className = "mini-help-overlay";
         ov.setAttribute("role", "dialog");
@@ -14101,13 +14135,20 @@
          2026-12-02): pull the lever on the right (drag it down
          or tap it), three reels spin — symbols crisp at full
          speed since the 目押し pass removed the spin blur
-         (2026-12-04) — each stop lands with
-         a clunk and a little shake. Five lines pay — top,
+         (2026-12-04) — and they turn until the player stops
+         them, each stop landing with
+         a clunk and a little shake. A reel turns until the
+         player's own hand stops it; nothing stops on its own
+         (manual-stop pass, synced from the main build,
+         2026-12-04: the idle auto-stop timers and the
+         reach's auto-stop finale were removed on the user's
+         word — they want to stop every reel themselves,
+         free spins too). Five lines pay — top,
          middle, bottom and both diagonals — and a lit line
          glows over the window. When two stopped reels can still
-         complete a line, the machine calls リーチ！: the call,
-         the chime, and the last reel's stop stretches into a
-         long slow-down. Three crystal shards down the MIDDLE
+         complete a line, the machine calls リーチ！ — a call
+         only: the last reel still stops by the player's own
+         tap, with the same snap as any other stop. Three crystal shards down the MIDDLE
          line are the BIG BONUS: fanfare, a coin shower, and
          three free spins that never count as plays. The reel
          strip and the per-line table are the main build's
@@ -14119,9 +14160,8 @@
          status region showing exactly one status at a time,
          so results never push the buttons or the paytable
          around and status words never overlap; a reach slows
-         the last reel's spin itself and stretches its
-         deceleration over seven stops (≈2.85s) with rising
-         tick SE and small buzzes; and every stop lands with a
+         the last reel's spin itself while it waits for the
+         player's tap; and every stop lands with a
          symbol-column overshoot bounce under the shake. In
          landscape the paytable stands beside the machine in
          a second column (the user's report: it used to fall
@@ -14172,28 +14212,20 @@
         shard: { img: "assets/f38a69197fc4e14e.png", labelKey: "クリスタルのかけら" }
       };
       var SLOT_STEP_MS = 70;
-      var SLOT_STOP_DELAYS = [1400, 2100, 2800];
-      var SLOT_DECEL_MS = [85, 130, 195, 285];
       /* A stop TAP is pachislot-style （パチスロ寄り pass,
          synced from the main build, 2026-12-02): the reel
          keeps its full spin speed for two last stops and
          locks ≈0.12s after the press — 「ガチャン」, no
          easing drift — a fixed, learnable slip, so 目押し
-         (aiming a symbol by eye) actually bites. A reel left
-         ALONE still stops the old way, rolling a few extra
-         stops on a widening beat (SLOT_DECEL_MS), so an
-         unattended machine eases to a halt instead of
-         snapping. On a reach, the last reel rolls the
-         longer, slower sequence (SLOT_DECEL_REACH_MS)
-         however its stop was triggered: the reach finale
-         stays the reach's own special performance. */
+         (aiming a symbol by eye) actually bites. It is also
+         the ONLY stop there is (manual-stop pass, synced
+         from the main build, 2026-12-04): the idle auto-stop
+         timers, the old left-alone easing halt and the
+         reach's long stretched finale are gone — every
+         reel, reach or not, free spin or not, turns until
+         the player taps it and then lands with this same
+         snap. */
       var SLOT_DECEL_TAP_MS = [60, 60];
-      /* On a reach, the last reel rolls this longer, slower
-         staircase instead — polish pass (2026-12-02): seven
-         stops over ≈2.85s (was six over ≈1.88s), each stop
-         ticking higher (sfx.reachTick) with a small buzz in
-         the hand, so the wait itself builds the expectation. */
-      var SLOT_DECEL_REACH_MS = [120, 175, 250, 350, 480, 640, 830];
       /* The winning-line overlay's geometry, matched to this
          shell's window: three gapless reel columns (centres at
          50 / 150 / 250 of 300) and three 54px rows (centres at
@@ -14657,41 +14689,37 @@
                 rows.forEach(function (k, i) { if (cells[i]) cells[i].src = SLOT_SYMBOLS[k].img; });
               }
             }, SLOT_STEP_MS);
-            var at = setTimeout(function () { sltStopReel(reel, true); }, SLOT_STOP_DELAYS[reel]);
-            slt.autoTimers.push(at);
+            /* No auto-stop timer: the reel turns until the
+               player stops it (manual-stop pass, synced from
+               the main build, 2026-12-04). */
           })(r);
         }
         sltRender();
       }
-      function sltStopReel(r, auto) {
+      function sltStopReel(r) {
         if (!slt || slt.phase !== "spinning" || slt.state[r] !== "spin") return;
-        /* `auto` marks the left-alone self-stop: it keeps the
-           old easing deceleration. A player's tap omits it and
-           gets the pachislot snap (SLOT_DECEL_TAP_MS) instead:
-           two last stops at full spin speed, ≈0.12s, onto the
-           symbol the reel was already going to show — the
-           outcome never changes, only the landing hardens.
-           Under リーチ the last reel stretches the staircase
-           either way, holding the breath. */
+        /* The one and only stop: the player's tap. The reel
+           rolls two last stops at full spin speed and locks
+           ≈0.12s later — the pachislot snap
+           (SLOT_DECEL_TAP_MS) — onto the symbol the reel was
+           already going to show: the outcome never changes,
+           only the landing hardens. On a reach too
+           (manual-stop pass, synced from the main build,
+           2026-12-04): the reach's landing buzz under the
+           clunk is the only extra the moment gets. */
         slt.state[r] = "stopping";
         if (slt.spinTimers[r]) { clearInterval(slt.spinTimers[r]); slt.spinTimers[r] = null; }
-        var steps = slt.reach ? SLOT_DECEL_REACH_MS : auto ? SLOT_DECEL_MS : SLOT_DECEL_TAP_MS;
-        /* On a reach this stop is the finale: each of its
-           steps ticks higher than the last (sfx.reachTick) and,
-           near the end, buzzes in the hand; the landing itself
-           answers with a firmer double buzz under the clunk. */
+        var steps = SLOT_DECEL_TAP_MS;
         var reachFinale = slt.reach;
         var finalIdx = slt.idx[r];
         var pos = -steps.length;
         var advance = function () {
           if (!slt) return;
           pos += 1;
-          var k = pos + steps.length - 1;
           if (pos >= 0) {
             slt.idx[r] = finalIdx;
             slt.state[r] = "stopped";
             slt.stopped += 1;
-            if (reachFinale && RA.sfx.reachTick) RA.sfx.reachTick(steps.length - 1);
             RA.sfx.reelStop();
             if (reachFinale) sltBuzz([20, 30, 20]);
             /* The stop lands: ガチャン clunk + a small shake,
@@ -14713,10 +14741,6 @@
             return;
           }
           slt.idx[r] = (finalIdx + pos + SLOT_STRIP.length * 2) % SLOT_STRIP.length;
-          if (reachFinale) {
-            if (RA.sfx.reachTick) RA.sfx.reachTick(k);
-            if (k >= steps.length - 3) sltBuzz(10);
-          }
           var el = document.querySelector('.slt-reel[data-reel="' + r + '"]');
           if (el) {
             el.classList.remove("st-spin");
@@ -14730,9 +14754,11 @@
         sltLater(advance, steps[0]);
       }
       /* With two reels down, a pair that can still complete a
-         line lights the リーチ: the call and the chime now, and
-         the last reel's automatic stop pushed out so the
-         slow-down gets its moment. */
+         line lights the リーチ — the call and the chime only
+         (manual-stop pass, synced from the main build,
+         2026-12-04): the last reel keeps turning until the
+         player stops it, with the same tap snap as any other
+         stop. */
       function sltCheckReach() {
         if (!slt || slt.reach) return;
         var stoppedIdx = [null, null, null];
@@ -14745,10 +14771,6 @@
         var last = -1;
         for (var r2 = 0; r2 < 3; r2++) if (slt.state[r2] === "spin") last = r2;
         if (last >= 0) {
-          slt.autoTimers.forEach(function (t) { clearTimeout(t); });
-          var at = setTimeout(function () { sltStopReel(last, true); }, 3000);
-          slt.autoTimers = [at];
-          slt.timers.push(at);
           /* While a reach hangs, the last reel still turning
              also slows its spin itself — the crawl begins
              before the stop is ever pressed. */
