@@ -13100,7 +13100,7 @@
              over. ▼ forces vy to −1250 — a fast fall that
              ends the moment it is released or K lands --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          sim.kx = Math.max(36, Math.min(880, sim.kx + move * MONSTER_K_SPEED * dt));
+          sim.kx = Math.max(36, Math.min(430, sim.kx + move * MONSTER_K_SPEED * dt));
           if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
           if (input.jump) {
             sim.vy = MONSTER_K_RISE_VY;
