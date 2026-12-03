@@ -80,6 +80,23 @@
          same way. The body's own cream ground is unchanged for
          the normal flow below the cover. */
       html { background: #79bfe0; overscroll-behavior: none; }
+      /* Top-band guard, second layer (2026-12-03): the cream
+         band came back on a real device even with the html
+         ground sky — the strip a shifted first layout reveals
+         is painted from the BODY's ground on the phone
+         browser, not the html element's, so the html layer
+         alone never actually covered it there (the settle
+         script below was the layer doing the work, and a
+         heavy cold start can outlast it). While the title —
+         the cold-start screen — is up, the body's ground is
+         sky too in landscape, where the cover fills the whole
+         screen and the cream body ground never shows in
+         normal flow; showScreen swaps the class with the
+         screen, and portrait keeps the cream band below the
+         hero exactly as before. */
+      @media (orientation: landscape) {
+        body.sky-ground { background: #79bfe0; }
+      }
       html, body { margin: 0; padding: 0; }
       body {
         overscroll-behavior: none;
@@ -2497,7 +2514,7 @@
       .mini-help-body .mh-sub.warn { color: #b5443c; }
       .mini-help-body .mh-head { margin: 0.75rem 0 0; font-size: 0.75rem; font-weight: 900; color: #8a6410; }
       .mini-help-body .mh-ranks { margin: 0.25rem 0 0; padding: 0; list-style: none; }
-      .mini-help-body .mh-ranks li { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .mini-help-body .mh-ranks li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
       .mini-help-body .mh-ranks .n { width: 1.25rem; flex: none; text-align: right; color: #7a7261; }
       .mini-help-close { margin-top: 0.75rem; display: flex; min-height: 44px; width: 100%; flex: none; align-items: center; justify-content: center; border: none; border-radius: 12px; background: #66704c; color: #fbf8ef; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.12); }
       .mini-help-close:active { transform: scale(0.99); }
@@ -3068,20 +3085,22 @@
          2026-12-03): the top of the play area IS a scene —
          she sits across the table in the bar, no frame —
          picked by the moment (waiting / dealing / her
-         reaction once the result lands), with her hand laid
-         on the felt at the scene's lower centre and two
-         small chips riding its top corners (her hand's
-         label, her state; her 役 joins only at the result).
-         The status band runs through the middle in its own
-         reserved strip (76px portrait / 64px landscape), so
-         the result text can never slide over the player's
-         cards, and the player's own hand and controls sit
-         at the bottom. The personal record is the bottom
-         block in portrait and the right rail in landscape,
-         every entry on its own full-width row. One screen
-         in both orientations, no scrolling (landscape card
-         caps: 64px the player's, 54px hers); the scene
-         alone flexes to whatever height is left.
+         reaction once the result lands), with both hands
+         laid on the felt in portrait — hers on the far
+         side, the player's on the near side, face to face
+         across the table — and in landscape her hand alone
+         on the felt, the player's in its own row below;
+         two small chips ride the scene's top corners (her
+         hand's label, her state; her 役 joins only at the
+         result). The status band runs through the middle
+         in its own reserved strip (76px portrait / 64px
+         landscape), so the result text can never slide over
+         the player's cards, and the controls sit at the
+         bottom. The personal record is the bottom block in
+         portrait and the right rail in landscape, every
+         entry on its own full-width row. One screen in
+         landscape with no scrolling there; the scene alone
+         flexes to whatever height is left.
          The deck is the game's own:
          cream-faced cards whose suits are the heart, the
          crystal shard, the star and the carrot; the face
@@ -3173,32 +3192,29 @@
       .pkr-side { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
       @media (orientation: landscape) { .pkr-side { width: 308px; } }
       /* The scene itself, no frame: the illustration IS the
-         top of the screen. Her cards — shrunk a size in both
-         orientations — overlay the felt along its bottom
-         edge, clear of her face and body, and the two chips
-         ride its top corners (in landscape the chips shrink
-         a size too, so they never reach her face). In
-         landscape the scene alone flexes (min-height 104px)
-         and the wide scenes sit at 50% 46%, the band that
-         keeps her whole face in the short landscape frame.
-         In portrait the frame is a fixed 3:4 box instead of
-         a flexed leftover strip: flexing squeezed it to a
-         wide ~200px band between the status strip and the
-         record panel, and cover-cropping the tall (1:2)
-         compositions into that band showed only a zoomed
-         slice across her hat — her face never entered the
-         frame (the user's real-device screenshot,
-         2026-12-03). At 3:4 with the anchor at 50% 8%,
-         every tall composition shows her ears, face and
-         torso, and her cards land on the table edge at the
-         frame's bottom; the portrait column scrolls for
-         the rest (the record panel rides below, as
-         .pkr-main already scrolls in portrait). */
+         top of the screen. In landscape her cards — shrunk
+         a size — overlay the felt along the scene's bottom
+         edge, clear of her face and body, the scene alone
+         flexes (min-height 104px), and the wide scenes sit
+         at 50% 46%, the band that keeps her whole face in
+         the short landscape frame. In portrait the extended
+         tall scenes (drawn downward past the table to the
+         floor, 2026-12-03) sit in a fixed 3:4 frame —
+         width capped at calc(75dvh - 260px), centred, so
+         the rest of the table still fits below — showing
+         the whole pulled-back composition as drawn, and
+         BOTH hands move onto the felt, face to face: hers
+         on the felt's far side (top 41%), the player's on
+         the near side (top 50%), the same tappable cards
+         the landscape row under the scene renders. In both
+         orientations two small chips ride the scene's top
+         corners (in landscape the chips shrink a size too,
+         so they never reach her face). */
       .pkr-scene { position: relative; min-height: 132px; width: 100%; flex: 1; overflow: hidden; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(20,16,10,0.3); }
       @media (orientation: landscape) { .pkr-scene { min-height: 104px; } }
-      @media (orientation: portrait) { .pkr-scene { flex: none; aspect-ratio: 3 / 4; } }
-      .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-      @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 8%; } }
+      @media (orientation: portrait) { .pkr-scene { flex: none; aspect-ratio: 3 / 4; width: min(100%, calc(75dvh - 260px)); margin-left: auto; margin-right: auto; } }
+      .pkr-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      @media (orientation: portrait) { .pkr-scene-img { object-position: 50% 50%; } }
       @media (orientation: landscape) { .pkr-scene-img { object-position: 50% 46%; } }
       @keyframes pkr-scene-in { from { opacity: 0.25; } to { opacity: 1; } }
       .pkr-scene-in { animation: pkr-scene-in 0.35s ease-out both; }
@@ -3209,13 +3225,18 @@
       @media (orientation: landscape) { .pkr-scene-label, .pkr-scene-status { padding: 0.125rem 0.5rem; font-size: 10px; } }
       .pkr-scene-cards { position: absolute; left: 0; right: 0; bottom: 0.375rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0 0.5rem; }
       @media (orientation: landscape) { .pkr-scene-cards { bottom: 0.25rem; } }
+      @media (orientation: portrait) { .pkr-scene-cards { top: 41%; bottom: auto; } }
+      /* Portrait only (rendered only then): the player's
+         own hand on the felt's near side inside the scene,
+         across the table from hers. */
+      .pkr-scene-player { position: absolute; left: 0; right: 0; top: 50%; display: flex; align-items: flex-start; justify-content: center; gap: 0.375rem; padding: 0 0.5rem; }
       @media (orientation: landscape) and (max-height: 430px) {
         #ov-mini-poker .mini-h { font-size: 1.05rem; }
         .pkr-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
       }
     </style>
   </head>
-  <body>
+  <body class="sky-ground">
     <!-- ============ TITLE ============ -->
     <div id="screen-title" class="page">
       <header class="cover">
@@ -3912,8 +3933,9 @@
          2026-12-03 was reverted the same day at the owner's
          word). The pad PLACEMENT is this game's own — the
          user kept it as the one exception — while movement,
-         the jump and the bow are the main game's, exactly
-         (2026-12-03): see the monster module's header note. -->
+         the jump and the bow are the main build's
+         MonsterGame's, exactly (re-ported 2026-12-03): see
+         the monster module's header note. -->
     <div id="ov-mini-monster" class="mini-shell monster-shell hidden" role="dialog" aria-modal="true" aria-label="モンスター大量発生">
       <div class="mini-col range-col">
         <div class="mini-head">
@@ -3983,7 +4005,7 @@
             <div id="pin-launch-pill" class="pin-launch-pill hidden" aria-hidden="true">長押しで発射！</div>
           </div>
           </div>
-          <div class="pin-btns">
+          <div class="pin-btns" id="pin-btns">
             <button type="button" class="pin-flip" id="pin-flip-l">左フリッパー</button>
             <button type="button" class="pin-launch" id="pin-launch" aria-label="ボールを発射（長押しで力をためる）"><span class="pin-launch-strip hidden" id="pin-launch-strip" aria-hidden="true"></span><span class="pin-launch-label" id="pin-launch-label">発射</span></button>
             <button type="button" class="pin-flip" id="pin-flip-r">右フリッパー</button>
@@ -3999,11 +4021,13 @@
          day): a head-to-head poker match against the dealer
          girl. The body is rendered by the poker module in
          the script — the scene across the table at the top
-         of the play area with her hand on its felt, the
-         status band in its own strip through the middle,
-         the player's hand and controls at the bottom, the
-         match record at the very bottom in portrait and on
-         the right rail in landscape. -->
+         of the play area with the hands on its felt (both
+         of them, face to face, in portrait; hers alone in
+         landscape, the player's in a row below), the status
+         band in its own strip through the middle, the
+         controls at the bottom, the match record at the
+         very bottom in portrait and on the right rail in
+         landscape. -->
     <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
       <div class="mini-col pkr-col">
         <div class="mini-head">
@@ -4345,7 +4369,7 @@
         "Kはその場に立ったまま、ジャンプと弓だけで勝負します（横移動はできません）。左のジャンプボタン（キー↑/W、長押しで高く跳ぶ）と右の弓ボタン（スペース）長押しでチャージ、離して発射。タメ具合とジャンプの高さで、矢の届く高さが変わります。": "K stands his ground and fights with jumps and the bow alone (no sideways movement). Hold the jump button on the left (or ↑/W — hold for a higher leap) and the bow button on the right (or Space) to charge, release to loose. How long you charge and how high you jump decide how high your arrows reach.",
         "モンスター大量発生": "Monster Outbreak",
         "モンスター大量発生をはじめる": "Start Monster Outbreak",
-        "60秒のモンスター退治！ 次々現れる敵を、本編そのままの弓とジャンプで撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — hunt them with the main game's own bow and jump.",
+        "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。": "A 60-second monster hunt! Enemies keep pouring in — blast them with the no-charge rapid-fire bow.",
         "モンスター退治・60秒スコアアタック": "Monster hunt — 60-second score attack",
         "さむらいラビット、ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。": "Leaderboards for Samurai Rabbit, Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
         "さむらい・射的・モンスターの順位表": "Samurai, Range & Outbreak leaderboards",
@@ -4357,8 +4381,8 @@
         "倒した敵：{n}": "Monsters down: {n}",
         "もう一度退治する": "Hunt again",
         "弓（押して発射）": "Bow (tap to loose)",
-        "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓は本編そのままの2段チャージ：長押しでためて、離して発射。1.1秒ためると光の矢（まっすぐ飛んで貫通）。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow is the main game's two-stage charge: hold to draw, release to loose — hold 1.1 seconds for the light arrow, which flies straight and pierces. Arrows are unlimited.",
-        "操作：ボタンかキーで左右移動とジャンプ（本編と同じ走りとジャンプ：長押しで高く跳ぶ）。弓は向いている方向へ飛びます。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move and jump with the buttons or keys — the main game's own run and jump (hold for a higher leap). Arrows fly the way K is facing. Keep hitting without a miss to build your combo.",
+        "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: hold it down to rapid-fire. Arrows are unlimited.",
+        "操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; hold the jump button to keep rising. Hold the bow to rapid-fire. Keep hitting without a miss to build your combo.",
         "ジャンプ（長押しで上昇）": "Jump (hold to rise)",
         "弓（長押しで連射）": "Bow (hold for rapid fire)" ,
         "右へ移動": "Move right",
@@ -4541,6 +4565,7 @@
         "やめる": "Quit",
         "{name}の遊び方": "How to play {name}",
         "役の強さ（強い順）": "Hand rankings (strongest first)",
+        "カード例 {cards}": "Example: {cards}",
         "1つの山札から、あなたと彼女に5枚ずつ配られます。彼女の手札は対決まで裏向き。残したいカードをタップでホールドして「交換する」を押すと、ホールドしなかったカードを1回だけ交換できます。彼女も交換し終わったら対決：役の強さで比べ、同点ならキッカー（役を作るカードの強さ）まで比べて勝敗を決めます。": "One deck deals five cards to you and five to her; her hand stays face-down until the showdown. Tap the cards you want to keep to hold them, then press Draw to swap the rest — one draw only. She draws too, and then it's the showdown: hands are compared by category, and ties go down to the kickers (the strength of the cards that make the hand)."
       };
       function T(jp, vars) {
@@ -7336,6 +7361,11 @@
 
       /* ---------- screens ---------- */
       function showScreen(name) {
+        /* the title is the cold-start screen: while it is up,
+           the body ground is the sky colour in landscape so a
+           shifted first layout can never show a cream band
+           (see the top-band guard in the CSS) */
+        document.body.classList.toggle("sky-ground", name === "title");
         $("screen-title").classList.toggle("hidden", name !== "title");
         $("screen-slots").classList.toggle("hidden", name !== "slots");
         $("screen-mini").classList.toggle("hidden", name !== "mini");
@@ -10848,10 +10878,55 @@
            formed while the buttons stayed mounted.
          Press state shows as a .pressed class (not just :active),
          so a button never keeps the blue selection look iOS
-         sometimes adds. */
+         sometimes adds.
+
+         Fourth report (2026-12-03, synced from the main build's
+         bindPadGuards): the same symptom in NORMAL stages —
+         ジャンプの直後に右を押すと、たまに進まなくなる. Every guard
+         above only ever REMOVES presses, so a press that never
+         arrived (the right thumb's pointerdown dropped or
+         misdelivered in the two-thumb rush) or was removed by
+         mistake (a delayed pointerup from the jump tap recycling
+         the live press's pointerId into the window
+         reconciliation) stayed dead until the thumb lifted. The
+         guards therefore now also keep the ground truth — every
+         live touch's START point, from the window's own Touch
+         Events — and HEAL presses against it: a touch that
+         started on a pad's face (the ::after 8px ring included)
+         must read as that pad pressed for as long as the finger
+         is down. The heal runs a frame after each touchstart (by
+         then a healthy pointerdown has landed and the heal is a
+         no-op), right after every pointerup / pointercancel (the
+         recycled-id release lands there; the heal undoes it in
+         the same beat), and on touchmove (a held finger keeps
+         micro-moving, so a press killed mid-hold is re-armed
+         within a frame or two). An adopted press is keyed far
+         away from real pointerIds (adoptKey below) and ends with
+         its own touch (releaseTouch), with the zero-touches
+         sweep as the usual backstop. The mini-game hold buttons
+         share this registry and heal the same way. */
       var padRegistry = [];
       function releaseAllPads() {
         padRegistry.forEach(function (r) { r.releaseAll(); });
+      }
+      /* The map key an adopted (healed) press lives under: far
+         below every real pointerId, so an adoption and a genuine
+         press can coexist in a button's pointer map and end
+         independently. */
+      function adoptKey(identifier) { return -1000000 - identifier; }
+      var padTouchStarts = new Map();
+      var padHealQueued = false;
+      function healPads() {
+        padHealQueued = false;
+        if (padTouchStarts.size === 0) return;
+        padTouchStarts.forEach(function (p, id) {
+          padRegistry.forEach(function (r) { r.healTouch(id, p.x, p.y); });
+        });
+      }
+      function queuePadHeal() {
+        if (padHealQueued) return;
+        padHealQueued = true;
+        requestAnimationFrame(healPads);
       }
       document.querySelectorAll(".pad-btn").forEach(function (el) {
         var name = el.getAttribute("data-btn");
@@ -10877,7 +10952,12 @@
         el.addEventListener("pointercancel", up);
         el.addEventListener("lostpointercapture", up);
         el.addEventListener("touchcancel", releaseAll);
-        el.addEventListener("blur", releaseAll);
+        /* NO element "blur" release — on iOS a sibling pad's tap
+           shifts keyboard focus, which fires blur on a still-held
+           pad; a focus event is not a finger lift (the main
+           build's third-report note, and the rule the mini pads
+           below already follow). Genuine focus loss is covered
+           by the window blur release under the guards. */
         el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         padRegistry.push({
           releasePointer: function (pointerId) { if (pointers.delete(pointerId)) sync(); },
@@ -10888,17 +10968,55 @@
             });
             if (changed) sync();
           },
+          /* Heal (see the fourth-report note above): a live
+             touch whose START point sits on this pad's face —
+             the visible button plus the same 8px ring the
+             ::after layer gives real presses — must read as
+             this pad pressed. Skipped while any press is
+             already live: a healthy pointerdown needs no help,
+             and which of two fingers on one pad owns the press
+             is unknowable anyway. Also skipped while the pad
+             is not laid out (its screen is hidden): the main
+             build unmounts its pads, which unregisters them —
+             a zero-size rect is this shell's equivalent. */
+          healTouch: function (identifier, x, y) {
+            if (pointers.size > 0) return;
+            var r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return;
+            if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+              pointers.set(adoptKey(identifier), "touch");
+              sync();
+            }
+          },
+          releaseTouch: function (identifier) {
+            if (pointers.delete(adoptKey(identifier))) sync();
+          },
           releaseAll: releaseAll
         });
       });
-      window.addEventListener("pointerup", function (e) {
+      function releasePointerAndHeal(e) {
         padRegistry.forEach(function (r) { r.releasePointer(e.pointerId); });
+        queuePadHeal();
+      }
+      window.addEventListener("pointerup", releasePointerAndHeal, true);
+      window.addEventListener("pointercancel", releasePointerAndHeal, true);
+      window.addEventListener("touchstart", function (e) {
+        for (var i = 0; i < e.changedTouches.length; i++) {
+          var t = e.changedTouches[i];
+          if (t) padTouchStarts.set(t.identifier, { x: t.clientX, y: t.clientY });
+        }
+        queuePadHeal();
       }, true);
-      window.addEventListener("pointercancel", function (e) {
-        padRegistry.forEach(function (r) { r.releasePointer(e.pointerId); });
-      }, true);
+      window.addEventListener("touchmove", queuePadHeal, true);
       function onPadTouchEnd(e) {
+        for (var i = 0; i < e.changedTouches.length; i++) {
+          var t = e.changedTouches[i];
+          if (!t) continue;
+          padTouchStarts.delete(t.identifier);
+          padRegistry.forEach(function (r) { r.releaseTouch(t.identifier); });
+        }
         if (e.touches.length === 0) {
+          padTouchStarts.clear();
           padRegistry.forEach(function (r) { r.releaseTouches(); });
         }
       }
@@ -10906,8 +11024,12 @@
       window.addEventListener("touchcancel", onPadTouchEnd, true);
       /* no long-press menu anywhere on the game screen */
       $("screen-game").addEventListener("contextmenu", function (e) { e.preventDefault(); });
-      /* focus loss: drop every held input at once */
-      window.addEventListener("blur", releaseAllPads);
+      /* focus loss: drop every held input at once, and forget
+         the heal ground truth so no press is resurrected after */
+      window.addEventListener("blur", function () {
+        padTouchStarts.clear();
+        releaseAllPads();
+      });
 
       $("btn-pause").addEventListener("click", function () {
         if (!ended && !dlgActive() && !layoutEditing) setPaused(true);
@@ -11135,7 +11257,7 @@
       var MINI_GAMES = [
         { id: "samurai", img: "assets/e459c6d6bf84590d.png", nameKey: "さむらいラビット", descKey: "「！」が出た瞬間に撃て！ 敵と向かい合う、3ラウンドの反応勝負。" },
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
-        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、本編そのままの弓とジャンプで撃ちまくれ。" },
+        { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
         { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。" }
@@ -11279,8 +11401,8 @@
             '<p class="mh-sub">' + escHtml(T("60秒は15秒ごとに4フェーズ：大きな的→高さが変わる的→動く的と小さな的→金の的フィナーレ。最後の5秒は大きな「ラストアロー」的（得点3倍）。約10秒ごとに的が横一列に並ぶので、光の矢の貫通を狙おう。チャージ中は軌道が点線で見え、フルチャージ直後の0.3秒は照準が静止する（その後は少しずつブレる）。外すとコンボは1段階だけ下がる。")) + "</p>";
         }
         if (game === "monster") {
-          return '<p class="mh-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓は本編そのままの2段チャージ：長押しでためて、離して発射。1.1秒ためると光の矢（まっすぐ飛んで貫通）。矢は無制限です。")) + "</p>" +
-            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動とジャンプ（本編と同じ走りとジャンプ：長押しで高く跳ぶ）。弓は向いている方向へ飛びます。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
+          return '<p class="mh-lead">' + escHtml(T("モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。")) + "</p>" +
+            '<p class="mh-sub">' + escHtml(T("操作：ボタンかキーで左右移動、ジャンプボタンは押しているあいだ上昇し続けます。弓は押しっぱなしで連射。矢を外さずに当て続けるとコンボが伸びるよ。")) + "</p>" +
             '<p class="mh-sub">' + escHtml(T("コンボのルール：矢が何にも当たらずに消えるとコンボは途切れます。当て続けてコンボを伸ばそう。")) + "</p>";
         }
         if (game === "slot") {
@@ -11292,7 +11414,10 @@
         if (game === "poker") {
           var ranks = "";
           for (var r = 9; r >= 0; r--) {
-            ranks += '<li><span class="n">' + (10 - r) + '.</span><span>' + escHtml(pkHandName(r)) + "</span></li>";
+            var exCards = PK_HAND_EXAMPLES[r] || [];
+            var exLabel = T("カード例 {cards}", { cards: exCards.map(pkrCardLabel).join(" ") });
+            ranks += '<li><span class="n">' + (10 - r) + '.</span><span>' + escHtml(pkHandName(r)) + "</span>" +
+              '<span class="pkr-minicards" role="img" aria-label="' + escHtml(exLabel) + '">' + exCards.map(pkrMiniCardHtml).join("") + "</span></li>";
           }
           return '<p class="mh-lead">' + escHtml(T("対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。")) + "</p>" +
             '<p class="mh-sub">' + escHtml(T("1つの山札から、あなたと彼女に5枚ずつ配られます。彼女の手札は対決まで裏向き。残したいカードをタップでホールドして「交換する」を押すと、ホールドしなかったカードを1回だけ交換できます。彼女も交換し終わったら対決：役の強さで比べ、同点ならキッカー（役を作るカードの強さ）まで比べて勝敗を決めます。")) + "</p>" +
@@ -11825,6 +11950,112 @@
         }, holdMs || 1250);
       }
       $("sam-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+
+      /* ----- shared mini-game hold button (the MiniHoldButton
+         port, synced from the main build, 2026-12-03) -----
+         The 射的 / モンスター pads used to be bare handlers —
+         pointerdown sets a level flag, pointerleave clears it,
+         no capture, no pointer tracking. That is exactly the
+         fragile shape the main game's pads were rebuilt to
+         escape, and it failed the same way here (user report,
+         2026-12-03: ジャンプを押してすぐ右を押すと、たまに
+         進まなくなる): with two thumbs landing in quick
+         succession, iOS can slip the second press's boundary /
+         cancel events out from under it — a pointerleave while
+         the finger is still down, or a release paired to a
+         press the flag never saw — and a level fed by those
+         handlers ends up false with the finger still on the
+         glass and no new pointerdown ever coming to save it.
+         This binder therefore runs the proven machinery, the
+         same one the shell's own .pad-btn wiring above uses:
+         a per-button pointerId map (pointerId → pointerType),
+         setPointerCapture, release ONLY on that pointer's
+         real up / cancel / lost capture (or the shared
+         window-level reconciliation in padRegistry, which
+         this registration joins), NO pointerleave release,
+         NO element blur release (a sibling pad's tap shifts
+         focus — it is not a finger lift), and a pressed look
+         driven by the same state that feeds the game
+         (aria-pressed / data-pressed / brightness, as in the
+         main build). The games' models are untouched: callers
+         feed their level flags (and, for モンスター, the
+         rising-edge latches) from this down signal exactly as
+         before — only the signal is trustworthy now. Button
+         placement and styling are unchanged. The registration
+         also joins the shared heal kept with the stage pads
+         (the bindPadGuards port, fourth report): a live touch
+         that started on the button's face re-arms its press
+         for as long as the finger is down, so a pointerdown
+         lost in the two-thumb rush — or a press stolen by a
+         recycled pointerId — no longer stays dead until the
+         thumb lifts. */
+      function bindMiniHoldButton(btn, onPress) {
+        var pointers = new Map();
+        var sync = function () {
+          var down = pointers.size > 0;
+          btn.setAttribute("aria-pressed", down ? "true" : "false");
+          if (down) btn.setAttribute("data-pressed", "");
+          else btn.removeAttribute("data-pressed");
+          btn.style.filter = down ? "brightness(1.09)" : "";
+          onPress(down);
+        };
+        var releaseAll = function () {
+          if (pointers.size === 0) return;
+          pointers.clear();
+          sync();
+        };
+        btn.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          try { btn.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone — the add below is harmless, and the window-level guards still reconcile the release */ }
+          pointers.set(e.pointerId, e.pointerType);
+          sync();
+        });
+        var up = function (e) { if (pointers.delete(e.pointerId)) sync(); };
+        btn.addEventListener("pointerup", up);
+        btn.addEventListener("pointercancel", up);
+        btn.addEventListener("lostpointercapture", up);
+        btn.addEventListener("touchcancel", releaseAll);
+        /* NO "pointerleave" release — a sibling pad's press, a
+           boundary event for the OTHER thumb, or a finger
+           settling a pixel past the edge must never read as a
+           lift (that was the dropped-press mechanism above). */
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) releaseAll();
+        });
+        padRegistry.push({
+          releasePointer: function (pointerId) { if (pointers.delete(pointerId)) sync(); },
+          releaseTouches: function () {
+            var changed = false;
+            pointers.forEach(function (type, id) {
+              if (type === "touch") { pointers.delete(id); changed = true; }
+            });
+            if (changed) sync();
+          },
+          /* Heal (see the fourth-report note at the stage
+             pads): a live touch whose START point sits on this
+             button's face (plus an 8px grace ring, matching the
+             main pads) must read as this button pressed, even
+             if its pointerdown was lost or its press was
+             stolen by a recycled pointerId. Skipped while any
+             press is live, and while the button is not laid
+             out (its screen is hidden — the shell's equivalent
+             of the main build unmounting the button). */
+          healTouch: function (identifier, x, y) {
+            if (pointers.size > 0) return;
+            var r = btn.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return;
+            if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+              pointers.set(adoptKey(identifier), "touch");
+              sync();
+            }
+          },
+          releaseTouch: function (identifier) {
+            if (pointers.delete(adoptKey(identifier))) sync();
+          },
+          releaseAll: releaseAll
+        });
+      }
 
       /* ----- ゴールデンアロー射的 (60-second ring range) -----
          The split (2026-12-02, synced from the main build):
@@ -12952,24 +13183,17 @@
          the left, 弓 alone on the right — hold ジャンプ for a
          higher leap, hold 弓 to charge and release to loose,
          the same gestures the keyboard drives (both write
-         rng.input, and the sim reads it). */
+         rng.input, and the sim reads it). The buttons run the
+         shared MiniHoldButton machinery (bindMiniHoldButton
+         above): the level below is fed ONLY by that down
+         signal, so a press survives a second thumb landing
+         right after it. */
       document.querySelectorAll(".rng-btn[data-rng]").forEach(function (btn) {
         var act = btn.getAttribute("data-rng");
-        btn.addEventListener("pointerdown", function (e) {
-          if (!rng || rng.phase !== "playing") return;
-          e.preventDefault();
-          RA.unlockAudio();
-          try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-          rng.input[act] = true;
+        bindMiniHoldButton(btn, function (down) {
+          if (down && rng && rng.phase === "playing") RA.unlockAudio();
+          if (rng) rng.input[act] = down;
         });
-        var release = function () {
-          if (!rng) return;
-          rng.input[act] = false;
-        };
-        btn.addEventListener("pointerup", release);
-        btn.addEventListener("pointercancel", release);
-        btn.addEventListener("pointerleave", release);
-        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       });
 
       /* ----- モンスター大量発生 (Monster Outbreak) -----
@@ -12983,74 +13207,67 @@
          the field. Ground monsters (slime / boar /
          hedgehog / kinoko) score 100, flyers (bee / bat /
          bird) 150, and the rare golden slime king 300.
-MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
-         配置以外は本編の操作感がベスト」 — the outbreak's old
-         private physics are gone; apart from the pad
-         PLACEMENT, which stays this game's own, K moves,
-         jumps and shoots exactly as he does in the stages):
-           - K: run 246 with the main game's acceleration
-             (2400 on the ground; in the air 1080 building
-             speed, 880 turning, 520 of drift with the stick
-             released), so a leap keeps its momentum. Facing
-             follows the last sideways input and arrows fly
-             the way K faces. The ground run stays fenced to
-             x 36–430 (this game's field rule, dashed line
-             and all — not a control-feel item).
-           - The jump: the main game's — buffered (0.12s)
-             and coyote-timed (0.09s), 782 off the ground
-             under 1950 gravity (apex ≈157px), variable
-             height: letting go early cuts the rise to 270.
-             No powered rise, no fast fall.
-           - The bow: the main game's two-stage charge —
-             hold to draw, release to loose. A tap looses a
-             plain arrow (640 under 620 gravity, flies until
-             it lands); 0.55s readies stage 1 (720, vy −50,
-             gravity 380, a flatter arc); 1.10s readies the
-             light arrow (928, dead straight, piercing,
-             3-damage class in the stages — every monster
-             here still falls to one hit — with the main
-             game's range: half the 960 field, 480px).
-             Release on cooldown (0.27s) is spent, as in
-             the stages.
-           - Flyers cruise at y 195–300 (before rail sway):
-             the band the main-game jump arc's bow line
-             (apex ≈206 in this field) can actually reach —
-             the old 162–272 band belonged to the powered
-             rise and would strand its top monsters.
-         UNCHANGED from the restored old spec (2026-12-02 /
-         2026-12-03): the spawn lottery (6% the golden slime
-         king alone, 300 points, drift rail, 7s life; 30% a
-         ground column of 3 of a kind 118px apart, 100 points
-         each; the rest a single monster, ground 100 / flyers
-         150; the interval shrinking 1.25s → 0.62s across the
-         minute), every monster's 6.5s life (the king's 7s)
-         with the last-two-seconds blink, the in-place sway
-         rails (no march, no attacks, touching one costs
-         nothing), and the combo that breaks only when an
-         arrow leaves play having hit nothing. The field
-         keeps the 13:20 build's look: no scenery art — a sky
-         gradient down to a solid green ground band. The
-         world is the shell's 960×480 at GY 415, the main
-         build's 960×540 field folded onto the fitted 2:1
-         stage (heights shifted up 53px). */
+         THE MAIN BUILD'S MonsterGame IS THE ONLY SPEC
+         (re-ported 2026-12-03, replacing a mistaken port of
+         the stages' engine charge model — the charge bow,
+         the light arrow and the stage physics do NOT belong
+         to this game and are gone):
+           - K: run 380, and his ground run is fenced to
+             x 36–430 (the dashed line stays drawn, as in
+             the main build). The jump is a powered rise:
+             while the button is held, vy is re-set to 560
+             every frame, so K climbs for as long as it is
+             held (clamped at the rise ceiling); let go and
+             gravity 1500 takes the arc. No ▼ fast fall
+             (removed 2026-12-03 in both builds): letting go
+             of jump is the only way back down.
+           - The bow: NO charge — while the button is held
+             it rapid-fires one plain arrow (640 under 620
+             gravity) every 0.22s.
+           - Spawns: the lottery on every spawn tick — 6%
+             the golden slime king alone (300 points, drift
+             rail, 7s life), 30% a ground column of 3 of a
+             kind 118px apart (100 points each), the rest a
+             single monster (ground 100 / flyers 150); the
+             interval shrinking 1.25s → 0.62s across the
+             minute. Every monster lives 6.5s (the king 7s)
+             with the last-two-seconds blink, stays where it
+             appeared on the in-place sway rails (no march,
+             no attacks, touching one costs nothing), and
+             the combo breaks only when an arrow leaves play
+             having hit nothing.
+           - Input responsiveness (the main build's
+             2026-12-03 fix, ported with the model): the pad
+             and keyboard latch every press EDGE, so a tap
+             shorter than one frame is never dropped. A
+             latched bow press fires on the next sim step
+             even inside the hold cadence's cooldown, and
+             firing re-arms the same 0.22s cooldown; a
+             latched jump press stays live for 0.15s — if K
+             lands while it is fresh, the leftover becomes a
+             virtual hold and the powered rise starts.
+         The field keeps the 13:20 build's look: no scenery
+         art — a sky gradient down to a solid green ground
+         band. The world is the shell's 960×480 at GY 415,
+         the main build's 960×540 field folded onto the
+         fitted 2:1 stage (heights shifted up 53px), so the
+         rise ceiling is the folded 320, not the main
+         build's 372. */
       var MONSTER_SECONDS = 60;
       var MONSTER_W = 960;
       var MONSTER_H = 480;
       var MONSTER_GY = 415;
-      /* K's physics (see the note above): the main game's
-         numbers, exactly — run, gravity, jump and charge. */
-      var MONSTER_K_SPEED = 246; /* the stages' MOVE_SPEED */
-      var MONSTER_K_GRAVITY = 1950; /* the stages' GRAV */
-      var MONSTER_K_JUMP_VEL = 782; /* apex = 782²/(2·1950) ≈ 157px */
-      var MONSTER_K_JUMP_CUT = 270; /* release early and the rise is cut to this */
-      var MONSTER_K_MAX_FALL = 1500; /* the stages' fall-speed cap */
-      var MONSTER_K_COYOTE = 0.09; /* seconds of coyote time */
-      var MONSTER_K_JUMP_BUFFER = 0.12; /* seconds a jump press is buffered */
-      var MONSTER_CHARGE_1 = 0.55; /* seconds of draw for stage 1 */
-      var MONSTER_CHARGE_2 = 1.1; /* seconds of draw for the light arrow */
-      var MONSTER_FIRE_CD = 0.27; /* seconds between looses */
-      var MONSTER_LIGHT_SPEED = 928; /* 640 × 1.45, the stages' light arrow */
-      var MONSTER_LIGHT_RANGE = 480; /* half the 960 field — the stages' range rule */
+      /* K's physics (see the note above): the main build's
+         MonsterGame numbers — run and the powered rise. */
+      var MONSTER_K_SPEED = 380;
+      var MONSTER_K_RISE_VY = 560; /* re-set every frame while jump is held */
+      var MONSTER_K_GRAVITY = 1500;
+      var MONSTER_K_MAX_RISE = 320; /* ky ceiling: the main build's 372 folded onto this 480 field — head stays in the world */
+      var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
+      /* Input responsiveness (see the note above): a jump
+         press stays latched for this long, so a tap pressed
+         mid-air converts to a virtual hold on landing. */
+      var MONSTER_JUMP_BUFFER = 0.15; /* seconds a jump press stays latched */
       /* Spawning, old-build numbers. */
       var MONSTER_SPAWN_FIRST = 1.25; /* seconds between spawn ticks at t=0 */
       var MONSTER_SPAWN_LAST = 0.62; /* …and at t=60 (linear between) */
@@ -13082,9 +13299,8 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
          the vertical half (see monCenterY). */
       function monFreshSim() {
         return {
-          kx: 120, ky: 0, vx: 0, vy: 0, face: 1, onGround: true, walkPhase: 0,
-          jumpBuffer: 0, coyote: 0, prevJump: false,
-          chargeT: 0, chargeStage: 0, fireCd: 0, shootAnim: 0, chargeFlashT: 0,
+          kx: 120, ky: 0, vy: 0, onGround: true, walkPhase: 0,
+          bowCd: 0, bowPresses: 0, jumpBufferT: 0, jumpHoldT: 0, shootAnim: 0,
           arrows: [], monsters: [], popups: [], particles: [],
           nextId: 1, spawnT: 0.5,
           elapsed: 0, score: 0, kills: 0,
@@ -13117,8 +13333,7 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           idle0: "assets/047362cc881bfd25.png", idle1: "assets/323de8272919a2b3.png",
           run0: "assets/47e7664e0266622e.png", run1: "assets/d4f8678459e6074a.png", run2: "assets/7e38a8611429c4c5.png",
           jump: "assets/9b68fa18207aa2af.png", air: "assets/817d076ecd74feab.png", fall: "assets/88b0dd21078e976a.png",
-          draw: "assets/f8696dc139c276f5.png", aim: "assets/29fd783442a361d7.png", shoot: "assets/e459c6d6bf84590d.png",
-          light: "assets/aa9e3225598d7a79.png"
+          shoot: "assets/e459c6d6bf84590d.png"
         };
         Object.keys(defs).forEach(function (k) {
           var im = new Image();
@@ -13146,10 +13361,10 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
       function monSpawn(sim, kind, x) {
         var def = MONSTER_DEFS[kind];
         var fly = def.fly;
-        /* Flyers cruise at y 195–300 (before rail sway):
-           the band the main-game jump arc can reach — see
-           the header note. */
-        var y = fly ? 195 + Math.random() * 105 : 0;
+        /* Flyers cruise at y 162–272 (before rail sway);
+           the held jump's rise puts K's bow in reach of
+           every one of them — see the header note. */
+        var y = fly ? 162 + Math.random() * 110 : 0;
         var moveRoll = Math.random();
         var move = kind === "king" ? "drift" : moveRoll < 0.3 ? "still" : moveRoll < 0.55 ? "vert" : moveRoll < 0.8 ? "horiz" : "drift";
         sim.monsters.push({
@@ -13212,29 +13427,6 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           });
         }
       }
-      /* The bow, loosed on release (the main game's
-         fireArrow, folded onto this field): a tap is a plain
-         arrow that arcs until it lands, stage 1 flies
-         flatter and farther, and the light arrow flies dead
-         straight, pierces, and dies after half the field —
-         its lifetime is derived from its speed, exactly as
-         in the stages, so the range rule survives intact. */
-      function monFireArrow(sim, level) {
-        var x = sim.kx + sim.face * 26;
-        var y = MONSTER_GY - sim.ky - 52;
-        if (level === 2) {
-          RA.sfx.shootLight();
-          sim.arrows.push({ x: x, y: y, vx: sim.face * MONSTER_LIGHT_SPEED, vy: 0, grav: 0, life: MONSTER_LIGHT_RANGE / MONSTER_LIGHT_SPEED, level: 2, pierce: true, hitAny: false, hits: {}, trail: [] });
-        } else if (level === 1) {
-          RA.sfx.shootCharged();
-          sim.arrows.push({ x: x, y: y, vx: sim.face * 720, vy: -50, grav: 380, life: 10, level: 1, pierce: false, hitAny: false, hits: null, trail: [] });
-        } else {
-          RA.sfx.shootBow();
-          sim.arrows.push({ x: x, y: y, vx: sim.face * 640, vy: 0, grav: 620, life: 6, level: 0, pierce: false, hitAny: false, hits: null, trail: null });
-        }
-        sim.fireCd = MONSTER_FIRE_CD;
-        sim.shootAnim = 0.18;
-      }
       function monStep(sim, dt) {
         var input = mon.input;
         var playing = mon.phase === "playing" && !sim.over;
@@ -13256,79 +13448,79 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         if (sim.bannerT > 0) sim.bannerT -= dt;
         if (sim.comboPopT > 0) sim.comboPopT -= dt;
         if (sim.shootAnim > 0) sim.shootAnim -= dt;
+        if (sim.bowCd > 0) sim.bowCd -= dt;
         if (playing) {
           monDirector(sim, dt);
-          /* --- K: the main game's movement, exactly (the
-             user's call, 2026-12-03 — only the pad layout
-             stays this game's own). Run 246 with the main
-             game's acceleration: 2400 on the ground, and in
-             the air 1080 building speed along the motion,
-             880 turning against it, and 520 of drift when
-             the stick is released, so a leap keeps its arc
-             and glides to a stop. Facing follows the last
-             sideways input, and arrows fly the way K
-             faces. The x 36–430 fence is this field's own
-             rule (the dashed line), not a control-feel
-             item, so it stays. --- */
+          /* --- K: the main build's MonsterGame, exactly
+             (re-ported 2026-12-03 — only the pad layout
+             stays this game's own). Run 380, fenced to
+             x 36–430 (this field's rule, the dashed line).
+             The jump is the powered rise — while the
+             button is held, vy is re-set to 560 every
+             frame, so K climbs for as long as it is held
+             (clamped at the rise ceiling); let go and
+             gravity 1500 takes the arc. There is no fast
+             fall. --- */
           var move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          var targetVx = move * MONSTER_K_SPEED;
-          var accel = sim.onGround ? 2400 : move === 0 ? 520 : (sim.vx !== 0 && Math.sign(sim.vx) !== move ? 880 : 1080);
-          var dvx = targetVx - sim.vx;
-          var maxDvx = accel * dt;
-          sim.vx += dvx > maxDvx ? maxDvx : dvx < -maxDvx ? -maxDvx : dvx;
-          sim.kx += sim.vx * dt;
-          if (sim.kx <= 36) { sim.kx = 36; if (sim.vx < 0) sim.vx = 0; }
-          if (sim.kx >= 430) { sim.kx = 430; if (sim.vx > 0) sim.vx = 0; }
-          if (move !== 0) {
-            sim.face = move;
-            if (sim.onGround) sim.walkPhase += dt * 11;
-          }
-          /* --- the jump: the main game's — buffered
-             (0.12s) + coyote (0.09s) + variable height.
-             vy is up-positive in this field: 782 off the
-             ground under 1950 gravity (apex ≈157px), and
-             letting go early cuts the rise to 270, exactly
-             as in the stages. There is no powered rise and
-             no fast fall. --- */
-          if (input.jump && !sim.prevJump) sim.jumpBuffer = MONSTER_K_JUMP_BUFFER;
-          sim.prevJump = !!input.jump;
-          if (sim.jumpBuffer > 0) sim.jumpBuffer -= dt;
-          if (sim.onGround) sim.coyote = MONSTER_K_COYOTE;
-          else if (sim.coyote > 0) sim.coyote -= dt;
-          if (sim.jumpBuffer > 0 && (sim.onGround || sim.coyote > 0)) {
-            sim.vy = MONSTER_K_JUMP_VEL;
-            sim.onGround = false;
-            sim.coyote = 0;
-            sim.jumpBuffer = 0;
-            RA.sfx.jump();
-          }
-          if (!sim.onGround) {
-            if (!input.jump && sim.vy > MONSTER_K_JUMP_CUT) sim.vy = MONSTER_K_JUMP_CUT;
-            sim.vy = Math.max(-MONSTER_K_MAX_FALL, sim.vy - MONSTER_K_GRAVITY * dt);
+          sim.kx = Math.max(36, Math.min(430, sim.kx + move * MONSTER_K_SPEED * dt));
+          if (move !== 0 && sim.onGround) sim.walkPhase += dt * 11;
+          var wasGround = sim.onGround;
+          /* The latched press (see MONSTER_JUMP_BUFFER):
+             its timer runs down every step, and the landing
+             clamp below converts whatever is left into a
+             virtual hold, so a tap pressed mid-air — even
+             one the level flag never showed — starts the
+             same powered rise on the landing frame. The
+             rise itself is the model's own: held (really
+             or virtually) re-sets vy, released falls. */
+          if (sim.jumpBufferT > 0) sim.jumpBufferT -= dt;
+          if (sim.jumpHoldT > 0) sim.jumpHoldT -= dt;
+          if (input.jump || sim.jumpHoldT > 0) {
+            sim.vy = MONSTER_K_RISE_VY;
             sim.ky += sim.vy * dt;
-            if (sim.ky <= 0) { sim.ky = 0; sim.vy = 0; sim.onGround = true; }
+            sim.onGround = false;
+          } else if (!sim.onGround) {
+            sim.vy -= MONSTER_K_GRAVITY * dt;
+            sim.ky += sim.vy * dt;
           }
-          /* --- the bow: the main game's two-stage charge
-             — hold to draw, release to loose (see
-             monFireArrow). Each stage pings as it readies;
-             a release that lands on the 0.27s cooldown is
-             spent without a shot, as in the stages. --- */
-          if (sim.fireCd > 0) sim.fireCd -= dt;
-          if (sim.chargeFlashT > 0) sim.chargeFlashT -= dt;
-          if (input.bow) {
-            sim.chargeT += dt;
-            var cstageNow = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
-            if (cstageNow > sim.chargeStage) {
-              sim.chargeStage = cstageNow;
-              if (cstageNow === 1) RA.sfx.charge();
-              if (cstageNow === 2) { RA.sfx.chargeFull(); sim.chargeFlashT = 0.85; }
+          if (wasGround && !sim.onGround) RA.sfx.jump();
+          if (sim.ky >= MONSTER_K_MAX_RISE) {
+            sim.ky = MONSTER_K_MAX_RISE;
+            if (sim.vy > 0) sim.vy = 0;
+          }
+          if (sim.ky <= 0) {
+            sim.ky = 0;
+            sim.vy = 0;
+            sim.onGround = true;
+            if (sim.jumpBufferT > 0) {
+              sim.jumpHoldT = Math.max(sim.jumpHoldT, sim.jumpBufferT);
+              sim.jumpBufferT = 0;
             }
-          } else if (sim.chargeT > 0) {
-            var fireLevel = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
-            if (sim.fireCd <= 0) monFireArrow(sim, fireLevel);
-            sim.chargeT = 0;
-            sim.chargeStage = 0;
           }
+          /* --- the bow: NO charge — while the button is
+             held it rapid-fires, one plain arrow every
+             0.22s. A latched press edge fires on this step
+             ahead of the cadence, so a tap is never
+             thinned by the cooldown or lost between
+             frames; firing re-arms the same 0.22s
+             cooldown, so a hold that follows keeps the
+             model's cadence --- */
+          var fireArrow = function () {
+            sim.arrows.push({
+              x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
+              vx: 640, vy: 0, grav: 620, life: 6, hitAny: false
+            });
+            sim.bowCd = MONSTER_BOW_INTERVAL;
+            sim.shootAnim = 0.14;
+            RA.sfx.shootBow();
+          };
+          if (sim.bowPresses > 0) {
+            sim.bowPresses -= 1;
+            fireArrow();
+          } else if (input.bow && sim.bowCd <= 0) {
+            fireArrow();
+          }
+          if (!input.bow) sim.bowCd = 0;
         }
 
         /* --- monsters: they stay where they appeared (only
@@ -13342,10 +13534,7 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         });
         sim.monsters = sim.monsters.filter(function (m) { return m.age < m.life; });
 
-        /* --- arrows: fly and hunt (charged arrows trail
-           light, and the light arrow pierces — it flies on
-           through every monster on its line, each one
-           scored, until its half-field range runs out) --- */
+        /* --- arrows: fly and hunt --- */
         var deadArrows = [];
         sim.arrows.forEach(function (a) {
           var px = a.x, py = a.y;
@@ -13353,22 +13542,16 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           a.x += a.vx * dt;
           a.y += a.vy * dt;
           a.life -= dt;
-          if (a.trail) {
-            a.trail.push({ x: a.x, y: a.y });
-            if (a.trail.length > (a.level === 2 ? 34 : 13)) a.trail.shift();
-          }
-          var dead = a.life <= 0 || a.x > MONSTER_W + 30 || a.x < -30 || a.y > MONSTER_GY + 6;
+          var dead = a.life <= 0 || a.x > MONSTER_W + 30 || a.y > MONSTER_GY + 6;
           for (var mi = 0; mi < sim.monsters.length; mi++) {
             var m = sim.monsters[mi];
-            if (a.hits && a.hits[m.id]) continue;
             var def = MONSTER_DEFS[m.kind];
             var mx = monX(m);
             var cy = monCenterY(m);
             var d = Math.min(Math.hypot(px - mx, py - cy), Math.hypot(a.x - mx, a.y - cy));
             if (d > def.r) continue;
             a.hitAny = true;
-            if (a.hits) a.hits[m.id] = true;
-            if (!a.pierce) dead = true;
+            dead = true;
             /* Every clean hit feeds the streak; the streak
                itself is the only bonus — a miss is what
                breaks it (see the dead-arrow sweep below). */
@@ -13382,8 +13565,7 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
             monBurst(sim, mx, cy, m.kind === "king" ? ["#f2c14e", "#fff3cf", "#d9a441"] : ["#d84a35", "#f7f1de", "#f2c14e"], 10, 1);
             RA.sfx.coin();
             sim.monsters.splice(mi, 1);
-            if (!a.pierce) break;
-            mi--; /* the piercing arrow flies on to the next monster on its line */
+            break;
           }
           if (dead) deadArrows.push(a);
         });
@@ -13478,87 +13660,43 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           ctx.restore();
         });
 
-        /* --- arrows (drawn the main game's way, like the
-           range: charged arrows trail light, and the light
-           arrow is the sheet art itself, glowing) --- */
+        /* --- arrows --- */
         sim.arrows.forEach(function (a) {
           var ang = Math.atan2(a.vy, a.vx);
-          if (a.trail && a.trail.length > 1) {
-            ctx.save();
-            ctx.lineCap = "round";
-            for (var ti2 = a.trail.length - 1; ti2 > 0; ti2--) {
-              var tp0 = a.trail[ti2], tp1 = a.trail[ti2 - 1];
-              var tk = 1 - ti2 / a.trail.length;
-              ctx.globalAlpha = a.level === 2 ? 0.05 + tk * 0.4 : 0.04 + tk * 0.3;
-              ctx.strokeStyle = a.level === 2 ? "#f2c14e" : "#ffd97a";
-              ctx.lineWidth = a.level === 2 ? 1.2 + tk * 8 : 0.9 + tk * 4;
-              ctx.beginPath();
-              ctx.moveTo(tp0.x, tp0.y);
-              ctx.lineTo(tp1.x, tp1.y);
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
           ctx.save();
           ctx.translate(a.x, a.y);
           ctx.rotate(ang);
-          if (a.level === 2) {
-            var limg = monImgs.light;
-            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
-            ctx.shadowBlur = 14;
-            if (limg && limg.complete && limg.naturalWidth > 0) {
-              var lw = 54;
-              var lh = (lw * limg.naturalHeight) / limg.naturalWidth;
-              ctx.drawImage(limg, -lw / 2, -lh / 2, lw, lh);
-            } else {
-              ctx.fillStyle = "#f2c14e";
-              ctx.beginPath();
-              ctx.moveTo(14, 0);
-              ctx.lineTo(-8, -4);
-              ctx.lineTo(-8, 4);
-              ctx.closePath();
-              ctx.fill();
-            }
-          } else {
-            ctx.strokeStyle = a.level === 1 ? "#8a5a22" : "#5d4a2a";
-            ctx.lineWidth = a.level === 1 ? 3.4 : 2.6;
-            ctx.beginPath();
-            ctx.moveTo(-13, 0);
-            ctx.lineTo(9, 0);
-            ctx.stroke();
-            ctx.fillStyle = a.level === 1 ? "#ffe9a8" : "#e8e2d0";
-            ctx.beginPath();
-            ctx.moveTo(16, 0);
-            ctx.lineTo(6, -4.4);
-            ctx.lineTo(6, 4.4);
-            ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = a.level === 1 ? "#ffd97a" : "#c8402f";
-            ctx.beginPath();
-            ctx.moveTo(-13, 0);
-            ctx.lineTo(-19, -5);
-            ctx.lineTo(-17, 0);
-            ctx.lineTo(-19, 5);
-            ctx.closePath();
-            ctx.fill();
-          }
+          ctx.strokeStyle = "#5d4a2a";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-13, 0);
+          ctx.lineTo(9, 0);
+          ctx.stroke();
+          ctx.fillStyle = "#e8e2d0";
+          ctx.beginPath();
+          ctx.moveTo(16, 0);
+          ctx.lineTo(6, -4.4);
+          ctx.lineTo(6, 4.4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#c8402f";
+          ctx.beginPath();
+          ctx.moveTo(-13, 0);
+          ctx.lineTo(-19, -5);
+          ctx.lineTo(-17, 0);
+          ctx.lineTo(-19, 5);
+          ctx.closePath();
+          ctx.fill();
           ctx.restore();
         });
 
-        /* --- K (the main game's pose order, like the range:
-           shoot, then the drawn bow while a charge builds —
-           draw, then aim once stage 1 is ready — then the
-           air poses, the run cycle, and idle; the whole
-           figure flips with his facing, as in the stages.
-           vy is up-positive here, so the air thresholds are
-           the stages' mirrored: rising fast is the jump
-           pose, falling fast the fall pose) --- */
+        /* --- K --- */
         var feetY = MONSTER_GY - sim.ky;
-        var moving = sim.onGround && Math.abs(sim.vx) > 30 && mon.phase === "playing";
+        var monInput = mon.input;
+        var moving = sim.onGround && (monInput.left || monInput.right) && mon.phase === "playing";
         var poseName = "idle0";
         if (sim.shootAnim > 0) poseName = "shoot";
-        else if (sim.chargeT > 0.04 && !(sim.onGround && Math.abs(sim.vx) > 90)) poseName = sim.chargeT >= MONSTER_CHARGE_1 ? "aim" : "draw";
-        else if (!sim.onGround) poseName = sim.vy > 40 ? "jump" : sim.vy < -170 ? "fall" : "air";
+        else if (!sim.onGround) poseName = sim.vy > 170 ? "fall" : sim.vy < -40 ? "jump" : "air";
         else if (moving) {
           var seq = ["run0", "run1", "run2", "run1"];
           poseName = seq[Math.floor(sim.walkPhase / (Math.PI / 2)) % 4];
@@ -13573,47 +13711,7 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         if (kImg && kImg.complete && kImg.naturalWidth > 0) {
           var kh = 92;
           var kw = (kh * kImg.naturalWidth) / kImg.naturalHeight;
-          ctx.save();
-          ctx.translate(sim.kx, 0);
-          ctx.scale(sim.face, 1);
-          ctx.drawImage(kImg, -kw * 0.5, feetY - kh, kw, kh);
-          ctx.restore();
-        }
-        /* the charge ring: fills toward stage 2, gold when
-           the light arrow is ready (the stages' own gauge,
-           drawn the range's way) */
-        if (sim.chargeT > 0.02) {
-          var rcx = sim.kx, rcy = feetY - 48;
-          var rcstage = sim.chargeT >= MONSTER_CHARGE_2 ? 2 : sim.chargeT >= MONSTER_CHARGE_1 ? 1 : 0;
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(rcx, rcy, 27, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(251,248,239,0.5)";
-          ctx.lineWidth = 3.5;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(rcx, rcy, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, sim.chargeT / MONSTER_CHARGE_2));
-          ctx.strokeStyle = rcstage === 2 ? "#f2c14e" : rcstage === 1 ? "#ffd97a" : "#fbf8ef";
-          if (rcstage === 2) {
-            ctx.shadowColor = "rgba(242, 193, 78, 0.95)";
-            ctx.shadowBlur = 10;
-          }
-          ctx.lineWidth = 3.5;
-          ctx.stroke();
-          ctx.restore();
-        }
-        if (sim.chargeFlashT > 0) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, sim.chargeFlashT / 0.4);
-          ctx.font = "900 17px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = "rgba(251,248,239,0.85)";
-          var mflabel = T("光の矢 チャージ完了！");
-          ctx.strokeText(mflabel, sim.kx + 30, feetY - 116);
-          ctx.fillStyle = "#a97b1e";
-          ctx.fillText(mflabel, sim.kx + 30, feetY - 116);
-          ctx.restore();
+          ctx.drawImage(kImg, sim.kx - kw * 0.5, feetY - kh, kw, kh);
         }
 
         /* --- particles & score popups --- */
@@ -13715,21 +13813,28 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         $("ov-mini-monster").classList.add("hidden");
       }
       /* Keyboard: arrows / WASD to move and jump, Space
-         (or J) for the bow. ↓ / S do nothing — there is
-         no fast fall, matching the pad, which has no ▼
-         button. The sim reads the held flags the main
-         game's way: a jump press is buffered and holding
-         it only sets the jump's height, and the bow
-         charges while held and looses on release — key
-         auto-repeat just re-sets the same flags and
-         changes nothing. */
+         (or J) for the bow. ↓ / S do nothing — the fast
+         fall is gone (2026-12-03), matching the pad, which
+         has no ▼ button. Everything is hold-based in the
+         sim (powered rise, bow rapid-fire); a fresh keydown
+         also latches the same press edge the pad latches,
+         while auto-repeat only re-sets the level flag — it
+         must not mint extra tap shots or jump buffers. */
       function monKeyDown(e) {
         if (!mon || mon.phase !== "playing") return;
         var i = mon.input;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { i.left = true; e.preventDefault(); }
         else if (e.code === "ArrowRight" || e.code === "KeyD") { i.right = true; e.preventDefault(); }
-        else if (e.code === "ArrowUp" || e.code === "KeyW") { i.jump = true; e.preventDefault(); }
-        else if (e.code === "Space" || e.code === "KeyJ") { i.bow = true; e.preventDefault(); }
+        else if (e.code === "ArrowUp" || e.code === "KeyW") {
+          i.jump = true;
+          if (!e.repeat && mon.sim) mon.sim.jumpBufferT = MONSTER_JUMP_BUFFER;
+          e.preventDefault();
+        }
+        else if (e.code === "Space" || e.code === "KeyJ") {
+          i.bow = true;
+          if (!e.repeat && mon.sim) mon.sim.bowPresses = Math.min(3, mon.sim.bowPresses + 1);
+          e.preventDefault();
+        }
       }
       function monKeyUp(e) {
         if (!mon) return;
@@ -13844,28 +13949,37 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
       /* The shell's touch pad, wired once: ◀ ▶ hold on
          the left, 弓 and ジャンプ on the right — the pad
          PLACEMENT is unchanged (the user's one exception);
-         the gestures behind it are the main game's now:
-         hold ジャンプ for a higher leap, hold 弓 to charge
-         and release to loose, the same gestures the
-         keyboard drives. No ▼ button: there is no fast
-         fall. */
+         the gestures behind it are the main build's
+         MonsterGame's: hold ジャンプ to keep rising, hold
+         弓 for rapid fire, the same gestures the keyboard
+         drives. No ▼ button: there is no fast fall. The
+         buttons run the shared MiniHoldButton machinery
+         (bindMiniHoldButton above): the level below is fed
+         ONLY by that down signal, so a press survives a
+         second thumb landing right after it (ジャンプ→すぐ
+         右で進まなくなる報告の修正、本編と同一仕組み). */
       document.querySelectorAll(".rng-btn[data-mon]").forEach(function (btn) {
         var act = btn.getAttribute("data-mon");
-        btn.addEventListener("pointerdown", function (e) {
-          if (!mon || mon.phase !== "playing") return;
-          e.preventDefault();
-          RA.unlockAudio();
-          try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-          mon.input[act] = true;
-        });
-        var release = function () {
+        var held = false;
+        bindMiniHoldButton(btn, function (down) {
+          var was = held;
+          held = down;
           if (!mon) return;
-          mon.input[act] = false;
-        };
-        btn.addEventListener("pointerup", release);
-        btn.addEventListener("pointercancel", release);
-        btn.addEventListener("pointerleave", release);
-        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+          mon.input[act] = down;
+          /* Latch the press edge as well as the level, on
+             the not-held → held transition only (the main
+             build's rule): the sim samples the level once
+             per frame, so a tap that starts and ends
+             between frames would otherwise never be seen.
+             The latch is what the bow's instant tap shot
+             and the jump's landing buffer consume (see
+             MONSTER_JUMP_BUFFER). */
+          if (down && !was && mon.phase === "playing") {
+            RA.unlockAudio();
+            if (act === "bow" && mon.sim) mon.sim.bowPresses = Math.min(3, mon.sim.bowPresses + 1);
+            if (act === "jump" && mon.sim) mon.sim.jumpBufferT = MONSTER_JUMP_BUFFER;
+          }
+        });
       });
 
       /* ----- にんじんスロット (coin slot machine) ----- */
@@ -14743,6 +14857,21 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
          flow onto the bats, and the anti-stuck pop still
          guards the plunger lane — no rest spot survives
          outside the cradle.
+         Result / circling pass (synced from the main build,
+         2026-12-03, the user's report from the published
+         build): the result phase no longer renders the
+         flipper / launch row — the result panel's もう一度
+         プレイ is the only play-again on screen (the row's
+         centre button read as a second one). And a ball that
+         keeps MOVING inside one small neighbourhood —
+         circling a post on the low-speed push's own energy,
+         or dancing in the ramp-mouth / guard-peg /
+         slingshot-apex pocket — is now caught by a
+         region-dwell watchdog in pbUpdateBall (55px anchor,
+         7s, downward breakout shove; cradles exempt), since
+         the anti-stuck pop only ever sees a resting ball.
+         pinFinish also clears the ball array outright, so
+         the result screen always shows an empty table.
          Scores, refunds, saver, rush and multiball rules
          unchanged. */
       /* Device-local flag for the landscape-open portrait
@@ -14902,7 +15031,15 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
          faint streak. A game holds one ball, or two while
          multiball runs (design-research pass). */
       function pbFreshBall(state) {
-        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, slowT: 0, trail: [] };
+        /* `anchorX/anchorY` + `dwellT` are the region-dwell
+           watchdog's state (result / circling pass, synced
+           from the main build): the anchor is the last point
+           the ball strayed far from, and dwellT is how long
+           it has stayed in that anchor's neighbourhood — a
+           ball that keeps MOVING inside one small area is
+           trapped even though it never rests. See the
+           watchdog in pbUpdateBall. */
+        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, slowT: 0, anchorX: PB_SERVE_X, anchorY: PB_SERVE_Y, dwellT: 0, trail: [] };
       }
       function pbFreshSim() {
         function mkFlipper(px, leftSide) {
@@ -15057,6 +15194,18 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt + "|" + chargeQ + "|" + pin.hasLaunched + "|" + pin.showPortraitHint + "|" + sim.multi + "|" + objective + "|" + objectiveN + "|" + (sim.bonus ? 1 : 0);
         if (!force && key === pin.hudKey) return;
         pin.hudKey = key;
+        /* Play controls (flippers + launch) show only while
+           a game is being played or is about to start
+           (result / circling pass, synced from the main
+           build): in the result phase the row used to stay
+           on screen next to the result panel — dead flippers
+           and a launch button relabelled もう一度プレイ
+           beside the panel's own もう一度プレイ, the user's
+           "there are two play agains" report. The panel
+           carries the phase's actions alone now. (The phase
+           is part of the HUD key above, so this toggle runs
+           on every phase change.) */
+        $("pin-btns").classList.toggle("hidden", pin.phase === "result");
         $("pin-hud").innerHTML =
           '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) })) + "</span>" +
           "<span>" + escHtml(T("スコア {n}", { n: fmtNum(sim.score) })) + "</span>" +
@@ -15099,15 +15248,18 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
            never deducted, label stuck on 「発射」, no pill).
            The always-visible launch button wears the start
            label in the ready phase and starts the session
-           itself (see its pointerdown handler); after a
-           settled game it offers the rematch the same way. */
+           itself (see its pointerdown handler). It no longer
+           offers the rematch after a settled game: the whole
+           button row is hidden in the result phase (see the
+           pin-btns toggle above), so the result panel's
+           もう一度プレイ is the only play-again on screen
+           (result / circling pass, synced from the main
+           build). */
         $("pin-launch-label").textContent = pin.phase === "ready"
           ? (walletBalance() >= PB_FEE ? T("プレイ（{n}コイン）", { n: PB_FEE }) : T("発射"))
-          : pin.phase === "result" && pin.outcome && walletBalance() >= PB_FEE
-            ? T("もう一度プレイ")
-            : servingNow
-              ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
-              : T("発射");
+          : servingNow
+            ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
+            : T("発射");
         var strip = $("pin-launch-strip");
         if (servingNow && sim.charge > 0) {
           strip.classList.remove("hidden");
@@ -15208,6 +15360,16 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
       function pinFinish() {
         if (!pin || pin.phase !== "play") return;
         pin.sim.over = true;
+        /* The result screen shows an empty table (result /
+           circling pass, synced from the main build): every
+           traced path here already has the balls array empty
+           (the last ball was filtered out as it drained),
+           but clear it outright so no path — a rescue serve
+           or a multiball extra racing the finish — can ever
+           leave a ball sitting on the table behind the
+           result panel (the user's screenshot showed exactly
+           that state). */
+        pin.sim.balls = [];
         pin.phase = "result";
         pinSettle();
         pinRenderPanel();
@@ -15880,6 +16042,38 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
             b.slowT = 0;
           }
         } else b.slowT = 0;
+        /* Region-dwell watchdog (result / circling pass,
+           synced from the main build, 2026-12-03; the user's
+           "the ball goes around in circles in the same
+           place" report): the two guards above only see a
+           ball that RESTS or CRAWLS — a ball that keeps
+           moving inside one small neighbourhood (wedged
+           dancing between the ramp mouth, the guard peg and
+           a slingshot apex, or circling a post on the
+           low-speed push's own energy) stays above both
+           thresholds and loops there forever. A ball in
+           genuine open play never stays within 55px of one
+           anchor for 7 seconds — bumper kicks (680+) and
+           lane runs all carry it much further — so a ball
+           that does is trapped by definition, and it is
+           broken out with a downward shove toward the
+           table's centre, where every surface sheds to the
+           flippers. A cradle is the player's held ball, not
+           a trap, so it stays exempt (and keeps the watchdog
+           disarmed while held). */
+        if (cradled) {
+          b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
+        } else if (Math.hypot(b.x - b.anchorX, b.y - b.anchorY) > 55) {
+          b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
+        } else {
+          b.dwellT += dt;
+          if (b.dwellT > 7) {
+            b.vy = Math.max(b.vy, 430);
+            b.vx = (b.x < 200 ? 1 : -1) * 170;
+            b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
+            b.stuckT = 0; b.slowT = 0;
+          }
+        }
         /* Drain: past the bottom (or somehow out of the table). */
         return b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30;
       }
@@ -16531,29 +16725,48 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
          waiting, dealing, and her three showdown reactions
          (frustrated with drooping ears on a player win, smug
          on a player loss, hands up on a tie). Every state
-         exists in two compositions — tall for portrait (she
-         sits large, the felt along the bottom) and wide for
-         landscape — and the orientation picks which set
-         shows (synced from the main build, 2026-12-03: the
-         wide scene cropped into a portrait frame hid her
-         behind her own cards, and the landscape frame was
-         never tuned). */
+         exists in two compositions — tall for portrait (the
+         extended scenes drawn downward past the table, so
+         the whole pulled-back composition fits the 3:4
+         frame as drawn) and wide for landscape — and the
+         orientation picks which set shows (synced from the
+         main build, 2026-12-03). */
       var PK_SCENE_IMGS = {
         idle: "assets/60ff6002eae91d2a.webp",
         deal: "assets/9b918d329fa1f2d1.webp",
         win: "assets/237519e5f5068a70.webp",
         lose: "assets/34c2f9ee4e0298d6.webp",
-        draw: "assets/fb7683ec0f877754.webp"
+        draw: "assets/17df953779f4ead2.webp"
       };
       var PK_SCENE_PORTRAIT_IMGS = {
-        idle: "assets/ea30ce95f40e7592.webp",
-        deal: "assets/e3bc6dcc0cf1349a.webp",
-        win: "assets/3c6ad561d18b66ca.webp",
-        lose: "assets/7d033759a69c9277.webp",
-        draw: "assets/9faccffe235ee7dd.webp"
+        idle: "assets/4db46befd671f751.webp",
+        deal: "assets/4b6a569ea95c00b5.webp",
+        win: "assets/42ddde16bb4ca230.webp",
+        lose: "assets/f6a5603bbce50406.webp",
+        draw: "assets/89862a642df47f77.webp"
       };
       var PK_HAND_NAMES_JA = ["役なし", "ワンペア", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード", "ストレートフラッシュ", "ロイヤルフラッシュ"];
       function pkHandName(rank) { return T(PK_HAND_NAMES_JA[rank] || "役なし"); }
+      /* One example hand per category rank (9–0), shown as
+         mini card chips beside the hand's name in the ？
+         help popup's 役の強さ list (synced from the main
+         build, 2026-12-03: seeing an example makes the list
+         kind to a first-time player). Card ids follow the
+         deck's encoding (suit × 13 + rank; suits ♠ ♥ ♦ ♣,
+         ranks 2…A) — each row genuinely makes its category
+         under pkEvaluate. */
+      var PK_HAND_EXAMPLES = {
+        9: [21, 22, 23, 24, 25],
+        8: [29, 30, 31, 32, 33],
+        7: [7, 20, 33, 46, 24],
+        6: [10, 23, 49, 31, 18],
+        5: [26, 29, 32, 35, 37],
+        4: [41, 16, 30, 5, 19],
+        3: [19, 32, 45, 11, 14],
+        2: [9, 22, 28, 41, 25],
+        1: [47, 34, 17, 1, 37],
+        0: [13, 42, 32, 9, 24]
+      };
       function pkRankOf(card) { return card % 13; }
       function pkSuitOf(card) { return Math.floor(card / 13); }
       function pkStats() {
@@ -17349,7 +17562,8 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
            when the scene actually changes (this render
            rebuilds the whole body, so an unconditional class
            would replay the fade on every card flip). */
-        var sceneSet = window.matchMedia("(orientation: landscape)").matches ? PK_SCENE_IMGS : PK_SCENE_PORTRAIT_IMGS;
+        var isLs = window.matchMedia("(orientation: landscape)").matches;
+        var sceneSet = isLs ? PK_SCENE_IMGS : PK_SCENE_PORTRAIT_IMGS;
         var sceneImg = sceneSet.idle;
         if (pkr.phase === "result" && pkr.showdown) {
           sceneImg = pkr.showdown.outcome === "win" ? sceneSet.win : pkr.showdown.outcome === "lose" ? sceneSet.lose : sceneSet.draw;
@@ -17427,19 +17641,19 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         }
         /* Scene layout (synced from the main build): the
            scene fills the top of the play area — she sits
-           across the table in the bar, her hand laid on the
-           felt at the scene's lower centre, two chips riding
-           its top corners — the status band runs through the
-           middle in its own reserved strip, and the player's
-           own hand and controls sit at the bottom, the seat
-           the player actually occupies at the table. The
-           record block follows: the very bottom in portrait,
-           the right rail in landscape. Every strip is
-           shrink-0 with a reserved height and the scene
-           alone flexes, so nothing can slide over the
-           player's cards and the whole screen fits without
-           scrolling in both orientations. Tapping the scene
-           skips the showdown, as before. */
+           across the table in the bar, two chips riding its
+           top corners — the status band runs through the
+           middle in its own reserved strip, and the controls
+           sit at the bottom. Her hand overlays the felt: on
+           its far side inside the scene in portrait, along
+           its bottom edge in landscape. The player's own
+           hand joins the felt too in portrait — the near
+           side, face to face with hers, the very same
+           tappable cards — while in landscape it keeps its
+           own row under the scene. The record block
+           follows: the very bottom in portrait, the right
+           rail in landscape. Tapping the scene skips the
+           showdown, as before. */
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
@@ -17447,9 +17661,10 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           '<img class="' + sceneCls + '" src="' + sceneImg + '" alt="' + escHtml(T("テーブルの向こうに座るディーラーの彼女")) + '" draggable="false" />' +
           '<div class="pkr-scene-chips"><h3 class="pkr-scene-label">' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-scene-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
           '<div class="pkr-scene-cards">' + herCardsHtml + "</div>" +
+          (isLs ? "" : '<div class="pkr-scene-player" id="pkr-cards">' + cardsHtml + "</div>") +
           "</div>" +
           '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
-          '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" +
+          (isLs ? '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" : "") +
           '<div class="pkr-controls">' + controlsHtml + "</div>" +
           (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
           "</div>" +
@@ -17529,7 +17744,17 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
          canvas already tracks its parent with a
          ResizeObserver, and pinning scroll mid-play would be
          wrong. Runs a handful of times in the first second,
-         then the viewport listener removes itself. */
+         then the viewport listener removes itself.
+         Reinforced 2026-12-03 (the band came back): the load
+         event now waits on the much larger game script and the
+         eager mini-game artwork, so a heavy cold start could
+         burn the visualViewport listener's whole 4-resize
+         budget — and the load/pageshow passes could land —
+         before the browser finished its own launch settle,
+         leaving the shifted layout in place until a rotation.
+         The passes below therefore also run on a plain clock
+         through the first seconds, and the viewport listener
+         lives for a time budget instead of a resize count. */
       (function () {
         var vvTries = 0;
         function settle() {
@@ -17538,6 +17763,10 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
           if (window.scrollY !== 0) window.scrollTo(0, 0);
           void document.body.offsetHeight;
         }
+        [150, 450, 900, 1600, 2600].forEach(function (ms) {
+          setTimeout(settle, ms);
+        });
+        document.addEventListener("DOMContentLoaded", settle);
         window.addEventListener("load", function () {
           settle();
           setTimeout(settle, 300);
@@ -17549,9 +17778,12 @@ MAIN-GAME SPEC (the user's call, 2026-12-03: 「ボタンの
         if (window.visualViewport) {
           var onVv = function () {
             settle();
-            if (++vvTries >= 4) window.visualViewport.removeEventListener("resize", onVv);
+            if (++vvTries >= 12) window.visualViewport.removeEventListener("resize", onVv);
           };
           window.visualViewport.addEventListener("resize", onVv);
+          setTimeout(function () {
+            window.visualViewport.removeEventListener("resize", onVv);
+          }, 4000);
         }
       })();
     </script>
