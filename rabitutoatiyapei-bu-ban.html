@@ -3061,38 +3061,44 @@
       }
       /* ---------- carrot poker （にんじんポーカー, 2026-12-03) ----------
          The sixth mini-game (synced from the main build;
-         versus rework 2026-12-03): a head-to-head poker match
-         against the dealer girl, in the shape of the DS Mario
-         picture poker — one 52-card deck deals 5 cards to the
-         player and 5 to her (hers face-down until the
-         showdown), the player holds and draws once, she draws
-         by a simple AI, and the two hands are compared with
-         full tie-breaking. Win pays 2× the bet, a draw refunds
-         it, a loss pays nothing; the old video-poker paytable
-         is gone. Scene layout (synced from the main build,
+         versus rework 2026-12-03; Hold'em rework 2026-12-04):
+         a SIMPLIFIED HOLD'EM match against the dealer girl —
+         one 52-card deck deals 2 hole cards to each side
+         (hers face-down until the showdown) and 3 community
+         cards face-down on the felt, and each of the 3 betting
+         rounds turns one community card up. In every round
+         the player checks / calls / raises (chip tiers
+         1 / 5 / 10 / 25 / 50, at most 50 coins committed
+         across the whole hand) / folds; she answers by her
+         judgement AI (her hand's strength plus randomness
+         and the odd bluff), announced as status text. The
+         showdown compares hole 2 + community 3 with full
+         tie-breaking: a win takes the whole pot, a draw
+         returns what the player put in, a fold loses it on
+         the spot. Scene layout (synced from the main build,
          2026-12-03): the top of the play area IS a scene —
          she sits across the table in the bar, no frame —
          picked by the moment (waiting / dealing / her
-         reaction once the result lands), with both hands
-         laid on the felt in portrait — hers on the far
-         side, the player's on the near side, face to face
-         across the table — and in landscape her hand alone
-         on the felt, the player's in its own row below;
-         two small chips ride the scene's top corners (her
-         hand's label, her state; her 役 joins only at the
-         result). The status band runs through the middle
-         in its own reserved strip (76px portrait / 64px
-         landscape), so the result text can never slide over
-         the player's cards, and the controls never take a
-         row of their own in either orientation — they ride
-         the scene itself: over its bottom edge in portrait,
-         over its right edge in landscape as a vertical strip
-         on a translucent gradient band (the bet chips in a
-         two-column grid, 配る under them; the user's ask,
-         2026-12-04 — see .pkr-scene-side below), so the
-         scene keeps every pixel of height the screen leaves
-         it and the layout never jumps between phases. The
-         personal record
+         reaction once the result lands), with the table laid
+         on its felt in portrait — her 2 hole cards on the far
+         side, the 3 community cards across the centre, the
+         player's 2 on the near side, face to face across the
+         table — and in landscape her cards and the board
+         share the felt strip along the scene's bottom edge,
+         the player's hand in its own row below; two small
+         chips ride the scene's top corners (her hand's label,
+         her state — her latest action during the rounds; her
+         役 joins only at the result). The status band runs
+         through the middle in its own reserved strip (76px
+         portrait / 64px landscape), so the result text can
+         never slide over the player's cards, and the controls
+         never take a row of their own in either orientation —
+         they ride the scene itself: over its bottom edge in
+         portrait, over its right edge in landscape as a
+         vertical strip on a translucent gradient band (the
+         user's ask, 2026-12-04 — see .pkr-scene-side below),
+         so the scene keeps every pixel of height the screen
+         leaves it. The personal record
          is the bottom block in
          portrait and the right rail in landscape, every
          entry on its own full-width row. One screen in
@@ -3103,11 +3109,9 @@
          full width and every pixel of height the header,
          the status band and the record panel leave it,
          cover-cropped around a point just above centre,
-         and the bet / draw controls ride the frame's
+         and the betting controls ride the frame's
          bottom edge over the table legs and the floor on
-         a translucent gradient band whose two lines keep
-         a fixed height in every phase, so the layout
-         never jumps between phases — the height the
+         a translucent gradient band — the height the
          controls row used to take under the scene is the
          scene's now, which is what lets the whole screen,
          record panel included, fit inside 100dvh. The
@@ -3168,6 +3172,23 @@
       .pkr-status .st-sub.warn { color: #f2c14e; }
       .pkr-note-chip { display: inline-block; margin-left: 0.5rem; border-radius: 999px; background: #f2c14e; padding: 0.1rem 0.55rem; font-size: 11px; font-weight: 900; color: #2b2413; vertical-align: middle; }
       .pkr-note-inline { font-size: 11px; color: #fbf8ef; }
+      /* Hold'em betting controls (2026-12-04): the pot pill,
+         the action row （フォールド / チェック or コール /
+         レイズ), the raise tiers and the cap note — one set of
+         pieces shared by the portrait bottom band and the
+         landscape right strip, exactly as in the main build. */
+      .pkr-pot { border-radius: 999px; background: rgba(251,248,239,0.15); padding: 0.4rem 0.75rem; font-size: 12px; font-weight: 900; color: #fbf8ef; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .pkr-count-chip { display: inline-block; margin-left: 0.5rem; border-radius: 999px; background: rgba(251,248,239,0.15); padding: 0.1rem 0.55rem; font-size: 11px; font-weight: 900; color: rgba(251,248,239,0.85); vertical-align: middle; }
+      .pkr-ov-stack { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.375rem; }
+      .pkr-act-row { display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; }
+      .pkr-act-row.col { flex-direction: column; }
+      .pkr-act-row.col .pkr-main-btn { width: 100%; }
+      .pkr-sub-btn { display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid rgba(251,248,239,0.4); background: rgba(251,248,239,0.15); color: #fbf8ef; padding: 0 0.9rem; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(38,35,28,0.2); }
+      .pkr-sub-btn:active { transform: scale(0.98); }
+      .pkr-sub-btn:disabled { opacity: 0.4; }
+      .pkr-raise-label { font-size: 11px; font-weight: 900; color: #fbf8ef; }
+      .pkr-cap-note { font-size: 10px; font-weight: 700; color: rgba(251,248,239,0.7); font-variant-numeric: tabular-nums; }
+      .pkr-bet-group.wrap { flex-wrap: wrap; justify-content: center; }
       .pkr-cards { flex: none; display: flex; align-items: flex-start; justify-content: center; gap: 0.4rem; }
       @media (min-width: 420px) { .pkr-cards { gap: 0.5rem; } }
       .pkr-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 92px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; border: 2px solid rgba(38,35,28,0.25); background: #faf3df; color: #26231c; padding: 0.3rem 0.4rem; box-shadow: 0 4px 10px rgba(20,16,10,0.3); font-family: inherit; transition: transform 0.12s ease; }
@@ -3253,15 +3274,19 @@
          status band and record panel leave — cover-cropped
          around a point just above centre (50% 42%), so her
          face and both hands stay put while the floor gives
-         way first; the bet / draw controls ride the frame's
+         way first; the betting controls ride the frame's
          edges — the bottom edge in portrait, the right edge
          in landscape (see .pkr-scene-controls and
          .pkr-scene-side) — which is what frees that height.
-         BOTH hands move onto the
-         felt, face to face: hers on the felt's far side
-         (top 41%), the player's on the near side (top 50%),
-         the same tappable cards the landscape row under the
-         scene renders. In both orientations two small chips
+         The whole Hold'em table moves onto the felt in
+         portrait, face to face in one bounded band down the
+         scene's middle (see .pkr-table-band): her 2 hole
+         cards on the felt's far side, the 3 community cards
+         across its centre, the player's 2 hole cards on the
+         near side. In landscape her cards and the board
+         share the felt strip along the scene's bottom edge
+         and the player's hand keeps its own row under the
+         scene. In both orientations two small chips
          ride the scene's top corners (in landscape the chips
          shrink a size too, so they never reach her face). */
       .pkr-scene-wrap { display: flex; width: 100%; flex: 1; min-height: 0; }
@@ -3278,51 +3303,50 @@
       .pkr-scene-label { margin: 0; border-radius: 999px; background: rgba(20,38,26,0.7); padding: 0.25rem 0.625rem; font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: #fbf8ef; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
       .pkr-scene-status { border-radius: 999px; background: rgba(20,38,26,0.7); padding: 0.25rem 0.625rem; font-size: 11px; font-weight: 700; color: rgba(251,248,239,0.9); font-variant-numeric: tabular-nums; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
       @media (orientation: landscape) { .pkr-scene-label, .pkr-scene-status { padding: 0.125rem 0.5rem; font-size: 10px; } }
-      .pkr-scene-cards { position: absolute; left: 0; right: 0; bottom: 0.375rem; display: flex; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0 0.5rem; }
-      @media (orientation: landscape) { .pkr-scene-cards { bottom: 0.25rem; } }
-      @media (orientation: portrait) { .pkr-scene-cards { top: 41%; bottom: auto; } }
-      /* Portrait only (rendered only then): the player's
-         own hand on the felt's near side inside the scene,
-         across the table from hers. */
-      .pkr-scene-player { position: absolute; left: 0; right: 0; top: 50%; display: flex; align-items: flex-start; justify-content: center; gap: 0.375rem; padding: 0 0.5rem; }
+      /* Landscape only (rendered only then): her hole cards
+         and the community cards share the felt strip along
+         the scene's bottom edge — hers on the left, the
+         board beside them, the row padded clear of the
+         controls strip on the right. */
+      .pkr-scene-cards { position: absolute; left: 0; right: 0; bottom: 0.375rem; display: flex; align-items: flex-start; justify-content: center; gap: 1.25rem; padding: 0 0.5rem; }
+      @media (orientation: landscape) { .pkr-scene-cards { bottom: 0.25rem; padding-right: 124px; } }
+      .pkr-card-group { display: flex; gap: 0.25rem; }
+      /* Portrait only (rendered only then): the whole table
+         in one bounded band down the scene's middle — her
+         cards on the felt's far side, the community cards
+         across its centre, the player's own hand on the near
+         side, face to face as the user marked them on the
+         extended art. The band's justify-between keeps the
+         three rows apart at any scene height. */
+      .pkr-table-band { position: absolute; left: 0; right: 0; top: 34%; bottom: 19%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 0.5rem; }
+      .pkr-band-row { display: flex; width: 100%; align-items: flex-start; justify-content: center; gap: 0.25rem; }
+      .pkr-band-row.player { gap: 0.375rem; }
       /* Portrait only (rendered only then): the controls
          ride the scene's bottom edge, over the table legs
          and the floor, on a translucent gradient band that
-         keeps the chips and the main button readable over
-         the art (synced from the main build, 2026-12-04).
-         The band stacks two lines — the bet chips (or the
-         bet pill) over the main action — and both lines
-         keep a fixed height in every phase (ベット /
-         ヒント＋交換する / もう一度 / 対決中…), so the
-         layout never jumps between phases; the height the
-         controls row used to take under the scene belongs
-         to the scene itself now. */
+         keeps the buttons readable over the art (synced
+         from the main build, 2026-12-04). Taps on the band
+         are the controls' own — they never fall through to
+         the scene's showdown skip. */
       .pkr-scene-controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 1.75rem 0.75rem 0.625rem; background: linear-gradient(to top, rgba(13,31,19,0.85), rgba(13,31,19,0.5) 55%, rgba(13,31,19,0)); }
       .pkr-scene-controls .pkr-bet-group { gap: 0.375rem; }
-      .pkr-ov-line1 { display: flex; height: 44px; align-items: center; justify-content: center; }
-      .pkr-ov-line2 { display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; }
-      .pkr-ov-line2 .pkr-main-btn { max-width: none; }
+      .pkr-scene-controls .pkr-main-btn { max-width: none; }
       .pkr-dueling { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 1rem; font-size: 0.875rem; font-weight: 900; color: rgba(251,248,239,0.8); }
       /* Landscape only (rendered only then): the controls
          ride the scene's RIGHT edge as a vertical strip on
          a translucent gradient band — dark at the edge,
-         fading out toward her — so the bet chips and the
-         main button stay readable over the art without
-         taking a row of their own (the user's ask,
-         2026-12-04; the portrait bottom band's twin, synced
-         from the main build). The strip's own box is the
-         scene's full height in every phase and its column
-         is centred in it, so the layout never jumps between
-         phases; it is rendered before the top chips and her
-         cards, so those keep painting above its fade, and
-         it stands clear of both hands — hers centred on the
-         felt, the player's in their own row under the
-         scene — so nothing tappable is ever covered. The
-         five bet chips fold into a two-column grid (the
-         fifth spans both columns, centred) so the column —
-         chips, then the main button under them — fits the
-         short landscape scene; the other phases stack the
-         same way (bet pill, ヒント, main button). */
+         fading out toward her — so the buttons stay
+         readable over the art without taking a row of their
+         own (the user's ask, 2026-12-04; the portrait
+         bottom band's twin, synced from the main build).
+         The strip is rendered before the top chips and the
+         felt cards, so those keep painting above its fade;
+         its own box is the scene's full height in every
+         phase, and taps on it are the controls' own — they
+         never fall through to the scene's showdown skip.
+         The Hold'em pieces stack in its column: the pot
+         pill, then フォールド / コール or チェック /
+         レイズ (or the raise tiers), centred. */
       .pkr-scene-side { position: absolute; top: 0; bottom: 0; right: 0; width: 116px; display: flex; align-items: center; justify-content: center; padding: 0.5rem 0.625rem 0.5rem 1.25rem; background: linear-gradient(to left, rgba(13,31,19,0.85), rgba(13,31,19,0.5) 50%, rgba(13,31,19,0)); }
       .pkr-side-col { display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
       .pkr-chip-grid { display: grid; grid-template-columns: repeat(2, auto); justify-items: center; gap: 0.375rem; }
@@ -4143,15 +4167,17 @@
 
     <!-- にんじんポーカー (the sixth mini-game, 2026-12-03,
          synced from the main build; versus rework the same
-         day): a head-to-head poker match against the dealer
-         girl. The body is rendered by the poker module in
-         the script — the scene across the table at the top
-         of the play area with the hands on its felt (both
-         of them, face to face, in portrait; hers alone in
+         day; Hold'em rework 2026-12-04): a simplified
+         Hold'em match against the dealer girl. The body is
+         rendered by the poker module in the script — the
+         scene across the table at the top of the play area
+         with the Hold'em table on its felt (her 2 hole
+         cards, the 3 community cards and the player's 2,
+         face to face, in portrait; hers and the board in
          landscape, the player's in a row below), the status
          band in its own strip through the middle, the
-         controls at the bottom in landscape and over the
-         scene's bottom edge in portrait, the match record
+         controls over the scene's bottom edge in portrait
+         and its right edge in landscape, the match record
          at the very bottom in portrait and on the right
          rail in landscape. -->
     <div id="ov-mini-poker" class="mini-shell poker-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんポーカー">
@@ -4603,6 +4629,43 @@
         "彼女は{n}枚交換した": "She exchanged {n} cards",
         "彼女は交換しなかった": "She kept all five cards",
         "彼女の役 {hand}": "Her hand: {hand}",
+        /* mini-games （にんじんポーカー Hold'em rework,
+           2026-12-04): the versus strings above stay for any
+           straggler reference; the match is now simplified
+           Hold'em — hole cards, community cards, betting
+           rounds against her judgement AI, the pot. */
+        "ホールデム対決！ 手札2枚＋共通3枚で彼女と役勝負。賭け金は1ハンド合計50枚まで、勝てばポット獲得。": "Hold'em showdown! Your 2 hole cards plus 3 community cards against hers. Up to 50 coins a hand — win takes the pot.",
+        "ホールデム対決！ 彼女と、手札2枚＋共通カード3枚で役勝負。賭け金は1ハンド合計50枚まで。": "Hold'em showdown! Face her with 2 hole cards plus 3 community cards. Up to 50 coins a hand.",
+        "あなたと彼女に手札が2枚ずつ配られ、場の共通カード3枚は裏向き。ベットすると共通カードが1枚ずつ開いていきます。各ラウンドで選べるのは、チェック（様子見）／コール（彼女の賭けに合わせる）／レイズ（チップ1・5・10・25・50枚を上乗せ）／フォールド（降りて、投じた分を失う）。彼女も手の強さを読んで、コール・レイズ・フォールドを判断してきます。3枚開いたら対決：手札2枚＋共通3枚の役で比べ、同点ならキッカー（役を作るカードの強さ）まで比べます。勝てばポット（2人の賭け金の合計）を全部獲得、引き分けは投じた分が戻ります。": "You and she are each dealt 2 hole cards, with 3 community cards face down on the table. Each bet turns one community card up. On your turn you can check (wait and see), call (match her bet), raise (add a 1 / 5 / 10 / 25 / 50 chip) or fold (give up what you have put in). She reads her own hand and answers with calls, raises and folds of her own. When all 3 are up it's the showdown: hands are made from hole 2 + community 3 and compared by category, ties down to the kickers (the strength of the cards that make the hand). Win and you take the whole pot (everything both sides put in); a draw returns what you put in.",
+        "手札2枚＋共通3枚のホールデム対決！「配る」を押そう": "Hold'em: 2 hole cards + 3 community cards! Press DEAL",
+        "ポット {pot} 枚 ・ あなた {mine} ／ 彼女 {hers}": "Pot {pot} · You {mine} / Her {hers}",
+        "フォールド": "Fold",
+        "フォールドする": "Fold this hand",
+        "コール {n}": "Call {n}",
+        "{n}枚でコールする": "Call with {n} coins",
+        "チェック": "Check",
+        "チェックする": "Check",
+        "レイズ": "Raise",
+        "レイズする": "Raise",
+        "レイズ額": "Raise amount",
+        "上乗せする額": "Amount to add",
+        "{n}枚を上乗せしてレイズする": "Raise by adding {n} coins",
+        "レイズをやめる": "Cancel the raise",
+        "あと{n}枚まで賭けられます": "You can still bet {n} more",
+        "あと{n}枚でコールできる": "Call for {n} more",
+        "チェックかレイズを選ぼう": "Check, or raise",
+        "共通カード": "Community cards",
+        "共通カード {n}/3": "Community {n}/3",
+        "彼女はチェック": "She checks",
+        "彼女はコール（{n}枚）": "She calls ({n})",
+        "彼女はベット（{n}枚）": "She bets ({n})",
+        "彼女はレイズ（{n}枚）": "She raises ({n})",
+        "彼女はフォールドした": "She folded",
+        "彼女がフォールド！ ポット {pot} 枚を獲得": "She folded! You take the {pot}-coin pot",
+        "フォールド… 投じた {n} 枚は彼女のものに": "Folded… the {n} you put in are hers",
+        "投じた {n} 枚が戻ってきた": "The {n} you put in came back",
+        "ポット {pot} 枚の勝負": "A {pot}-coin pot",
+        "フォールドで終了": "Ended by a fold",
         "対戦記録": "Match record",
         "{n} 戦": "{n} matches",
         "{w}勝 {l}敗 {d}分": "{w}W {l}L {d}D",
@@ -4844,16 +4907,22 @@
       function emptyMini() { return { range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
       /* にんじんポーカー's personal record (2026-12-03, synced
          from the main build's poker_stats; versus rework the
-         same day): matches played, the versus tally (wins /
-         draws / losses against the dealer girl — video-poker-
-         era matches predate the tally and are not in these
-         counts, while their hands / wagered / returned totals
-         carry over), the best hand ever WON with (rank, its 5
-         cards as ids 0–51, when it landed), the biggest single
-         win, per-category make counts (ranks 0–9), and the
-         match in progress — the full shuffled deck and its bet,
-         stored the moment the bet is taken, so a reload resumes
-         the exact match instead of escaping it. */
+         same day; Hold'em rework 2026-12-04): matches played,
+         the versus tally (wins / draws / losses against the
+         dealer girl — video-poker-era matches predate the
+         tally and are not in these counts, while their hands /
+         wagered / returned totals carry over), the best hand
+         ever WON with (rank, its 5 cards as ids 0–51, when it
+         landed), the biggest single win, per-category make
+         counts (ranks 0–9), and the hand in progress — the
+         Hold'em state (the 7 dealt cards, the street, both
+         sides' committed totals), stored the moment the hand
+         is dealt and after every action, so a reload resumes
+         the exact hand instead of escaping it. A leftover
+         pending match from the retired draw poker keeps its
+         old { deck, bet } shape here and is refunded the
+         first time the table opens after the rework (see
+         pkRefundLegacyPending in the poker module). */
       function emptyPokerStats() { return { hands: 0, wins: 0, draws: 0, losses: 0, wagered: 0, returned: 0, bestHand: null, maxWin: { payout: 0, bet: 0, rank: -1 }, counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pending: null }; }
       function normalizePokerStats(p) {
         if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
@@ -4872,8 +4941,17 @@
         var mw = (p.maxWin && typeof p.maxWin === "object") ? p.maxWin : {};
         p.maxWin = { payout: nn(mw.payout), bet: nn(mw.bet), rank: typeof mw.rank === "number" && isFinite(mw.rank) ? Math.floor(mw.rank) : -1 };
         var pd = p.pending;
-        var deckOk = !!pd && Array.isArray(pd.deck) && pd.deck.length === 52 && pd.deck.every(cardOk) && new Set(pd.deck).size === 52 && typeof pd.bet === "number" && [1, 5, 10, 25, 50].indexOf(pd.bet) >= 0;
-        p.pending = deckOk ? { deck: pd.deck.slice(), bet: Math.floor(pd.bet) } : null;
+        if (pd && pd.holdem === true) {
+          /* The Hold'em hand in flight (validated and
+             normalized by the poker module's own checker). */
+          p.pending = pkNormalizeHoldemPending(pd);
+        } else {
+          /* The retired draw poker's leftover, kept verbatim
+             so its bet can be refunded on the first table
+             open after the Hold'em rework. */
+          var deckOk = !!pd && Array.isArray(pd.deck) && pd.deck.length === 52 && pd.deck.every(cardOk) && new Set(pd.deck).size === 52 && typeof pd.bet === "number" && [1, 5, 10, 25, 50].indexOf(pd.bet) >= 0;
+          p.pending = deckOk ? { deck: pd.deck.slice(), bet: Math.floor(pd.bet) } : null;
+        }
         return p;
       }
       function migrateWalletMini(all) {
@@ -11354,7 +11432,33 @@
          away from real pointerIds (adoptKey below) and ends with
          its own touch (releaseTouch), with the zero-touches
          sweep as the usual backstop. The mini-game hold buttons
-         share this registry and heal the same way. */
+         share this registry and heal the same way.
+
+         Fifth report (2026-12-04, synced from the main build's
+         bindPadGuards): the heal itself had the same blind
+         spot — it reconciled against each touch's START point
+         only, never its current one. Three losses survived:
+         the touchstart record itself was the dropped event
+         (no record, nothing to heal from); a finger that
+         started off the pad and SLID onto it mid-jump never
+         matched the start point's hit test; and a collateral
+         release could only be undone a frame later. The
+         user's own check pinned it down: while the pad
+         ignored him it never even lit up — the press died
+         before the pad's own pointerdown / sync, in the input
+         layer, not the engine. So the ground truth is now
+         every live touch's CURRENT point, refreshed on every
+         touchmove (a touchmove also CREATES the record when
+         its touchstart was the event that got dropped, so a
+         live finger is never invisible to the heal), each pad
+         hit-tests that current point — adopting a press the
+         pad never saw land, and releasing an adoption whose
+         finger has slid off the face, so a slide ACROSS pads
+         reads as the pad under the finger now — and the heal
+         runs SYNCHRONOUSLY in the same beat as every
+         pointerup / pointercancel release, not just a frame
+         after it. The queued frame heal stays for the
+         touchstart / touchmove beats. */
       var padRegistry = [];
       function releaseAllPads() {
         padRegistry.forEach(function (r) { r.releaseAll(); });
@@ -11364,12 +11468,16 @@
          press can coexist in a button's pointer map and end
          independently. */
       function adoptKey(identifier) { return -1000000 - identifier; }
-      var padTouchStarts = new Map();
+      /* Every live touch's CURRENT point (see the fifth-report
+         note above): refreshed on every touchstart AND every
+         touchmove — a touchmove also creates the record when
+         its touchstart was the event that got dropped. */
+      var padLiveTouches = new Map();
       var padHealQueued = false;
       function healPads() {
         padHealQueued = false;
-        if (padTouchStarts.size === 0) return;
-        padTouchStarts.forEach(function (p, id) {
+        if (padLiveTouches.size === 0) return;
+        padLiveTouches.forEach(function (p, id) {
           padRegistry.forEach(function (r) { r.healTouch(id, p.x, p.y); });
         });
       }
@@ -11418,23 +11526,33 @@
             });
             if (changed) sync();
           },
-          /* Heal (see the fourth-report note above): a live
-             touch whose START point sits on this pad's face —
-             the visible button plus the same 8px ring the
-             ::after layer gives real presses — must read as
-             this pad pressed. Skipped while any press is
-             already live: a healthy pointerdown needs no help,
-             and which of two fingers on one pad owns the press
-             is unknowable anyway. Also skipped while the pad
-             is not laid out (its screen is hidden): the main
-             build unmounts its pads, which unregisters them —
-             a zero-size rect is this shell's equivalent. */
+          /* Heal (see the fourth- and fifth-report notes
+             above): a live touch whose CURRENT point sits on
+             this pad's face — the visible button plus the same
+             8px ring the ::after layer gives real presses —
+             must read as this pad pressed, even when the pad's
+             own pointerdown never fired. Adoption is skipped
+             while any press is already live: a healthy
+             pointerdown needs no help, and which of two fingers
+             on one pad owns the press is unknowable anyway. The
+             mirror case runs too: an ADOPTED press whose finger
+             has slid off the face is released here (a genuine
+             press, keyed by its real pointerId, is never
+             touched by this), so a finger sliding across the
+             cluster reads as the pad under it now. Also skipped
+             while the pad is not laid out (its screen is
+             hidden): the main build unmounts its pads, which
+             unregisters them — a zero-size rect is this shell's
+             equivalent. */
           healTouch: function (identifier, x, y) {
-            if (pointers.size > 0) return;
             var r = el.getBoundingClientRect();
             if (r.width === 0 || r.height === 0) return;
-            if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+            var inside = x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+            if (inside) {
+              if (pointers.size > 0) return;
               pointers.set(adoptKey(identifier), "touch");
+              sync();
+            } else if (pointers.delete(adoptKey(identifier))) {
               sync();
             }
           },
@@ -11446,27 +11564,43 @@
       });
       function releasePointerAndHeal(e) {
         padRegistry.forEach(function (r) { r.releasePointer(e.pointerId); });
+        /* The recycled-id collateral release lands here: undo
+           it in the SAME beat from the live touches' current
+           points (fifth report), then once more next frame for
+           any touch whose record lands a beat later. */
+        healPads();
         queuePadHeal();
       }
       window.addEventListener("pointerup", releasePointerAndHeal, true);
       window.addEventListener("pointercancel", releasePointerAndHeal, true);
-      window.addEventListener("touchstart", function (e) {
+      function notePadTouches(e) {
         for (var i = 0; i < e.changedTouches.length; i++) {
           var t = e.changedTouches[i];
-          if (t) padTouchStarts.set(t.identifier, { x: t.clientX, y: t.clientY });
+          if (t) padLiveTouches.set(t.identifier, { x: t.clientX, y: t.clientY });
         }
+      }
+      window.addEventListener("touchstart", function (e) {
+        notePadTouches(e);
         queuePadHeal();
       }, true);
-      window.addEventListener("touchmove", queuePadHeal, true);
+      window.addEventListener("touchmove", function (e) {
+        /* Current points, not start points: this is what lets
+           a finger that slid onto a pad — or whose touchstart
+           was dropped outright — still read as that pad's
+           press (notePadTouches creates the record either
+           way). */
+        notePadTouches(e);
+        queuePadHeal();
+      }, true);
       function onPadTouchEnd(e) {
         for (var i = 0; i < e.changedTouches.length; i++) {
           var t = e.changedTouches[i];
           if (!t) continue;
-          padTouchStarts.delete(t.identifier);
+          padLiveTouches.delete(t.identifier);
           padRegistry.forEach(function (r) { r.releaseTouch(t.identifier); });
         }
         if (e.touches.length === 0) {
-          padTouchStarts.clear();
+          padLiveTouches.clear();
           padRegistry.forEach(function (r) { r.releaseTouches(); });
         }
       }
@@ -11477,7 +11611,7 @@
       /* focus loss: drop every held input at once, and forget
          the heal ground truth so no press is resurrected after */
       window.addEventListener("blur", function () {
-        padTouchStarts.clear();
+        padLiveTouches.clear();
         releaseAllPads();
       });
 
@@ -11718,7 +11852,7 @@
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
         { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
-        { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。" }
+        { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ホールデム対決！ 手札2枚＋共通3枚で彼女と役勝負。賭け金は1ハンド合計50枚まで、勝てばポット獲得。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
       function miniOf() {
@@ -11884,8 +12018,8 @@
             ranks += '<li><span class="n">' + (10 - r) + '.</span><span>' + escHtml(pkHandName(r)) + "</span>" +
               '<span class="pkr-minicards" role="img" aria-label="' + escHtml(exLabel) + '">' + exCards.map(pkrMiniCardHtml).join("") + "</span></li>";
           }
-          return '<p class="mh-lead">' + escHtml(T("対戦ポーカー！ ディーラーの彼女と役で勝負。ベットは1・5・10・25・50枚、勝てば2倍、引き分けは返金。")) + "</p>" +
-            '<p class="mh-sub">' + escHtml(T("1つの山札から、あなたと彼女に5枚ずつ配られます。彼女の手札は対決まで裏向き。残したいカードをタップでホールドして「交換する」を押すと、ホールドしなかったカードを1回だけ交換できます。彼女も交換し終わったら対決：役の強さで比べ、同点ならキッカー（役を作るカードの強さ）まで比べて勝敗を決めます。")) + "</p>" +
+          return '<p class="mh-lead">' + escHtml(T("ホールデム対決！ 彼女と、手札2枚＋共通カード3枚で役勝負。賭け金は1ハンド合計50枚まで。")) + "</p>" +
+            '<p class="mh-sub">' + escHtml(T("あなたと彼女に手札が2枚ずつ配られ、場の共通カード3枚は裏向き。ベットすると共通カードが1枚ずつ開いていきます。各ラウンドで選べるのは、チェック（様子見）／コール（彼女の賭けに合わせる）／レイズ（チップ1・5・10・25・50枚を上乗せ）／フォールド（降りて、投じた分を失う）。彼女も手の強さを読んで、コール・レイズ・フォールドを判断してきます。3枚開いたら対決：手札2枚＋共通3枚の役で比べ、同点ならキッカー（役を作るカードの強さ）まで比べます。勝てばポット（2人の賭け金の合計）を全部獲得、引き分けは投じた分が戻ります。")) + "</p>" +
             '<p class="mh-head">' + escHtml(T("役の強さ（強い順）")) + "</p>" +
             '<ol class="mh-ranks">' + ranks + "</ol>";
         }
@@ -12131,12 +12265,13 @@
          before — only the signal is trustworthy now. Button
          placement and styling are unchanged. The registration
          also joins the shared heal kept with the stage pads
-         (the bindPadGuards port, fourth report): a live touch
-         that started on the button's face re-arms its press
-         for as long as the finger is down, so a pointerdown
-         lost in the two-thumb rush — or a press stolen by a
-         recycled pointerId — no longer stays dead until the
-         thumb lifts. */
+         (the bindPadGuards port, fourth and fifth reports): a
+         live touch whose CURRENT point sits on the button's
+         face re-arms its press for as long as the finger is
+         down, so a pointerdown lost in the two-thumb rush — or
+         a press stolen by a recycled pointerId — no longer
+         stays dead until the thumb lifts, and a finger that
+         slid onto the button mid-hold counts too. */
       function bindMiniHoldButton(btn, onPress) {
         var pointers = new Map();
         var sync = function () {
@@ -12180,21 +12315,27 @@
             });
             if (changed) sync();
           },
-          /* Heal (see the fourth-report note at the stage
-             pads): a live touch whose START point sits on this
-             button's face (plus an 8px grace ring, matching the
-             main pads) must read as this button pressed, even
-             if its pointerdown was lost or its press was
-             stolen by a recycled pointerId. Skipped while any
-             press is live, and while the button is not laid
-             out (its screen is hidden — the shell's equivalent
-             of the main build unmounting the button). */
+          /* Heal (see the fourth- and fifth-report notes at
+             the stage pads): a live touch whose CURRENT point
+             sits on this button's face (plus an 8px grace ring,
+             matching the main pads) must read as this button
+             pressed, even if its pointerdown was lost or its
+             press was stolen by a recycled pointerId; an
+             adopted press whose finger has slid off the face
+             is released here, exactly as on the stage pads.
+             Adoption is skipped while any press is live, and
+             while the button is not laid out (its screen is
+             hidden — the shell's equivalent of the main build
+             unmounting the button). */
           healTouch: function (identifier, x, y) {
-            if (pointers.size > 0) return;
             var r = btn.getBoundingClientRect();
             if (r.width === 0 || r.height === 0) return;
-            if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+            var inside = x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+            if (inside) {
+              if (pointers.size > 0) return;
               pointers.set(adoptKey(identifier), "touch");
+              sync();
+            } else if (pointers.delete(adoptKey(identifier))) {
               sync();
             }
           },
@@ -16808,31 +16949,46 @@
         launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       })();
-      /* ----- にんじんポーカー (versus poker vs the dealer girl) ----- */
+      /* ----- にんじんポーカー (Hold'em vs the dealer girl) ----- */
       /* The sixth mini-game (2026-12-03, synced from the main
-         build; versus rework the same day): a head-to-head
-         poker match against the dealer girl, in the shape of
-         the DS Mario picture poker — the game center's third
-         wallet game and its first game of skill. One match
-         runs bet (chip tiers 1 / 5 / 10 / 25 / 50 coins) →
-         deal (5 cards each from ONE fresh 52-card deck, hers
-         face-down) → tap cards to HOLD → one draw → she draws
-         by her simple AI → the showdown flips her cards over
-         one by one and the two final hands are compared with
-         FULL tie-breaking (category, made ranks, kickers; the
-         wheel A-2-3-4-5 is a 5-high straight). Win pays 2× the
-         bet, a draw refunds the bet, a loss pays nothing — the
-         old video-poker paytable is gone. The main build runs
-         the deal and the settle on its server; this
+         build; versus rework the same day; Hold'em rework
+         2026-12-04): a SIMPLIFIED HOLD'EM match against the
+         dealer girl — the game center's third wallet game and
+         its first game of skill. One hand runs: deal (2 hole
+         cards each from one deck, hers face-down, and 3
+         community cards face down on the felt) → bet →
+         community card 1 turns up → bet → community card 2 →
+         bet → community card 3 → the showdown flips her hole
+         cards over one by one, and only once they are ALL
+         face up does the result land (while her cards are
+         still flipping, her 役 stays hidden and the settled
+         wallet / record stay off screen). In every betting
+         round the player checks / calls / raises (chip tiers
+         1 / 5 / 10 / 25 / 50, at most 50 coins committed
+         across the whole hand) / folds; she answers by her
+         judgement AI (a read of her current hand's strength
+         plus randomness and the odd bluff — the main build's
+         server AI, copied line for line) and her action is
+         announced as status text. Hands are judged on the
+         full 5 (hole 2 + community 3) with FULL tie-breaking
+         (category, made ranks, kickers; the wheel A-2-3-4-5
+         is a 5-high straight). A showdown win takes the pot,
+         a draw returns what the player put in, and a fold
+         loses what was put in on the spot (her fold pays the
+         player the pot). The main build runs the deal, the
+         betting and the settle on its server; this
          distribution mirror runs the same flow against the
-         slot's local save with the same meaning: the bet
-         leaves the wallet the moment the cards are dealt AND
-         the shuffled deck is stored in the save in the same
-         write, so a reload resumes the exact match instead of
-         escaping it, and the draw settles from the stored deck
-         (discards never come back), exactly once — the pending
-         match only clears in the save that banks the payout.
-         No ranking board: the record is personal (matches, the
+         slot's local save with the same meaning: the hand in
+         flight is stored in the save the moment it is dealt
+         and after every action, so a reload resumes the exact
+         hand — mid-round, awaiting its showdown, or sitting
+         on its result — and every coin move lands in the same
+         write as the state it belongs to, exactly once (a
+         failed write rolls the whole step back). A leftover
+         pending match from the retired draw poker can never
+         be played out, so its bet is refunded exactly once,
+         the first time the table opens after the rework. No
+         ranking board: the record is personal (matches, the
          win / draw / loss tally, the best hand ever won with,
          biggest win, totals, per-category counts) in
          mini.poker. The deck is the game's own: cream-faced
@@ -16847,6 +17003,8 @@
          when the result lands — frustrated when the player
          wins, smug when he loses, shrugging on a draw. */
       var PK_BET_TIERS = [1, 5, 10, 25, 50];
+      /* The most the player may commit across one whole hand. */
+      var PK_HAND_CAP = 50;
       var PK_RANK_LABELS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
       var PK_RANK_PLURALS_EN = ["2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s", "Jacks", "Queens", "Kings", "Aces"];
       /* Suit icon art by suit id (♠→star, ♥→heart, ♦→shard,
@@ -16952,6 +17110,23 @@
         });
         return counts;
       }
+      /* The live read during the betting rounds: the best
+         category the VISIBLE cards (hole 2 + the community
+         cards face up so far, 2–4 cards) already make on
+         their own. Only count-based categories can exist
+         below 5 cards — a pair, two pair, three or four of a
+         kind — so straights and flushes honestly read as
+         役なし until the full 5 are out, when pkEvaluate
+         takes over. Used only for the status line. (The main
+         build's evaluatePartialPoker, copied line for line.) */
+      function pkEvaluatePartial(cards) {
+        var counts = Array.from(pkRankCounts(cards).values()).sort(function (a, b) { return b - a; });
+        if (counts[0] === 4) return 7;
+        if (counts[0] === 3) return 3;
+        if (counts[0] === 2 && counts[1] === 2) return 2;
+        if (counts[0] === 2) return 1;
+        return 0;
+      }
       /* Scores a final 5-card hand as a vector
          [category, ...tiebreakers] that compares
          lexicographically: the category first, then the ranks
@@ -16994,218 +17169,94 @@
         }
         return 0;
       }
-      /* The pair rank when the cards hold exactly one pair
-         (and no trips), else -1 — for the plain warning that a
-         pair below Jacks is the weakest hand at this table. */
-      function pkSinglePairRank(cards) {
-        var counts = pkRankCounts(cards);
-        var groups = Array.from(counts.values()).sort(function (a, b) { return b - a; });
-        if (groups[0] !== 2 || (groups[1] || 0) === 2) return -1;
-        var pairRank = -1;
-        counts.forEach(function (n, r) { if (n === 2) pairRank = r; });
-        return pairRank;
-      }
-      var PK_STRAIGHT_WINDOWS = (function () {
-        var w = [];
-        for (var lo = 0; lo <= 8; lo++) w.push([lo, lo + 1, lo + 2, lo + 3, lo + 4]);
-        w.push([0, 1, 2, 3, 12]);
-        return w;
-      })();
-      function pkFitsWindow(ranks, window) {
-        return ranks.every(function (r) { return window.indexOf(r) >= 0; });
-      }
-      /* A one-card draw note for a set of KEPT cards: what the
-         kept cards are one drawn card away from (9 royal /
-         8 straight flush / 5 flush / 4 straight), or null.
-         Only meaningful for 4 kept cards. */
-      function pkDrawNote(kept) {
-        if (kept.length !== 4) return null;
-        var ranks = kept.map(pkRankOf);
-        if (new Set(ranks).size !== 4) return null;
-        var suited = kept.every(function (c) { return pkSuitOf(c) === pkSuitOf(kept[0] || 0); });
-        var sorted = Array.from(new Set(ranks)).sort(function (a, b) { return a - b; });
-        var toStraight = PK_STRAIGHT_WINDOWS.some(function (w) { return pkFitsWindow(sorted, w); });
-        if (suited && toStraight) {
-          return sorted.every(function (r) { return r >= 8; }) ? 9 : 8;
+      /* The dealer girl's Hold'em judgement (the main build's
+         server AI, copied line for line): a read of her
+         CURRENT hand's strength, plus a little randomness and
+         a bluff element. Strength is a 0–1 score: with all 5
+         cards visible it comes from the real category,
+         softened for a mere high card and sharpened for a
+         high pair; before that it reads the cards she can
+         see — a made pair / trips among them, a pocket pair,
+         broadway hole cards, an ace, a suited pair of hole
+         cards. The decision then plays the situation: facing
+         a bet she raises when strong, calls in the middle,
+         and folds weak hands (a cheap call still peeks, and
+         now and then she stubbornly calls anyway); facing no
+         bet she bets her strong hands, checks the rest, and
+         occasionally bluffs a bet out of nothing. `amount` is
+         the number of coins her action ADDS to her side. Her
+         total for the hand never passes the same 50-coin cap
+         the player plays under. */
+      function pkDealerStrength(hole, board) {
+        var avail = hole.concat(board);
+        var ranks = avail.map(pkRankOf);
+        var counts = pkRankCounts(avail);
+        var groups = Array.from(counts.entries()).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
+        var topRank = Math.max.apply(null, ranks);
+        if (avail.length >= 5) {
+          var cat = pkHandScore(avail)[0] || 0;
+          var base = [0.16, 0.44, 0.57, 0.67, 0.73, 0.79, 0.85, 0.91, 0.95, 0.98][cat] || 0.16;
+          if (cat === 1) {
+            return Math.min(1, base + ((groups[0] ? groups[0][0] : 0) - 6) * 0.012);
+          }
+          if (cat === 0) return Math.min(1, base + (topRank / 13) * 0.1);
+          return base;
         }
-        if (suited) return 5;
-        if (toStraight) return 4;
-        return null;
+        var g0 = groups[0];
+        if (g0 && g0[1] >= 3) return 0.7;
+        if (groups[0] && groups[0][1] === 2 && groups[1] && groups[1][1] === 2) return 0.6;
+        if (g0 && g0[1] === 2) {
+          var pairRank = g0[0];
+          var pocket = pkRankOf(hole[0] || 0) === pairRank && pkRankOf(hole[1] || 0) === pairRank;
+          return 0.52 + (pairRank / 13) * 0.14 + (pocket ? 0.04 : 0);
+        }
+        var holeRanks = hole.map(pkRankOf).sort(function (a, b) { return b - a; });
+        var s = 0.16 + ((holeRanks[0] || 0) / 13) * 0.2;
+        if ((holeRanks[1] || 0) >= 9) s += 0.05;
+        if ((holeRanks[0] || 0) === 12) s += 0.04;
+        if (pkSuitOf(hole[0] || 0) === pkSuitOf(hole[1] || 0)) s += 0.03;
+        return Math.min(1, s);
       }
-      /* The simple-strategy hint (the main build's shortened
-         ladder, in priority order): pat hands stand, then
-         royal draws, made hands, pairs, the strong 4-card
-         draws, suited/straight draws, high cards. Returns the
-         hold flags for the dealt hand. */
-      function pkHintHolds(dealt) {
-        var holds = [false, false, false, false, false];
-        function holdIdx(idxs) { idxs.forEach(function (i) { holds[i] = true; }); }
-        var cat = pkEvaluate(dealt);
-        var counts = pkRankCounts(dealt);
-        function byRank(r) { return dealt.map(function (c, i) { return pkRankOf(c) === r ? i : -1; }).filter(function (i) { return i >= 0; }); }
-        var suitedGroups = new Map();
-        dealt.forEach(function (c, i) {
-          var s = pkSuitOf(c);
-          suitedGroups.set(s, (suitedGroups.get(s) || []).concat([i]));
-        });
-        function ranksOf(idxs) { return idxs.map(function (i) { return pkRankOf(dealt[i] || 0); }); }
-        function suitedWindowDraw(n) {
-          var found = null;
-          suitedGroups.forEach(function (idxs) {
-            if (found || idxs.length < n) return;
-            var combos = [];
-            (function pick(start, acc) {
-              if (acc.length === n) { combos.push(acc.slice()); return; }
-              for (var j = start; j < idxs.length; j++) { acc.push(idxs[j] || 0); pick(j + 1, acc); acc.pop(); }
-            })(0, []);
-            for (var ci = 0; ci < combos.length; ci++) {
-              var rs = Array.from(new Set(ranksOf(combos[ci]))).sort(function (a, b) { return a - b; });
-              if (rs.length === n && PK_STRAIGHT_WINDOWS.some(function (w) { return pkFitsWindow(rs, w); })) { found = combos[ci]; return; }
-            }
+      function pkDealerDecide(hole, board, toCall, dealerTotal) {
+        /* Room to raise = what she can still add beyond matching. */
+        var room = PK_HAND_CAP - dealerTotal - toCall;
+        var s = pkDealerStrength(hole, board) + (Math.random() * 0.18 - 0.09);
+        /* The bluff: now and then a weak hand plays as a strong one. */
+        if (Math.random() < 0.07) s = Math.max(s, 0.78);
+        function pickRaise() {
+          var allowed = PK_BET_TIERS.filter(function (t) { return t <= room; });
+          if (allowed.length === 0) return 0;
+          /* Small-to-mid raises are her habit; the 50 chip is rare. */
+          var weighted = [];
+          allowed.forEach(function (t) {
+            var n = t >= 50 ? 1 : t >= 25 ? 2 : 3;
+            for (var i = 0; i < n; i++) weighted.push(t);
           });
-          return found;
+          return weighted[Math.floor(Math.random() * weighted.length)] || allowed[0] || 0;
         }
-        function suitedDraw(n, royalOnly) {
-          var found = null;
-          suitedGroups.forEach(function (idxs) {
-            if (found || idxs.length < n) return;
-            if (!royalOnly) { found = idxs.slice(0, n); return; }
-            var broad = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 8; });
-            if (broad.length >= n) found = broad.slice(0, n);
-          });
-          return found;
-        }
-        if (cat === 9 || cat === 8 || cat === 7) { holdIdx([0, 1, 2, 3, 4]); return holds; }
-        var fourRoyal = suitedDraw(4, true);
-        if (fourRoyal && ranksOf(fourRoyal).every(function (r) { return r >= 8; })) { holdIdx(fourRoyal); return holds; }
-        if (cat === 6 || cat === 5 || cat === 4) { holdIdx([0, 1, 2, 3, 4]); return holds; }
-        if (cat === 3) {
-          counts.forEach(function (n, r) { if (n === 3) holdIdx(byRank(r)); });
-          return holds;
-        }
-        var fourSf = suitedWindowDraw(4);
-        if (fourSf) { holdIdx(fourSf); return holds; }
-        if (cat === 2) {
-          counts.forEach(function (n, r) { if (n === 2) holdIdx(byRank(r)); });
-          return holds;
-        }
-        if (cat === 1) {
-          counts.forEach(function (n, r) { if (n === 2) holdIdx(byRank(r)); });
-          return holds;
-        }
-        var threeRoyal = suitedDraw(3, true);
-        if (threeRoyal && threeRoyal.length === 3) { holdIdx(threeRoyal); return holds; }
-        var fourFlush = suitedDraw(4);
-        if (fourFlush) { holdIdx(fourFlush); return holds; }
-        var lowPair = null;
-        counts.forEach(function (n, r) { if (n === 2 && lowPair === null) lowPair = r; });
-        if (lowPair !== null) { holdIdx(byRank(lowPair)); return holds; }
-        {
-          var idxByRank = new Map();
-          dealt.forEach(function (c, i) { if (!idxByRank.has(pkRankOf(c))) idxByRank.set(pkRankOf(c), i); });
-          var distinct = Array.from(idxByRank.keys()).sort(function (a, b) { return a - b; });
-          for (var wi = 0; wi < PK_STRAIGHT_WINDOWS.length; wi++) {
-            var w = PK_STRAIGHT_WINDOWS[wi];
-            var inside = distinct.filter(function (r) { return w.indexOf(r) >= 0; });
-            if (inside.length >= 4) { holdIdx(inside.slice(0, 4).map(function (r) { return idxByRank.get(r) || 0; })); return holds; }
+        if (toCall > 0) {
+          if (s >= 0.74 && room >= 1 && Math.random() < 0.7) {
+            var raiseBy = pickRaise();
+            if (raiseBy > 0) return { action: "raise", amount: toCall + raiseBy };
+            return { action: "call", amount: toCall };
           }
+          if (s >= 0.34) return { action: "call", amount: toCall };
+          if (toCall <= 10 && s >= 0.24) return { action: "call", amount: toCall };
+          if (s >= 0.26 && Math.random() < 0.3) return { action: "call", amount: toCall };
+          return { action: "fold", amount: 0 };
         }
-        var threeSf = suitedWindowDraw(3);
-        if (threeSf) { holdIdx(threeSf); return holds; }
-        var done13 = false;
-        suitedGroups.forEach(function (idxs) {
-          if (done13) return;
-          var high = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 9; });
-          if (high.length >= 2) { holdIdx(high.slice(0, 2)); done13 = true; }
-        });
-        if (done13) return holds;
-        var threeFlush = suitedDraw(3);
-        if (threeFlush) { holdIdx(threeFlush); return holds; }
-        var done15 = false;
-        suitedGroups.forEach(function (idxs) {
-          if (done15) return;
-          var high = idxs.filter(function (i) { return pkRankOf(dealt[i] || 0) >= 10; });
-          if (high.length >= 2) { holdIdx(high.slice(0, 2)); done15 = true; }
-        });
-        if (done15) return holds;
-        var highRanks = dealt.map(function (c, i) { return { r: pkRankOf(c), i: i }; }).filter(function (x) { return x.r >= 10; }).sort(function (a, b) { return b.r - a.r; });
-        if (highRanks.length >= 2 && !(highRanks[0].r === 12 && highRanks[1].r === 11)) {
-          holdIdx([highRanks[0].i, highRanks[1].i]);
-          return holds;
+        if (s >= 0.66 && room >= 1 && Math.random() < 0.75) {
+          var raiseBy2 = pickRaise();
+          if (raiseBy2 > 0) return { action: "raise", amount: raiseBy2 };
         }
-        var loneJq = dealt.findIndex(function (c) { return pkRankOf(c) === 9 || pkRankOf(c) === 10; });
-        if (loneJq >= 0) { holds[loneJq] = true; return holds; }
-        if (highRanks.length >= 1) { holdIdx([highRanks[0].i]); return holds; }
-        return holds;
-      }
-      /* The dealer girl's draw (the main build's simple AI):
-         two pair or better stands pat; three of a kind holds
-         the trips; four to a flush or four to a straight draws
-         one; a pair is kept (draw three); anything else keeps
-         an ace and her next-highest card and draws three
-         (without an ace she keeps just her highest card and
-         draws four). Returns the hold flags for her 5 dealt
-         cards, in dealt order. */
-      function pkDealerHolds(cards) {
-        var holds = [false, false, false, false, false];
-        var category = pkHandScore(cards)[0] || 0;
-        var counts = pkRankCounts(cards);
-        function holdRank(r) {
-          cards.forEach(function (c, i) { if (pkRankOf(c) === r) holds[i] = true; });
-        }
-        if (category >= 4 || category === 2) return [true, true, true, true, true];
-        if (category === 3) {
-          counts.forEach(function (n, r) { if (n === 3) holdRank(r); });
-          return holds;
-        }
-        var bySuit = new Map();
-        cards.forEach(function (c, i) {
-          var s = pkSuitOf(c);
-          bySuit.set(s, (bySuit.get(s) || []).concat([i]));
-        });
-        var suited4 = false;
-        bySuit.forEach(function (idxs) {
-          if (!suited4 && idxs.length === 4) {
-            idxs.forEach(function (i) { holds[i] = true; });
-            suited4 = true;
-          }
-        });
-        if (suited4) return holds;
-        var idxByRank = new Map();
-        cards.forEach(function (c, i) { if (!idxByRank.has(pkRankOf(c))) idxByRank.set(pkRankOf(c), i); });
-        var distinct = Array.from(idxByRank.keys());
-        if (distinct.length >= 4) {
-          for (var wi = 0; wi < PK_STRAIGHT_WINDOWS.length; wi++) {
-            var w = PK_STRAIGHT_WINDOWS[wi];
-            var inside = distinct.filter(function (r) { return w.indexOf(r) >= 0; });
-            if (inside.length >= 4) {
-              inside.slice(0, 4).forEach(function (r) { holds[idxByRank.get(r)] = true; });
-              return holds;
-            }
-          }
-        }
-        if (category === 1) {
-          counts.forEach(function (n, r) { if (n === 2) holdRank(r); });
-          return holds;
-        }
-        var byRankDesc = cards.map(function (c, i) { return { r: pkRankOf(c), i: i }; }).sort(function (a, b) { return b.r - a.r; });
-        var ace = null;
-        byRankDesc.forEach(function (x) { if (ace === null && x.r === 12) ace = x; });
-        if (ace) {
-          holds[ace.i] = true;
-          for (var k = 0; k < byRankDesc.length; k++) {
-            if (byRankDesc[k].i !== ace.i) { holds[byRankDesc[k].i] = true; break; }
-          }
-          return holds;
-        }
-        if (byRankDesc.length) holds[byRankDesc[0].i] = true;
-        return holds;
+        return { action: "check", amount: 0 };
       }
       /* A fresh shuffled 52-card deck (Fisher–Yates over a
          crypto random source, like the main build's server).
-         The player's deal is the first five ids, hers the next
-         five; draws take the rest in order, so discarded cards
-         never come back. */
+         The deal takes the first seven ids in order — the
+         player's 2 hole cards, her 2, then the 3 community
+         cards — so the stored hand fully determines the
+         showdown. */
       function pkShuffledDeck() {
         var deck = [];
         for (var i = 0; i < 52; i++) deck.push(i);
@@ -17218,6 +17269,70 @@
           var a = deck[j]; deck[j] = deck[k]; deck[k] = a;
         }
         return deck;
+      }
+      /* Validates and normalizes a stored Hold'em pending
+         hand (called by normalizePokerStats at load): the 7
+         dealt cards, the street and how many community cards
+         are face up, both sides' committed totals (hand and
+         current street), her last action, and — once settled —
+         the stored result, replayed verbatim after a reload.
+         Anything malformed reads as no hand in flight. */
+      function pkNormalizeHoldemPending(pd) {
+        function cardOk(c) { return typeof c === "number" && isFinite(c) && Math.floor(c) === c && c >= 0 && c < 52; }
+        function nn(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : null; }
+        if (!pd || typeof pd !== "object" || Array.isArray(pd) || pd.holdem !== true) return null;
+        if (!Array.isArray(pd.cards) || pd.cards.length !== 7 || !pd.cards.every(cardOk) || new Set(pd.cards).size !== 7) return null;
+        var street = nn(pd.street), boardShown = nn(pd.boardShown);
+        var playerTotal = nn(pd.playerTotal), dealerTotal = nn(pd.dealerTotal);
+        var playerStreet = nn(pd.playerStreet), dealerStreet = nn(pd.dealerStreet);
+        var dealerAmount = nn(pd.dealerAmount);
+        if (street === null || street > 3 || boardShown === null || boardShown > 3) return null;
+        if (playerTotal === null || playerTotal > PK_HAND_CAP || dealerTotal === null || dealerTotal > PK_HAND_CAP) return null;
+        if (playerStreet === null || playerStreet > PK_HAND_CAP || dealerStreet === null || dealerStreet > PK_HAND_CAP) return null;
+        if (dealerAmount === null) return null;
+        if (["betting", "showdown", "settled"].indexOf(pd.status) < 0) return null;
+        var result = null;
+        if (pd.result) {
+          var r = pd.result;
+          if (!r || typeof r !== "object" || ["win", "draw", "lose"].indexOf(r.outcome) < 0) return null;
+          result = {
+            dealerCards: Array.isArray(r.dealerCards) ? r.dealerCards.filter(cardOk).slice(0, 2) : [],
+            playerRank: typeof r.playerRank === "number" && isFinite(r.playerRank) ? Math.floor(r.playerRank) : -1,
+            dealerRank: typeof r.dealerRank === "number" && isFinite(r.dealerRank) ? Math.floor(r.dealerRank) : -1,
+            outcome: r.outcome,
+            via: r.via === "player_fold" || r.via === "dealer_fold" ? r.via : "",
+            payout: nn(r.payout) || 0,
+            playerTotal: nn(r.playerTotal) || 0,
+            pot: nn(r.pot) || 0,
+            isBestHand: !!r.isBestHand,
+            isMaxWin: !!r.isMaxWin
+          };
+        }
+        if (pd.status === "settled" && !result) return null;
+        return {
+          holdem: true, cards: pd.cards.slice(), boardShown: boardShown, street: street,
+          playerTotal: playerTotal, dealerTotal: dealerTotal,
+          playerStreet: playerStreet, dealerStreet: dealerStreet,
+          status: pd.status,
+          dealerAction: typeof pd.dealerAction === "string" ? pd.dealerAction : "",
+          dealerAmount: dealerAmount, result: result
+        };
+      }
+      /* The retired draw poker's resume state (a { deck, bet }
+         pending): a match interrupted by the Hold'em rework
+         can never be played out, so its bet is refunded to
+         the wallet and the state cleared — exactly once, the
+         first time the table is opened after the rework (the
+         main build's refundLegacyPokerPending, mirrored). A
+         no-op for every slot that has no leftover. */
+      function pkRefundLegacyPending() {
+        var st = pkStats();
+        var pd = st.pending;
+        if (!pd || pd.holdem) return;
+        var bet = typeof pd.bet === "number" && isFinite(pd.bet) && pd.bet > 0 ? Math.floor(pd.bet) : 0;
+        st.pending = null;
+        if (bet > 0) progress.wallet = walletBalance() + bet;
+        saveProgress();
       }
       var pkr = null;
       function pkrLater(fn, ms) {
@@ -17251,7 +17366,7 @@
       }
       function openPoker() {
         closeRange(); closeMonster(); closeSlot(); closePinball();
-        pkr = { phase: "bet", bet: 10, cards: [], holds: [false, false, false, false, false], fresh: [], animating: false, animTimer: null, showdown: null, revealed: 0, frozen: null, failure: null, hintOn: false, timers: [], sceneShown: null };
+        pkr = { phase: "bet", cards: [], boardShown: 0, street: 0, playerTotal: 0, dealerTotal: 0, playerStreet: 0, dealerStreet: 0, dealerAction: "", dealerAmount: 0, result: null, revealed: 0, frozen: null, failure: null, raiseOpen: false, fresh: [], animating: false, animTimer: null, timers: [], sceneShown: null };
         /* Preload all ten scenes (both compositions of
            every state) once the table opens, so a rotation —
            or the result moment — never waits on the other
@@ -17262,20 +17377,39 @@
             im.src = set[k];
           });
         });
-        /* Resume a match in progress (bet paid, cards dealt,
-           draw not yet taken) exactly where it left off — the
-           reload-proofing the stored pending deck exists for.
-           Holds start fresh, as in the main build. */
+        /* A leftover draw-poker match is refunded before
+           anything resumes (see pkRefundLegacyPending). */
+        pkRefundLegacyPending();
+        /* Resume a hand in flight exactly where it left off —
+           mid betting round, awaiting its showdown, or
+           sitting on its result — the reload-proofing the
+           stored pending hand exists for. */
         var pending = pkStats().pending;
-        if (pending) {
-          pkr.cards = pending.deck.slice(0, 5);
-          pkr.bet = pending.bet;
-          pkr.phase = "hold";
+        if (pending && pending.holdem) {
+          pkr.cards = pending.cards.slice();
+          pkr.boardShown = pending.boardShown;
+          pkr.street = pending.street;
+          pkr.playerTotal = pending.playerTotal;
+          pkr.dealerTotal = pending.dealerTotal;
+          pkr.playerStreet = pending.playerStreet;
+          pkr.dealerStreet = pending.dealerStreet;
+          pkr.dealerAction = pending.dealerAction;
+          pkr.dealerAmount = pending.dealerAmount;
+          if (pending.status === "betting") {
+            pkr.phase = "action";
+          } else if (pending.status === "showdown") {
+            pkr.phase = "showdown";
+          } else if (pending.status === "settled" && pending.result) {
+            pkr.result = pending.result;
+            pkr.revealed = pending.result.dealerCards.length;
+            pkr.phase = "result";
+          }
         }
         window.addEventListener("resize", pkrOnViewportChange);
         window.addEventListener("orientationchange", pkrOnViewportChange);
         $("ov-mini-poker").classList.remove("hidden");
         pkrRender();
+        if (pkr.phase === "showdown") pkrBeginShowdown();
       }
       function closePoker() {
         window.removeEventListener("resize", pkrOnViewportChange);
@@ -17284,12 +17418,12 @@
         if (pkr) { pkrClearTimers(); pkr = null; }
         $("ov-mini-poker").classList.add("hidden");
       }
-      function pkrBeginAnim(idxs) {
+      function pkrBeginAnim(keys) {
         if (!pkr) return;
-        pkr.fresh = idxs;
+        pkr.fresh = keys;
         pkr.animating = true;
         if (pkr.animTimer) clearTimeout(pkr.animTimer);
-        pkr.animTimer = setTimeout(function () { if (pkr) pkr.animating = false; }, 380 + idxs.length * 95);
+        pkr.animTimer = setTimeout(function () { if (pkr) pkr.animating = false; }, 380 + keys.length * 120);
       }
       function pkrSkipAnim() {
         if (!pkr || !pkr.animating) return;
@@ -17298,182 +17432,337 @@
         var els = document.querySelectorAll("#pkr-body .pkr-deal-in");
         for (var i = 0; i < els.length; i++) els[i].classList.remove("pkr-deal-in");
       }
+      /* The stored form of the hand in flight (see
+         pkNormalizeHoldemPending for its shape). `status` is
+         the hand's stage: "betting" during the rounds,
+         "showdown" once the rounds are over, "settled" once
+         its result is stored. */
+      function pkrPendingSnapshot(status) {
+        if (!pkr || pkr.phase === "bet") return null;
+        return {
+          holdem: true,
+          cards: pkr.cards.slice(),
+          boardShown: pkr.boardShown,
+          street: pkr.street,
+          playerTotal: pkr.playerTotal,
+          dealerTotal: pkr.dealerTotal,
+          playerStreet: pkr.playerStreet,
+          dealerStreet: pkr.dealerStreet,
+          status: status,
+          dealerAction: pkr.dealerAction,
+          dealerAmount: pkr.dealerAmount,
+          result: pkr.result ? {
+            dealerCards: pkr.result.dealerCards.slice(),
+            playerRank: pkr.result.playerRank,
+            dealerRank: pkr.result.dealerRank,
+            outcome: pkr.result.outcome,
+            via: pkr.result.via,
+            payout: pkr.result.payout,
+            playerTotal: pkr.result.playerTotal,
+            pot: pkr.result.pot,
+            isBestHand: pkr.result.isBestHand,
+            isMaxWin: pkr.result.isMaxWin
+          } : null
+        };
+      }
+      /* A snapshot of everything one poker step may mutate —
+         the wallet, the record, the stored hand and the table
+         state — so a failed save rolls the WHOLE step back
+         and the same step can simply be played again. */
+      function pkrSnapState(st) {
+        return {
+          wallet: progress.wallet, pending: st.pending,
+          hands: st.hands, wins: st.wins, draws: st.draws, losses: st.losses,
+          wagered: st.wagered, returned: st.returned, counts: st.counts.slice(),
+          bestHand: st.bestHand,
+          maxWin: { payout: st.maxWin.payout, bet: st.maxWin.bet, rank: st.maxWin.rank },
+          phase: pkr.phase, cards: pkr.cards.slice(), boardShown: pkr.boardShown, street: pkr.street,
+          playerTotal: pkr.playerTotal, dealerTotal: pkr.dealerTotal,
+          playerStreet: pkr.playerStreet, dealerStreet: pkr.dealerStreet,
+          dealerAction: pkr.dealerAction, dealerAmount: pkr.dealerAmount,
+          result: pkr.result, raiseOpen: pkr.raiseOpen
+        };
+      }
+      function pkrRestoreState(st, snap) {
+        progress.wallet = snap.wallet;
+        st.pending = snap.pending;
+        st.hands = snap.hands; st.wins = snap.wins; st.draws = snap.draws; st.losses = snap.losses;
+        st.wagered = snap.wagered; st.returned = snap.returned;
+        st.counts = snap.counts; st.bestHand = snap.bestHand; st.maxWin = snap.maxWin;
+        if (!pkr) return;
+        pkr.phase = snap.phase; pkr.cards = snap.cards; pkr.boardShown = snap.boardShown; pkr.street = snap.street;
+        pkr.playerTotal = snap.playerTotal; pkr.dealerTotal = snap.dealerTotal;
+        pkr.playerStreet = snap.playerStreet; pkr.dealerStreet = snap.dealerStreet;
+        pkr.dealerAction = snap.dealerAction; pkr.dealerAmount = snap.dealerAmount;
+        pkr.result = snap.result; pkr.raiseOpen = snap.raiseOpen;
+      }
+      /* Dealing is free: no bet is taken here — the betting
+         rounds move the coins. The fresh hand lands in the
+         save in the same write that opens it, so a reload
+         resumes it instead of re-dealing; calling this over
+         a settled hand deals a fresh one in its place. */
       function pkrDeal() {
         if (!pkr || pkr.phase !== "bet") return;
         RA.unlockAudio();
         pkr.failure = null;
         var st = pkStats();
-        if (walletBalance() < pkr.bet) {
-          pkr.failure = T("コインが足りません。ステージでコインを集めよう！");
-          pkrRender();
-          return;
-        }
-        /* The bet and the deck land in ONE save: if the write
-           fails, both roll back and no match exists. */
-        var walletBefore = progress.wallet;
-        progress.wallet = walletBefore - pkr.bet;
-        st.pending = { deck: pkShuffledDeck(), bet: pkr.bet };
+        var snap = pkrSnapState(st);
+        var deck = pkShuffledDeck();
+        pkr.cards = deck.slice(0, 7);
+        pkr.boardShown = 0;
+        pkr.street = 0;
+        pkr.playerTotal = 0;
+        pkr.dealerTotal = 0;
+        pkr.playerStreet = 0;
+        pkr.dealerStreet = 0;
+        pkr.dealerAction = "";
+        pkr.dealerAmount = 0;
+        pkr.result = null;
+        pkr.revealed = 0;
+        pkr.frozen = null;
+        pkr.raiseOpen = false;
+        pkr.phase = "action";
+        st.pending = pkrPendingSnapshot("betting");
         if (!saveProgress()) {
-          progress.wallet = walletBefore;
-          st.pending = null;
+          pkrRestoreState(st, snap);
           pkr.failure = T("記録を保存できませんでした");
           pkrRender();
           return;
         }
-        pkr.cards = st.pending.deck.slice(0, 5);
-        pkr.holds = [false, false, false, false, false];
-        pkr.showdown = null;
-        pkr.revealed = 0;
-        pkr.frozen = null;
-        pkr.hintOn = false;
-        pkr.phase = "hold";
         RA.sfx.coin();
-        pkrBeginAnim([0, 1, 2, 3, 4]);
+        pkrBeginAnim(["p0", "p1"]);
         pkrRender();
       }
-      /* The result sentence, built at draw time from what was
-         kept: 「8のペアを残して3枚交換 → ツーペア」 (the main
-         build's wording). */
-      function pkrBuildSentence(dealtNow, holdsNow, finalRank) {
-        var kept = dealtNow.filter(function (_, i) { return holdsNow[i]; });
-        var drawn = 5 - kept.length;
-        var hand = pkHandName(finalRank);
-        if (drawn === 0) return T("交換なしで勝負 → {hand}", { hand: hand });
-        if (drawn === 5) return T("全部交換 → {hand}", { hand: hand });
-        function rankLabel(r) { return isEn() ? (PK_RANK_PLURALS_EN[r] || "") : (PK_RANK_LABELS[r] || ""); }
-        var counts = new Map();
-        kept.forEach(function (c) {
-          var r = pkRankOf(c);
-          counts.set(r, (counts.get(r) || 0) + 1);
-        });
-        var trip = null, pair = null;
-        counts.forEach(function (n, r) { if (n === 3) trip = r; if (n === 2) pair = r; });
-        var held = trip !== null
-          ? T("{rank}のスリーカード", { rank: rankLabel(trip) })
-          : pair !== null
-            ? T("{rank}のペア", { rank: rankLabel(pair) })
-            : T("{n}枚のカード", { n: kept.length });
-        return T("{held}を残して{n}枚交換 → {hand}", { held: held, n: drawn, hand: hand });
+      /* Settles a fold ending into the record and the wallet
+         (tally + totals; no category — no showdown happened;
+         her fold can still be the biggest WIN, keeping the
+         rank the record already had, as on the server). The
+         caller owns the snapshot / save / landing. */
+      function pkrApplyFoldResult(st, outcome, via, payout) {
+        var isMaxWin = outcome === "win" && payout > st.maxWin.payout;
+        var keepRank = st.maxWin.rank;
+        st.hands += 1;
+        if (outcome === "win") st.wins += 1;
+        else st.losses += 1;
+        st.wagered += pkr.playerTotal;
+        st.returned += payout;
+        if (isMaxWin) st.maxWin = { payout: payout, bet: pkr.playerTotal, rank: keepRank };
+        if (payout > 0) progress.wallet = walletBalance() + payout;
+        pkr.result = {
+          dealerCards: [], playerRank: -1, dealerRank: -1,
+          outcome: outcome, via: via, payout: payout,
+          playerTotal: pkr.playerTotal, pot: pkr.playerTotal + pkr.dealerTotal,
+          isBestHand: false, isMaxWin: isMaxWin
+        };
       }
-      function pkrDraw() {
-        if (!pkr || pkr.phase !== "hold" || pkr.animating) return;
+      /* One player action in the current betting round, then
+         the dealer girl's answer (the main build's server
+         actPokerBet, mirrored): check (only when nothing is
+         owed), call (adds exactly the amount owed), raise
+         (adds the amount owed plus a chip tier; the hand
+         total may never pass the 50-coin cap), fold (ends
+         the hand at once). After a check or a raise she
+         answers by her judgement AI — check / call / raise /
+         fold; her fold ends the hand with the whole pot paid
+         to the player. A call, or her call / check, closes
+         the round: the next community card turns up, or —
+         after the third round — the hand moves to the
+         showdown. Her raise hands the turn back with a new
+         amount to call. A call or raise the wallet cannot
+         cover leaves the state untouched, so folding is
+         still open. */
+      function pkrAct(action, raiseBy) {
+        if (!pkr || pkr.phase !== "action" || pkr.animating) return;
         RA.unlockAudio();
         RA.sfx.click();
         pkr.failure = null;
         var st = pkStats();
-        var pending = st.pending;
-        if (!pending) { pkrRender(); return; }
-        var bet = pending.bet;
-        var deck = pending.deck;
-        /* The player's draw: dealt cards are deck[0..4], hers
-           deck[5..9]; replacements come from deck[10] onward,
-           the player's first, then hers. */
-        var finalCards = [];
-        var next = 10;
-        var i;
-        for (i = 0; i < 5; i++) {
-          if (pkr.holds[i]) finalCards.push(deck[i]);
-          else { finalCards.push(deck[next]); next++; }
+        var toCall = Math.max(0, pkr.dealerStreet - pkr.playerStreet);
+        if (action === "fold") {
+          var snapF = pkrSnapState(st);
+          pkrApplyFoldResult(st, "lose", "player_fold", 0);
+          st.pending = pkrPendingSnapshot("settled");
+          if (!saveProgress()) {
+            pkrRestoreState(st, snapF);
+            pkr.failure = T("記録を保存できませんでした");
+            pkrRender();
+            return;
+          }
+          pkrLandResult();
+          return;
         }
-        var dealerDealt = deck.slice(5, 10);
-        var dealerHolds = pkDealerHolds(dealerDealt);
-        var dealerCards = [];
-        var dealerDraws = 0;
-        for (i = 0; i < 5; i++) {
-          if (dealerHolds[i]) dealerCards.push(dealerDealt[i]);
-          else { dealerCards.push(deck[next]); next++; dealerDraws++; }
+        var cost = 0;
+        if (action === "check") {
+          if (toCall > 0) return;
+        } else if (action === "call") {
+          if (toCall <= 0) return;
+          if (walletBalance() < toCall) {
+            pkr.failure = T("コインが足りません。ステージでコインを集めよう！");
+            pkrRender();
+            return;
+          }
+          cost = toCall;
+        } else if (action === "raise") {
+          if (PK_BET_TIERS.indexOf(raiseBy) < 0) return;
+          cost = toCall + raiseBy;
+          if (pkr.playerTotal + cost > PK_HAND_CAP) return;
+          if (walletBalance() < cost) {
+            pkr.failure = T("コインが足りません。ステージでコインを集めよう！");
+            pkrRender();
+            return;
+          }
+        } else return;
+        var snap = pkrSnapState(st);
+        var prevShown = pkr.boardShown;
+        if (cost > 0) progress.wallet = walletBalance() - cost;
+        pkr.playerStreet += cost;
+        pkr.playerTotal += cost;
+        /* Her answer — a call needs none (it closes the round
+           by matching the last bet), a check or a raise gets one. */
+        var streetClosed = action === "call";
+        if (!streetClosed) {
+          var herCall = Math.max(0, pkr.playerStreet - pkr.dealerStreet);
+          var boardNow = pkr.cards.slice(4, 7).slice(0, pkr.boardShown);
+          var decision = pkDealerDecide(pkr.cards.slice(2, 4), boardNow, herCall, pkr.dealerTotal);
+          /* A raise over nothing owed is an opening bet, and
+             the announcement says so. */
+          pkr.dealerAction = decision.action === "raise" && herCall === 0 ? "bet" : decision.action;
+          pkr.dealerAmount = decision.amount;
+          if (decision.action === "fold") {
+            pkrApplyFoldResult(st, "win", "dealer_fold", pkr.playerTotal + pkr.dealerTotal);
+            st.pending = pkrPendingSnapshot("settled");
+            if (!saveProgress()) {
+              pkrRestoreState(st, snap);
+              pkr.failure = T("記録を保存できませんでした");
+              pkrRender();
+              return;
+            }
+            pkrLandResult();
+            return;
+          }
+          pkr.dealerStreet += decision.amount;
+          pkr.dealerTotal += decision.amount;
+          streetClosed = decision.action !== "raise";
         }
-        var playerScore = pkHandScore(finalCards);
-        var dealerScore = pkHandScore(dealerCards);
-        var rank = playerScore[0] || 0;
-        var dealerRank = dealerScore[0] || 0;
+        if (streetClosed) {
+          pkr.street += 1;
+          pkr.playerStreet = 0;
+          pkr.dealerStreet = 0;
+          if (pkr.street >= 3) {
+            pkr.street = 3;
+            pkr.boardShown = 3;
+          } else {
+            pkr.boardShown = pkr.street;
+          }
+        }
+        var toShowdown = streetClosed && pkr.street >= 3;
+        st.pending = pkrPendingSnapshot(toShowdown ? "showdown" : "betting");
+        if (!saveProgress()) {
+          pkrRestoreState(st, snap);
+          pkr.failure = T("記録を保存できませんでした");
+          pkrRender();
+          return;
+        }
+        pkr.raiseOpen = false;
+        if (pkr.boardShown > prevShown) pkrBeginAnim(["b" + (pkr.boardShown - 1)]);
+        if (toShowdown) pkrBeginShowdown();
+        pkrRender();
+      }
+      /* Into the showdown: the third community card has just
+         turned up (or a reload resumed the hand here); a beat
+         later the settle runs and her cards start flipping. */
+      function pkrBeginShowdown() {
+        if (!pkr) return;
+        pkr.phase = "showdown";
+        pkr.revealed = 0;
+        pkr.raiseOpen = false;
+        var hand = pkr;
+        pkrLater(function () { if (pkr === hand && pkr.phase === "showdown") pkrSettleShowdown(); }, 700);
+      }
+      /* The showdown settle: compares the player's 5 cards
+         (hole 2 + community 3) against hers with full
+         tie-breaking. A win banks the whole pot, a draw
+         returns exactly what the player committed, a loss
+         banks nothing. The record updates and the payout
+         land in the same save as the stored result, so the
+         settle can never pay twice — a reload replays the
+         stored result instead. The display freezes on the
+         pre-settle record and wallet until the result lands,
+         so neither can spoil the flips. */
+      function pkrSettleShowdown() {
+        if (!pkr || pkr.phase !== "showdown") return;
+        if (pkr.result) { pkrRunReveal(); return; }
+        var st = pkStats();
+        var snap = pkrSnapState(st);
+        var frozen = {
+          hands: st.hands, wins: st.wins, draws: st.draws, losses: st.losses,
+          wagered: st.wagered, returned: st.returned, counts: st.counts,
+          bestHand: st.bestHand, maxWin: st.maxWin, wallet: walletBalance()
+        };
+        var playerFive = [pkr.cards[0], pkr.cards[1], pkr.cards[4], pkr.cards[5], pkr.cards[6]];
+        var dealerFive = [pkr.cards[2], pkr.cards[3], pkr.cards[4], pkr.cards[5], pkr.cards[6]];
+        var playerScore = pkHandScore(playerFive);
+        var dealerScore = pkHandScore(dealerFive);
         var cmp = pkCompareScores(playerScore, dealerScore);
         var outcome = cmp > 0 ? "win" : cmp < 0 ? "lose" : "draw";
-        var payout = outcome === "win" ? bet * 2 : outcome === "draw" ? bet : 0;
-        var sentence = pkrBuildSentence(pkr.cards, pkr.holds, rank);
-        var replaced = pkr.holds.map(function (held, ix) { return held ? -1 : ix; }).filter(function (ix) { return ix >= 0; });
-        /* Settle exactly once: every mutation is snapshotted,
-           and a failed save rolls them ALL back — the match
-           stays pending with its bet paid, and pressing DRAW
-           again settles the same match from the same deck. */
-        var snap = {
-          wallet: progress.wallet, hands: st.hands, wins: st.wins, draws: st.draws, losses: st.losses,
-          wagered: st.wagered, returned: st.returned, counts: st.counts.slice(), bestHand: st.bestHand,
-          maxWin: { payout: st.maxWin.payout, bet: st.maxWin.bet, rank: st.maxWin.rank }
-        };
-        /* The display freezes on the pre-settle record and
-           wallet until the result lands, so neither the coin
-           count nor the record strip can spoil the showdown
-           while her cards are still flipping (the main
-           build's rule). */
-        var frozen = {
-          hands: snap.hands, wins: snap.wins, draws: snap.draws, losses: snap.losses,
-          wagered: snap.wagered, returned: snap.returned, counts: snap.counts,
-          bestHand: snap.bestHand, maxWin: snap.maxWin, wallet: snap.wallet
-        };
-        /* The best-hand record is for hands WON with only: a
-           losing or drawn finish still counts in the tally and
-           the category counts, but it never becomes the slot's
-           "best hand", and only a win can raise the biggest
-           win. */
-        var prevBestRank = st.bestHand ? st.bestHand.rank : -1;
-        var isBestHand = outcome === "win" && rank > prevBestRank;
+        var pot = pkr.playerTotal + pkr.dealerTotal;
+        var payout = outcome === "win" ? pot : outcome === "draw" ? pkr.playerTotal : 0;
+        var playerRank = playerScore[0] || 0;
+        var dealerRank = dealerScore[0] || 0;
+        var isBestHand = outcome === "win" && playerRank > (st.bestHand ? st.bestHand.rank : -1);
         var isMaxWin = outcome === "win" && payout > st.maxWin.payout;
         st.hands += 1;
         if (outcome === "win") st.wins += 1;
         else if (outcome === "draw") st.draws += 1;
         else st.losses += 1;
-        st.wagered += bet;
+        st.wagered += pkr.playerTotal;
         st.returned += payout;
-        st.counts[rank] = (st.counts[rank] || 0) + 1;
-        if (isBestHand) st.bestHand = { rank: rank, cards: finalCards.slice(), at: new Date().toISOString() };
-        if (isMaxWin) st.maxWin = { payout: payout, bet: bet, rank: rank };
-        st.pending = null;
+        st.counts[playerRank] = (st.counts[playerRank] || 0) + 1;
+        if (isBestHand) st.bestHand = { rank: playerRank, cards: playerFive.slice(), at: new Date().toISOString() };
+        if (isMaxWin) st.maxWin = { payout: payout, bet: pkr.playerTotal, rank: playerRank };
         if (payout > 0) progress.wallet = walletBalance() + payout;
+        pkr.result = {
+          dealerCards: [pkr.cards[2], pkr.cards[3]],
+          playerRank: playerRank, dealerRank: dealerRank,
+          outcome: outcome, via: "", payout: payout,
+          playerTotal: pkr.playerTotal, pot: pot,
+          isBestHand: isBestHand, isMaxWin: isMaxWin
+        };
+        st.pending = pkrPendingSnapshot("settled");
         if (!saveProgress()) {
-          progress.wallet = snap.wallet;
-          st.hands = snap.hands; st.wins = snap.wins; st.draws = snap.draws; st.losses = snap.losses;
-          st.wagered = snap.wagered; st.returned = snap.returned;
-          st.counts = snap.counts; st.bestHand = snap.bestHand; st.maxWin = snap.maxWin;
-          st.pending = pending;
+          pkrRestoreState(st, snap);
+          pkr.result = null;
+          /* The hand is still awaiting its showdown in the
+             save; tapping the scene retries the settle. */
           pkr.failure = T("記録を保存できませんでした");
           pkrRender();
           return;
         }
-        pkr.cards = finalCards;
-        pkr.showdown = { dealerCards: dealerCards, dealerRank: dealerRank, dealerDraws: dealerDraws, outcome: outcome, payout: payout, isBestHand: isBestHand, isMaxWin: isMaxWin, sentence: sentence };
-        pkr.revealed = 0;
         pkr.frozen = frozen;
-        pkrBeginAnim(replaced);
-        pkrRunShowdown();
+        pkrRunReveal();
         pkrRender();
       }
-      /* The showdown sequence, run off the settled match: her
-         draw is announced first (she "exchanges" behind her
-         card backs), then her cards flip over one by one,
-         then the result lands. Tapping her side skips straight
+      /* The showdown flip sequence, run off the stored
+         result: her hole cards flip over one by one, then
+         the result lands. Tapping her side skips straight
          to the result. */
-      function pkrRunShowdown() {
-        var sd = pkr.showdown;
-        pkr.phase = "dealer";
+      function pkrRunReveal() {
+        if (!pkr || !pkr.result) return;
+        var r = pkr.result;
+        pkr.revealed = 0;
         pkrLater(function () {
-          if (!pkr || pkr.showdown !== sd) return;
-          pkr.phase = "reveal";
+          if (!pkr || pkr.result !== r) return;
+          pkr.revealed = 1;
+          RA.sfx.click();
           pkrRender();
-          for (var i = 1; i <= 5; i++) {
-            (function (n) {
-              pkrLater(function () {
-                if (!pkr || pkr.showdown !== sd) return;
-                pkr.revealed = n;
-                RA.sfx.click();
-                pkrRender();
-                if (n === 5) {
-                  pkrLater(function () { if (pkr && pkr.showdown === sd) pkrLandResult(); }, 350);
-                }
-              }, 260 + n * 430);
-            })(i);
-          }
-        }, 1250);
+          pkrLater(function () {
+            if (!pkr || pkr.result !== r) return;
+            pkr.revealed = 2;
+            RA.sfx.click();
+            pkrRender();
+            pkrLater(function () { if (pkr && pkr.result === r) pkrLandResult(); }, 350);
+          }, 430);
+        }, 520);
       }
       /* The moment the result lands: the phase flips, the
          settled wallet and record arrive together, and a win
@@ -17481,27 +17770,34 @@
          neither the coin count nor the record strip —
          reveals how the showdown ended. Her hand's name, the
          result line and her reaction scene all wait for this
-         same moment too: while her five cards are still
-         flipping over one by one, her 役 stays hidden (the
-         user's ask, 2026-12-03) and appears together with
-         the result the instant the last card lands face up. */
+         same moment too: while her two hole cards are still
+         flipping over one by one, her 役 stays hidden and
+         appears together with the result the instant the
+         last card lands face up. */
       function pkrLandResult() {
-        if (!pkr || !pkr.showdown) return;
+        if (!pkr || !pkr.result) return;
         pkrClearTimers();
         pkr.phase = "result";
         pkr.frozen = null;
-        if (pkr.showdown.outcome === "win") {
-          if (pkr.showdown.isMaxWin) RA.sfx.clear();
+        pkr.raiseOpen = false;
+        if (pkr.result.outcome === "win") {
+          if (pkr.result.isMaxWin) RA.sfx.clear();
           else RA.sfx.coin();
         }
         pkrRender();
       }
       function pkrSkipShowdown() {
-        if (!pkr || (pkr.phase !== "dealer" && pkr.phase !== "reveal") || !pkr.showdown) return;
-        pkrClearTimers();
-        pkr.animating = false;
-        pkr.revealed = 5;
-        pkrLandResult();
+        if (!pkr || pkr.phase !== "showdown") return;
+        if (pkr.result) {
+          pkrClearTimers();
+          pkr.animating = false;
+          pkr.revealed = 2;
+          pkrLandResult();
+        } else if (pkr.failure) {
+          /* The settle failed once: tapping retries it. */
+          pkr.failure = null;
+          pkrSettleShowdown();
+        }
       }
       function pkrAgain() {
         if (!pkr) return;
@@ -17509,46 +17805,41 @@
         RA.sfx.click();
         pkrClearTimers();
         pkr.failure = null;
-        pkr.showdown = null;
+        pkr.result = null;
         pkr.revealed = 0;
         pkr.frozen = null;
         pkr.cards = [];
-        pkr.holds = [false, false, false, false, false];
+        pkr.boardShown = 0;
+        pkr.street = 0;
+        pkr.playerTotal = 0;
+        pkr.dealerTotal = 0;
+        pkr.playerStreet = 0;
+        pkr.dealerStreet = 0;
+        pkr.dealerAction = "";
+        pkr.dealerAmount = 0;
+        pkr.raiseOpen = false;
         pkr.fresh = [];
-        pkr.hintOn = false;
         pkr.phase = "bet";
-        pkrRender();
-      }
-      function pkrApplyHint() {
-        if (!pkr || pkr.phase !== "hold" || pkr.animating) return;
-        RA.unlockAudio();
-        RA.sfx.click();
-        pkr.holds = pkHintHolds(pkr.cards);
-        pkr.hintOn = true;
-        pkrRender();
-        pkrLater(function () {
-          if (!pkr) return;
-          pkr.hintOn = false;
-          var els = document.querySelectorAll("#pkr-body .pkr-card.hint");
-          for (var i = 0; i < els.length; i++) els[i].classList.remove("hint");
-        }, 900);
-      }
-      function pkrToggleHold(i) {
-        if (!pkr || pkr.phase !== "hold") return;
-        if (pkr.animating) { pkrSkipAnim(); return; }
-        RA.unlockAudio();
-        RA.sfx.click();
-        pkr.holds = pkr.holds.map(function (h, j) { return j === i ? !h : h; });
         pkrRender();
       }
       function pkrCardLabel(card) {
         return (PK_RANK_LABELS[pkRankOf(card)] || "") + "・" + ((isEn() ? PK_SUIT_NAMES_EN : PK_SUIT_NAMES_JA)[pkSuitOf(card)] || "");
       }
-      /* One of the world's own cards. `small` is her size
-         across the table. Face cards (J/Q/K) wear their
-         portrait in the centre; the A and the number cards
-         carry one big suit icon — no pip layouts, by the
-         deck's design. */
+      /* Her latest move, announced as status text (the user's
+         spec): what she did and the coins it added. */
+      function pkrDealerActionText(a, amount) {
+        if (a === "check") return T("彼女はチェック");
+        if (a === "call") return T("彼女はコール（{n}枚）", { n: amount });
+        if (a === "bet") return T("彼女はベット（{n}枚）", { n: amount });
+        if (a === "raise") return T("彼女はレイズ（{n}枚）", { n: amount });
+        if (a === "fold") return T("彼女はフォールドした");
+        return T("対決まで裏向き");
+      }
+      /* One of the world's own cards. `small` is the size
+         across the table (her hole cards and the community
+         cards). Face cards (J/Q/K) wear their portrait in the
+         centre; the A and the number cards carry one big suit
+         icon — no pip layouts, by the deck's design. */
       function pkrCardHtml(card, opts) {
         var rank = pkRankOf(card), suit = pkSuitOf(card);
         var red = suit === 1 || suit === 2;
@@ -17556,8 +17847,7 @@
         var faceImg = PK_FACE_IMGS[rank];
         var cls = "pkr-card" + (opts.small ? " small" : "") +
           (opts.fresh ? " pkr-deal-in" : "") + (opts.flip ? " pkr-flip-in" : "") +
-          (opts.winLift ? " pkr-win-lift" : "") + (opts.held ? " held" : "") +
-          (opts.hint && opts.held ? " hint" : "");
+          (opts.winLift ? " pkr-win-lift" : "");
         var style = "";
         if (opts.fresh) style = ' style="animation-delay:' + ((opts.freshOrder || 0) * 85) + 'ms"';
         else if (opts.winLift) style = ' style="animation-delay:' + ((opts.liftDelay || 0) * 55) + 'ms"';
@@ -17566,16 +17856,7 @@
           '<span class="mid" aria-hidden="true">' + (faceImg
             ? '<img class="face' + (rank === 10 ? " q" : "") + '" src="' + faceImg + '" alt="" draggable="false" />'
             : '<img class="big-suit" src="' + suitImg + '" alt="" draggable="false" />') + "</span>" +
-          '<span class="holdslot">' + (opts.held ? '<span class="pkr-hold">HOLD</span>' : "") + "</span>";
-        if (opts.tappable) {
-          var label = pkrCardLabel(card);
-          var aria = pkr.phase === "hold"
-            ? T(opts.held ? "{card}のホールドを外す" : "{card}をホールドする", { card: label })
-            : label;
-          return '<button type="button" class="' + cls + '" data-pkr-card="' + opts.index + '"' + style +
-            ' aria-label="' + escHtml(aria) + '"' +
-            (pkr.phase === "hold" ? ' aria-pressed="' + (opts.held ? "true" : "false") + '"' : " disabled") + ">" + inner + "</button>";
-        }
+          '<span class="holdslot"></span>';
         return '<div class="' + cls + '" role="img" aria-label="' + escHtml(pkrCardLabel(card)) + '"' + style + ">" + inner + "</div>";
       }
       function pkrCardBackHtml(small, flip) {
@@ -17595,168 +17876,191 @@
         var st = pkStats();
         /* While the showdown runs, the wallet and the record
            strip keep showing the pre-settle snapshot (see
-           pkrDraw), so the result is never spoiled early. */
+           pkrSettleShowdown), so the result is never spoiled
+           early. */
         var dst = pkr.frozen || st;
         var walletShown = pkr.frozen ? pkr.frozen.wallet : walletBalance();
         $("pkr-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletShown) }));
-        /* Live read of the player's hand: its name as it
-           stands, the one-card draw note for the current hold
-           selection (or, before anything is held, for the best
-           4-card subset), and the plain warning that a pair
-           below Jacks is the weakest hand at this table. */
-        var currentRank = pkr.cards.length === 5 ? pkEvaluate(pkr.cards) : 0;
-        var lowPairRank = pkr.cards.length === 5 ? pkSinglePairRank(pkr.cards) : -1;
-        var drawNote = null;
-        if (pkr.phase === "hold" && pkr.cards.length === 5) {
-          var keptIdx = pkr.holds.map(function (h, i) { return h ? i : -1; }).filter(function (i) { return i >= 0; });
-          if (keptIdx.length === 4) {
-            drawNote = pkDrawNote(keptIdx.map(function (i) { return pkr.cards[i]; }));
-          } else if (keptIdx.length === 0) {
-            var bestNote = null;
-            for (var drop = 0; drop < 5; drop++) {
-              var note = pkDrawNote(pkr.cards.filter(function (_, i) { return i !== drop; }));
-              if (note !== null && (bestNote === null || note > bestNote)) bestNote = note;
-            }
-            drawNote = bestNote;
-          }
+        var isLs = window.matchMedia("(orientation: landscape)").matches;
+        /* Live read of the player's cards: the full category
+           once all 5 are visible (the last community card),
+           the best made category of the visible cards before
+           that. */
+        var avail = pkr.cards.length === 7
+          ? [pkr.cards[0], pkr.cards[1]].concat(pkr.cards.slice(4, 7).slice(0, pkr.boardShown))
+          : [];
+        var currentRank = avail.length === 5 ? pkEvaluate(avail) : pkEvaluatePartial(avail);
+        var toCall = Math.max(0, pkr.dealerStreet - pkr.playerStreet);
+        /* The raises the player can actually make right now:
+           the chip tiers that fit under the 50-coin hand cap
+           AND the wallet, on top of the call they may owe. */
+        var canRaiseTiers = pkr.phase !== "action" ? [] : PK_BET_TIERS.filter(function (t) {
+          return pkr.playerTotal + toCall + t <= PK_HAND_CAP && walletBalance() >= toCall + t;
+        });
+        var canCall = toCall > 0 && walletBalance() >= toCall;
+        /* The result's explanation line, derived from how the
+           hand ended. */
+        var resultSentence = "";
+        if (pkr.result) {
+          resultSentence = pkr.result.via === "dealer_fold"
+            ? T("彼女がフォールド！ ポット {pot} 枚を獲得", { pot: pkr.result.pot })
+            : pkr.result.via === "player_fold"
+              ? T("フォールド… 投じた {n} 枚は彼女のものに", { n: pkr.result.playerTotal })
+              : pkr.result.outcome === "draw"
+                ? T("投じた {n} 枚が戻ってきた", { n: pkr.result.playerTotal })
+                : T("ポット {pot} 枚の勝負", { pot: pkr.result.pot });
         }
         /* status line */
         var statusHtml = "";
         if (pkr.phase === "bet") {
-          statusHtml = '<p class="st-main">' + escHtml(T("ベットを決めて「配る」を押そう")) + "</p>";
-        } else if (pkr.phase === "hold") {
+          statusHtml = '<p class="st-main">' + escHtml(T("手札2枚＋共通3枚のホールデム対決！「配る」を押そう")) + "</p>";
+        } else if (pkr.phase === "action") {
           statusHtml = '<p class="st-main">' + escHtml(currentRank > 0 ? pkHandName(currentRank) : T("役なし")) +
-            (drawNote !== null ? '<span class="pkr-note-chip">' + escHtml(T("{hand}まであと1枚", { hand: pkHandName(drawNote) })) + "</span>" : "") + "</p>" +
-            (lowPairRank >= 0 && lowPairRank < 9 && currentRank === 1
-              ? '<p class="st-sub warn">' + escHtml(T("そのペアはJ未満の弱いペア。彼女の役に負けやすい")) + "</p>"
-              : '<p class="st-sub">' + escHtml(T("残すカードをタップして「交換する」")) + "</p>");
-        } else if (pkr.phase === "dealer") {
-          statusHtml = '<p class="st-main">' + escHtml(T("彼女の交換中…")) + "</p>";
-        } else if (pkr.phase === "reveal") {
+            '<span class="pkr-count-chip">' + escHtml(T("共通カード {n}/3", { n: pkr.boardShown })) + "</span></p>" +
+            '<p class="st-sub">' + escHtml(toCall > 0
+              ? T("あと{n}枚でコールできる", { n: toCall })
+              : T("チェックかレイズを選ぼう")) + "</p>";
+        } else if (pkr.phase === "showdown") {
           statusHtml = '<p class="st-main win">' + escHtml(T("対決！")) + "</p>";
-        } else if (pkr.phase === "result" && pkr.showdown) {
-          var sd = pkr.showdown;
-          if (sd.outcome === "win") {
-            statusHtml = '<p class="st-main win">' + escHtml(T("WIN {n} コイン！", { n: fmtNum(sd.payout) })) +
-              (sd.isBestHand ? '<span class="pkr-note-inline"> ' + escHtml(T("最高の役を更新！")) + "</span>" : "") +
-              (!sd.isBestHand && sd.isMaxWin ? '<span class="pkr-note-inline"> ' + escHtml(T("最大勝利を更新！")) + "</span>" : "") + "</p>";
-          } else if (sd.outcome === "draw") {
+        } else if (pkr.phase === "result" && pkr.result) {
+          var rs = pkr.result;
+          if (rs.outcome === "win") {
+            statusHtml = '<p class="st-main win">' + escHtml(T("WIN {n} コイン！", { n: fmtNum(rs.payout) })) +
+              (rs.isBestHand ? '<span class="pkr-note-inline"> ' + escHtml(T("最高の役を更新！")) + "</span>" : "") +
+              (!rs.isBestHand && rs.isMaxWin ? '<span class="pkr-note-inline"> ' + escHtml(T("最大勝利を更新！")) + "</span>" : "") + "</p>";
+          } else if (rs.outcome === "draw") {
             statusHtml = '<p class="st-main">' + escHtml(T("引き分け！ ベットが戻ってきた")) + "</p>";
           } else {
             statusHtml = '<p class="st-main">' + escHtml(T("彼女の勝ち…")) + "</p>";
           }
-          statusHtml += '<p class="st-sub">' + escHtml(T("あなた {a} ／ 彼女 {b}", { a: pkHandName(currentRank), b: pkHandName(sd.dealerRank) })) + "</p>" +
-            '<p class="st-sub">' + escHtml(sd.sentence) + "</p>";
+          if (rs.via === "") {
+            statusHtml += '<p class="st-sub">' + escHtml(T("あなた {a} ／ 彼女 {b}", { a: pkHandName(rs.playerRank), b: pkHandName(rs.dealerRank) })) + "</p>";
+          }
+          statusHtml += '<p class="st-sub">' + escHtml(resultSentence) + "</p>";
         }
-        /* the player's cards */
-        var cardsHtml = "";
-        if (pkr.phase === "bet") {
-          for (var bi = 0; bi < 5; bi++) cardsHtml += pkrCardBackHtml(false, false);
+        /* Her two hole cards: backs until the showdown flips
+           them, one at a time; a folded hand never shows them. */
+        var herCardsHtml = "";
+        for (var hi = 0; hi < 2; hi++) {
+          var dc = pkr.result ? pkr.result.dealerCards[hi] : undefined;
+          var faceUp = dc !== undefined && (pkr.phase === "result" || (pkr.phase === "showdown" && hi < pkr.revealed));
+          if (faceUp) {
+            herCardsHtml += pkrCardHtml(dc, { small: true, flip: pkr.phase === "showdown" && hi === pkr.revealed - 1 });
+          } else {
+            herCardsHtml += pkrCardBackHtml(true, false);
+          }
+        }
+        /* The community cards: face up as the rounds open
+           them, the newest with a flip. */
+        var boardCardsHtml = "";
+        for (var bi = 0; bi < 3; bi++) {
+          var bc = pkr.cards.length === 7 ? pkr.cards[4 + bi] : undefined;
+          var up = bc !== undefined && bi < pkr.boardShown;
+          if (up) {
+            boardCardsHtml += pkrCardHtml(bc, { small: true, flip: pkr.animating && pkr.fresh.indexOf("b" + bi) >= 0 });
+          } else {
+            boardCardsHtml += pkrCardBackHtml(true, false);
+          }
+        }
+        /* The player's own two hole cards (backs until the deal). */
+        var playerCardsHtml = "";
+        if (pkr.phase === "bet" || pkr.cards.length !== 7) {
+          playerCardsHtml = pkrCardBackHtml(false, false) + pkrCardBackHtml(false, false);
         } else {
-          cardsHtml = pkr.cards.map(function (c, i) {
-            return pkrCardHtml(c, {
-              tappable: true, index: i,
-              held: pkr.phase === "hold" && !!pkr.holds[i],
-              fresh: pkr.animating && pkr.fresh.indexOf(i) >= 0,
-              freshOrder: pkr.fresh.indexOf(i),
-              winLift: pkr.phase === "result" && !!pkr.showdown && pkr.showdown.outcome === "win",
-              liftDelay: i,
-              hint: pkr.hintOn
+          playerCardsHtml = [0, 1].map(function (i) {
+            return pkrCardHtml(pkr.cards[i], {
+              fresh: pkr.animating && pkr.fresh.indexOf("p" + i) >= 0,
+              freshOrder: pkr.fresh.indexOf("p" + i),
+              winLift: pkr.phase === "result" && !!pkr.result && pkr.result.outcome === "win",
+              liftDelay: i
             });
           }).join("");
         }
-        /* The bet / draw controls: one set of pieces, two
-           overlaid homes — never a row of their own under
-           the scene, so the scene keeps every pixel of
-           height the screen leaves it (synced from the main
-           build, 2026-12-04). In portrait the pieces stack
-           into two fixed-height lines on the gradient band
-           over the scene's bottom edge — the bet chips (or,
-           past the bet, the bet pill) above, ヒント + the
-           main button (or the 対決中… marker) below — so the
-           band is the same height in every phase. In
-           landscape, where height is the scarce axis, the
-           same pieces form a vertical column on the strip
-           over the scene's right edge: the bet chips fold
-           into a two-column grid (the fifth spans both
-           columns) with 配る under them, and the other
-           phases stack the same way (bet pill, ヒント, the
-           main button) — the user's suggestion, on the
-           translucent gradient band so the chips and the
-           button stay readable over the art. Both homes are
-           overlays whose box never changes size, so the
-           layout never jumps between phases either way. */
-        var isLs = window.matchMedia("(orientation: landscape)").matches;
-        var betLineHtml = "";
-        if (pkr.phase === "bet") {
-          betLineHtml = '<span class="' + (isLs ? "pkr-chip-grid" : "pkr-bet-group") + '" role="group" aria-label="' + escHtml(T("ベット")) + '">' +
-            PK_BET_TIERS.map(function (tier, ti) {
-              return '<button type="button" class="pkr-chip' + (pkr.bet === tier ? " sel" : "") + (isLs && ti === PK_BET_TIERS.length - 1 ? " span2" : "") + '" data-pkr-tier="' + tier + '" aria-pressed="' + (pkr.bet === tier ? "true" : "false") + '" aria-label="' + escHtml(T("ベットを{n}枚にする", { n: tier })) + '">' + tier + "</button>";
-            }).join("") + "</span>";
-        } else {
-          betLineHtml = '<span class="pkr-bet-chip">' + escHtml(T("ベット {n} 枚", { n: pkr.bet })) + "</span>";
+        /* The controls: one set, two overlaid homes — never a
+           row of their own under the scene, so the scene keeps
+           every pixel of height the screen leaves it (synced
+           from the main build, 2026-12-04). In portrait they
+           ride the scene's bottom edge, over the table legs
+           and the floor, as a stack. In landscape, where
+           height is the scarce axis, they ride the scene's
+           RIGHT edge as a vertical strip. The Hold'em rounds
+           replace the old bet chips + draw button: a pot pill,
+           then フォールド / チェック or コール / レイズ —
+           レイズ opens the chip tiers that fit under the hand
+           cap — and both homes share this one builder, so the
+           two can never drift apart. */
+        var controlsHtml = "";
+        {
+          var inner = "";
+          if ((pkr.phase === "action" || pkr.phase === "showdown") && pkr.cards.length === 7) {
+            inner += '<span class="pkr-pot">' + escHtml(T("ポット {pot} 枚 ・ あなた {mine} ／ 彼女 {hers}", { pot: pkr.playerTotal + pkr.dealerTotal, mine: pkr.playerTotal, hers: pkr.dealerTotal })) + "</span>";
+          }
+          if (pkr.phase === "bet") {
+            inner += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' + escHtml(T("カードを配る")) + '">' + escHtml(T("配る")) + "</button>";
+          } else if (pkr.phase === "action" && !pkr.raiseOpen) {
+            inner += '<div class="pkr-act-row' + (isLs ? " col" : "") + '">' +
+              '<button type="button" class="pkr-sub-btn" data-pkr-act="fold" aria-label="' + escHtml(T("フォールドする")) + '">' + escHtml(T("フォールド")) + "</button>" +
+              (toCall > 0
+                ? '<button type="button" class="pkr-main-btn" data-pkr-act="call"' + (canCall ? "" : " disabled") + ' aria-label="' + escHtml(T("{n}枚でコールする", { n: toCall })) + '">' + escHtml(T("コール {n}", { n: toCall })) + "</button>"
+                : '<button type="button" class="pkr-main-btn" data-pkr-act="check" aria-label="' + escHtml(T("チェックする")) + '">' + escHtml(T("チェック")) + "</button>") +
+              '<button type="button" class="pkr-sub-btn" data-pkr-act="raise-open"' + (canRaiseTiers.length === 0 ? " disabled" : "") + ' aria-label="' + escHtml(T("レイズする")) + '">' + escHtml(T("レイズ")) + "</button>" +
+              "</div>" +
+              '<span class="pkr-cap-note">' + escHtml(T("あと{n}枚まで賭けられます", { n: PK_HAND_CAP - pkr.playerTotal })) + "</span>";
+          } else if (pkr.phase === "action" && pkr.raiseOpen) {
+            inner += '<span class="pkr-raise-label">' + escHtml(T("上乗せする額")) + "</span>" +
+              '<span class="pkr-bet-group wrap" role="group" aria-label="' + escHtml(T("レイズ額")) + '">' +
+              canRaiseTiers.map(function (tier) {
+                return '<button type="button" class="pkr-chip" data-pkr-raise="' + tier + '" aria-label="' + escHtml(T("{n}枚を上乗せしてレイズする", { n: tier })) + '">' + tier + "</button>";
+              }).join("") + "</span>" +
+              '<button type="button" class="pkr-sub-btn" data-pkr-act="raise-back" aria-label="' + escHtml(T("レイズをやめる")) + '">' + escHtml(T("もどる")) + "</button>";
+          } else if (pkr.phase === "showdown") {
+            inner += '<span class="pkr-dueling">' + escHtml(T("対決中…")) + "</span>";
+          } else if (pkr.phase === "result") {
+            inner += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' + escHtml(T("もう一度あそぶ")) + '">' + escHtml(T("もう一度")) + "</button>";
+          }
+          controlsHtml = '<div class="' + (isLs ? "pkr-side-col" : "pkr-ov-stack") + '">' + inner + "</div>";
         }
-        var actionHtml = "";
-        if (pkr.phase === "hold") {
-          actionHtml += '<button type="button" class="pkr-hint-btn' + (pkr.hintOn ? " on" : "") + '" id="pkr-hint" aria-label="' + escHtml(T("ヒント：残すべきカードを示す")) + '">' + escHtml(T("ヒント")) + "</button>";
-        }
-        if (pkr.phase === "bet" || pkr.phase === "hold" || pkr.phase === "result") {
-          actionHtml += '<button type="button" class="pkr-main-btn" id="pkr-main-btn" aria-label="' +
-            escHtml(pkr.phase === "bet" ? T("カードを配る") : pkr.phase === "hold" ? T("カードを交換する") : T("もう一度あそぶ")) + '">' +
-            escHtml(pkr.phase === "bet" ? T("配る") : pkr.phase === "hold" ? T("交換する") : T("もう一度")) + "</button>";
-        } else {
-          actionHtml += '<span class="pkr-dueling">' + escHtml(T("対決中…")) + "</span>";
-        }
-        var overlayControlsHtml = '<div class="pkr-ov-line1">' + betLineHtml + '</div><div class="pkr-ov-line2">' + actionHtml + "</div>";
-        var sideControlsHtml = '<div class="pkr-side-col">' + betLineHtml + actionHtml + "</div>";
         /* The scene for the moment: her reaction scene once
            the result lands (frustrated on a player win, smug
            on a player loss, hands up on a tie), the dealing
-           scene while cards move — the deal, her draw, and
-           the showdown flips — and the waiting scene the rest
-           of the time. The reaction waits for the result
-           moment itself, the same gate her 役 and the result
-           line keep. The set is picked live from the
-           orientation, so a rotation swaps to the composition
-           drawn for that shape; the state and its timing are
-           exactly as before. The fade-in class rides only
-           when the scene actually changes (this render
-           rebuilds the whole body, so an unconditional class
-           would replay the fade on every card flip). */
+           scene while cards move — the deal, a community card
+           turning up, and the showdown flips — and the waiting
+           scene the rest of the time. The reaction waits for
+           the result moment itself, the same gate her 役 and
+           the result line keep. The set is picked live from
+           the orientation, so a rotation swaps to the
+           composition drawn for that shape; the state and its
+           timing are exactly as before. The fade-in class
+           rides only when the scene actually changes (this
+           render rebuilds the whole body, so an unconditional
+           class would replay the fade on every card flip). */
         var sceneSet = isLs ? PK_SCENE_IMGS : PK_SCENE_PORTRAIT_IMGS;
         var sceneImg = sceneSet.idle;
-        if (pkr.phase === "result" && pkr.showdown) {
-          sceneImg = pkr.showdown.outcome === "win" ? sceneSet.win : pkr.showdown.outcome === "lose" ? sceneSet.lose : sceneSet.draw;
-        } else if (pkr.animating || pkr.phase === "dealer" || pkr.phase === "reveal") {
+        if (pkr.phase === "result" && pkr.result) {
+          sceneImg = pkr.result.outcome === "win" ? sceneSet.win : pkr.result.outcome === "lose" ? sceneSet.lose : sceneSet.draw;
+        } else if (pkr.animating || pkr.phase === "showdown") {
           sceneImg = sceneSet.deal;
         }
         var sceneCls = "pkr-scene-img" + (pkr.sceneShown !== sceneImg ? " pkr-scene-in" : "");
         pkr.sceneShown = sceneImg;
-        /* Her state chip: her 役 joins only at the result —
-           while her cards are still flipping she is simply
-           「対決中…」, so the hand she is turning over cannot
-           be read before the last card lands. */
+        /* Her state chip: her latest action during the rounds;
+           her 役 joins only at the result — while her cards
+           are still flipping she is simply 「対決中…」, so the
+           hand she is turning over cannot be read before the
+           last card lands. */
         var herStatus = "";
-        if (pkr.phase === "bet" || pkr.phase === "hold") {
+        if (pkr.phase === "bet") {
           herStatus = T("対決まで裏向き");
-        } else if (pkr.phase === "dealer") {
-          herStatus = pkr.showdown && pkr.showdown.dealerDraws > 0
-            ? T("彼女は{n}枚交換した", { n: pkr.showdown.dealerDraws })
-            : T("彼女は交換しなかった");
-        } else if (pkr.phase === "result" && pkr.showdown) {
-          herStatus = T("彼女の役 {hand}", { hand: pkHandName(pkr.showdown.dealerRank) });
+        } else if (pkr.phase === "action") {
+          herStatus = pkr.dealerAction ? pkrDealerActionText(pkr.dealerAction, pkr.dealerAmount) : T("対決まで裏向き");
+        } else if (pkr.phase === "result" && pkr.result) {
+          herStatus = pkr.result.via === "dealer_fold"
+            ? T("彼女はフォールドした")
+            : pkr.result.via === "player_fold"
+              ? T("フォールドで終了")
+              : T("彼女の役 {hand}", { hand: pkHandName(pkr.result.dealerRank) });
         } else {
           herStatus = T("対決中…");
-        }
-        var herCardsHtml = "";
-        for (var hi = 0; hi < 5; hi++) {
-          var dc = pkr.showdown ? pkr.showdown.dealerCards[hi] : undefined;
-          var faceUp = dc !== undefined && (pkr.phase === "result" || (pkr.phase === "reveal" && hi < pkr.revealed));
-          if (faceUp) {
-            herCardsHtml += pkrCardHtml(dc, { small: true, flip: pkr.phase === "reveal" && hi === pkr.revealed - 1 });
-          } else {
-            herCardsHtml += pkrCardBackHtml(true, pkr.phase === "dealer");
-          }
         }
         /* Personal record: matches and the win / draw / loss
            tally, the best hand ever won with (its cards and
@@ -17808,46 +18112,45 @@
            the controls overlay the scene itself — its bottom
            edge in portrait (over the table legs and the
            floor), its right edge in landscape (the strip is
-           rendered before the top chips and her cards, so
-           those keep painting above its fade) — and the
+           rendered before the top chips and the felt cards,
+           so those keep painting above its fade) — and the
            height a row there used to take belongs to the
-           scene, which flexes to fill it. Her hand overlays
-           the felt: on its far side inside the scene in
-           portrait, along its bottom edge in landscape. The
-           player's own hand joins the felt too in portrait —
-           the near side, face to face with hers, the very
-           same tappable cards — while in landscape it keeps
-           its own row under the scene. The record block
-           follows: the very bottom in portrait, the right
-           rail in landscape. The scene's wrapper takes
-           whatever height is left over, so the whole screen
-           fits without scrolling. Tapping the scene skips
-           the showdown, as before — taps on either controls
-           overlay are stopped below, so they never fall
-           through to that skip. */
+           scene, which flexes to fill it. The Hold'em table
+           overlays the felt: in portrait the whole table in
+           one bounded band down the scene's middle (her hole
+           cards on the far side, the community cards across
+           the centre, the player's hand on the near side); in
+           landscape her cards and the board share the felt
+           strip along the scene's bottom edge and the
+           player's hand keeps its own row under the scene.
+           The record block follows: the very bottom in
+           portrait, the right rail in landscape. The scene's
+           wrapper takes whatever height is left over, so the
+           whole screen fits without scrolling. Tapping the
+           scene skips the showdown, as before — taps on
+           either controls overlay are stopped below, so they
+           never fall through to that skip. */
         var body = $("pkr-body");
         body.innerHTML =
           '<div class="pkr-play">' +
           '<div class="pkr-scene-wrap">' +
           '<div class="pkr-scene" id="pkr-dealer-panel">' +
           '<img class="' + sceneCls + '" src="' + sceneImg + '" alt="' + escHtml(T("テーブルの向こうに座るディーラーの彼女")) + '" draggable="false" />' +
-          (isLs ? '<div class="pkr-scene-side" id="pkr-scene-side">' + sideControlsHtml + "</div>" : "") +
+          (isLs ? '<div class="pkr-scene-side" id="pkr-scene-side">' + controlsHtml + "</div>" : "") +
           '<div class="pkr-scene-chips"><h3 class="pkr-scene-label">' + escHtml(T("彼女の手札")) + '</h3><span class="pkr-scene-status" aria-live="polite">' + escHtml(herStatus) + "</span></div>" +
-          '<div class="pkr-scene-cards">' + herCardsHtml + "</div>" +
-          (isLs ? "" : '<div class="pkr-scene-player" id="pkr-cards">' + cardsHtml + "</div>") +
-          (isLs ? "" : '<div class="pkr-scene-controls" id="pkr-scene-controls">' + overlayControlsHtml + "</div>") +
+          (isLs
+            ? '<div class="pkr-scene-cards"><div class="pkr-card-group" role="group" aria-label="' + escHtml(T("彼女の手札")) + '">' + herCardsHtml + '</div><div class="pkr-card-group" role="group" aria-label="' + escHtml(T("共通カード")) + '">' + boardCardsHtml + "</div></div>"
+            : '<div class="pkr-table-band"><div class="pkr-band-row" role="group" aria-label="' + escHtml(T("彼女の手札")) + '">' + herCardsHtml + '</div><div class="pkr-band-row" role="group" aria-label="' + escHtml(T("共通カード")) + '">' + boardCardsHtml + '</div><div class="pkr-band-row player" id="pkr-cards">' + playerCardsHtml + "</div></div>") +
+          (isLs ? "" : '<div class="pkr-scene-controls" id="pkr-scene-controls">' + controlsHtml + "</div>") +
           "</div>" +
           "</div>" +
           '<div class="pkr-status" aria-live="polite">' + statusHtml + "</div>" +
-          (isLs ? '<div class="pkr-cards" id="pkr-cards">' + cardsHtml + "</div>" : "") +
+          (isLs ? '<div class="pkr-cards" id="pkr-cards">' + playerCardsHtml + "</div>" : "") +
           (pkr.failure ? '<p class="pkr-fail" role="alert">' + escHtml(pkr.failure) + "</p>" : "") +
           "</div>" +
           '<div class="pkr-side">' +
           '<div class="pkr-panel">' + recordHtml + "</div>" +
           "</div>";
-        body.querySelectorAll("[data-pkr-card]").forEach(function (btn) {
-          btn.addEventListener("click", function () { pkrToggleHold(Number(btn.getAttribute("data-pkr-card"))); });
-        });
         var cardsEl = $("pkr-cards");
         if (cardsEl) cardsEl.addEventListener("click", function () { pkrSkipAnim(); });
         var dealerPanel = $("pkr-dealer-panel");
@@ -17860,21 +18163,32 @@
         if (sceneControls) sceneControls.addEventListener("click", function (e) { e.stopPropagation(); });
         var sceneSide = $("pkr-scene-side");
         if (sceneSide) sceneSide.addEventListener("click", function (e) { e.stopPropagation(); });
-        body.querySelectorAll("[data-pkr-tier]").forEach(function (btn) {
+        body.querySelectorAll("[data-pkr-act]").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            if (!pkr || pkr.phase !== "bet") return;
-            RA.sfx.click();
-            pkr.bet = Number(btn.getAttribute("data-pkr-tier")) || 10;
-            pkrRender();
+            if (!pkr || pkr.phase !== "action") return;
+            var act = btn.getAttribute("data-pkr-act");
+            if (act === "raise-open") {
+              RA.unlockAudio(); RA.sfx.click();
+              pkr.raiseOpen = true;
+              pkrRender();
+            } else if (act === "raise-back") {
+              RA.sfx.click();
+              pkr.raiseOpen = false;
+              pkrRender();
+            } else {
+              pkrAct(act);
+            }
           });
         });
-        var hintBtn = $("pkr-hint");
-        if (hintBtn) hintBtn.addEventListener("click", function () { pkrApplyHint(); });
+        body.querySelectorAll("[data-pkr-raise]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            pkrAct("raise", Number(btn.getAttribute("data-pkr-raise")) || 0);
+          });
+        });
         var mainBtn = $("pkr-main-btn");
         if (mainBtn) mainBtn.addEventListener("click", function () {
           if (!pkr) return;
           if (pkr.phase === "bet") pkrDeal();
-          else if (pkr.phase === "hold") pkrDraw();
           else if (pkr.phase === "result") pkrAgain();
         });
         bindMiniReset(body, "poker", { onDone: function () { if (pkr) pkrRender(); } });
