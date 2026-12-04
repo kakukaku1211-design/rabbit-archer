@@ -1662,7 +1662,7 @@
          its 40–48px height, so a whole board screen (through
          the challenge button and the join box) fits one
          landscape screen. */
-      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+      .hub-tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
       .hub-tab {
         position: relative;
         display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px;
@@ -3544,16 +3544,18 @@
          visible whichever tab is active), the honors strip
          (#hub-honors: the medal counts as one line plus the
          certificate pickup) sits under them, and below them
-         the ボスラッシュ / 一騎打ち / ランキング / 訓練場 tabs
+         the ボスラッシュ / 一騎打ち / 訓練場 tabs
          switch between the boss rush courses, the gallery
          (tiles only — the duel tab, the old ボス図鑑 tab
-         renamed 一騎打ち on 2026-12-01), the ranking content
-         (board list — rendered into #rank-home-body by the
-         ranking module) and the training ground (the survival
-         mode's entrance). The 勲章 tab folded into the header
-         strip on 2026-12-04, when the training ground took
-         its slot. The rush tab is the opening view. Boards
-         open over the hub in #ov-ranking. -->
+         renamed 一騎打ち on 2026-12-01) and the training
+         ground (the survival mode's entrance). The 勲章 tab
+         folded into the header strip on 2026-12-04, when the
+         training ground took its slot, and the ランキング tab
+         folded away on 2026-12-05 — every board keeps its own
+         entrance (the boss popup's button, the rush course
+         rows, the training ground's button, the mini-games'
+         ranking screen). The rush tab is the opening view.
+         Boards open over the hub in #ov-ranking. -->
     <!-- ============ MINI GAMES （ミニゲーム) ============
          The game center (synced from the main build, 2026-12-02):
          a registry-driven card menu rendered by the mini module
@@ -3611,7 +3613,6 @@
           <button type="button" id="hub-tab-rush" class="hub-tab active" role="tab" aria-selected="true">ボスラッシュ</button>
           <button type="button" id="hub-tab-gallery" class="hub-tab" role="tab" aria-selected="false">一騎打ち</button>
           <button type="button" id="hub-tab-training" class="hub-tab" role="tab" aria-selected="false">訓練場</button>
-          <button type="button" id="hub-tab-ranking" class="hub-tab" role="tab" aria-selected="false">ランキング</button>
         </div>
         <div id="hub-pane-rush">
           <div id="boss-rush"></div>
@@ -3622,9 +3623,6 @@
         </div>
         <div id="hub-pane-training" class="hidden">
           <div id="training-home-body"></div>
-        </div>
-        <div id="hub-pane-ranking" class="hidden">
-          <div id="rank-home-body"></div>
         </div>
       </main>
     </div>
@@ -3981,11 +3979,11 @@
               <button type="button" id="cb-yes" class="btn primary">再戦する</button>
               <button type="button" id="cb-no" class="btn">やめる</button>
             </div>
-            <!-- the beaten boss's ranking board （順位表を見る):
+            <!-- the beaten boss's ranking board （ランキングを見る):
                  shown only for a beaten boss by showConfirmBoss —
                  an unmet or unbeaten boss's popup carries no
                  ranking入口 (the three-stage reveal rule) -->
-            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">順位表を見る</button>
+            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">ランキングを見る</button>
             <button type="button" id="cb-close" class="cb-close-btn hidden">とじる</button>
           </div>
         </div>
@@ -4484,14 +4482,14 @@
         "ミニゲームを開く": "Open mini-games",
         "ミニゲームのランキング": "Mini-Game Rankings",
         "ミニゲームのランキングを見る": "See the mini-game rankings",
-        "射的・モンスターの順位表": "Range & Outbreak leaderboards",
-        "ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。": "Leaderboards for Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
+        "射的・モンスターのランキング": "Range & Outbreak rankings",
+        "ゴールデンアロー射的、モンスター大量発生のランキング。今週と通算の順位が見られます。": "Rankings for Golden Arrow Range and Monster Outbreak. See this week's and all-time standings.",
         "射的・60秒スコアアタック": "Target range — 60-second score attack",
         "ミニゲームにもどる": "Back to mini-games",
         "短い勝負で記録を競おう。スロットとピンボールは所持コインで遊べます。": "Short games to chase records in — the slot machine and pinball play with the coins you hold.",
         "まだ遊んでいません": "Not played yet",
         "あそぶ": "Play",
-        "順位表": "Leaderboard",
+        "ランキング": "Ranking",
         "所持コイン {n} 枚": "Coins held: {n}",
         "所持コインに +{n} 枚（合計 {total} 枚）": "+{n} coins banked (total: {total})",
         "コインボーナス +{n} 枚（所持コイン {total} 枚）": "Coin bonus +{n} (coins held: {total})",
@@ -6565,32 +6563,31 @@
          visible whichever tab is active, the honors strip
          (renderHubHonors, into #hub-honors) sits under them,
          and below them the ボスラッシュ / 一騎打ち /
-         訓練場 / ランキング tabs switch
+         訓練場 tabs switch
          between the rush courses, the gallery (the duel tab —
          the old ボス図鑑 tab renamed 一騎打ち on 2026-12-01,
-         content unchanged, internal id still "gallery"), the
-         training ground (renderTrainingHome, into
-         #training-home-body) and the ranking content
-         (renderRankingHome, into #rank-home-body). The
-         rush tab is the hub's opening view (the reorder of
-         2026-12-01).
+         content unchanged, internal id still "gallery") and
+         the training ground (renderTrainingHome, into
+         #training-home-body). The ランキング tab folded away
+         on 2026-12-05 — every board (the 13 emperor/Dark K
+         boards, the 4 rush courses and the survival board)
+         keeps its own entrance and opens the existing board
+         screen above. The rush tab is the hub's opening view
+         (the reorder of 2026-12-01).
          The hub's state object below still
          answers to rankHome — the leaders / honors helpers read
          it. (a) last week's
-         confirmed champions on top, (b) then every board (the
-         13 emperor/Dark K boards, the 4 rush courses and the
-         survival board, each opening the existing board screen
-         above), (c) this device's medal counts as one line in
-         the header strip, and (d) — when last week left a
-         first place with this device's name on it — the
-         certificate pickup under it. Nothing here is persisted locally:
+         confirmed champions on top, (b) this device's medal
+         counts as one line in the header strip, and (c) —
+         when last week left a first place with this device's
+         name on it — the certificate pickup under it. Nothing here is persisted locally:
          champions and honors are read from the ranking API each
          time the screen opens, and any failure (offline, server
          down) leaves the sections quietly empty instead of
          raising an error. Boss names follow the gallery's
          three-stage reveal for the CURRENT slot: a boss this
          slot has not met stays ？？？ here too, on the champions
-         list and the board list alike (its own certificate is
+         list alike (its own certificate is
          the one exception — winning a board means having beaten
          that boss, so the certificate prints the true name). */
       function rankFetchChampions() {
@@ -6947,7 +6944,7 @@
          honors ride along from the start because the header
          honors strip wears them whichever tab is open. */
       function openBossHub(tab) {
-        rankHome = { tab: tab === "ranking" || tab === "rush" || tab === "training" ? tab : "gallery", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, certClaimed: false, kingsTab: "this", myWeek: null, bandOpen: loadKingsBandOpen(), myKings: [] };
+        rankHome = { tab: tab === "training" || tab === "gallery" ? tab : "rush", champions: null, honors: null, leaders: null, leadersWeek: null, certIndex: null, certClaimed: false, kingsTab: "this", myWeek: null, bandOpen: loadKingsBandOpen(), myKings: [] };
         bossWeekRanks = null;
         renderBossGallery();
         renderBossRush();
@@ -7027,7 +7024,7 @@
       }
       function setHubTab(tab) {
         if (!rankHome) return;
-        rankHome.tab = tab === "ranking" || tab === "rush" || tab === "training" ? tab : "gallery";
+        rankHome.tab = tab === "training" || tab === "gallery" ? tab : "rush";
         renderBossHub();
       }
       /* The hub's shared frame: tab states, pane visibility,
@@ -7038,26 +7035,21 @@
         if (!rh) return;
         var gTab = $("hub-tab-gallery");
         var uTab = $("hub-tab-rush");
-        var rTab = $("hub-tab-ranking");
         var tTab = $("hub-tab-training");
-        if (gTab && uTab && rTab && tTab) {
+        if (gTab && uTab && tTab) {
           gTab.classList.toggle("active", rh.tab === "gallery");
           gTab.setAttribute("aria-selected", rh.tab === "gallery" ? "true" : "false");
           uTab.classList.toggle("active", rh.tab === "rush");
           uTab.setAttribute("aria-selected", rh.tab === "rush" ? "true" : "false");
-          rTab.classList.toggle("active", rh.tab === "ranking");
-          rTab.setAttribute("aria-selected", rh.tab === "ranking" ? "true" : "false");
           tTab.classList.toggle("active", rh.tab === "training");
           tTab.setAttribute("aria-selected", rh.tab === "training" ? "true" : "false");
         }
         $("hub-pane-gallery").classList.toggle("hidden", rh.tab !== "gallery");
         $("hub-pane-rush").classList.toggle("hidden", rh.tab !== "rush");
-        $("hub-pane-ranking").classList.toggle("hidden", rh.tab !== "ranking");
         $("hub-pane-training").classList.toggle("hidden", rh.tab !== "training");
         renderHubKings();
         renderHubMyWeek();
         renderHubHonors();
-        renderRankingHome();
         renderTrainingHome();
       }
       /* My week at a glance (UI refresh, synced from the main
@@ -7087,84 +7079,6 @@
          from. */
       function openHubBoard(board) {
         openRankingBoard(board, rankBoardTitle(board), { hubTab: rankHome ? rankHome.tab : "gallery" });
-      }
-      function rankHomeBoardsHtml() {
-        var bosses = STAGES.filter(function (s) { return s.boss && (s.boss.plus === true || s.id === 121); });
-        /* The rush courses first, then the duel boards —
-           the hub's rush-first order, matching the tabs
-           (the two grids are built apart and joined). */
-        var bossHtml = '<h4 class="rh-board-h rush">' + duelSection() + '</h4><div class="rh-board-grid">';
-        bosses.forEach(function (s) {
-          var isMet = bossMet(s);
-          var board = rankBossBoardId(s.id);
-          var icon = BOSS_ICON[s.boss.kind];
-          /* The boss's face, small — the same gallery sprite;
-             unmet bosses stay silhouettes (design refresh,
-             2026-11-29). */
-          var face = '<span class="rh-board-face" aria-hidden="true">' +
-            (icon
-              ? '<img src="' + icon + '" alt="" draggable="false"' + (isMet ? "" : ' class="silhouette"') + " />"
-              : '<span class="unknown">?</span>') +
-            "</span>";
-          bossHtml += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' +
-            (isMet ? escHtml(T("{name}のランキングを開く", { name: bossName(s.boss.name) })) : T("まだ出会っていないボスのランキングを開く")) + '">' +
-            face +
-            '<span class="rh-board-main"><span class="rh-board-name' + (isMet ? "" : " unmet") + '">' + (isMet ? escHtml(bossName(s.boss.name)) : "？？？") + "</span>" +
-            '<span class="rh-board-sub">' + (s.id === 121 ? T("ステージX") : "W" + s.world + "・" + stageNumLabel(s.id)) +
-            '<span class="rh-board-bonus">' + escHtml(T("撃破ボーナス {n} 枚", { n: bossBonusForStage(s.id) })) + "</span></span>" +
-            rankLeaderLineHtml(board) + "</span>" +
-            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
-        });
-        bossHtml += "</div>";
-        var html = '<h4 class="rh-board-h">' + T("ボスラッシュ") + '</h4><div class="rh-board-grid">';
-        RUSH_COURSES.forEach(function (c) {
-          var unlocked = c.stages.every(function (id) { return isCleared(id); });
-          var board = rankRushBoardId(c.id);
-          /* The course's face: its lead boss's icon, the same
-             one its board screen wears. */
-          var icon = rankBoardIcon(board);
-          var face = '<span class="rh-board-face" aria-hidden="true">' +
-            (icon
-              ? '<img src="' + icon + '" alt="" draggable="false" />'
-              : '<span class="unknown">王</span>') +
-            "</span>";
-          /* The row's visible title is the bare course name
-             plus the rush chip — the （ボスラッシュ） suffix
-             stays only in the full rankBoardTitle the board
-             screen and certificate wear. */
-          html += '<button type="button" class="rh-board-btn" data-rh-board="' + board + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: courseName(c) })) + '">' +
-            face +
-            '<span class="rh-board-main"><span class="rh-board-name rushline"><span class="t">' + escHtml(courseName(c)) + "</span>" + rankRushChip("plain") + "</span>" +
-            '<span class="rh-board-sub">' + courseSub(c, unlocked) + "</span>" +
-            '<span class="rh-board-bonus-line"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("撃破ボーナス 1体{n}枚 ＋ 制覇ボーナス {c}枚", { n: RUSH_BOSS_BONUS, c: RUSH_COIN_BONUS[c.id] })) + "</span>" +
-            rankLeaderLineHtml(board) + "</span>" +
-            '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
-        });
-        html += "</div>";
-        /* The mini-game boards used to sit between the rush
-           courses and the duels here; they moved to the
-           mini-game menu's own ランキング screen on
-           2026-12-02. */
-        /* The training ground's survival board (2026-12-04):
-           one more hub board, under its own heading — longer
-           survival wins, and its row previews this week's
-           longest survivor like every other board (mirrors
-           the main build). */
-        var survivalHtml = '<h4 class="rh-board-h">' + T("訓練場") + '</h4><div class="rh-board-grid">';
-        var sIcon = rankBoardIcon(RANK_SURVIVAL_BOARD);
-        var sFace = '<span class="rh-board-face" aria-hidden="true">' +
-          (sIcon
-            ? '<img src="' + sIcon + '" alt="" draggable="false" />'
-            : '<span class="unknown">?</span>') +
-          "</span>";
-        survivalHtml += '<button type="button" class="rh-board-btn" data-rh-board="' + RANK_SURVIVAL_BOARD + '" aria-label="' + T("訓練場のランキングを開く") + '">' +
-          sFace +
-          '<span class="rh-board-main"><span class="rh-board-name">' + T("訓練場") + "</span>" +
-          '<span class="rh-board-sub">' + T("生き延びた時間で競う耐久ボード") + "</span>" +
-          rankLeaderLineHtml(RANK_SURVIVAL_BOARD) + "</span>" +
-          '<span class="rh-board-arrow" aria-hidden="true">›</span></button>';
-        survivalHtml += "</div>";
-        return html + bossHtml + survivalHtml;
       }
       /* The hub's shared header: the kings bands, rendered
          above the tabs so they stay on screen whichever tab is
@@ -7523,35 +7437,6 @@
         if (kingsMq.addEventListener) kingsMq.addEventListener("change", kingsMqChange);
         else if (kingsMq.addListener) kingsMq.addListener(kingsMqChange);
       } catch (e) { /* no matchMedia — the limit is read at render time anyway */ }
-      /* The hub's ランキング tab: every board — boards only.
-         This device's medals and the certificate pickup used
-         to sit below the boards here, then in their own 勲章
-         tab (2026-12-01); since 2026-12-04 they live in the
-         header honors strip (renderHubHonors below), synced
-         from the main build. */
-      function renderRankingHome() {
-        var rh = rankHome;
-        var body = $("rank-home-body");
-        if (!rh || !body) return;
-        var html = "";
-        /* (b) Every board: the 4 rush courses first, then
-           the 13 boss boards (emperor bosses + Dark K, the
-           duel tab's roster), then the training ground's
-           survival board — the hub's rush-first order.
-           Each row opens that board's existing board screen; an
-           unmet boss's name stays ？？？ — the row still opens,
-           showing only nicknames and times. */
-        html += '<section class="rh-section" aria-label="' + T("ボード一覧") + '"><h3 class="rh-h">' + T("ボード一覧") + "</h3>" +
-          '<p class="rh-note jp-wrap">' + tjp("ボスラッシュと一騎打ちの記録。今週と通算の順位が見られます。") + "</p>" +
-          rankHomeBoardsHtml() + "</section>";
-        body.innerHTML = html;
-        body.querySelectorAll("[data-rh-board]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            RA.unlockAudio(); RA.sfx.click();
-            openHubBoard(el.getAttribute("data-rh-board"));
-          });
-        });
-      }
       /* The hub header's honors strip （勲章・賞状， 2026-12-04,
          synced from the main build's HonorsStrip): this
          device's certificate pickup and its medal counts,
@@ -7681,13 +7566,13 @@
         if (rankHome) rankHome.certIndex = null;
         $("ov-cert").classList.add("hidden");
       }
-      /* the hub's four tabs, in display order:
+      /* the hub's three tabs, in display order:
          ボスラッシュ (the rush courses), 一騎打ち (the
-         gallery tiles; internal id "gallery"), 訓練場 (the
-         survival mode's entrance — it took the folded 勲章
-         tab's slot on 2026-12-04, then moved between
-         一騎打ち and ランキング on the user's word the
-         same day) and ランキング (boards only) */
+         gallery tiles; internal id "gallery") and 訓練場
+         (the survival mode's entrance — it took the folded
+         勲章 tab's slot on 2026-12-04). The ランキング tab
+         folded away on 2026-12-05; every board keeps its
+         own entrance. */
       $("hub-tab-gallery").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("gallery");
@@ -7695,10 +7580,6 @@
       $("hub-tab-rush").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
         setHubTab("rush");
-      });
-      $("hub-tab-ranking").addEventListener("click", function () {
-        RA.unlockAudio(); RA.sfx.click();
-        setHubTab("ranking");
       });
       $("hub-tab-training").addEventListener("click", function () {
         RA.unlockAudio(); RA.sfx.click();
@@ -9440,7 +9321,7 @@
           /* The beaten boss's ranking board — offered only here,
              on a beaten boss: an unmet or unbeaten boss's popup
              carries no ranking入口 (the three-stage reveal rule). */
-          $("cb-ranking").setAttribute("aria-label", T("{name}の順位表を見る", { name: bossName(b.name) }));
+          $("cb-ranking").setAttribute("aria-label", T("{name}のランキングを見る", { name: bossName(b.name) }));
           $("cb-ranking").classList.remove("hidden");
           $("cb-close").classList.add("hidden");
         } else {
@@ -10526,7 +10407,6 @@
         setAria(document.querySelector(".hub-tabs"), "ボスバトルのタブ");
         setText($("hub-tab-gallery"), "一騎打ち");
         setText($("hub-tab-rush"), "ボスラッシュ");
-        setText($("hub-tab-ranking"), "ランキング");
         setText($("hub-tab-training"), "訓練場");
         setAria($("screen-rush"), "ボスラッシュ");
         /* stage select */
@@ -10606,7 +10486,7 @@
         setText($("cb-q"), "このボスと再戦する？");
         setText($("cb-yes"), "再戦する");
         setText($("cb-no"), "やめる");
-        setText($("cb-ranking"), "順位表を見る");
+        setText($("cb-ranking"), "ランキングを見る");
         setText($("cb-close"), "とじる");
         /* ranking board */
         setAria($("ov-ranking"), "ランキング");
@@ -10716,18 +10596,17 @@
          行った時は、ボス再戦画面に戻るようにしたい」, extended
          by the hub unification, 2026-11-30: the return follows
          the entrance — { tab, board? }: gallery tab → gallery
-         tab, ranking tab → ranking tab, board → that board
+         tab, board → that board
          reopened). Set by startGame's opts.fromHub; every other
          caller leaves it null. Rush runs carry theirs in
          rushReturn instead (the run wrapper owns them). */
       var hubReturn = null;
       /* The exit-button label for a hub-started run: it names
          the exact place inside the hub the run returns to —
-         the board it came from, the ranking tab, the rush
+         the board it came from, the rush tab, the training
          tab, or the gallery tab. */
       function hubReturnLabel(ret) {
-        if (ret && ret.board) return T("順位表へもどる");
-        if (ret && ret.tab === "ranking") return T("ランキングへもどる");
+        if (ret && ret.board) return T("ランキングへもどる");
         if (ret && ret.tab === "training") return T("訓練場へもどる");
         if (ret && ret.tab === "rush") return T("ボスラッシュへもどる");
         return T("一騎打ちへもどる");
@@ -12124,7 +12003,7 @@
         var entry = $("mini-rank-entry");
         entry.innerHTML = '<button type="button" class="mini-rank-btn" id="mini-rank-open" aria-label="' + escHtml(T("ミニゲームのランキングを見る")) + '">' +
           '<span class="crown" aria-hidden="true">' + rankCrownSvg(18) + "</span>" + escHtml(T("ランキング")) +
-          '<span class="sub">' + escHtml(T("射的・モンスターの順位表")) + "</span>" +
+          '<span class="sub">' + escHtml(T("射的・モンスターのランキング")) + "</span>" +
           '<span class="arrow" aria-hidden="true">›</span></button>';
         $("mini-rank-open").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); openMiniRanking(); });
         var box = $("mini-cards");
@@ -12139,7 +12018,7 @@
             '<p class="mc-desc">' + escHtml(T(g.descKey)) + "</p></div></div>" +
             '<p class="mc-rec">' + escHtml(miniRecordLine(g)) + "</p>" +
             '<div class="mc-btns"><button type="button" class="btn primary" data-mini-play="' + g.id + '" aria-label="' + escHtml(T("{name}で遊ぶ", { name: T(g.nameKey) })) + '">' + escHtml(T("あそぶ")) + "</button>" +
-            (ranked ? '<button type="button" class="btn" data-mini-board="' + g.id + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: T(g.nameKey) })) + '">' + escHtml(T("順位表")) + "</button>" : "") +
+            (ranked ? '<button type="button" class="btn" data-mini-board="' + g.id + '" aria-label="' + escHtml(T("{name}のランキングを開く", { name: T(g.nameKey) })) + '">' + escHtml(T("ランキング")) + "</button>" : "") +
             "</div>";
           box.appendChild(card);
         });
@@ -12195,7 +12074,7 @@
           '<span class="who">' + escHtml(l.name) + '</span><span class="tm">' + rankFmtBoardValue(board, l.timeMs) + "</span></span>";
       }
       function renderMiniRanking() {
-        $("mr-lead").textContent = T("ゴールデンアロー射的、モンスター大量発生の順位表。今週と通算の順位が見られます。");
+        $("mr-lead").textContent = T("ゴールデンアロー射的、モンスター大量発生のランキング。今週と通算の順位が見られます。");
         var body = $("mr-body");
         var html = '<div class="rh-board-grid">';
         [["range", T("射的・60秒スコアアタック")], ["monster", T("モンスター退治・60秒スコアアタック")]].forEach(function (g) {
