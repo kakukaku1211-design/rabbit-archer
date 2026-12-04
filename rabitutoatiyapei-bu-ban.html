@@ -3060,15 +3060,16 @@
         .pin-panel-card.result { overflow-y: auto; overscroll-behavior: contain; }
       }
       /* にんじんパチンコ (2026-12-04, synced from the main build,
-         which replaced pinball with this machine): the screen
-         reuses the pinball shell's layout classes (.pin-shell /
-         .pin-col / .pin-hud / .pin-main / .pin-stage / .pin-btns /
-         .pin-launch / .pin-panel-card — the machine inherited
-         the table's face and its frame); these are its own
-         pieces: the panel's landscape overlay (the #pin-panel
-         rule's twin), the fever status chip, the launch button's
-         power track + golden full-power zone, the おわる button,
-         the BIG WIN banner and the out-of-balls pill. */
+         which replaced pinball with this machine; launch rebuilt
+         the same day to the moving top outlet — tap to drop):
+         the screen reuses the pinball shell's layout classes
+         (.pin-shell / .pin-col / .pin-hud / .pin-main /
+         .pin-stage / .pin-btns / .pin-launch / .pin-panel-card
+         — the machine inherited the table's face and its
+         frame); these are its own pieces: the panel's landscape
+         overlay (the #pin-panel rule's twin), the fever status
+         chip, the おわる button, the BIG WIN banner and the
+         out-of-balls pill. */
       #pch-panel { flex: none; }
       @media (orientation: landscape) {
         #pch-panel { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
@@ -3077,8 +3078,6 @@
       .pin-status.fever { background: #b5443c; color: #fbf8ef; animation: pch-fever-pulse 1s ease-in-out infinite; }
       @keyframes pch-fever-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
       @media (prefers-reduced-motion: reduce) { .pin-status.fever { animation: none; } }
-      .pch-launch-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 7px; background: rgba(251, 248, 239, 0.25); }
-      .pch-launch-zone { position: absolute; bottom: 0; left: 84%; width: 16%; height: 7px; background: rgba(242, 193, 78, 0.6); }
       .pch-finish { flex: none; min-height: 50px; padding: 0 1.25rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(38, 35, 28, 0.25); border-radius: 12px; background: rgba(251, 248, 239, 0.92); color: #26231c; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
       .pch-finish:disabled { opacity: 0.5; }
       .pch-noballs { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 8; background: rgba(38, 35, 28, 0.85); color: #fbf8ef; font-size: 0.8125rem; font-weight: 900; padding: 0.4375rem 0.875rem; border-radius: 999px; white-space: nowrap; pointer-events: none; }
@@ -4165,9 +4164,11 @@
     </div>
 
     <!-- にんじんパチンコ (coin pachinko — replaced にんじんピンボール on
-         2026-12-04, synced from the main build): one coin buys one
-         ball, hold-to-charge launch up the right lane, nine payout
-         cups along the bottom, and the centre tulip opens a
+         2026-12-04, synced from the main build; launch rebuilt the
+         same day to the moving top outlet): one coin buys one ball,
+         dropped straight down from an outlet sliding left and right
+         along a rail across the top of the full-width field, nine
+         payout cups along the bottom, and the centre tulip opens a
          7-second fever. Its board wears the retired pinball table's
          playfield art, and the screen keeps the pinball shell's
          frame (.pin-shell / .pin-col / .pin-hud / .pin-main /
@@ -4190,7 +4191,7 @@
           </div>
           </div>
           <div class="pin-btns" id="pch-btns">
-            <button type="button" class="pin-launch" id="pch-launch" aria-label="玉を発射（長押しで力をためる）"><span class="pch-launch-track" aria-hidden="true"></span><span class="pch-launch-zone" aria-hidden="true"></span><span class="pin-launch-strip hidden" id="pch-launch-strip" aria-hidden="true"></span><span class="pin-launch-label" id="pch-launch-label">長押しで発射！</span></button>
+            <button type="button" class="pin-launch" id="pch-launch" aria-label="玉を発射（タイミングを合わせて落とす）"><span class="pin-launch-label" id="pch-launch-label">発射！</span></button>
             <button type="button" class="pch-finish" id="pch-finish" aria-label="パチンコを終わって精算する">おわる</button>
           </div>
           <div id="pch-panel"></div>
@@ -10456,7 +10457,7 @@
         });
         $("pch-finish").textContent = T("おわる");
         $("pch-finish").setAttribute("aria-label", T("パチンコを終わって精算する"));
-        $("pch-launch").setAttribute("aria-label", T("玉を発射（長押しで力をためる）"));
+        $("pch-launch").setAttribute("aria-label", T("玉を発射（タイミングを合わせて落とす）"));
         $("pch-noballs").textContent = T("玉が買えません。「おわる」で精算しよう");
         $("pch-fever-label").textContent = T("大当たり！");
         document.querySelectorAll(".rng-btn[data-rng='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
@@ -11892,7 +11893,7 @@
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
-      { id: "pachinko", img: "assets/41bacb60d5dda223.webp", nameKey: "にんじんパチンコ", descKey: "1コインで玉1発！ 長押しで力をためて発射、釘の間を落として入賞口を狙おう。中央のチューリップで大当たりフィーバー！" },
+      { id: "pachinko", img: "assets/41bacb60d5dda223.webp", nameKey: "にんじんパチンコ", descKey: "1コインで玉1発！ 左右に動く排出口からタイミングよく落として、入賞口を狙おう。中央のチューリップで大当たりフィーバー！" },
         { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ホールデム対決！ 手札2枚＋共通3枚で彼女と役勝負。賭け金は1ハンド合計50枚まで、勝てばポット獲得。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
@@ -12040,7 +12041,7 @@
           return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。かけら（クリスタルのかけら）はワイルドで、どの絵柄の代わりにもなります。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。")) + "</p>";
         }
         if (game === "pachinko") {
-          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("1コインで玉1発。発射ボタンを長押しで力をため、離すとその強さで玉が右のレーンを上がって盤面に入ります。弱すぎるとレーンを落ちて失敗、強さの打ち分けが腕の見せどころ。玉は釘に当たって落ちていき、下の入賞口に入ると書かれた数のコインが戻ります（口によって1〜2枚）。中央のチューリップに入ると大当たり！ 7秒間のフィーバーで、玉が無料で自動発射され、入賞の払い戻しが全部2倍になります（フィーバー中のチューリップは10枚）。所持コインが尽きたら「おわる」で精算。記録は総発射数・大当たり回数・最高払い戻しだけの個人記録です。")) + "</p>";
+          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("1コインで玉1発。盤面の上の排出口がレールの上を左右に往復していて、発射ボタンを押すと、その瞬間に排出口がある位置から玉がまっすぐ落ちます。落とす場所とタイミングが腕の見せどころ。玉は釘に当たって落ちていき、下の入賞口に入ると書かれた数のコインが戻ります（口によって1〜2枚）。中央のチューリップに入ると大当たり！ 7秒間のフィーバーで、動いている排出口から玉が無料で自動で落ち続け、入賞の払い戻しが全部2倍になります（フィーバー中のチューリップは10枚）。所持コインが尽きたら「おわる」で精算。記録は総発射数・大当たり回数・最高払い戻しだけの個人記録です。")) + "</p>";
         }
         if (game === "training") {
           /* The training ground's how-to (2026-12-04, synced
@@ -15063,22 +15064,33 @@
       /* The fourth mini-game (2026-12-04, synced from the main
          build — it REPLACED にんじんピンボール at the user's
          call: "ピンボールは1円パチンコみたいにしようか"): a
-         1-coin pachinko machine. One coin buys one ball; the
-         launch button is held to charge power and released to
-         fire the ball up the right-hand lane and over the top
-         arc into a field of static pins (pin collisions only —
-         balls never collide with each other, and several can
-         be on the board at once). Along the bottom sit nine
-         cups paying 1/2/1/1/—/1/1/2/1 coins; the narrow centre
-         cup is the TULIP — dropping a ball in it starts a
-         7-second FEVER (fanfare, flashing frame lights): balls
-         launch free every 0.65s and every payout doubles (the
-         tulip then pays a flat 10 instead of retriggering).
-         The board geometry and physics are the main build's
-         exactly (tuned there by Monte Carlo simulation of
-         these constants: at skilled launch power the cups
-         return ≈0.62 per ball and the tulip lands ≈1.9% of
-         balls, for a whole-machine return of ≈88–89%).
+         1-coin pachinko machine. One coin buys one ball. The
+         launch mechanic was rebuilt the same day at the user's
+         proposal: the right-hand lane and the hold-to-charge
+         power shot are GONE — an outlet (排出口) now slides
+         left and right at a steady pace along a rail across
+         the top of the field, and tapping the launch button
+         drops a ball straight down from wherever the outlet is
+         at that moment, into a field of static pins (pin
+         collisions only — balls never collide with each other,
+         and several can be on the board at once). Where and
+         when you drop is the whole skill: the outlet passes
+         right over the tulip, and a well-timed drop feeds it
+         far more often than a random one. Along the bottom sit
+         nine cups paying 1/2/1/1/—/1/1/2/1 coins; the narrow
+         centre cup is the TULIP — dropping a ball in it starts
+         a 7-second FEVER (fanfare, flashing frame lights):
+         balls drop free from the still-moving outlet every
+         0.65s and every payout doubles (the tulip then pays a
+         flat 10 instead of retriggering). The board geometry,
+         physics and outlet speed are the main build's exactly
+         (tuned there by Monte Carlo simulation of these
+         constants — 41,000 balls across the drop range, zero
+         balls left stuck: untimed drops return ≈82–83% per
+         ball, a player timing drops at the tulip (σ≈10px of
+         timing error at the outlet's 200px/s pace) lands the
+         tulip ≈2.4% of balls for a whole-machine return of
+         ≈88% — the slot machine's neighbourhood).
          The board's face is the retired pinball table's
          playfield art, reused as this machine's face (the main
          build does the same). The pinball record is gone with
@@ -15100,53 +15112,54 @@
          stays unsettled and is re-banked at the next
          checkpoint or the retry on the result panel. */
       var PC_W = 400, PC_H = 640, PC_BALL_R = 7, PC_GRAV = 1050, PC_MAXV = 1700;
-      var PC_LAUNCH_X = 373, PC_LAUNCH_Y = 612;
+      /* The outlet: a drop gate sliding along the top rail. Its
+         range is centred on the tulip (x=200) so it passes dead
+         over the prize; the speed (200px/s, ≈1.6s per traverse)
+         is the Monte Carlo tuning knob — fast enough that timing
+         is a real skill, slow enough that a practised tap lands
+         within ~10px of the aim point. */
+      var PC_OUTLET_MIN = 40, PC_OUTLET_MAX = 360, PC_OUTLET_SPEED = 200;
+      var PC_OUTLET_Y = 64; // rail height; balls leave at y+28
       var PC_FEVER_SECONDS = 7, PC_FEVER_INTERVAL = 0.65, PC_FEVER_TULIP_PAY = 10;
       var PC_CHECKPOINT_SHOTS = 10, PC_CHECKPOINT_PAYOUT = 40;
       /* The nine cups: openings along the bottom, values per
-         cup, the centre one the tulip (value -1 marks it). */
+         cup, the centre one the tulip (value -1 marks it). With
+         the lane gone the cups span the full field width
+         (14–386), which puts the tulip dead centre at x=200. */
       var PC_POCKETS = (function () {
         var values = [1, 2, 1, 1, -1, 1, 1, 2, 1];
-        var x0 = 14, cellW = (352 - 14) / 9;
+        var x0 = 14, cellW = (386 - 14) / 9;
         return values.map(function (value, i) {
           var cx = x0 + cellW * (i + 0.5);
-          var open = value === -1 ? 16 : 20;
+          var open = value === -1 ? 14 : 20;
           return { cx: cx, x0: cx - open / 2, x1: cx + open / 2, value: value, tulip: value === -1 };
         });
       })();
-      /* Static geometry, built once: outer walls with the
-         curved lane top, the lane itself, two shed rails on
-         the right, the pin grid, the tulip guard pegs, the
-         corridor scatter pins, and the cup walls/floors.
+      /* Static geometry, built once: the three outer walls (the
+         field is the full board width now — no lane), the pin
+         grid, the tulip guard pegs, and the cup walls/floors.
          Every measurement here is the main build's — the one
-         its return-rate simulation ran against. */
+         its return-rate simulation ran against. The tulip gate
+         pegs stand ±17 from centre: at ±14 the splitter above
+         them starved the tulip (simulation), at ±17 a centre
+         drop slips past the splitter into the mouth often
+         enough to reward the aim. */
       var PC_SEGS = [];
       var PC_PINS = [];
       (function () {
         function seg(ax, ay, bx, by) { PC_SEGS.push({ ax: ax, ay: ay, bx: bx, by: by }); }
         seg(10, 24, 10, 640); // left wall
-        seg(10, 24, 290, 24); // top wall
-        seg(290, 24, 340, 30); // lane-top arc
-        seg(340, 30, 372, 44);
-        seg(372, 44, 388, 70);
-        seg(388, 70, 390, 110);
-        seg(390, 110, 390, 640); // lane outer (right) wall
-        seg(356, 150, 356, 640); // lane inner wall / field right wall
-        seg(356, 186, 336, 208); // entry deflector
-        seg(356, 240, 326, 296); // shed rail
+        seg(10, 24, 390, 24); // top wall
+        seg(390, 24, 390, 640); // right wall
         for (var row = 0; row < 11; row++) {
           var y = 150 + row * 33;
           var off = row % 2 === 0 ? 0 : 16;
-          var xMax = y < 216 ? 344 : 318;
-          for (var x = 30 + off; x <= xMax; x += 32) PC_PINS.push({ x: x, y: y, r: 3.5 });
+          for (var x = 30 + off; x <= 372; x += 32) PC_PINS.push({ x: x, y: y, r: 3.5 });
         }
         var tulip = PC_POCKETS[4];
         PC_PINS.push({ x: tulip.cx, y: 532, r: 4 }); // tulip splitter
-        PC_PINS.push({ x: tulip.cx - 14, y: 560, r: 3 }); // tulip gate
-        PC_PINS.push({ x: tulip.cx + 14, y: 560, r: 3 });
-        PC_PINS.push({ x: 330, y: 330, r: 3.5 }); // corridor scatter
-        PC_PINS.push({ x: 338, y: 400, r: 3.5 });
-        PC_PINS.push({ x: 338, y: 500, r: 3.5 });
+        PC_PINS.push({ x: tulip.cx - 17, y: 560, r: 3 }); // tulip gate
+        PC_PINS.push({ x: tulip.cx + 17, y: 560, r: 3 });
         PC_POCKETS.forEach(function (p) {
           seg(p.x0, 590, p.x0, 618);
           seg(p.x1, 590, p.x1, 618);
@@ -15157,7 +15170,9 @@
         return {
           balls: [], popups: [],
           cupFlash: PC_POCKETS.map(function () { return 0; }),
-          feverT: 0, feverLaunchT: 0, charge: 0, pinStep: 0, lastPinSfxAt: 0
+          feverT: 0, feverLaunchT: 0,
+          outletX: (PC_OUTLET_MIN + PC_OUTLET_MAX) / 2, outletDir: 1,
+          pinStep: 0, lastPinSfxAt: 0
         };
       }
       function pchZeroCounters() { return { shotsPaid: 0, ballsTotal: 0, payout: 0, bigWins: 0, bestSingle: 0 }; }
@@ -15167,14 +15182,13 @@
         closeRange(); closeMonster(); closeSlot(); closePoker();
         if (!pchPlayfield) { pchPlayfield = new Image(); pchPlayfield.src = "assets/41bacb60d5dda223.webp"; }
         pch = {
-          phase: "ready", sim: pchFreshSim(), input: { launchHeld: false }, raf: 0, last: 0, acc: 0,
+          phase: "ready", sim: pchFreshSim(), lastTap: 0, raf: 0, last: 0, acc: 0,
           totals: pchZeroCounters(), banked: pchZeroCounters(),
           startWallet: walletBalance(), walletBefore: walletBalance(), bestBefore: miniOf().pachiBest,
           outcome: null, failure: null, hudKey: "", bannerShown: 0
         };
         $("ov-mini-pachinko").classList.remove("hidden");
         document.addEventListener("keydown", pchKeyDown);
-        document.addEventListener("keyup", pchKeyUp);
         pchRenderPanel();
         pchUpdateHud(true);
         pch.last = performance.now();
@@ -15205,7 +15219,6 @@
           pch = null;
         }
         document.removeEventListener("keydown", pchKeyDown);
-        document.removeEventListener("keyup", pchKeyUp);
         $("ov-mini-pachinko").classList.add("hidden");
       }
       /* ---------- session accounting ---------- */
@@ -15301,9 +15314,13 @@
         pchUpdateHud(true);
       }
       /* ---------- physics (the main build's, line for line) ---------- */
-      function pchLaunchBall(sim, power, free) {
+      /* A ball leaves the outlet at rest and simply falls —
+         the outlet's position at this instant is the whole
+         shot. Fever balls drop the same way, from wherever
+         the outlet has travelled to. */
+      function pchLaunchBall(sim, free) {
         if (sim.balls.length >= 24) sim.balls.shift();
-        sim.balls.push({ x: PC_LAUNCH_X, y: PC_LAUNCH_Y, vx: 0, vy: -(560 + power * 620), slowT: 0 });
+        sim.balls.push({ x: sim.outletX, y: PC_OUTLET_Y + 28, vx: 0, vy: 0, slowT: 0 });
         pch.totals.ballsTotal += 1;
         if (!free) pch.totals.shotsPaid += 1;
         RA.sfx.nudge();
@@ -15388,21 +15405,22 @@
         pchMaybeCheckpoint();
       }
       function pchStep(sim, dt) {
-        /* Charge: holding the launch button fills the power
-           over 0.9s and holds at full. */
-        if (pch && pch.input.launchHeld && pch.phase === "play") {
-          sim.charge = Math.min(1, sim.charge + dt / 0.9);
-        }
+        /* The outlet patrols its rail at a steady pace in
+           every phase — the machine idles alive on the ready
+           and result screens too — bouncing off the rail ends. */
+        sim.outletX += sim.outletDir * PC_OUTLET_SPEED * dt;
+        if (sim.outletX >= PC_OUTLET_MAX) { sim.outletX = PC_OUTLET_MAX; sim.outletDir = -1; }
+        if (sim.outletX <= PC_OUTLET_MIN) { sim.outletX = PC_OUTLET_MIN; sim.outletDir = 1; }
         /* Fever: the clock always runs down (so the result
            screen's leftover fever dies out), but free balls
-           launch only while the session is live. */
+           drop only while the session is live. */
         if (sim.feverT > 0) {
           sim.feverT = Math.max(0, sim.feverT - dt);
           if (pch && pch.phase === "play") {
             sim.feverLaunchT -= dt;
             if (sim.feverLaunchT <= 0 && sim.feverT > 0) {
               sim.feverLaunchT = PC_FEVER_INTERVAL;
-              pchLaunchBall(sim, 0.87 + Math.random() * 0.13, true);
+              pchLaunchBall(sim, true);
             }
           }
         }
@@ -15437,7 +15455,7 @@
           });
           /* Captures and drains. */
           sim.balls = sim.balls.filter(function (b) {
-            if (b.y > 604 && b.x < 356) {
+            if (b.y > 604) {
               var pocket = null;
               for (var pi = 0; pi < PC_POCKETS.length; pi++) {
                 if (b.x >= PC_POCKETS[pi].x0 && b.x <= PC_POCKETS[pi].x1) { pocket = PC_POCKETS[pi]; break; }
@@ -15451,17 +15469,22 @@
           });
         }
       }
-      function pchReleaseLaunch() {
+      /* One tap, one ball: the drop happens on the press, at
+         the outlet's position in that instant. A short lockout
+         keeps a double-touch from spending two coins on what
+         felt like one tap; fever taps drop free balls the
+         same way. */
+      function pchTapLaunch() {
         if (!pch) return;
         var sim = pch.sim;
-        if (pch.phase !== "play") { sim.charge = 0; return; }
-        var power = sim.charge;
-        sim.charge = 0;
-        if (power < 0.02) return;
+        if (pch.phase !== "play") return;
+        var nowMs = performance.now();
+        if (nowMs - pch.lastTap < 180) return;
+        pch.lastTap = nowMs;
         if (sim.feverT > 0) {
-          pchLaunchBall(sim, power, true);
+          pchLaunchBall(sim, true);
         } else if (pchSessionBalance() >= 1) {
-          pchLaunchBall(sim, power, false);
+          pchLaunchBall(sim, false);
           pchMaybeCheckpoint();
         }
       }
@@ -15490,9 +15513,62 @@
         }
         c.fillStyle = "rgba(251, 248, 239, 0.30)";
         c.fillRect(0, 0, PC_W, PC_H);
-        /* The launch lane: a soft channel up the right side. */
-        c.fillStyle = "rgba(122, 90, 33, 0.16)";
-        c.fillRect(356, 24, 34, PC_H - 24);
+        /* The outlet rail: a brass bar across the top empty
+           band, with end stops — the outlet's whole road. */
+        c.strokeStyle = "#8a6410";
+        c.lineWidth = 4;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(PC_OUTLET_MIN - 14, PC_OUTLET_Y - 12);
+        c.lineTo(PC_OUTLET_MAX + 14, PC_OUTLET_Y - 12);
+        c.stroke();
+        c.fillStyle = "#8a6410";
+        [PC_OUTLET_MIN - 14, PC_OUTLET_MAX + 14].forEach(function (ex) {
+          c.beginPath();
+          c.arc(ex, PC_OUTLET_Y - 12, 4.5, 0, Math.PI * 2);
+          c.fill();
+        });
+        /* The outlet itself: a wooden hopper riding the rail,
+           its mouth open at the bottom with the next ball
+           peeking out — what you see is exactly where the
+           ball will leave from. It glows warm while the
+           fever runs. */
+        (function () {
+          var ox = sim.outletX, oy = PC_OUTLET_Y;
+          c.fillStyle = "#6d4c1e";
+          c.fillRect(ox - 3, oy - 16, 6, 8); // hanger to the rail
+          var bodyGrad = c.createLinearGradient(ox - 17, oy - 10, ox + 17, oy + 14);
+          bodyGrad.addColorStop(0, "#a87f2e");
+          bodyGrad.addColorStop(0.5, "#c49a45");
+          bodyGrad.addColorStop(1, "#8a6410");
+          c.fillStyle = bodyGrad;
+          c.strokeStyle = "#5f430c";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(ox - 17, oy - 10);
+          c.lineTo(ox + 17, oy - 10);
+          c.lineTo(ox + 9, oy + 12);
+          c.lineTo(ox - 9, oy + 12);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          /* The waiting ball, seated in the mouth. */
+          var bg = c.createRadialGradient(ox - 2, oy + 9, 1, ox, oy + 12, PC_BALL_R + 1);
+          bg.addColorStop(0, "#ffffff");
+          bg.addColorStop(0.55, "#cfd4d9");
+          bg.addColorStop(1, "#8d9399");
+          c.fillStyle = bg;
+          c.beginPath();
+          c.arc(ox, oy + 12, PC_BALL_R - 0.5, 0, Math.PI * 2);
+          c.fill();
+          if (sim.feverT > 0) {
+            c.strokeStyle = "rgba(242, 193, 78, 0.9)";
+            c.lineWidth = 2;
+            c.beginPath();
+            c.arc(ox, oy + 1, 21, 0, Math.PI * 2);
+            c.stroke();
+          }
+        })();
         /* Fever frame lights: while the fever runs, bulbs
            around the field's edge chase each other in colour. */
         if (sim.feverT > 0) {
@@ -15508,17 +15584,6 @@
             c.fill();
           });
         }
-        /* Rails and deflectors (the segments that are not cup
-           walls): warm wooden bars. */
-        c.strokeStyle = "#8a6410";
-        c.lineWidth = 4;
-        c.lineCap = "round";
-        [[356, 186, 336, 208], [356, 240, 326, 296]].forEach(function (s) {
-          c.beginPath();
-          c.moveTo(s[0], s[1]);
-          c.lineTo(s[2], s[3]);
-          c.stroke();
-        });
         /* Pins: brass studs with a highlight. */
         PC_PINS.forEach(function (p) {
           c.fillStyle = "#a87f2e";
@@ -15615,12 +15680,8 @@
         var shots = pch.totals.ballsTotal;
         var payout = pch.totals.payout;
         var fever = Math.ceil(sim.feverT);
-        /* The charge enters the key rounded to 1/25 steps:
-           fine enough for the launch label / power strip to
-           track a hold without re-rendering every frame. */
-        var chargeQ = Math.round(sim.charge * 25) / 25;
         var noBalls = pch.phase === "play" && balance < 1 && sim.balls.length === 0 && fever === 0;
-        var key = balance + "|" + shots + "|" + payout + "|" + fever + "|" + chargeQ + "|" + sim.balls.length + "|" + pch.phase + "|" + pch.totals.bigWins + "|" + noBalls;
+        var key = balance + "|" + shots + "|" + payout + "|" + fever + "|" + sim.balls.length + "|" + pch.phase + "|" + pch.totals.bigWins + "|" + noBalls;
         if (!force && key === pch.hudKey) return;
         pch.hudKey = key;
         /* Play controls (launch + finish) show only while a
@@ -15632,14 +15693,7 @@
           '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(balance) })) + "</span>" +
           "<span>" + (pch.phase === "play" || pch.phase === "result" ? escHtml(T("発射 {n}発 ／ 払い戻し {m} コイン", { n: fmtNum(shots), m: fmtNum(payout) })) : "") + "</span>" +
           "<span>" + (fever > 0 ? '<span class="pin-status fever">' + escHtml(T("フィーバー {n}秒", { n: fever })) + "</span>" : "") + "</span>";
-        $("pch-launch-label").textContent = sim.charge > 0 ? T("離して発射！") : T("長押しで発射！");
-        var strip = $("pch-launch-strip");
-        if (pch.phase === "play" && sim.charge > 0) {
-          strip.classList.remove("hidden");
-          strip.style.width = (sim.charge * 100) + "%";
-        } else {
-          strip.classList.add("hidden");
-        }
+        $("pch-launch-label").textContent = fever > 0 ? T("発射！（フィーバー中は無料）") : T("発射！");
         /* The BIG WIN banner: re-keyed on the session's big-win
            count, so each fever pops it in fresh (its CSS
            animation ends transparent — the pill never lingers). */
@@ -15705,15 +15759,8 @@
         if (!pch || e.repeat) return;
         if (e.key === " " || e.key === "ArrowDown") {
           e.preventDefault();
-          pch.input.launchHeld = true;
-        }
-      }
-      function pchKeyUp(e) {
-        if (!pch) return;
-        if (e.key === " " || e.key === "ArrowDown") {
-          var was = pch.input.launchHeld;
-          pch.input.launchHeld = false;
-          if (was) pchReleaseLaunch();
+          RA.unlockAudio();
+          pchTapLaunch();
         }
       }
       (function () {
@@ -15723,24 +15770,7 @@
           e.preventDefault();
           if (!pch || pch.phase !== "play") return;
           RA.unlockAudio();
-          pch.input.launchHeld = true;
-        });
-        launch.addEventListener("pointerup", function () {
-          if (!pch) return;
-          pch.input.launchHeld = false;
-          pchReleaseLaunch();
-        });
-        launch.addEventListener("pointerleave", function () {
-          if (!pch) return;
-          if (pch.input.launchHeld) {
-            pch.input.launchHeld = false;
-            pchReleaseLaunch();
-          }
-        });
-        launch.addEventListener("pointercancel", function () {
-          if (!pch) return;
-          pch.input.launchHeld = false;
-          pch.sim.charge = 0;
+          pchTapLaunch();
         });
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         $("pch-finish").addEventListener("click", function () { pchFinishSession(); });
