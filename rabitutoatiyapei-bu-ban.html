@@ -3059,6 +3059,47 @@
         .pin-panel-card.ready .mp-lead { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
         .pin-panel-card.result { overflow-y: auto; overscroll-behavior: contain; }
       }
+      /* にんじんパチンコ (2026-12-04, synced from the main build,
+         which replaced pinball with this machine): the screen
+         reuses the pinball shell's layout classes (.pin-shell /
+         .pin-col / .pin-hud / .pin-main / .pin-stage / .pin-btns /
+         .pin-launch / .pin-panel-card — the machine inherited
+         the table's face and its frame); these are its own
+         pieces: the panel's landscape overlay (the #pin-panel
+         rule's twin), the fever status chip, the launch button's
+         power track + golden full-power zone, the おわる button,
+         the BIG WIN banner and the out-of-balls pill. */
+      #pch-panel { flex: none; }
+      @media (orientation: landscape) {
+        #pch-panel { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        #pch-panel:empty { display: none; }
+      }
+      .pin-status.fever { background: #b5443c; color: #fbf8ef; animation: pch-fever-pulse 1s ease-in-out infinite; }
+      @keyframes pch-fever-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+      @media (prefers-reduced-motion: reduce) { .pin-status.fever { animation: none; } }
+      .pch-launch-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 7px; background: rgba(251, 248, 239, 0.25); }
+      .pch-launch-zone { position: absolute; bottom: 0; left: 84%; width: 16%; height: 7px; background: rgba(242, 193, 78, 0.6); }
+      .pch-finish { flex: none; min-height: 50px; padding: 0 1.25rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(38, 35, 28, 0.25); border-radius: 12px; background: rgba(251, 248, 239, 0.92); color: #26231c; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+      .pch-finish:disabled { opacity: 0.5; }
+      .pch-noballs { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 8; background: rgba(38, 35, 28, 0.85); color: #fbf8ef; font-size: 0.8125rem; font-weight: 900; padding: 0.4375rem 0.875rem; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+      /* The BIG WIN banner: a red pill with a gold ring that
+         pops in, holds and dissolves over 1.7s (the main
+         build's pachinko fever banner, ported). It restarts on
+         every big win because the HUD re-keys it. */
+      .pch-fever { position: absolute; inset-inline: 0; top: 16%; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
+      .pch-fever span { font-size: 2rem; font-weight: 900; color: #fbf8ef; background: #b5443c; border: 3px solid #f2c14e; border-radius: 999px; padding: 0.25rem 1.5rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+      .pch-fever.show span { animation: pachinko-fever-in 1.7s ease-out both; }
+      @keyframes pachinko-fever-in {
+        0% { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+        18% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+        30% { transform: scale(1) rotate(0deg); }
+        78% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.02); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pch-fever.show span { animation: none; }
+      }
+
       /* ---------- carrot poker （にんじんポーカー, 2026-12-03) ----------
          The sixth mini-game (synced from the main build;
          versus rework 2026-12-03; Hold'em rework 2026-12-04):
@@ -4123,43 +4164,36 @@
       </div>
     </div>
 
-    <div id="ov-mini-pinball" class="mini-shell pin-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんピンボール">
+    <!-- にんじんパチンコ (coin pachinko — replaced にんじんピンボール on
+         2026-12-04, synced from the main build): one coin buys one
+         ball, hold-to-charge launch up the right lane, nine payout
+         cups along the bottom, and the centre tulip opens a
+         7-second fever. Its board wears the retired pinball table's
+         playfield art, and the screen keeps the pinball shell's
+         frame (.pin-shell / .pin-col / .pin-hud / .pin-main /
+         .pin-stage / .pin-btns / .pin-panel-card) — the machine
+         inherited the table's face and its furniture. -->
+    <div id="ov-mini-pachinko" class="mini-shell pin-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんパチンコ">
       <div class="pin-side" aria-hidden="true"><img src="assets/62d83c3c8bd31b24.png" alt="" draggable="false" /></div>
       <div class="mini-col pin-col">
         <div class="mini-head">
-          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="pin-title">にんじんピンボール</h2></div>
-          <div class="mini-head-btns"><button type="button" class="mini-help-btn" id="pin-help" data-mini-help="pinball" aria-label="にんじんピンボールの遊び方">？</button><button type="button" class="mini-quit" id="pin-quit">やめる</button></div>
+          <div class="mini-head-text"><p class="mini-kicker light">MINI-GAME</p><h2 class="mini-h light" id="pch-title">にんじんパチンコ</h2></div>
+          <div class="mini-head-btns"><button type="button" class="mini-help-btn" id="pch-help" data-mini-help="pachinko" aria-label="にんじんパチンコの遊び方">？</button><button type="button" class="mini-quit" id="pch-quit">やめる</button></div>
         </div>
-        <div class="pin-hud" id="pin-hud"></div>
-        <div class="pin-letters" id="pin-letters" aria-live="polite"></div>
-        <p class="pin-objective" id="pin-objective" aria-live="polite"></p>
+        <div class="pin-hud" id="pch-hud"></div>
         <div class="pin-main">
           <div class="pin-stage-wrap">
-          <div class="pin-stage" id="pin-stage">
-            <canvas id="pin-canvas" width="800" height="1280" aria-label="にんじんピンボール"></canvas>
-            <div id="pin-hint" class="pin-hint-veil hidden">
-              <div class="pin-hint-card">
-                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#66704c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="8.5" y="5" width="9" height="15" rx="1.8" transform="rotate(24 13 12.5)" />
-                  <path d="M4.2 8.6a8.6 8.6 0 0 1 5.4-4.9" />
-                  <path d="M3.4 3.4v5.4h5.4" />
-                  <path d="M19.8 15.4a8.6 8.6 0 0 1-5.4 4.9" />
-                  <path d="M20.6 20.6v-5.4h-5.4" />
-                </svg>
-                <p class="pin-hint-title" id="pin-hint-title">ピンボールは縦画面だともっと大きく遊べるよ！</p>
-                <p class="pin-hint-sub" id="pin-hint-sub">端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。</p>
-                <button type="button" class="pin-hint-close" id="pin-hint-close" aria-label="縦画面のおすすめを表示しない">とじる</button>
-              </div>
-            </div>
-            <div id="pin-launch-pill" class="pin-launch-pill hidden" aria-hidden="true">長押しで発射！</div>
+          <div class="pin-stage" id="pch-stage">
+            <canvas id="pch-canvas" width="800" height="1280" aria-label="にんじんパチンコ"></canvas>
+            <div class="pch-fever hidden" id="pch-fever" aria-hidden="true"><span id="pch-fever-label">大当たり！</span></div>
+            <div class="pch-noballs hidden" id="pch-noballs">玉が買えません。「おわる」で精算しよう</div>
           </div>
           </div>
-          <div class="pin-btns" id="pin-btns">
-            <button type="button" class="pin-flip" id="pin-flip-l">左フリッパー</button>
-            <button type="button" class="pin-launch" id="pin-launch" aria-label="ボールを発射（長押しで力をためる）"><span class="pin-launch-strip hidden" id="pin-launch-strip" aria-hidden="true"></span><span class="pin-launch-label" id="pin-launch-label">発射</span></button>
-            <button type="button" class="pin-flip" id="pin-flip-r">右フリッパー</button>
+          <div class="pin-btns" id="pch-btns">
+            <button type="button" class="pin-launch" id="pch-launch" aria-label="玉を発射（長押しで力をためる）"><span class="pch-launch-track" aria-hidden="true"></span><span class="pch-launch-zone" aria-hidden="true"></span><span class="pin-launch-strip hidden" id="pch-launch-strip" aria-hidden="true"></span><span class="pin-launch-label" id="pch-launch-label">長押しで発射！</span></button>
+            <button type="button" class="pch-finish" id="pch-finish" aria-label="パチンコを終わって精算する">おわる</button>
           </div>
-          <div id="pin-panel"></div>
+          <div id="pch-panel"></div>
         </div>
       </div>
       <div class="pin-side" aria-hidden="true"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" /></div>
@@ -4531,7 +4565,7 @@
         "1プレイ10コインの運試し！ リールを止めて絵柄を揃えよう。かけら×3はジャックポット300コイン。": "A 10-coin game of luck! Stop the reels and line up the pictures — three crystal shards is the 300-coin jackpot.",
         "プレイ {n}回 ・ 最大当選 {m} コイン": "Plays: {n} · Biggest win: {m} coins",
         "1プレイ10コイン。スピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、絵柄を揃えよう。止めるタイミングが腕の見せどころ——そのままにしても、少し待てば自動で止まります。": "10 coins a play. Press Spin and the three reels turn. Stop them one at a time — tap a reel or its button — and line up the pictures. When you stop them is the skill in it — and if you just wait, they stop on their own.",
-        "ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。": "Bets are 2 coins per line (1/3/5 lines = 2/6/10 coins; free spins are free and always play 5 lines). Pull the lever or press Spin and the three reels turn. Stop them one by one — reel or button — and match symbols on the lines you bet on. Winnings land in the Pot first: collect them, or stake the pot on a Double Spin (wins pay double, a blank spin wipes the pot — once per pot). Timing your stops is the skill — the reels keep turning until you stop them yourself.",
+        "ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。かけら（クリスタルのかけら）はワイルドで、どの絵柄の代わりにもなります。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。": "Bets are 2 coins per line (1/3/5 lines = 2/6/10 coins; free spins are free and always play 5 lines). Pull the lever or press Spin and the three reels turn. Stop them one by one — reel or button — and match symbols on the lines you bet on. The shard (crystal shard) is wild — it stands in for any symbol. Winnings land in the Pot first: collect them, or stake the pot on a Double Spin (wins pay double, a blank spin wipes the pot — once per pot). Timing your stops is the skill — the reels keep turning until you stop them yourself.",
         "配当表": "Payouts",
         "どれか2つ揃い": "Any pair",
         "クリスタルのかけら": "Crystal shard",
@@ -4544,6 +4578,7 @@
         "とめる": "Stop",
         "リール{n}を止める": "Stop reel {n}",
         "リール{n}": "Reel {n}",
+        "3つのリールは全てこの45コマの並びです。色つきのコマは各リールの現在の中央です。": "All three reels share this one 45-stop strip. The coloured stops are each reel's current centre.",
         "コインが足りません。ステージでコインを集めよう！": "Not enough coins — go gather coins in the stages!",
         "ジャックポット！": "JACKPOT!",
         "当選 {n} コイン！": "You won {n} coins!",
@@ -4555,7 +4590,7 @@
         "にんじんピンボールをはじめる": "Start Carrot Pinball",
         "1プレイ10コイン、ボール3球！ フリッパーではじいて きのこバンパーで得点を稼ごう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。": "10 coins a play, 3 balls! Flip the ball into the mushroom bumpers to score. Every 200 points earns 1 coin back (up to 50).",
         "プレイ {n}回 ・ 自己ベスト {m} 点": "Plays: {n} · Personal best: {m} pts",
-        "ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー。発射はボタンを長押しして力をため、離して発射！ きのこバンパー80点、ドロップターゲット150点（4つ全部でボーナス500点）、レーン通過50点。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。": "3 balls, 10 coins a play. Tap the left half of the screen for the left flipper, the right half for the right flipper. Hold the launch button to charge power, release to launch! Mushroom bumpers score 80, drop targets 150 (all four earns a 500 bonus), passing a lane 50. When the game ends, every 200 points returns 1 coin (up to 50).",
+        "ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーンで離すとスキルショット+300点＆セーバー+5秒！ バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。": "3 balls, 10 coins a play. Tap the left half of the screen for the left flipper, the right half for the right flipper, and the top of the table to nudge it (nudge too much and the table TILTS — flippers stop). Hold a flipper up and the ball settles on it — catch and hold it there. Hold the launch button to charge, and release inside the gauge's gold zone for a +300 Skill Shot and +5 seconds of Ball Saver! Every bumper hit — and every lane and target — lights one more letter of C-A-R-R-O-T; light them all to start Carrot Rush: 20 seconds of triple bumper scores. Spell CARROT again during the Rush for Multiball (all scores doubled, and the ramp pays a +500 Jackpot)! Riding the right ramp pays +150 and hands the ball back to the LEFT flipper. The triangular slingshots above the flippers kick the ball sideways for +20. A drain within 10 seconds of a launch (plus a 2-second grace after the lamp stops) is rescued once by the Ball Saver while the SHOOT AGAIN lamp between the flippers is lit — starting a Rush lights it again. Bumpers score 80, targets 150 (all three earns a 500 bonus), passing a lane 50. When a ball is lost, its rushes, ramp rides and bumper hits are counted up as a bonus. When the game ends, every 200 points returns 1 coin (up to 50).",
         "左フリッパー": "Left flipper",
         "右フリッパー": "Right flipper",
         "発射": "Launch",
@@ -4904,7 +4939,7 @@
          machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pinPlays: 0, pinBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
+      function emptyMini() { return { range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pachiShots: 0, pachiBig: 0, pachiBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
       /* にんじんポーカー's personal record (2026-12-03, synced
          from the main build's poker_stats; versus rework the
          same day; Hold'em rework 2026-12-04): matches played,
@@ -4966,9 +5001,16 @@
              from the main build) is simply dropped here —
              nothing reads it any more. */
           delete m.samurai;
+          /* A retired にんじんピンボール record left in an old
+             save (the game was replaced by にんじんパチンコ,
+             2026-12-04, synced from the main build) is dropped
+             the same way — the pinball record is discarded,
+             and the pachinko record starts fresh beside it. */
+          delete m.pinPlays;
+          delete m.pinBest;
           if (typeof m.range !== "number") m.range = null;
           if (typeof m.monster !== "number") m.monster = null;
-          ["slotPlays", "slotBest", "slotFree", "pinPlays", "pinBest", "slotPot"].forEach(function (k) {
+          ["slotPlays", "slotBest", "slotFree", "pachiShots", "pachiBig", "pachiBest", "slotPot"].forEach(function (k) {
             if (typeof m[k] !== "number" || !(m[k] >= 0)) m[k] = 0;
           });
           if (typeof m.slotPotDoubled !== "boolean") m.slotPotDoubled = false;
@@ -10405,22 +10447,18 @@
         $("rng-title").textContent = T("ゴールデンアロー射的");
         $("mon-title").textContent = T("モンスター大量発生");
         $("slt-title").textContent = T("にんじんスロット");
-        $("pin-title").textContent = T("にんじんピンボール");
-        ["rng-quit", "mon-quit", "slt-quit", "pin-quit"].forEach(function (id) {
+        $("pch-title").textContent = T("にんじんパチンコ");
+        ["rng-quit", "mon-quit", "slt-quit", "pch-quit"].forEach(function (id) {
           var q = $(id); if (q) { q.textContent = T("やめる"); q.setAttribute("aria-label", T("ミニゲームにもどる")); }
         });
-        [["rng-help", "ゴールデンアロー射的"], ["mon-help", "モンスター大量発生"], ["slt-help", "にんじんスロット"], ["pin-help", "にんじんピンボール"]].forEach(function (pair) {
+        [["rng-help", "ゴールデンアロー射的"], ["mon-help", "モンスター大量発生"], ["slt-help", "にんじんスロット"], ["pch-help", "にんじんパチンコ"]].forEach(function (pair) {
           var hb = $(pair[0]); if (hb) hb.setAttribute("aria-label", T("{name}の遊び方", { name: T(pair[1]) }));
         });
-        $("pin-flip-l").textContent = T("左フリッパー");
-        $("pin-flip-r").textContent = T("右フリッパー");
-        $("pin-launch-label").textContent = T("発射");
-        $("pin-launch").setAttribute("aria-label", T("ボールを発射（長押しで力をためる）"));
-        $("pin-launch-pill").textContent = T("長押しで発射！");
-        $("pin-hint-title").textContent = T("ピンボールは縦画面だともっと大きく遊べるよ！");
-        $("pin-hint-sub").textContent = T("端末を縦に持ち替えてみてね。このまま横画面でも遊べるよ。");
-        $("pin-hint-close").textContent = T("とじる");
-        $("pin-hint-close").setAttribute("aria-label", T("縦画面のおすすめを表示しない"));
+        $("pch-finish").textContent = T("おわる");
+        $("pch-finish").setAttribute("aria-label", T("パチンコを終わって精算する"));
+        $("pch-launch").setAttribute("aria-label", T("玉を発射（長押しで力をためる）"));
+        $("pch-noballs").textContent = T("玉が買えません。「おわる」で精算しよう");
+        $("pch-fever-label").textContent = T("大当たり！");
         document.querySelectorAll(".rng-btn[data-rng='jump']").forEach(function (b) { b.textContent = T("ジャンプ"); b.setAttribute("aria-label", T("ジャンプ（長押しで高く跳ぶ）")); });
         document.querySelectorAll(".rng-btn[data-rng='bow']").forEach(function (b) { b.textContent = T("弓"); b.setAttribute("aria-label", T("弓（長押しでチャージ、離して発射）")); });
         document.querySelectorAll(".rng-btn[data-mon='left']").forEach(function (b) { b.setAttribute("aria-label", T("左へ移動")); });
@@ -11837,12 +11875,15 @@
          two free skill games with ranking boards
          (ゴールデンアロー射的 and モンスター大量発生, both on
          points) and three coin machines
-         (にんじんスロット / にんじんピンボール / にんじんポーカー)
+         (にんじんスロット / にんじんパチンコ / にんじんポーカー)
          that spend the slot's coin wallet. (A sixth game, the
          さむらいラビット reaction duel, was retired on the
          user's word, 2026-12-04: its card, screen, help,
          records handling and board are gone; any samurai
-         record left in a save is simply never read again.)
+         record left in a save is simply never read again.
+          にんじんピンボール was likewise replaced by
+          にんじんパチンコ on 2026-12-04 (synced from the main
+          build): its record is discarded in migrateWalletMini.)
          Records live in the slot's
          progress (progress.mini / progress.wallet), so they
          persist and switch with the save data exactly like
@@ -11851,7 +11892,7 @@
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
-        { id: "pinball", img: "assets/4007e0e4a9cfae49.png", nameKey: "にんじんピンボール", descKey: "1プレイ10コイン、ボール3球！ バンパー・レーン・ターゲットでCARROTを点灯させて「にんじんラッシュ」を狙おう。スコア200点ごとに1コイン戻ってくる（最大50コイン）。" },
+      { id: "pachinko", img: "assets/41bacb60d5dda223.webp", nameKey: "にんじんパチンコ", descKey: "1コインで玉1発！ 長押しで力をためて発射、釘の間を落として入賞口を狙おう。中央のチューリップで大当たりフィーバー！" },
         { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ホールデム対決！ 手札2枚＋共通3枚で彼女と役勝負。賭け金は1ハンド合計50枚まで、勝てばポット獲得。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
@@ -11907,8 +11948,8 @@
              doubled flag, banked free spins and a spin in
              flight are the player's money and survive (the
              dialog says so via the note);
-           pinball: plays and best score (a game in progress
-             is untouched);
+           pachinko: total shots, big wins and biggest
+             payout (a session in progress is untouched);
            poker: matches, the win / draw / loss tally, the
              wagered / returned totals, the best hand won with,
              the biggest win and the per-category counts — a
@@ -11918,7 +11959,7 @@
          they are untouched by construction. opts.onDone lets
          a screen drop local result state that mirrors the
          erased record and re-render. */
-      var MINI_RESET_OV = { range: "ov-mini-range", monster: "ov-mini-monster", slot: "ov-mini-slot", pinball: "ov-mini-pinball", poker: "ov-mini-poker" };
+      var MINI_RESET_OV = { range: "ov-mini-range", monster: "ov-mini-monster", slot: "ov-mini-slot", pachinko: "ov-mini-pachinko", poker: "ov-mini-poker" };
       function miniGameNameOf(id) {
         for (var i = 0; i < MINI_GAMES.length; i++) if (MINI_GAMES[i].id === id) return T(MINI_GAMES[i].nameKey);
         return id;
@@ -11936,7 +11977,7 @@
         if (game === "range") m.range = null;
         else if (game === "monster") m.monster = null;
         else if (game === "slot") { m.slotPlays = 0; m.slotBest = 0; }
-        else if (game === "pinball") { m.pinPlays = 0; m.pinBest = 0; }
+        else if (game === "pachinko") { m.pachiShots = 0; m.pachiBig = 0; m.pachiBest = 0; }
         else if (game === "poker") {
           var keep = m.poker && typeof m.poker === "object" && !Array.isArray(m.poker) ? m.poker.pending : null;
           m.poker = emptyPokerStats();
@@ -11996,10 +12037,10 @@
             '<p class="mh-sub">' + escHtml(T("コンボのルール：矢が何にも当たらずに消えるとコンボは途切れます。当て続けてコンボを伸ばそう。")) + "</p>";
         }
         if (game === "slot") {
-          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。")) + "</p>";
+          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。かけら（クリスタルのかけら）はワイルドで、どの絵柄の代わりにもなります。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。")) + "</p>";
         }
-        if (game === "pinball") {
-          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ボール3球、1プレイ10コイン。画面の左半分タップで左フリッパー、右半分で右フリッパー、盤面上部のタップで台を叩く「ナッジ」（叩きすぎるとチルトでフリッパーが止まります）。フリッパーを上げたままにすると、ボールを受け止めて溜められます。発射は長押しで力をため、ゲージの金色ゾーン（点滅）で離すとスキルショット＆セーバー+5秒！ スキルショットは球の番号×300点（1球目300／2球目600／3球目900）。3球目が20秒未満で落ちてスコアが低いと、1回だけ「ラストチャンス」で再発射できます。 バンパーに当てるたびに、レーンとターゲットでも C・A・R・R・O・T が1文字ずつ点いていき、全部点けると「にんじんラッシュ」20秒（バンパー得点3倍）。ラッシュ中にもう一度CARROTを完成させるとマルチボール（得点2倍、ランプでジャックポット+500点）！ 右のランプを通ると+150点で、ボールは左フリッパーに戻ってきます。フリッパーの上の三角スリングショットは、当たると横に弾いて+20点。発射後10秒（消えてから2秒の猶予つき）の落下は、フリッパー間のSHOOT AGAINランプが点いている間、ボールセーバーが1回だけ救ってくれます（ラッシュ開始で再点灯）。バンパー80点、ターゲット150点（3つ全部でボーナス500点）、レーン通過50点。ボールを失うと、そのボールのラッシュ・ランプ・バンパーの回数がボーナスとして順に加算されます。終わるとスコア200点ごとに1コイン戻ってきます（最大50コイン）。")) + "</p>";
+        if (game === "pachinko") {
+          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("1コインで玉1発。発射ボタンを長押しで力をため、離すとその強さで玉が右のレーンを上がって盤面に入ります。弱すぎるとレーンを落ちて失敗、強さの打ち分けが腕の見せどころ。玉は釘に当たって落ちていき、下の入賞口に入ると書かれた数のコインが戻ります（口によって1〜2枚）。中央のチューリップに入ると大当たり！ 7秒間のフィーバーで、玉が無料で自動発射され、入賞の払い戻しが全部2倍になります（フィーバー中のチューリップは10枚）。所持コインが尽きたら「おわる」で精算。記録は総発射数・大当たり回数・最高払い戻しだけの個人記録です。")) + "</p>";
         }
         if (game === "training") {
           /* The training ground's how-to (2026-12-04, synced
@@ -12018,8 +12059,8 @@
             ranks += '<li><span class="n">' + (10 - r) + '.</span><span>' + escHtml(pkHandName(r)) + "</span>" +
               '<span class="pkr-minicards" role="img" aria-label="' + escHtml(exLabel) + '">' + exCards.map(pkrMiniCardHtml).join("") + "</span></li>";
           }
-          return '<p class="mh-lead">' + escHtml(T("ホールデム対決！ 彼女と、手札2枚＋共通カード3枚で役勝負。賭け金は1ハンド合計50枚まで。")) + "</p>" +
-            '<p class="mh-sub">' + escHtml(T("あなたと彼女に手札が2枚ずつ配られ、場の共通カード3枚は裏向き。ベットすると共通カードが1枚ずつ開いていきます。各ラウンドで選べるのは、チェック（様子見）／コール（彼女の賭けに合わせる）／レイズ（チップ1・5・10・25・50枚を上乗せ）／フォールド（降りて、投じた分を失う）。彼女も手の強さを読んで、コール・レイズ・フォールドを判断してきます。3枚開いたら対決：手札2枚＋共通3枚の役で比べ、同点ならキッカー（役を作るカードの強さ）まで比べます。勝てばポット（2人の賭け金の合計）を全部獲得、引き分けは投じた分が戻ります。")) + "</p>" +
+          return '<p class="mh-lead">' + escHtml(T("ホールデム対決！ 彼女と、手札2枚＋共通カード3枚で役勝負。参加料（アンティ）10枚ずつでポットは20枚から。賭け金は1ハンド合計50枚まで（アンティ込み）。")) + "</p>" +
+            '<p class="mh-sub">' + escHtml(T("ハンド開始時に、あなたと彼女が参加料（アンティ）10枚ずつをポットに入れます（彼女の分はハウス持ち）。あなたと彼女に手札が2枚ずつ配られ、場の共通カード3枚は裏向き。ベットすると共通カードが1枚ずつ開いていきます。各ラウンドで選べるのは、チェック（様子見）／コール（彼女の賭けに合わせる）／レイズ（チップ1・5・10・25・50枚を上乗せ）／フォールド（降りて、投じた分を失う）。彼女も手の強さを読んで、コール・レイズ・フォールドを判断してきます。3枚開いたら対決：手札2枚＋共通3枚の役で比べ、同点ならキッカー（役を作るカードの強さ）まで比べます。勝てばポット（2人の賭け金の合計）を全部獲得、引き分けは投じた分が戻ります。")) + "</p>" +
             '<p class="mh-head">' + escHtml(T("役の強さ（強い順）")) + "</p>" +
             '<ol class="mh-ranks">' + ranks + "</ol>";
         }
@@ -12064,14 +12105,15 @@
           if (!(ps.hands > 0)) return T("まだ遊んでいません");
           return T("{w}勝 {l}敗 {d}分 ・ 最大勝利 {m} コイン", { w: fmtNum(ps.wins), l: fmtNum(ps.losses), d: fmtNum(ps.draws), m: fmtNum(ps.maxWin.payout) });
         }
-        return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
+        if (g.id === "pachinko") return m.pachiShots > 0 ? T("総発射 {n}発 ・ 大当たり {m}回 ・ 最高払い戻し {k} コイン", { n: fmtNum(m.pachiShots), m: fmtNum(m.pachiBig), k: fmtNum(m.pachiBest) }) : T("まだ遊んでいません");
+        return T("まだ遊んでいません");
       }
       function openMiniMenu() {
         renderMiniMenu();
         showScreen("mini");
       }
       function renderMiniMenu() {
-        $("mini-lead").textContent = T("短い勝負で記録を競おう。スロット・ピンボール・ポーカーは所持コインで遊べます。");
+        $("mini-lead").textContent = T("短い勝負で記録を競おう。スロット・パチンコ・ポーカーは所持コインで遊べます。");
         $("mini-wallet").innerHTML = '<img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) }));
         /* The boards' entrance (2026-12-02, synced from the
            main build): one ランキング button for both boarded
@@ -12122,7 +12164,7 @@
          as-is: 今週／通算 toggle, threshold medals and this
          device's own rank included, with the challenge
          button walking straight into the game. The slot
-         machine and pinball keep no boards, so they are not
+         machine and pachinko keep no boards, so they are not
          listed here. */
       var miniRankLeaders = null;
       function openMiniRanking() {
@@ -12185,14 +12227,14 @@
         if (id === "range") openRange();
         else if (id === "monster") openMonster();
         else if (id === "slot") openSlot();
-        else if (id === "pinball") openPinball();
+        else if (id === "pachinko") openPachinko();
         else if (id === "poker") openPoker();
       }
       function exitMiniToMenu() {
         closeRange();
         closeMonster();
         closeSlot();
-        closePinball();
+        closePachinko();
         closePoker();
         openMiniMenu();
       }
@@ -13314,7 +13356,7 @@
         }
       }
       function openRange() {
-        closeMonster(); closeSlot(); closePinball(); closePoker();
+        closeMonster(); closeSlot(); closePachinko(); closePoker();
         rng = { phase: "intro", raf: 0, lastTs: 0, sim: rngFreshSim(), input: { jump: false, bow: false }, savedBest: null };
         rngLoadImages();
         $("ov-mini-range").classList.remove("hidden");
@@ -14075,7 +14117,7 @@
         }
       }
       function openMonster() {
-        closeRange(); closeSlot(); closePinball(); closePoker();
+        closeRange(); closeSlot(); closePachinko(); closePoker();
         mon = { phase: "intro", raf: 0, lastTs: 0, sim: monFreshSim(), input: { left: false, right: false, jump: false, bow: false }, savedBest: null };
         monLoadImages();
         $("ov-mini-monster").classList.remove("hidden");
@@ -14321,8 +14363,8 @@
       var SLOT_COINS_PER_LINE = 2;
       var SLOT_LINE_SETS = { 1: [1], 3: [0, 1, 2], 5: [0, 1, 2, 3, 4] };
       var SLOT_PAYOUTS = { shard: 300, star: 110, coin: 55, heart: 40, slime: 30, carrot: 12 };
-      var SLOT_PAIR_PAY = 5;
-      var SLOT_PAIR_KINDS = { star: true, shard: true };
+      /* No pair payouts any more (wild pass, 2026-12-04): the
+         shard is a WILD — see sltPrice. */
       /* the five paylines as (row, reel) triples */
       var SLOT_LINES = [
         [[0, 0], [0, 1], [0, 2]],
@@ -14333,17 +14375,17 @@
       ];
       /* One physical strip, the same on all three reels (each
          reel starts at its own offset) — the main build's
-         strip exactly: carrot 14, coin 7, heart 4, slime 4,
-         star 2, shard 2 over 33 stops. Polish pass (synced
-         from the main build, 2026-12-02): carrot ×3 rose
-         9 → 12 so the commonest win beats the bet; two carrot
-         stops became a coin and a slime and the mid prizes
-         were trimmed to pay for it (coin 70 → 55, heart
-         50 → 40, slime 40 → 30; star 110 and shard 300
-         unchanged), and the re-enumeration over every stop
+         strip exactly: carrot 16, coin 6, heart 8, slime 10,
+         star 4, shard 1 over 45 stops. Wild pass (synced from
+         the main build, 2026-12-04): the shard became a WILD
+         and the star / shard pair payouts were retired; a wild
+         on the old 33-stop strip would have returned ≈156%, so
+         the strip grew to 45 stops and the shard went down to
+         a single stop — the exact enumeration over every stop
          combination and line, the free-spin chain included,
-         lands on the same 88.09% return. */
-      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "coin", "slime", "carrot", "star", "carrot", "coin", "carrot", "heart", "carrot", "shard", "carrot", "coin", "slime", "slime", "carrot", "heart", "carrot", "coin", "carrot", "star", "carrot", "slime", "carrot", "coin", "carrot", "heart", "carrot", "shard", "coin"];
+         lands on ≈88.19% return, the same ≈88% as before.
+         Paytable amounts are unchanged. */
+      var SLOT_STRIP = ["carrot", "coin", "carrot", "heart", "slime", "carrot", "star", "carrot", "coin", "slime", "carrot", "heart", "carrot", "slime", "coin", "carrot", "heart", "slime", "carrot", "star", "carrot", "slime", "carrot", "shard", "carrot", "heart", "slime", "carrot", "coin", "heart", "carrot", "slime", "star", "carrot", "slime", "coin", "carrot", "heart", "slime", "heart", "star", "carrot", "slime", "heart", "coin"];
       var SLOT_SYMBOLS = {
         carrot: { img: "assets/62d83c3c8bd31b24.png", labelKey: "にんじん" },
         slime: { img: "assets/36bf98feaaf408d3.png", labelKey: "スライム" },
@@ -14379,38 +14421,37 @@
       function sltRowOf(reel, idx) { return [sltSym(reel, idx - 1), sltSym(reel, idx), sltSym(reel, idx + 1)]; }
       /* The price of a stopped grid (grid[reel][row]) over the
          ACTIVE lines only (P0 pass, synced from the main
-         build): each active line pays independently — three
-         of a kind at the table, or a paid pair (star / shard
-         only) wherever the two sit on the line. Lines the bet
-         did not buy are not priced at all. The jackpot is the
-         MIDDLE line's three shards, which ALSO pays its 300
-         like any line. */
+         build): each active line pays independently. Wild pass
+         (2026-12-04, synced from the main build): the shard is
+         WILD — it stands in for any symbol, so a line pays the
+         three-of-a-kind prize of its non-shard symbol when
+         every non-shard cell matches (one shard + a pair, or
+         two shards + any single symbol, both complete the
+         triple); three shards pay the shard prize itself. The
+         old exact-pair prizes (star / shard pairs paying 5)
+         are gone. Lines the bet did not buy are not priced at
+         all. The jackpot is the MIDDLE line's three shards,
+         which ALSO pays its 300 like any line. */
       function sltPrice(grid, activeLines) {
         var total = 0;
         var winLines = [];
         SLOT_LINES.forEach(function (cells, li) {
           if (activeLines && activeLines.indexOf(li) < 0) return;
           var kinds = cells.map(function (c) { return grid[c[1]][c[0]]; });
-          var a = kinds[0], b = kinds[1], cc = kinds[2];
-          if (a === b && b === cc) {
-            total += SLOT_PAYOUTS[a];
-            winLines.push(li);
-          } else if (SLOT_PAIR_KINDS[a] && (a === b || a === cc)) {
-            total += SLOT_PAIR_PAY;
-            winLines.push(li);
-          } else if (SLOT_PAIR_KINDS[b] && b === cc) {
-            total += SLOT_PAIR_PAY;
-            winLines.push(li);
-          }
+          var nonWild = kinds.filter(function (k) { return k !== "shard"; });
+          var linePay = 0;
+          if (nonWild.length === 0) linePay = SLOT_PAYOUTS.shard;
+          else if (nonWild.every(function (k) { return k === nonWild[0]; })) linePay = SLOT_PAYOUTS[nonWild[0]] || 0;
+          if (linePay > 0) { total += linePay; winLines.push(li); }
         });
         var jackpot = grid[0][1] === "shard" && grid[1][1] === "shard" && grid[2][1] === "shard";
         return { total: total, winLines: winLines, jackpot: jackpot };
       }
       /* リーチ: with two reels stopped, could the third still
          complete a line? Any line whose two stopped symbols
-         agree (and whose third cell is on the spinning reel)
-         qualifies — the same pair that pays 5, or two of a
-         three-of-a-kind. */
+         agree — or where either is a shard, the wild keeping
+         the line alive (wild pass, 2026-12-04) — qualifies,
+         as long as its third cell is on the spinning reel. */
       function sltReachCheck(stoppedIdx, activeLines) {
         for (var li = 0; li < SLOT_LINES.length; li++) {
           /* A reach only counts on a line the bet bought
@@ -14426,7 +14467,7 @@
               stoppedKinds.push(sltRowOf(reel, stoppedIdx[reel])[row]);
             } else spinningReel = reel;
           }
-          if (spinningReel >= 0 && stoppedKinds.length === 2 && stoppedKinds[0] === stoppedKinds[1]) return true;
+          if (spinningReel >= 0 && stoppedKinds.length === 2 && (stoppedKinds[0] === stoppedKinds[1] || stoppedKinds[0] === "shard" || stoppedKinds[1] === "shard")) return true;
         }
         return false;
       }
@@ -14453,7 +14494,7 @@
         slt.spinTimers = [null, null, null];
       }
       function openSlot() {
-        closeRange(); closeMonster(); closePinball(); closePoker();
+        closeRange(); closeMonster(); closePachinko(); closePoker();
         slt = { phase: "ready", idx: [0, 11, 22], state: ["idle", "idle", "idle"], timers: [], autoTimers: [], spinTimers: [null, null, null], stopped: 0, token: null, outcome: null, failure: null, reach: false, winLines: [], freeSpin: false, counted: false, pendingPrice: null, pendingOutcome: null, leverPull: false, leverSnapping: false, shaking: [false, false, false], overshoot: [false, false, false], betLines: 5, spinLines: SLOT_LINE_SETS[5], spinDouble: false, showStrip: false };
         $("ov-mini-slot").classList.remove("hidden");
         sltRender();
@@ -14605,13 +14646,13 @@
             return '<button type="button" class="slt-bet-btn' + (slt.betLines === n ? " on" : "") + '" data-slt-bet="' + n + '" aria-pressed="' + (slt.betLines === n ? "true" : "false") + '"' + (slt.phase === "spinning" ? " disabled" : "") + ">" + escHtml(T("{n}ライン", { n: n })) + "</button>";
           }).join("") +
           '<span class="slt-bet-note">' + escHtml(betNote) + "</span></div>";
-        /* The reel-strip panel (P0 pass): the whole 33-stop
+        /* The reel-strip panel (P0 pass): the whole 45-stop
            strip, shared by all three reels, with each reel's
            current centre stop marked — the machine shows its
            working. */
         var stripHtml = '<div class="slt-strip-wrap"><button type="button" class="btn slt-strip-toggle" id="slt-strip-toggle" aria-expanded="' + (slt.showStrip ? "true" : "false") + '">' + escHtml(slt.showStrip ? T("リール図をとじる") : T("リール図を見る")) + "</button>";
         if (slt.showStrip) {
-          stripHtml += '<p class="slt-strip-note">' + escHtml(T("3つのリールは全てこの33コマの並びです。色つきのコマは各リールの現在の中央です。")) + '</p><div class="slt-strip-grid">' +
+          stripHtml += '<p class="slt-strip-note">' + escHtml(T("3つのリールは全てこの45コマの並びです。色つきのコマは各リールの現在の中央です。")) + '</p><div class="slt-strip-grid">' +
             SLOT_STRIP.map(function (k, i) {
               var onReels = [];
               for (var r2 = 0; r2 < 3; r2++) if (slt.idx[r2] === i) onReels.push(r2 + 1);
@@ -14637,9 +14678,9 @@
           '<div class="slt-paytable"><h3>' + escHtml(T("配当表")) + '</h3><ul>' +
           '<li class="gold"><img src="assets/f38a69197fc4e14e.png" alt="" draggable="false" /><span>' + escHtml(T("中段のかけら×3（BIG BONUS）")) + "</span><b>300＋" + escHtml(T("フリースピン3回")) + "</b></li>" +
           payRows +
-          '<li><img src="assets/f520ea2503d0c871.png" alt="" draggable="false" /><span>' + escHtml(T("星・かけら 2つ揃い")) + "</span><b>" + SLOT_PAIR_PAY + "</b></li>" +
           "</ul>" +
-          '<p class="slt-pay-note">' + escHtml(T("5ライン判定（上・中・下・斜め2本）・1ラインあたり")) + "</p></div></div>";
+          '<p class="slt-pay-note">' + escHtml(T("5ライン判定（上・中・下・斜め2本）・1ラインあたり")) + "</p>" +
+          '<p class="slt-pay-note">' + escHtml(T("かけらはワイルド：どの絵柄の代わりにもなる。かけら2つ＋他1絵柄は、その絵柄の3つ揃いとして当たる。")) + "</p></div></div>";
         body.querySelectorAll("[data-slt-stop]").forEach(function (btn) {
           btn.addEventListener("click", function () { sltStopReel(Number(btn.getAttribute("data-slt-stop"))); });
         });
@@ -15018,1937 +15059,694 @@
       }
       $("slt-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
-      /* ----- にんじんピンボール (coin pinball) ----- */
-      /* The themed table (synced from the main build,
-         2026-12-02): snappier flippers with a harder strike,
-         the approved playfield sheet under a thin veil, bumper
-         faces (kinoko / slime / kinoko) that squash on a hit
-         with a pitch-climbing chime, the CARROT letters on the
-         lanes and drop targets — all six lit starts a 20-second
-         にんじんラッシュ (bumpers pay triple) — a right ramp
-         worth 150, a ball saver that covers the first 8 seconds
-         after a launch and rescues at most once per ball, a gold
-         skill-shot zone on the plunger gauge (+300), and the
-         nudge: tap the table's top to knock the cabinet, too
-         often and the table TILTS (flippers dead until the next
-         serve). Physics runs at a fixed 240Hz substep so the
-         ball behaves the same at any refresh rate. Money moves
-         through the shell's wallet token, exactly like the
-         slot machine.
-         Feel pass (synced from the main build, 2026-12-02):
-         gravity 1250 → 1900 and the speed cap 1500 → 2000 so
-         the ball falls fast and heavy; walls / posts bounce
-         harder and bumpers kick at a 680 floor; flippers swing
-         up in ~32ms with a 920 strike floor and the plunger is
-         stronger to match. The saver no longer re-arms on the
-         ramp (the +150 is the ramp's whole reward), its clock
-         runs only while the ball is actually in play, and a
-         rescued ball's relaunch is not covered again. The
-         skill-shot zone halved to 0.64–0.72, the ramp mouth's
-         capture radius shrank 20 → 14 and a guard peg stands
-         left-below the mouth, so entry takes an aim. Bumper
-         hits shake the cabinet a touch, their hit rings spread
-         wider, and score popups scale with the prize.
-         Launch-clarity + portrait-hint pass (synced from the
-         main build, 2026-12-02): the launch button wears the
-         flippers' full-strength red and is never disabled;
-         before a game's first launch it reads 「長押しで発射！」
-         with a matching pill by the plunger lane; while held,
-         the plunger pulls down, the gauge shows a percentage
-         and the button reads 「離して発射！」 over a gold power
-         strip. Opening the table in landscape also shows a
-         one-time portrait hint card, dismissed for good on
-         this device only (PB_PORTRAIT_HINT_KEY).
-         Design-research pass (synced from the main build,
-         2026-12-02, against the popular-pinball research
-         report): gravity re-measured (a top-to-flipper fall
-         takes ~0.95s); a HELD flipper cradles the ball
-         (near-zero bounce, no trampoline) while a swing still
-         strikes at the 920 floor; the flipper gap narrowed
-         ~10%; the ramp crosses the table and returns the ball
-         to the OPPOSITE (left) flipper's inlane; slingshot
-         kickers above each flipper; bumper hits advance the
-         CARROT word too, one fixture always pulses as "shoot
-         here next", and the HUD carries a one-line objective;
-         the saver is real-table spec — 10s from a launch plus
-         a 2s grace, a flashing SHOOT AGAIN lamp between the
-         flippers, relit only by a CARROT RUSH start, and a
-         skill shot adds +5s; completing CARROT again during
-         a rush starts 2-ball multiball (all scores ×2, the
-         ramp pays a +500 jackpot, the first drain ends it);
-         a drained ball's rushes / ramps / bumper hits are
-         counted up as its end-of-ball bonus; bumper and
-         sling hits vibrate the device briefly where
-         supported.
-         Video pass (synced from the main build, 2026-12-03,
-         from the user's own play video):
-         - The HUD's two lines are pinned fixed-slot rows
-           (see the .pin-hud / .pin-letters CSS): they used to
-           re-centre on every value change and the score line
-           visibly slid over the CARROT line.
-         - Rail friction is tangential-only and near-zero now
-           (see pbCollideSeg): the old whole-velocity
-           ×0.995-per-contact drag compounded at 240Hz × 2
-           passes and made the ball crawl around the outer
-           wall. A low-speed insurance push (see the ball
-           step) keeps a crawling ball moving — never in the
-           plunger lane, never while cradled.
-         - The flipper strike is stronger (swing speed in
-           pbStepFlipper, outgoing floor in pbCollideFlipper):
-           a centre hit now returns the ball to the upper
-           field. The cradle is untouched — a held flipper is
-           still a dead surface.
-         Flipper-roll pass (synced from the main build,
-         2026-12-03, the user's "stuck to the flipper"
-         report): the near-dead flipper surface used to grip
-         the ball's slide so hard (45% of tangential velocity
-         per contact, ~240 contacts a second) that a ball
-         landing on a still flipper froze where it touched —
-         the ペタッと張り付き look. A still flipper now keeps
-         only a whisper of rolling resistance: the ball keeps
-         its tangential speed, gravity pulls it along the
-         bat's slope (down a resting flipper toward the tip
-         and the drain, up a held flipper back into the
-         heel), and only the small normal bounce stays small.
-         The strike (1120 floor) and the cradle's no-bounce
-         rule are unchanged. The slingshots moved up and out
-         a touch to open the midfield, their kick now fires
-         up-and-inward toward the bumpers instead of across,
-         and a guide rail (PB_GUIDES) runs from each
-         slingshot's bottom edge down to its flipper's heel,
-         so the corner under a slingshot funnels onto the bat
-         instead of pocketing the ball. The rest audit that
-         came with the pass found one more trap the rolling
-         exposed: a slow ball dribbling off a bat could
-         balance on the two flipper tips (a saddle — the
-         full-width tip caps left a ~15px hole for an 18px
-         ball). The tips' collision caps now taper (see
-         pbCollideFlipper) so a dribbling ball slips through
-         and drains, the cradle test no longer counts a tip
-         contact as a cradle, and the anti-stuck clock decays
-         instead of resetting so the low-speed assist's own
-         push can no longer disarm the pop (see
-         pbUpdateBall). Every other static surface was
-         re-audited for a flat or a pocket a ball could rest
-         on forever outside the low-speed assist's reach:
-         apart from the cradle there is none — slopes all
-         shed, posts and bumpers are round, the sling corners
-         flow onto the bats, and the anti-stuck pop still
-         guards the plunger lane — no rest spot survives
-         outside the cradle.
-         Result / circling pass (synced from the main build,
-         2026-12-03, the user's report from the published
-         build): the result phase no longer renders the
-         flipper / launch row — the result panel's もう一度
-         プレイ is the only play-again on screen (the row's
-         centre button read as a second one). And a ball that
-         keeps MOVING inside one small neighbourhood —
-         circling a post on the low-speed push's own energy,
-         or dancing in the ramp-mouth / guard-peg /
-         slingshot-apex pocket — is now caught by a
-         region-dwell watchdog in pbUpdateBall (55px anchor,
-         7s, downward breakout shove; cradles exempt), since
-         the anti-stuck pop only ever sees a resting ball.
-         pinFinish also clears the ball array outright, so
-         the result screen always shows an empty table.
-         Scores, refunds, saver, rush and multiball rules
-         unchanged. */
-      /* Device-local flag for the landscape-open portrait
-         hint: set once the player closes the hint, so it never
-         shows again on this device. Like the locale and the
-         pad layout it lives in localStorage under its own key
-         — never in a save slot or the transfer code. (Same key
-         as the main build: rabbit-archer-pinball-portrait-hint-v1.) */
-      var PB_PORTRAIT_HINT_KEY = "rabbit-archer-pinball-portrait-hint-v1";
-      /* Gravity, re-measured for the design-research pass
-         (synced from the main build, 2026-12-02): with the
-         engine's own 240Hz semi-implicit integration and zero
-         air drag, a ball dropped under the top arc reaches the
-         flippers in ~0.95s at this gravity — inside the
-         report's 0.9–1.2s window (the feel pass's 1900 measured
-         only ~0.74s, fast but breathless). The plunger and
-         flipper strike ranges are scaled to this gravity. */
-      var PB_W = 400, PB_H = 640, PB_BALL_R = 9, PB_GRAV = 1150, PB_MAXV = 2000, PB_FEE = 10;
-      var PB_SERVE_X = 375, PB_SERVE_Y = 617;
-      var PB_WALLS = (function () {
-        var segs = [];
-        var cx = 200, cy = 208, r = 192, steps = 16;
-        for (var i = 0; i < steps; i++) {
-          var a0 = (Math.PI * i) / steps, a1 = (Math.PI * (i + 1)) / steps;
-          segs.push({ ax: cx + r * Math.cos(a0), ay: cy - r * Math.sin(a0), bx: cx + r * Math.cos(a1), by: cy - r * Math.sin(a1) });
-        }
-        segs.push(
-          { ax: 392, ay: 208, bx: 392, by: 626 },
-          { ax: 8, ay: 208, bx: 8, by: 500 },
-          { ax: 8, ay: 500, bx: 120, by: 588 },
-          { ax: 358, ay: 500, bx: 280, by: 588 },
-          { ax: 358, ay: 140, bx: 358, by: 500 },
-          { ax: 356, ay: 626, bx: 394, by: 626 }
-        );
-        return segs;
+      /* ----- にんじんパチンコ (coin pachinko) ----- */
+      /* The fourth mini-game (2026-12-04, synced from the main
+         build — it REPLACED にんじんピンボール at the user's
+         call: "ピンボールは1円パチンコみたいにしようか"): a
+         1-coin pachinko machine. One coin buys one ball; the
+         launch button is held to charge power and released to
+         fire the ball up the right-hand lane and over the top
+         arc into a field of static pins (pin collisions only —
+         balls never collide with each other, and several can
+         be on the board at once). Along the bottom sit nine
+         cups paying 1/2/1/1/—/1/1/2/1 coins; the narrow centre
+         cup is the TULIP — dropping a ball in it starts a
+         7-second FEVER (fanfare, flashing frame lights): balls
+         launch free every 0.65s and every payout doubles (the
+         tulip then pays a flat 10 instead of retriggering).
+         The board geometry and physics are the main build's
+         exactly (tuned there by Monte Carlo simulation of
+         these constants: at skilled launch power the cups
+         return ≈0.62 per ball and the tulip lands ≈1.9% of
+         balls, for a whole-machine return of ≈88–89%).
+         The board's face is the retired pinball table's
+         playfield art, reused as this machine's face (the main
+         build does the same). The pinball record is gone with
+         the game (see migrateWalletMini); like the slot
+         machine this machine keeps NO ranking board — its
+         record is the per-slot personal stat (total shots /
+         big wins / biggest single payout), resettable like
+         the others.
+         Money flow (the distribution mirror of the main
+         build's startPachinkoSession / settlePachinkoSession):
+         a session runs on a computed balance — the wallet at
+         the start, minus paid shots, plus payouts — and the
+         real wallet and record move in chunks: a silent
+         checkpoint banks the unsettled chunk every 10 paid
+         shots or 40 payout coins, and おわる (or leaving the
+         machine mid-session) banks the final chunk, each bank
+         landing in the same save write as the record it
+         belongs to. A failed save applies nothing: the chunk
+         stays unsettled and is re-banked at the next
+         checkpoint or the retry on the result panel. */
+      var PC_W = 400, PC_H = 640, PC_BALL_R = 7, PC_GRAV = 1050, PC_MAXV = 1700;
+      var PC_LAUNCH_X = 373, PC_LAUNCH_Y = 612;
+      var PC_FEVER_SECONDS = 7, PC_FEVER_INTERVAL = 0.65, PC_FEVER_TULIP_PAY = 10;
+      var PC_CHECKPOINT_SHOTS = 10, PC_CHECKPOINT_PAYOUT = 40;
+      /* The nine cups: openings along the bottom, values per
+         cup, the centre one the tulip (value -1 marks it). */
+      var PC_POCKETS = (function () {
+        var values = [1, 2, 1, 1, -1, 1, 1, 2, 1];
+        var x0 = 14, cellW = (352 - 14) / 9;
+        return values.map(function (value, i) {
+          var cx = x0 + cellW * (i + 0.5);
+          var open = value === -1 ? 16 : 20;
+          return { cx: cx, x0: cx - open / 2, x1: cx + open / 2, value: value, tulip: value === -1 };
+        });
       })();
-      /* Static posts: the slope ends by the flippers, the two
-         pegs that divide the three rollover lanes up top, and
-         (feel pass) a guard peg just left-below the ramp mouth:
-         it narrows the mouth's approach corridor, so a ball
-         merely falling down the right side no longer drops in
-         by itself — it has to be aimed past the peg. */
-      var PB_POSTS = [{ x: 120, y: 588, r: 7 }, { x: 280, y: 588, r: 7 }, { x: 128, y: 150, r: 5 }, { x: 212, y: 150, r: 5 }, { x: 300, y: 470, r: 6 }];
-      var PB_BUMPERS = [{ x: 105, y: 258, r: 27 }, { x: 256, y: 218, r: 27 }, { x: 180, y: 332, r: 27 }];
-      var PB_BUMPER_SCORE = 80;
-      /* Slingshots (design-research pass, synced from the
-         main build): the triangular kickers directly above
-         each flipper — universal layout grammar, and this
-         table's midfield density fix. The hypotenuse (a→c) is
-         the live face: a ball striking it is kicked at a fixed
-         speed, pays a small score, flashes and buzzes. The
-         other two sides are plain guides. Vertices: a = top,
-         b = bottom-outer, c = bottom-inner. Flipper-roll pass
-         (2026-12-03): both triangles shifted up 14px and out
-         8px, opening the midfield between them, and the kick
-         re-aimed up-and-inward (0.58, -0.81) — toward the
-         centre and the bumper cluster, never straight down
-         or flat across. */
-      var PB_SLINGS = [
-        { a: { x: 116, y: 494 }, b: { x: 116, y: 544 }, c: { x: 164, y: 544 }, kickX: 0.58, kickY: -0.81 },
-        { a: { x: 284, y: 494 }, b: { x: 284, y: 544 }, c: { x: 236, y: 544 }, kickX: -0.58, kickY: -0.81 }
-      ];
-      var PB_SLING_SCORE = 20;
-      var PB_SLING_KICK = 540;
-      /* Heel guides (flipper-roll pass, synced from the main
-         build): a rail from each slingshot's bottom-inner
-         corner (its c vertex) down toward the flipper's heel.
-         The corner under a slingshot used to be a dead
-         pocket — a ball dropping off the triangle's underside
-         could wedge between the sling, the slope-end post and
-         the flipper's heel and sit there. Now the guide's
-         face catches it and sheds it onto the bat near the
-         heel, and it rolls on to the tip like any other ball
-         on the flipper. The rail runs roughly parallel to a
-         RAISED flipper's ball corridor, a ball radius and
-         change clear of it the whole way: a ball rolling into
-         the cradle passes beside the rail, never wedging
-         against it, and the lower end stops short of the heel
-         so the transfer onto the bat is a short drop onto a
-         surface that sheds toward the tip — never a notch.
-         Collided dead (low restitution) so a ball settles
-         onto the guide and rolls rather than bouncing off it;
-         drawn as a rail with the walls. */
-      var PB_GUIDES = [
-        { ax: 164, ay: 544, bx: 140, by: 572 },
-        { ax: 236, ay: 544, bx: 260, by: 572 }
-      ];
-      var PB_LETTERS = ["C", "A", "R", "R", "O", "T"];
-      var PB_RUSH_SECONDS = 20;
-      var PB_RUSH_BUMPER_MULT = 3;
-      var PB_TARGETS = [{ x: 78, y: 420, r: 12 }, { x: 186, y: 436, r: 12 }, { x: 294, y: 420, r: 12 }];
-      var PB_TARGET_SCORE = 150;
-      var PB_TARGET_SET_BONUS = 500;
-      var PB_LANES = [{ x: 86, y: 150, r: 14 }, { x: 170, y: 150, r: 14 }, { x: 254, y: 150, r: 14 }];
-      var PB_LANE_SCORE = 50;
-      /* Ball saver, real-table spec (design-research pass,
-         synced from the main build): a fresh launch is
-         covered for PB_SAVER_SECONDS, and a drain is still
-         rescued for PB_SAVER_GRACE_AFTER seconds after the
-         lamp stops — the grace every modern table has and
-         players expect. Each coverage rescues at most once;
-         a rescue's re-serve does not relight it and neither
-         does the ramp — only a CARROT RUSH start relights it
-         (fresh coverage, rescue included). A skill shot
-         extends the running coverage by
-         PB_SKILL_SAVER_BONUS seconds (fresh serves only). */
-      var PB_SAVER_SECONDS = 10;
-      var PB_SAVER_GRACE_AFTER = 2;
-      var PB_SKILL_SAVER_BONUS = 5;
-      /* Skill shot: releasing the plunger with the charge
-         inside this band pays the bonus. Narrowed in the feel
-         pass (the video landed it twice in two minutes at
-         0.60–0.76). */
-      var PB_SKILL_MIN = 0.64;
-      var PB_SKILL_MAX = 0.72;
-      var PB_SKILL_SCORE = 300;
-      /* Last chance (P0 pass, synced from the main build):
-         the FINAL ball, drained inside 20 seconds of its
-         launch with the score still under 2,000, is served
-         again once — a short game should not end before it
-         starts. */
-      var PB_LAST_CHANCE_SECONDS = 20;
-      var PB_LAST_CHANCE_SCORE = 2000;
-      /* The right ramp (design-research pass, synced from
-         the main build): the ball is captured at the mouth,
-         rides the chute up the right side, ACROSS the top
-         and down the left, and drops out into the LEFT
-         flipper's inlane — a pass ramp: the safest shot on a
-         real table hands the ball to the opposite flipper,
-         aimed and deliberate, never down the middle. A shot
-         that fails to reach the mouth still rolls back down
-         the right slope to the right flipper. */
-      var PB_RAMP_MOUTH = { x: 322, y: 452 };
-      var PB_RAMP_PATH = [
-        { x: 322, y: 452 }, { x: 344, y: 372 }, { x: 350, y: 268 },
-        { x: 338, y: 178 }, { x: 298, y: 130 }, { x: 238, y: 110 },
-        { x: 162, y: 102 }, { x: 98, y: 114 }, { x: 58, y: 158 },
-        { x: 40, y: 238 }, { x: 36, y: 338 }, { x: 44, y: 428 },
-        { x: 66, y: 502 }, { x: 92, y: 546 }
-      ];
-      var PB_RAMP_SCORE = 150;
-      var PB_RAMP_JACKPOT = 500;
-      var PB_RAMP_SECONDS = 1.6;
-      /* End-of-ball bonus rates (design-research pass): what
-         each counted item pays when the drained ball's tally
-         is counted up on the table — rushes, ramp rides and
-         bumper hits. */
-      var PB_BONUS_RUSH = 300;
-      var PB_BONUS_RAMP = 100;
-      var PB_BONUS_BUMPER = 10;
-      var PB_NUDGE_WINDOW_SEC = 3;
-      var PB_NUDGE_TILT_AT = 4;
-      /* One ball in play. `rampT` is its ride progress on
-         the chute (-1 = not riding; while riding, physics is
-         suspended and the ball follows PB_RAMP_PATH). `trail`
-         is its recent positions, newest first — drawn as a
-         faint streak. A game holds one ball, or two while
-         multiball runs (design-research pass). */
-      function pbFreshBall(state) {
-        /* `anchorX/anchorY` + `dwellT` are the region-dwell
-           watchdog's state (result / circling pass, synced
-           from the main build): the anchor is the last point
-           the ball strayed far from, and dwellT is how long
-           it has stayed in that anchor's neighbourhood — a
-           ball that keeps MOVING inside one small area is
-           trapped even though it never rests. See the
-           watchdog in pbUpdateBall. */
-        return { x: PB_SERVE_X, y: PB_SERVE_Y, vx: 0, vy: 0, state: state, rampT: -1, stuckT: 0, slowT: 0, anchorX: PB_SERVE_X, anchorY: PB_SERVE_Y, dwellT: 0, trail: [] };
-      }
-      function pbFreshSim() {
-        function mkFlipper(px, leftSide) {
-          return leftSide
-            ? { px: px, py: 600, len: 54, rest: 0.55, up: -0.55, dir: -1, angle: 0.55, omega: 0 }
-            : { px: px, py: 600, len: 54, rest: Math.PI - 0.55, up: Math.PI + 0.55, dir: 1, angle: Math.PI - 0.55, omega: 0 };
+      /* Static geometry, built once: outer walls with the
+         curved lane top, the lane itself, two shed rails on
+         the right, the pin grid, the tulip guard pegs, the
+         corridor scatter pins, and the cup walls/floors.
+         Every measurement here is the main build's — the one
+         its return-rate simulation ran against. */
+      var PC_SEGS = [];
+      var PC_PINS = [];
+      (function () {
+        function seg(ax, ay, bx, by) { PC_SEGS.push({ ax: ax, ay: ay, bx: bx, by: by }); }
+        seg(10, 24, 10, 640); // left wall
+        seg(10, 24, 290, 24); // top wall
+        seg(290, 24, 340, 30); // lane-top arc
+        seg(340, 30, 372, 44);
+        seg(372, 44, 388, 70);
+        seg(388, 70, 390, 110);
+        seg(390, 110, 390, 640); // lane outer (right) wall
+        seg(356, 150, 356, 640); // lane inner wall / field right wall
+        seg(356, 186, 336, 208); // entry deflector
+        seg(356, 240, 326, 296); // shed rail
+        for (var row = 0; row < 11; row++) {
+          var y = 150 + row * 33;
+          var off = row % 2 === 0 ? 0 : 16;
+          var xMax = y < 216 ? 344 : 318;
+          for (var x = 30 + off; x <= xMax; x += 32) PC_PINS.push({ x: x, y: y, r: 3.5 });
         }
+        var tulip = PC_POCKETS[4];
+        PC_PINS.push({ x: tulip.cx, y: 532, r: 4 }); // tulip splitter
+        PC_PINS.push({ x: tulip.cx - 14, y: 560, r: 3 }); // tulip gate
+        PC_PINS.push({ x: tulip.cx + 14, y: 560, r: 3 });
+        PC_PINS.push({ x: 330, y: 330, r: 3.5 }); // corridor scatter
+        PC_PINS.push({ x: 338, y: 400, r: 3.5 });
+        PC_PINS.push({ x: 338, y: 500, r: 3.5 });
+        PC_POCKETS.forEach(function (p) {
+          seg(p.x0, 590, p.x0, 618);
+          seg(p.x1, 590, p.x1, 618);
+          seg(p.x0, 618, p.x1, 618);
+        });
+      })();
+      function pchFreshSim() {
         return {
-          balls: [pbFreshBall("serve")],
-          score: 0, ballsLeft: 3,
-          targetsDown: PB_TARGETS.map(function () { return false; }), targetsResetT: 0,
-          bumperFlash: PB_BUMPERS.map(function () { return 0; }),
-          slingFlash: PB_SLINGS.map(function () { return 0; }),
-          laneFlash: PB_LANES.map(function () { return 0; }), laneCd: PB_LANES.map(function () { return 0; }),
-          popups: [],
-          /* Flipper pivots sit 1.5px closer to centre than
-             the original 140 / 260 (design-research pass):
-             the tip-to-tip gap at rest narrows from ~27.8px
-             to ~24.8px — the ~10% centre-drain relief the
-             report prescribes, no more. */
-          left: mkFlipper(141.5, true), right: mkFlipper(258.5, false), charge: 0, over: false,
-          /* Theme-table state. `letters` is the CARROT mask
-             (lanes 0–2, targets 3–5); it persists across
-             balls of one game and resets when a rush ends.
-             `rushLetters` is the SECOND spelling tracked
-             during a rush: completing it starts multiball. */
-          letters: PB_LETTERS.map(function () { return false; }),
-          rushLetters: PB_LETTERS.map(function () { return false; }),
-          rushT: 0,
-          /* Ball saver (design-research pass): `saverT`
-             counts down from PB_SAVER_SECONDS through 0 to
-             -PB_SAVER_GRACE_AFTER; a drain is rescued while
-             saverT is above the grace floor and `saverUsed`
-             is false. `serveKind` remembers whether the
-             waiting serve is a fresh ball (saver lights at
-             launch, skill shot counts) or a saver's rescue
-             (neither). */
-          saverT: 0, saverUsed: false, serveKind: "fresh",
-          /* Multiball: live while two balls are in play —
-             all scores double and the ramp pays the
-             jackpot. `multiUsedThisRush` keeps one rush
-             from starting it twice. */
-          multi: false, multiUsedThisRush: false,
-          bumperCombo: 0, bumperComboT: 0,
-          simT: 0, nudgeTimes: [], tilt: false, shakeT: 0,
-          banner: null,
-          /* Per-ball tallies for the end-of-ball bonus
-             count-up: rushes started, ramp rides completed,
-             bumper hits — all since the current ball was
-             served fresh (a saver's rescue keeps the same
-             ball, so its tally keeps running). */
-          stats: { rush: 0, ramps: 0, bumpers: 0 },
-          bonus: null,
-          /* Last chance bookkeeping (P0 pass): when the
-             current ball was launched, whether the one
-             re-serve has been spent, and whether it fired
-             (the result screen says so). */
-          ballLaunchT: -999, lastChanceUsed: false, lastChanceFired: false
+          balls: [], popups: [],
+          cupFlash: PC_POCKETS.map(function () { return 0; }),
+          feverT: 0, feverLaunchT: 0, charge: 0, pinStep: 0, lastPinSfxAt: 0
         };
       }
-      var pin = null;
-      var pinKinoko = null, pinSlime = null, pinPlayfield = null;
-      function openPinball() {
+      function pchZeroCounters() { return { shotsPaid: 0, ballsTotal: 0, payout: 0, bigWins: 0, bestSingle: 0 }; }
+      var pch = null;
+      var pchPlayfield = null;
+      function openPachinko() {
         closeRange(); closeMonster(); closeSlot(); closePoker();
-        if (!pinKinoko) { pinKinoko = new Image(); pinKinoko.src = "assets/4007e0e4a9cfae49.png"; }
-        if (!pinSlime) { pinSlime = new Image(); pinSlime.src = "assets/36bf98feaaf408d3.png"; }
-        if (!pinPlayfield) { pinPlayfield = new Image(); pinPlayfield.src = "assets/41bacb60d5dda223.webp"; }
-        /* Portrait hint (synced from the main build,
-           2026-12-02): the table is portrait-shaped, so
-           opening it in landscape shows a one-time overlay
-           over the playfield suggesting the player turn the
-           device upright. It never forces anything — closing
-           it leaves the game fully playable in landscape —
-           and closing is remembered on THIS DEVICE only,
-           under PB_PORTRAIT_HINT_KEY (never in a save slot or
-           the transfer code), so it never appears again here.
-           The orientation is judged once, at open; rotating
-           mid-play shows nothing, and opening in portrait
-           shows nothing. */
-        var showPortraitHint = false;
-        try {
-          showPortraitHint = localStorage.getItem(PB_PORTRAIT_HINT_KEY) !== "1" && window.matchMedia("(orientation: landscape)").matches;
-        } catch (e) { showPortraitHint = false; }
-        pin = { phase: "ready", sim: pbFreshSim(), input: { left: 0, right: 0, launchHeld: false }, pointers: {}, raf: 0, last: 0, acc: 0, token: null, outcome: null, failure: null, finalScore: 0, hudKey: "", hasLaunched: false, showPortraitHint: showPortraitHint };
-        $("pin-hint").classList.toggle("hidden", !showPortraitHint);
-        $("ov-mini-pinball").classList.remove("hidden");
-        document.addEventListener("keydown", pinKeyDown);
-        document.addEventListener("keyup", pinKeyUp);
-        pinRenderPanel();
-        pinUpdateHud(true);
-        pin.last = performance.now();
+        if (!pchPlayfield) { pchPlayfield = new Image(); pchPlayfield.src = "assets/41bacb60d5dda223.webp"; }
+        pch = {
+          phase: "ready", sim: pchFreshSim(), input: { launchHeld: false }, raf: 0, last: 0, acc: 0,
+          totals: pchZeroCounters(), banked: pchZeroCounters(),
+          startWallet: walletBalance(), walletBefore: walletBalance(), bestBefore: miniOf().pachiBest,
+          outcome: null, failure: null, hudKey: "", bannerShown: 0
+        };
+        $("ov-mini-pachinko").classList.remove("hidden");
+        document.addEventListener("keydown", pchKeyDown);
+        document.addEventListener("keyup", pchKeyUp);
+        pchRenderPanel();
+        pchUpdateHud(true);
+        pch.last = performance.now();
         var loop = function (now) {
-          if (!pin) return;
-          pin.raf = requestAnimationFrame(loop);
-          var frame = Math.min(0.05, (now - pin.last) / 1000);
-          pin.last = now;
-          pin.acc += frame;
+          if (!pch) return;
+          pch.raf = requestAnimationFrame(loop);
+          var frame = Math.min(0.05, (now - pch.last) / 1000);
+          pch.last = now;
+          pch.acc += frame;
           var h = 1 / 240;
           var guard = 0;
-          while (pin.acc >= h && guard < 16) { pbStep(h); pin.acc -= h; guard++; }
-          if (guard >= 16) pin.acc = 0;
-          pbDraw();
-          pinUpdateHud(false);
+          while (pch.acc >= h && guard < 16) { pchStep(pch.sim, h); pch.acc -= h; guard++; }
+          if (guard >= 16) pch.acc = 0;
+          pchDraw();
+          pchUpdateHud(false);
         };
-        pin.raf = requestAnimationFrame(loop);
+        pch.raf = requestAnimationFrame(loop);
       }
-      function closePinball() {
-        if (pin) {
-          /* Leaving mid-game settles the paid game on the
-             current score — counted and closed exactly once,
-             like the slot machine's abandoned spin. */
-          if (pin.phase === "play" && pin.token && !pin.token.added) pinSettle();
-          cancelAnimationFrame(pin.raf);
-          pin = null;
+      function closePachinko() {
+        if (pch) {
+          /* Leaving mid-session banks the final chunk on a
+             best-effort basis (the おわる button settles
+             properly onto the result panel; this covers every
+             other way off the machine, exactly like the main
+             build's unmount settle). */
+          if (pch.phase === "play") pchBankChunk();
+          cancelAnimationFrame(pch.raf);
+          pch = null;
         }
-        document.removeEventListener("keydown", pinKeyDown);
-        document.removeEventListener("keyup", pinKeyUp);
-        $("pin-hint").classList.add("hidden");
-        $("ov-mini-pinball").classList.add("hidden");
+        document.removeEventListener("keydown", pchKeyDown);
+        document.removeEventListener("keyup", pchKeyUp);
+        $("ov-mini-pachinko").classList.add("hidden");
       }
-      function pinUpdateHud(force) {
-        if (!pin) return;
-        var sim = pin.sim;
-        var serving = sim.balls.some(function (b) { return b.state === "serve"; });
-        var lettersMask = sim.letters.reduce(function (m, lit, i) { return lit ? m | (1 << i) : m; }, 0);
-        var rush = Math.ceil(sim.rushT);
-        var saver = sim.saverT > 0 && !sim.saverUsed;
-        /* The one-line objective (design-research pass,
-           synced from the main build): always exactly one
-           "what next", stated in the same terms the table
-           itself flashes. The template is a dictionary
-           source string; `objectiveN` carries its count when
-           it has one (-1 = no count). */
-        var objective = "", objectiveN = -1;
-        if (sim.bonus) {
-          objective = "ボーナス集計中…";
-        } else if (sim.multi) {
-          objective = "マルチボール！ ランプでジャックポット+500";
-        } else if (sim.rushT > 0) {
-          objective = "ラッシュ中！ あと{n}文字でマルチボール";
-          objectiveN = sim.rushLetters.filter(function (lit) { return !lit; }).length;
-        } else if (serving && sim.serveKind === "fresh" && pin.phase === "play") {
-          objective = "金色ゾーンで離してスキルショット！";
-        } else if (pin.phase === "play") {
-          objective = "あと{n}回バンパーでラッシュ";
-          objectiveN = sim.letters.filter(function (lit) { return !lit; }).length;
-        }
-        /* The charge enters the key rounded to 1/25 steps:
-           fine enough for the launch label / power strip to
-           track a hold without re-rendering every frame. */
-        var chargeQ = Math.round(sim.charge * 25) / 25;
-        var key = sim.score + "|" + sim.ballsLeft + "|" + serving + "|" + pin.phase + "|" + walletBalance() + "|" + lettersMask + "|" + rush + "|" + saver + "|" + sim.tilt + "|" + chargeQ + "|" + pin.hasLaunched + "|" + pin.showPortraitHint + "|" + sim.multi + "|" + objective + "|" + objectiveN + "|" + (sim.bonus ? 1 : 0);
-        if (!force && key === pin.hudKey) return;
-        pin.hudKey = key;
-        /* Play controls (flippers + launch) show only while
-           a game is being played or is about to start
-           (result / circling pass, synced from the main
-           build): in the result phase the row used to stay
-           on screen next to the result panel — dead flippers
-           and a launch button relabelled もう一度プレイ
-           beside the panel's own もう一度プレイ, the user's
-           "there are two play agains" report. The panel
-           carries the phase's actions alone now. (The phase
-           is part of the HUD key above, so this toggle runs
-           on every phase change.) */
-        $("pin-btns").classList.toggle("hidden", pin.phase === "result");
-        $("pin-hud").innerHTML =
-          '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(walletBalance()) })) + "</span>" +
-          "<span>" + escHtml(T("スコア {n}", { n: fmtNum(sim.score) })) + "</span>" +
-          "<span style=\"opacity:0.85\">" + escHtml(T("のこりボール {n} 球", { n: sim.ballsLeft })) + "</span>";
-        var lettersHtml = '<span class="pin-letters-word" role="img" aria-label="CARROT">' + PB_LETTERS.map(function (ch, i) {
-          return '<span class="pin-letter' + (sim.letters[i] ? " lit" : "") + '">' + ch + "</span>";
-        }).join("") + "</span>";
-        if (rush > 0) lettersHtml += '<span class="pin-status rush">' + escHtml(T("にんじんラッシュ {n}秒", { n: rush })) + "</span>";
-        if (sim.multi) lettersHtml += '<span class="pin-status multi">' + escHtml(T("マルチボール！")) + "</span>";
-        if (saver && rush <= 0) lettersHtml += '<span class="pin-status saver">' + escHtml(T("セーバー点灯")) + "</span>";
-        if (sim.tilt) lettersHtml += '<span class="pin-status tilt">' + escHtml(T("チルト！")) + "</span>";
-        /* The refund ladder, live (P0 pass): the score pays
-           back 1 coin per 200 points (max 50) — the HUD says
-           how far the next coin is, so the endgame has a
-           visible next rung. It rides at the row's right edge
-           (margin-left: auto in .pin-refund-note), so chips
-           coming and going never shift it (video pass). */
-        if (pin.phase === "play") {
-          var refundCoins = Math.floor(sim.score / 200);
-          lettersHtml += '<span class="pin-refund-note">' + escHtml(refundCoins >= 50 ? T("還元MAX（50コイン）") : T("次のコインまであと{n}点", { n: (refundCoins + 1) * 200 - sim.score })) + "</span>";
-        }
-        $("pin-letters").innerHTML = lettersHtml;
-        $("pin-objective").textContent = pin.phase === "play" && objective
-          ? (objectiveN >= 0 ? T(objective, { n: objectiveN }) : T(objective))
-          : "";
-        /* Launch guidance (synced from the main build,
-           2026-12-02): until this game's first successful
-           launch, the serve wears its instructions — the
-           launch button reads 「長押しで発射！」 and a pill
-           floats by the plunger lane saying the same. While a
-           charge is held the button says to release, over a
-           gold power strip that fills with the charge. The
-           button itself is never disabled; the handlers and
-           pbLaunch gate on the phase and the serve state. */
-        var servingNow = pin.phase === "play" && serving;
-        /* Start-from-the-launch-button (2026-12-02 fix, kept
-           by the fixed-layout pass): the ready panel's own
-           プレイ button once sat below the fold where players
-           never reached it, so the session never started (fee
-           never deducted, label stuck on 「発射」, no pill).
-           The always-visible launch button wears the start
-           label in the ready phase and starts the session
-           itself (see its pointerdown handler). It no longer
-           offers the rematch after a settled game: the whole
-           button row is hidden in the result phase (see the
-           pin-btns toggle above), so the result panel's
-           もう一度プレイ is the only play-again on screen
-           (result / circling pass, synced from the main
-           build). */
-        $("pin-launch-label").textContent = pin.phase === "ready"
-          ? (walletBalance() >= PB_FEE ? T("プレイ（{n}コイン）", { n: PB_FEE }) : T("発射"))
-          : servingNow
-            ? (sim.charge > 0 ? T("離して発射！") : (pin.hasLaunched ? T("発射") : T("長押しで発射！")))
-            : T("発射");
-        var strip = $("pin-launch-strip");
-        if (servingNow && sim.charge > 0) {
-          strip.classList.remove("hidden");
-          strip.style.width = (sim.charge * 100) + "%";
-        } else {
-          strip.classList.add("hidden");
-        }
-        var pillOn = !pin.showPortraitHint && ((servingNow && !pin.hasLaunched) || (pin.phase === "ready" && walletBalance() >= PB_FEE));
-        $("pin-launch-pill").classList.toggle("hidden", !pillOn);
-        if (pillOn) $("pin-launch-pill").textContent = T("長押しで発射！");
+      /* ---------- session accounting ---------- */
+      function pchUnsettled() {
+        var t = pch.totals, b = pch.banked;
+        return {
+          shotsPaid: t.shotsPaid - b.shotsPaid,
+          ballsTotal: t.ballsTotal - b.ballsTotal,
+          payout: t.payout - b.payout,
+          bigWins: t.bigWins - b.bigWins,
+          bestSingle: t.bestSingle
+        };
       }
-      function pinStatsLine() {
+      function pchSessionBalance() {
+        return pch.startWallet - pch.totals.shotsPaid + pch.totals.payout;
+      }
+      /* Banks the unsettled chunk into the wallet and the
+         record, in one save. On a failed save nothing is
+         applied — the chunk stays unsettled and a later
+         checkpoint or the result panel's retry banks it
+         then. Returns whether the chunk is banked. */
+      function pchBankChunk() {
+        if (!pch) return false;
+        var u = pchUnsettled();
+        if (u.shotsPaid === 0 && u.ballsTotal === 0 && u.payout === 0 && u.bigWins === 0) {
+          pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins, bestSingle: pch.totals.bestSingle };
+          return true;
+        }
         var m = miniOf();
-        return m.pinPlays > 0 ? T("プレイ {n}回 ・ 自己ベスト {m} 点", { n: m.pinPlays, m: fmtNum(m.pinBest) }) : T("まだ遊んでいません");
-      }
-      function pinRenderPanel() {
-        if (!pin) return;
-        var box = $("pin-panel");
-        if (pin.phase === "play") { box.innerHTML = ""; return; }
-        if (pin.phase === "ready") {
-          var bal = walletBalance();
-          box.innerHTML =
-            '<div class="pin-panel-card ready">' +
-            (bal >= PB_FEE
-              ? '<button type="button" class="mini-big-btn" id="pin-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんピンボールをはじめる")) + '">' + escHtml(T("プレイ（{n}コイン）", { n: PB_FEE })) + "</button>"
-              : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
-            (pin.failure ? '<p class="mini-fail" role="alert">' + escHtml(pin.failure) + "</p>" : "") +
-            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p>" +
-            (miniOf().pinPlays > 0 ? miniResetRowHtml("pinball") : "") + "</div>";
-          var st = $("pin-start");
-          if (st) st.addEventListener("click", function () { pinStart(); });
-          bindMiniReset(box, "pinball", { onDone: function () { pinRenderPanel(); } });
-          return;
+        var prevWallet = progress.wallet, prevShots = m.pachiShots, prevBig = m.pachiBig, prevBest = m.pachiBest;
+        progress.wallet = Math.max(0, walletBalance() - u.shotsPaid + u.payout);
+        m.pachiShots += u.ballsTotal;
+        m.pachiBig += u.bigWins;
+        if (u.bestSingle > m.pachiBest) m.pachiBest = u.bestSingle;
+        if (!saveProgress()) {
+          progress.wallet = prevWallet;
+          m.pachiShots = prevShots;
+          m.pachiBig = prevBig;
+          m.pachiBest = prevBest;
+          return false;
         }
-        /* result */
-        var o = pin.outcome;
-        if (o) {
-          box.innerHTML =
-            '<div class="pin-panel-card result" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("スコア {n}", { n: fmtNum(o.score) })) + "</p>" +
-            (o.refund > 0
-              ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("還元 {n} コイン！", { n: o.refund })) + "</p>"
-              : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("還元なし…")) + "</p>") +
-            '<p style="margin:0.25rem 0 0;font-size:0.875rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(pin.token ? pin.token.before : 0), b: fmtNum(o.walletAfter) })) + "</p>" +
-            (o.lastChance ? '<p style="margin:0.25rem 0 0;font-size:0.8rem;font-weight:900;color:#8a6410">' + escHtml(T("3球目はラストチャンスで再発射しました")) + "</p>" : "") +
-            (o.isBest && o.score > 0 ? '<p><span class="mini-newbest">' + escHtml(T("自己ベスト更新！")) + "</span></p>" : "") +
-            '<p class="mini-best-line">' + escHtml(pinStatsLine()) + "</p>" +
-            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-again" ' + (o.walletAfter < PB_FEE ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度プレイ")) + '">' + escHtml(T("もう一度プレイ")) + "</button>" +
-            '<button type="button" class="btn" id="pin-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
-            (o.walletAfter < PB_FEE ? '<p style="margin:0.5rem 0 0;font-size:0.75rem;font-weight:900;color:#8a6410">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>" : "") +
-            "</div>";
-          $("pin-again").addEventListener("click", function () { pinStart(); });
-          $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-        } else if (pin.failure) {
-          box.innerHTML =
-            '<div class="pin-panel-card result" style="text-align:center"><p class="mini-fail" role="alert" style="margin:0">' + escHtml(pin.failure) + "</p>" +
-            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pin-retry">' + escHtml(T("もう一度送る")) + "</button>" +
-            '<button type="button" class="btn" id="pin-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
-          $("pin-retry").addEventListener("click", function () { pinRetrySettle(); });
-          $("pin-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
-        } else {
-          box.innerHTML = '<div class="pin-panel-card result"><p class="sam-note" style="margin:0">' + escHtml(T("結果を保存中…")) + "</p></div>";
-        }
+        pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins, bestSingle: pch.totals.bestSingle };
+        return true;
       }
-      function pinStart() {
-        if (!pin || pin.phase === "play") return;
+      function pchMaybeCheckpoint() {
+        var u = pchUnsettled();
+        if (u.shotsPaid >= PC_CHECKPOINT_SHOTS || u.payout >= PC_CHECKPOINT_PAYOUT) pchBankChunk();
+      }
+      function pchStart() {
+        if (!pch || pch.phase === "play") return;
         RA.unlockAudio(); RA.sfx.click();
-        pin.failure = null;
-        pin.outcome = null;
-        if (walletBalance() < PB_FEE) { pinRenderPanel(); pinUpdateHud(true); return; }
-        var token = walletBeginPlay(PB_FEE);
-        if (!token) { pin.failure = T("記録を保存できませんでした"); pinRenderPanel(); return; }
-        pin.token = token;
-        pin.sim = pbFreshSim();
-        pin.hasLaunched = false;
-        pin.phase = "play";
+        pch.failure = null;
+        pch.outcome = null;
+        /* A session cannot open on an empty wallet (the main
+           build's start contract): not even one ball could be
+           bought. */
+        if (walletBalance() < 1) { pchRenderPanel(); pchUpdateHud(true); return; }
+        pch.totals = pchZeroCounters();
+        pch.banked = pchZeroCounters();
+        pch.sim = pchFreshSim();
+        pch.startWallet = walletBalance();
+        pch.walletBefore = walletBalance();
+        pch.bestBefore = miniOf().pachiBest;
+        pch.bannerShown = 0;
+        pch.phase = "play";
         RA.sfx.coin();
-        pinRenderPanel();
-        pinUpdateHud(true);
+        pchRenderPanel();
+        pchUpdateHud(true);
       }
-      function pinSettle() {
-        var score = pin.sim.score;
-        pin.finalScore = score;
-        var refund = Math.min(50, Math.floor(score / 200));
-        var m = miniOf();
-        m.pinPlays += 1;
-        var isBest = score > m.pinBest;
-        if (isBest) m.pinBest = score;
-        var res = walletSettlePlay(pin.token, refund);
-        if (res && res.saved) {
-          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: isBest, lastChance: pin.sim.lastChanceFired };
-          pin.failure = null;
-          if (isBest && score > 0) RA.sfx.clear(); else RA.sfx.gameOver();
-        } else {
-          pin.outcome = null;
-          pin.failure = T("記録を保存できませんでした");
-        }
+      function pchBuildOutcome() {
+        var t = pch.totals;
+        pch.outcome = {
+          shotsPaid: t.shotsPaid, ballsTotal: t.ballsTotal, payout: t.payout,
+          bigWins: t.bigWins, bestSingle: t.bestSingle,
+          walletAfter: walletBalance(),
+          isBestPayout: t.bestSingle > 0 && t.bestSingle >= miniOf().pachiBest && t.bestSingle > pch.bestBefore
+        };
+        pch.failure = null;
       }
-      function pinFinish() {
-        if (!pin || pin.phase !== "play") return;
-        pin.sim.over = true;
-        /* The result screen shows an empty table (result /
-           circling pass, synced from the main build): every
-           traced path here already has the balls array empty
-           (the last ball was filtered out as it drained),
-           but clear it outright so no path — a rescue serve
-           or a multiball extra racing the finish — can ever
-           leave a ball sitting on the table behind the
-           result panel (the user's screenshot showed exactly
-           that state). */
-        pin.sim.balls = [];
-        pin.phase = "result";
-        pinSettle();
-        pinRenderPanel();
-        pinUpdateHud(true);
+      function pchFinishSession() {
+        if (!pch || pch.phase !== "play") return;
+        RA.unlockAudio(); RA.sfx.click();
+        if (pchBankChunk()) pchBuildOutcome();
+        else { pch.outcome = null; pch.failure = T("記録を保存できませんでした"); }
+        pch.phase = "result";
+        pchRenderPanel();
+        pchUpdateHud(true);
       }
-      function pinRetrySettle() {
-        if (!pin || !pin.token) return;
-        var score = pin.finalScore;
-        var refund = Math.min(50, Math.floor(score / 200));
-        var res = walletSettlePlay(pin.token, refund);
-        if (res && res.saved) {
-          var m = miniOf();
-          pin.outcome = { score: score, refund: refund, walletAfter: res.walletAfter, isBest: score > 0 && score >= m.pinBest, lastChance: pin.sim.lastChanceFired };
-          pin.failure = null;
-        }
-        pinRenderPanel();
-        pinUpdateHud(true);
+      function pchRetrySettle() {
+        if (!pch) return;
+        if (pchBankChunk()) pchBuildOutcome();
+        pchRenderPanel();
+        pchUpdateHud(true);
       }
-      /* A short device buzz on the table's solenoid hits
-         (bumper, slingshot) — the phone's stand-in for
-         Pokémon Pinball's cartridge rumble. Guarded:
-         unsupported devices simply skip it, and a throwing
-         implementation never breaks play. */
-      function pbBuzz(ms) {
-        try {
-          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(ms);
-        } catch (e) { /* haptics are decoration only */ }
+      /* ---------- physics (the main build's, line for line) ---------- */
+      function pchLaunchBall(sim, power, free) {
+        if (sim.balls.length >= 24) sim.balls.shift();
+        sim.balls.push({ x: PC_LAUNCH_X, y: PC_LAUNCH_Y, vx: 0, vy: -(560 + power * 620), slowT: 0 });
+        pch.totals.ballsTotal += 1;
+        if (!free) pch.totals.shotsPaid += 1;
+        RA.sfx.nudge();
       }
-      function pbAddScore(sim, n, x, y, flat) {
-        /* Multiball doubles every score on the table; `flat`
-           awards (the ramp jackpot) pay their face value
-           instead. */
-        var v = !flat && sim.multi ? n * 2 : n;
-        sim.score += v;
-        /* Popup weight follows the prize: a lane's +50 whispers,
-           a set bonus or skill shot shouts. */
-        var size = v >= 300 ? 23 : v >= 150 ? 19 : 15;
-        sim.popups.push({ x: x, y: y, text: "+" + v, t: 0.9, size: size });
-      }
-      function pbCollideSeg(b, s, rest) {
+      function pchCollideSeg(b, s) {
         var abx = s.bx - s.ax, aby = s.by - s.ay;
         var lenSq = abx * abx + aby * aby;
         var t = lenSq > 0 ? Math.max(0, Math.min(1, ((b.x - s.ax) * abx + (b.y - s.ay) * aby) / lenSq)) : 0;
         var cx = s.ax + abx * t, cy = s.ay + aby * t;
         var dx = b.x - cx, dy = b.y - cy;
         var d = Math.hypot(dx, dy);
-        if (d >= PB_BALL_R) return;
-        if (d < 0.001) {
-          var len = Math.hypot(abx, aby) || 1;
-          dx = -aby / len; dy = abx / len;
-          if (dx * b.vx + dy * b.vy > 0) { dx = -dx; dy = -dy; }
-          d = 0;
-        } else { dx /= d; dy /= d; }
-        b.x = cx + dx * PB_BALL_R;
-        b.y = cy + dy * PB_BALL_R;
+        if (d >= PC_BALL_R || d === 0) return;
+        dx /= d; dy /= d;
+        b.x = cx + dx * PC_BALL_R;
+        b.y = cy + dy * PC_BALL_R;
         var vn = b.vx * dx + b.vy * dy;
         if (vn < 0) {
-          b.vx -= (1 + rest) * vn * dx;
-          b.vy -= (1 + rest) * vn * dy;
-          /* Rail friction (video pass, synced from the main
-             build, 2026-12-03): this used to scale the WHOLE
-             velocity by 0.995 on every contact. At 240Hz with
-             two collision passes, a ball pressed against the
-             top arc or a side wall touches ~240 times a
-             second, so the factor compounded to roughly ×0.3
-             per second — the ball rode the outer wall down in
-             slow motion, exactly what the user's video
-             showed. Friction now touches only the tangential
-             (along-wall) component, and barely: the normal
-             bounce is restitution's job, and the ball keeps
-             ~all of its along-wall speed, so the orbit comes
-             around fast, like a real table's rails. */
-          var tx2 = -dy, ty2 = dx;
-          var vt2 = b.vx * tx2 + b.vy * ty2;
-          b.vx -= vt2 * 0.001 * tx2;
-          b.vy -= vt2 * 0.001 * ty2;
+          b.vx -= 1.3 * vn * dx;
+          b.vy -= 1.3 * vn * dy;
         }
       }
-      function pbCollideCircle(b, c, rest) {
-        var dx = b.x - c.x, dy = b.y - c.y;
-        var rr = PB_BALL_R + c.r;
-        var d = Math.hypot(dx, dy);
-        if (d >= rr) return false;
-        if (d < 0.001) { dx = 0; dy = -1; d = 0; } else { dx /= d; dy /= d; }
-        b.x = c.x + dx * rr;
-        b.y = c.y + dy * rr;
+      function pchCollidePin(sim, b, p) {
+        var dx = b.x - p.x, dy = b.y - p.y;
+        var rr = PC_BALL_R + p.r;
+        var d2 = dx * dx + dy * dy;
+        if (d2 >= rr * rr || d2 === 0) return;
+        var d = Math.sqrt(d2);
+        dx /= d; dy /= d;
+        b.x = p.x + dx * rr;
+        b.y = p.y + dy * rr;
         var vn = b.vx * dx + b.vy * dy;
         if (vn < 0) {
-          b.vx -= (1 + rest) * vn * dx;
-          b.vy -= (1 + rest) * vn * dy;
-        }
-        return true;
-      }
-      function pbCollideFlipper(b, f) {
-        var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
-        /* The contact segment reaches a few px behind the
-           pivot, so a ball settling into the flipper's heel —
-           the cradle corner against the lane guide — is
-           caught, not dropped through the pivot. */
-        var s = Math.max(-6, Math.min(f.len, (b.x - f.px) * ux + (b.y - f.py) * uy));
-        var cx = f.px + ux * s, cy = f.py + uy * s;
-        var dx = b.x - cx, dy = b.y - cy;
-        /* Tapered tip (flipper-roll pass, synced from the
-           main build): the collision cap thins over the bat's
-           last 16px, 5 → 1.8, the way a real flipper's rubber
-           narrows to its point. With a full 5px cap on both
-           bats, the two tip caps left a ~15px effective hole
-           for an 18px ball: a fast ball squeezed through on
-           momentum, but a SLOW ball rolling off a bat (the
-           roll this pass adds) balanced on the two caps in a
-           saddle and could sit there forever, funnelled back
-           to centre every time a safety net knocked it loose.
-           Tapered, the hole opens past the ball's width and a
-           dribbling ball slips between the tips and drains,
-           as it should. The strike is unaffected: contact
-           distance along the bat (s, which sets the throw) is
-           unchanged, and the 1120 floor below still guarantees
-           the exit speed. */
-        var tipT = Math.max(0, Math.min(1, (s - (f.len - 16)) / 16));
-        var rr = PB_BALL_R + (5 - 3.2 * tipT);
-        var d = Math.hypot(dx, dy);
-        if (d >= rr) return;
-        if (d < 0.001) { dx = uy; dy = -ux; if (dy > 0) { dx = -dx; dy = -dy; } d = 0; }
-        else { dx /= d; dy /= d; }
-        b.x = cx + dx * rr;
-        b.y = cy + dy * rr;
-        var vn = b.vx * dx + b.vy * dy;
-        /* Cradle physics (design-research pass, reworked by
-           the flipper-roll pass 2026-12-03, synced from the
-           main build): a flipper that is not swinging — held
-           up, or resting down — is a near-dead surface for
-           the NORMAL component: a small bounce stays (rest
-           1.05, ~5% of the impact speed — never fully dead,
-           never a trampoline), so a ball landing on a HELD
-           flipper can still be trapped and held
-           （溜められる）. The TANGENTIAL component is another
-           matter: the old surface gripped it away at 45% per
-           contact, and at ~240 contacts a second any ball
-           that touched a still flipper froze dead where it
-           landed — the 張り付き the user filmed. A real bat
-           lets the ball ROLL: tangential speed is kept (a
-           whisper of rolling resistance only), so gravity
-           walks the ball along the slope — down a resting
-           flipper toward the tip and the drain, back down a
-           held flipper into the heel's cradle pocket, where
-           the wedge of bat, heel guide and slope post — not
-           friction — is what holds it. Only a swinging
-           flipper bounces the ball back at full liveliness. */
-        var swinging = Math.abs(f.omega) > 1.2;
-        if (vn < 0) {
-          var rest = swinging ? 1.3 : 1.05;
-          b.vx -= rest * vn * dx;
-          b.vy -= rest * vn * dy;
-          if (!swinging) {
-            var tx = -dy, ty = dx;
-            var vt = b.vx * tx + b.vy * ty;
-            b.vx -= vt * 0.01 * tx;
-            b.vy -= vt * 0.01 * ty;
-          }
-        }
-        /* The flipper's own motion at the contact point: a
-           swinging flipper throws the ball, a resting one
-           only bounces it. */
-        var pvx = f.omega * s * -uy, pvy = f.omega * s * ux;
-        b.vx += pvx;
-        b.vy += pvy;
-        if (f.omega * f.dir > 0.5) {
-          /* A struck ball leaves at a healthy floor speed — the
-             "thock" of a real flipper hit. Raised in the video
-             pass (920 → 1120, synced from the main build): at
-             gravity 1150 the old floor climbed only ~370px
-             from the flipper line, so even a clean centre hit
-             died in the midfield — the video's weak "cho-n"
-             taps. 1120 climbs ~545px, so a centre hit returns
-             the ball to the upper field and the lanes. The
-             floor applies only while the flipper is swinging
-             up; a HELD flipper keeps the near-dead cradle
-             surface above, so trapping a ball to aim is
-             exactly as possible as before. */
-          var out = b.vx * dx + b.vy * dy;
-          if (out < 1120) { b.vx += dx * (1120 - out); b.vy += dy * (1120 - out); }
-        }
-        var sp = Math.hypot(b.vx, b.vy);
-        if (sp > PB_MAXV) { b.vx = (b.vx / sp) * PB_MAXV; b.vy = (b.vy / sp) * PB_MAXV; }
-      }
-      function pbStepFlipper(f, pressed, dt) {
-        var target = pressed ? f.up : f.rest;
-        /* Snappier swing (feel pass): the flipper reaches the
-           top of its arc in ~32ms, so a tap reads as a strike,
-           and the fall back is quick enough for rapid repeat
-           shots. The swing quickened again in the video pass
-           (34 → 38, synced from the main build): the
-           contact-point velocity a swing hands the ball is
-           omega × contact distance, so a faster swing is a
-           harder hit all along the bat, tip most of all. */
-        var speed = pressed ? 38 : 20;
-        var prev = f.angle;
-        var diff = target - f.angle;
-        var move = Math.max(-speed * dt, Math.min(speed * dt, diff));
-        f.angle += move;
-        f.omega = dt > 0 ? (f.angle - prev) / dt : 0;
-      }
-      function pbLaunch(sim) {
-        var b = null;
-        for (var i = 0; i < sim.balls.length; i++) if (sim.balls[i].state === "serve") { b = sim.balls[i]; break; }
-        if (!b) return;
-        var charge = sim.charge;
-        /* The plunger, scaled to the re-measured gravity
-           (synced from the main build): a bare tap (charge
-           ~0) climbs only ~500px and falls back onto the
-           plunger; the skill-shot band rides the top arc
-           with conviction; a full charge clears it
-           decisively. */
-        b.vy = -(1080 + 720 * charge);
-        b.vx = 0;
-        b.state = "play";
-        sim.charge = 0;
-        b.stuckT = 0;
-        b.trail = [];
-        /* The serve's launch guidance has done its job. */
-        if (pin) pin.hasLaunched = true;
-        var fresh = sim.serveKind === "fresh";
-        /* The ball saver lights at a FRESH ball's launch. A
-           rescue re-serve lights nothing — the coverage that
-           saved this ball is spent (design-research pass). */
-        if (fresh) {
-          sim.saverT = PB_SAVER_SECONDS;
-          /* The last-chance clock starts at a fresh ball's
-             launch (P0 pass). */
-          sim.ballLaunchT = sim.simT;
-        }
-        RA.sfx.jump();
-        /* Skill shot: the release landed in the gauge's gold
-           zone. On a fresh serve it also buys +5 seconds of
-           ball saver; a rescue re-serve earns neither the
-           points nor the time. The prize scales with the
-           ball's number (P0 pass): ball 1 pays 300, ball 2
-           600, ball 3 900 — the riskier late balls pay more. */
-        if (fresh && charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX) {
-          pbAddScore(sim, PB_SKILL_SCORE * (4 - sim.ballsLeft), 200, 120);
-          sim.popups.push({ x: 200, y: 84, text: "スキルショット！", t: 1.2, size: 21 });
-          sim.saverT += PB_SKILL_SAVER_BONUS;
-          RA.sfx.shard();
-        }
-      }
-      /* Start the rush: 20 seconds of triple bumpers — and
-         the one sanctioned saver relight (design-research
-         pass): the lamp comes back with fresh coverage,
-         rescue included. */
-      function pbStartRush(sim) {
-        sim.rushT = PB_RUSH_SECONDS;
-        sim.rushLetters = PB_LETTERS.map(function () { return false; });
-        sim.multiUsedThisRush = false;
-        sim.stats.rush += 1;
-        sim.saverT = PB_SAVER_SECONDS;
-        sim.saverUsed = false;
-        sim.banner = { text: "にんじんラッシュ！", t: 1.6 };
-        RA.sfx.shard();
-      }
-      /* Start multiball (design-research pass): a second
-         ball is auto-launched from the plunger lane at full
-         power — no charge, no skill shot, no saver of its
-         own. While both balls live, pbAddScore doubles
-         everything and the ramp pays its jackpot; the first
-         drain ends it. */
-      function pbStartMultiball(sim) {
-        sim.multi = true;
-        sim.multiUsedThisRush = true;
-        var extra = pbFreshBall("play");
-        extra.vy = -1800;
-        sim.balls.push(extra);
-        sim.banner = { text: "マルチボール！", t: 1.6 };
-        RA.sfx.shard();
-      }
-      /* Light one CARROT letter (index 0–5). Outside a rush
-         the letters spell toward the rush; DURING a rush
-         they spell a second time toward multiball
-         (design-research pass). Letters already lit stay
-         lit — a repeat hit still scores through the normal
-         path, it just does not advance the word. */
-      function pbLightLetter(sim, idx) {
-        if (sim.rushT > 0) {
-          if (sim.rushLetters[idx]) return;
-          sim.rushLetters[idx] = true;
-          if (sim.rushLetters.every(function (v) { return v; }) && !sim.multi && !sim.multiUsedThisRush) pbStartMultiball(sim);
-          return;
-        }
-        if (sim.letters[idx]) return;
-        sim.letters[idx] = true;
-        if (sim.letters.every(function (v) { return v; })) pbStartRush(sim);
-      }
-      /* A bumper hit advances the word by its next unlit
-         letter (design-research pass): the bumper cluster
-         is the mode's progress meter, not just a score
-         fountain — which is also what the HUD objective
-         counts down ("あと○回バンパーでラッシュ"). */
-      function pbLightNextLetter(sim) {
-        var mask = sim.rushT > 0 ? sim.rushLetters : sim.letters;
-        var idx = -1;
-        for (var i = 0; i < mask.length; i++) if (!mask[i]) { idx = i; break; }
-        if (idx >= 0) pbLightLetter(sim, idx);
-      }
-      /* Nudge the cabinet: a small sideways shove to the ball
-         and a shake of the whole table. dir: -1 pushes left,
-         +1 right. Nudges inside a short window count up — the
-         third warns, the fourth TILTS: flippers stay dead
-         until the next serve. */
-      function pbNudge(dir) {
-        if (!pin || pin.phase !== "play") return;
-        var sim = pin.sim;
-        if (sim.over || sim.bonus) return;
-        var live = sim.balls.filter(function (b) { return b.state === "play" && b.rampT < 0; });
-        if (live.length === 0) return;
-        sim.shakeT = 0.22;
-        RA.sfx.nudge();
-        sim.nudgeTimes = sim.nudgeTimes.filter(function (t) { return sim.simT - t < PB_NUDGE_WINDOW_SEC; });
-        sim.nudgeTimes.push(sim.simT);
-        if (sim.tilt) return;
-        if (sim.nudgeTimes.length >= PB_NUDGE_TILT_AT) {
-          sim.tilt = true;
-          sim.banner = { text: "チルト！", t: 1.4 };
-          RA.sfx.hurt();
-          return;
-        }
-        if (sim.nudgeTimes.length === PB_NUDGE_TILT_AT - 1) {
-          sim.banner = { text: "チルト注意！", t: 1.1 };
-        }
-        live.forEach(function (b) { b.vx += dir * 120; b.vy -= 36; });
-      }
-      /* Serve the next ball fresh: a new serve ball on the
-         plunger, a fresh saver rescue earned, tilt and
-         nudges forgiven, and the per-ball bonus tallies
-         reset. */
-      function pbServeFreshBall(sim) {
-        sim.balls = [pbFreshBall("serve")];
-        sim.serveKind = "fresh";
-        sim.saverUsed = false;
-        sim.saverT = 0;
-        sim.charge = 0;
-        sim.tilt = false;
-        sim.nudgeTimes = [];
-        sim.stats = { rush: 0, ramps: 0, bumpers: 0 };
-      }
-      /* A ball has drained. Multiball loses a ball and plays
-         on; a lone ball is rescued by a lit saver, or truly
-         lost — and a lost ball's tallies are counted up as
-         its bonus before the next serve (or the game's end). */
-      function pbOnBallDrained(sim, drained) {
-        sim.balls = sim.balls.filter(function (x) { return x !== drained; });
-        if (sim.multi) {
-          /* The first drain ends multiball; the surviving
-             ball simply plays on (design-research pass). */
-          sim.multi = false;
-          return;
-        }
-        if (sim.balls.length > 0) return; /* a ride or serve remains — not a loss */
-        /* Ball saver: coverage runs from the lamp's 10
-           seconds through the 2-second grace after it, once
-           per coverage. */
-        if (sim.saverT > -PB_SAVER_GRACE_AFTER && !sim.saverUsed) {
-          sim.saverUsed = true;
-          sim.saverT = -PB_SAVER_GRACE_AFTER;
-          sim.serveKind = "rescue";
-          sim.banner = { text: "ボールセーバー！", t: 1.4 };
-          RA.sfx.shard();
-          sim.balls = [pbFreshBall("serve")];
-          sim.charge = 0;
-          sim.tilt = false;
-          sim.nudgeTimes = [];
-          return;
-        }
-        RA.sfx.hurt();
-        var lastBall = sim.ballsLeft <= 1;
-        /* Last chance (P0 pass, synced from the main build):
-           the final ball, gone inside 20 seconds of its
-           launch with the score still low, is served again —
-           once. The drain never happened: no bonus count-up,
-           no ball spent. */
-        if (lastBall && !sim.lastChanceUsed && sim.simT - sim.ballLaunchT < PB_LAST_CHANCE_SECONDS && sim.score < PB_LAST_CHANCE_SCORE) {
-          sim.lastChanceUsed = true;
-          sim.lastChanceFired = true;
-          sim.banner = { text: "ラストチャンス！", t: 1.6 };
-          RA.sfx.shard();
-          pbServeFreshBall(sim);
-          return;
-        }
-        if (!lastBall) sim.ballsLeft -= 1;
-        /* End-of-ball bonus count-up (design-research
-           pass): the drained ball's tallies become the show
-           before the next serve. A ball that earned nothing
-           skips the show. */
-        var items = [];
-        if (sim.stats.rush > 0) items.push({ label: "ラッシュ", count: sim.stats.rush, per: PB_BONUS_RUSH });
-        if (sim.stats.ramps > 0) items.push({ label: "ランプ", count: sim.stats.ramps, per: PB_BONUS_RAMP });
-        if (sim.stats.bumpers > 0) items.push({ label: "バンパー", count: sim.stats.bumpers, per: PB_BONUS_BUMPER });
-        if (items.length > 0) {
-          sim.bonus = { items: items, idx: 0, t: 0, shown: 0, total: 0, next: lastBall ? "finish" : "serve" };
-        } else if (lastBall) {
-          pinFinish();
-        } else {
-          pbServeFreshBall(sim);
-        }
-      }
-      /* Advance the bonus count-up: each item ticks its
-         count up over its beat, banking its points as they
-         land; when the last item lands, the show hands over
-         to the next serve or the result. */
-      function pbStepBonus(sim, dt) {
-        var bonus = sim.bonus;
-        if (!bonus) return;
-        var item = bonus.items[bonus.idx];
-        if (!item) {
-          sim.bonus = null;
-          if (bonus.next === "finish") pinFinish();
-          else pbServeFreshBall(sim);
-          return;
-        }
-        bonus.t += dt;
-        var beat = 0.35 + item.count * 0.16;
-        var shown = Math.min(item.count, Math.floor((bonus.t / beat) * item.count) + (bonus.t > 0 ? 1 : 0));
-        if (shown > bonus.shown) {
-          var add = (shown - bonus.shown) * item.per;
-          bonus.shown = shown;
-          bonus.total += add;
-          sim.score += add;
-          RA.sfx.click();
-        }
-        if (bonus.t >= beat + 0.25) {
-          bonus.idx += 1;
-          bonus.t = 0;
-          bonus.shown = 0;
-          if (bonus.idx >= bonus.items.length) {
-            sim.bonus = null;
-            if (bonus.next === "finish") pinFinish();
-            else pbServeFreshBall(sim);
+          b.vx -= 1.42 * vn * dx;
+          b.vy -= 1.42 * vn * dy;
+          var tx = -dy, ty = dx;
+          var vt = b.vx * tx + b.vy * ty;
+          b.vx -= vt * 0.04 * tx;
+          b.vy -= vt * 0.04 * ty;
+          /* The pin's chime, throttled: a busy board knocks
+             dozens of times a second, the ear wants the
+             rhythm, not every knock. */
+          var nowMs = performance.now();
+          if (nowMs - sim.lastPinSfxAt > 55) {
+            sim.lastPinSfxAt = nowMs;
+            sim.pinStep = (sim.pinStep + 1) % 9;
+            RA.sfx.bumper(sim.pinStep);
           }
         }
       }
-      /* One ball's physics for one step. Returns true when
-         the ball drained this step (the caller settles the
-         drain). Synced from the main build's updateBall. */
-      function pbUpdateBall(sim, b, dt) {
-        /* On the ramp: the ball rides the chute on a fixed
-           path — no physics, no drain — across the top and
-           down into the LEFT flipper's inlane (the pass,
-           design-research pass). */
-        if (b.rampT >= 0) {
-          b.rampT += dt / PB_RAMP_SECONDS;
-          var path = PB_RAMP_PATH;
-          if (b.rampT >= 1) {
-            var exit = path[path.length - 1];
-            b.x = exit.x; b.y = exit.y;
-            b.vx = 70; b.vy = 130;
-            b.rampT = -1;
-            sim.stats.ramps += 1;
-            if (sim.multi) {
-              /* The multiball jackpot: flat +500, named on
-                 the table. */
-              pbAddScore(sim, PB_RAMP_JACKPOT, exit.x + 30, exit.y - 18, true);
-              sim.popups.push({ x: exit.x + 30, y: exit.y - 46, text: "ジャックポット！", t: 1.2, size: 21 });
-              RA.sfx.shard();
-            } else {
-              pbAddScore(sim, PB_RAMP_SCORE, exit.x + 30, exit.y - 18);
-              RA.sfx.spring();
-            }
-            /* The ramp never re-arms the ball saver (kept
-               from the feel pass, restated in the
-               design-research pass). */
-          } else {
-            var totalSegs = path.length - 1;
-            var pos = b.rampT * totalSegs;
-            var segIdx = Math.min(totalSegs - 1, Math.floor(pos));
-            var frac = pos - segIdx;
-            var p0 = path[segIdx], p1 = path[segIdx + 1];
-            b.x = p0.x + (p1.x - p0.x) * frac;
-            b.y = p0.y + (p1.y - p0.y) * frac;
-            b.vx = 0; b.vy = 0;
-          }
-          b.trail.unshift({ x: b.x, y: b.y });
-          if (b.trail.length > 7) b.trail.pop();
-          return false;
-        }
-        b.vy += PB_GRAV * dt;
-        var sp0 = Math.hypot(b.vx, b.vy);
-        if (sp0 > PB_MAXV) { b.vx = (b.vx / sp0) * PB_MAXV; b.vy = (b.vy / sp0) * PB_MAXV; }
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.trail.unshift({ x: b.x, y: b.y });
-        if (b.trail.length > 7) b.trail.pop();
-        for (var k = 0; k < 2; k++) for (var wi = 0; wi < PB_WALLS.length; wi++) pbCollideSeg(b, PB_WALLS[wi], 0.5);
-        PB_POSTS.forEach(function (p) { pbCollideCircle(b, p, 0.55); });
-        /* Heel guides (flipper-roll pass, synced from the
-           main build): dead rails, so a ball the guide catches
-           settles onto it and rolls down onto the flipper
-           instead of bouncing back into the corner. */
-        PB_GUIDES.forEach(function (g) { pbCollideSeg(b, g, 0.25); });
-        /* Slingshots: the plain sides guide; the hypotenuse
-           KICKS — sideways-and-up at a fixed speed, with a
-           small score, a flash and a buzz (design-research
-           pass). */
-        PB_SLINGS.forEach(function (sl, si) {
-          pbCollideSeg(b, { ax: sl.a.x, ay: sl.a.y, bx: sl.b.x, by: sl.b.y }, 0.4);
-          pbCollideSeg(b, { ax: sl.b.x, ay: sl.b.y, bx: sl.c.x, by: sl.c.y }, 0.4);
-          var beforeVx = b.vx, beforeVy = b.vy;
-          pbCollideSeg(b, { ax: sl.a.x, ay: sl.a.y, bx: sl.c.x, by: sl.c.y }, 0.3);
-          var hit = Math.hypot(b.vx - beforeVx, b.vy - beforeVy) > 1;
-          if (hit && sim.slingFlash[si] <= 0.05) {
-            b.vx = sl.kickX * PB_SLING_KICK + (Math.random() * 40 - 20);
-            b.vy = sl.kickY * PB_SLING_KICK;
-            sim.slingFlash[si] = 0.22;
-            pbAddScore(sim, PB_SLING_SCORE, (sl.a.x + sl.c.x) / 2, sl.a.y - 8);
-            RA.sfx.nudge();
-            pbBuzz(10);
-          } else if (hit) {
-            sim.slingFlash[si] = Math.max(sim.slingFlash[si], 0.1);
-          }
-        });
-        PB_BUMPERS.forEach(function (bp, bi) {
-          var before = Math.hypot(b.vx, b.vy);
-          if (pbCollideCircle(b, bp, 0.9)) {
-            var dx = b.x - bp.x, dy = b.y - bp.y;
-            var d = Math.hypot(dx, dy) || 1;
-            dx /= d; dy /= d;
-            /* A bumper hit nudges the whole cabinet a touch — a
-               small shake under the nudge's big one (feel pass). */
-            sim.shakeT = Math.max(sim.shakeT, 0.07);
-            var kick = Math.max(680, before * 1.02);
-            b.vx = dx * kick + (Math.random() * 60 - 30);
-            b.vy = dy * kick + (Math.random() * 60 - 30);
-            if (sim.bumperFlash[bi] <= 0.05) {
-              /* Chained hits climb the chime's scale; during
-                 CARROT RUSH the bumper pays triple. Every
-                 scoring hit also lights the word's next
-                 letter — the bumpers are the mode's progress
-                 meter (design-research pass) — and counts
-                 toward the end-of-ball bonus. */
-              sim.bumperCombo = sim.bumperComboT > 0 ? sim.bumperCombo + 1 : 0;
-              sim.bumperComboT = 1.4;
-              var mult = sim.rushT > 0 ? PB_RUSH_BUMPER_MULT : 1;
-              pbAddScore(sim, PB_BUMPER_SCORE * mult, bp.x, bp.y - bp.r - 6);
-              sim.stats.bumpers += 1;
-              pbLightNextLetter(sim);
-              RA.sfx.bumper(sim.bumperCombo);
-              pbBuzz(10);
-            }
-            sim.bumperFlash[bi] = 0.25;
-          }
-        });
-        PB_TARGETS.forEach(function (tg, ti) {
-          if (sim.targetsDown[ti]) return;
-          if (pbCollideCircle(b, tg, 0.55)) {
-            sim.targetsDown[ti] = true;
-            pbAddScore(sim, PB_TARGET_SCORE, tg.x, tg.y - 18);
-            pbLightLetter(sim, ti + 3);
+      function pchCaptureBall(sim, pocket) {
+        /* Captures after the session has settled (balls still
+           rattling on the result screen) are pure theatre —
+           they move no counters. */
+        if (!pch || pch.phase !== "play") return;
+        var fever = sim.feverT > 0;
+        if (pocket.tulip) {
+          if (fever) {
+            pch.totals.payout += PC_FEVER_TULIP_PAY;
+            pch.totals.bestSingle = Math.max(pch.totals.bestSingle, PC_FEVER_TULIP_PAY);
+            sim.popups.push({ x: pocket.cx, y: 566, text: "+" + PC_FEVER_TULIP_PAY, t: 0.9, big: true });
             RA.sfx.coin();
-            if (sim.targetsDown.every(function (v) { return v; })) {
-              pbAddScore(sim, PB_TARGET_SET_BONUS, 186, 396);
-              sim.targetsResetT = 0.8;
-              RA.sfx.shard();
-            }
-          }
-        });
-        pbCollideFlipper(b, sim.left);
-        pbCollideFlipper(b, sim.right);
-        PB_LANES.forEach(function (ln, li) {
-          if (sim.laneCd[li] > 0) return;
-          var d = Math.hypot(b.x - ln.x, b.y - ln.y);
-          if (d < ln.r + PB_BALL_R * 0.4) {
-            sim.laneCd[li] = 0.8;
-            sim.laneFlash[li] = 0.4;
-            pbAddScore(sim, PB_LANE_SCORE, ln.x, ln.y - 20);
-            pbLightLetter(sim, li);
-            RA.sfx.click();
-          }
-        });
-        /* Ramp capture: a ball reaching the chute mouth rides
-           it up. The capture radius shrank in the feel pass
-           (20 → 14), together with the guard peg, so entry
-           takes an aim. */
-        if (Math.hypot(b.x - PB_RAMP_MOUTH.x, b.y - PB_RAMP_MOUTH.y) < 14) {
-          b.rampT = 0;
-          RA.sfx.click();
-          return false;
-        }
-        /* A weak launch that falls back down the lane settles
-           on the plunger again — the ball is not lost. (Only
-           while a single ball is in play: multiball's extra
-           ball launches at full power and never settles
-           here.) */
-        if (sim.balls.length === 1 && b.x > 362 && b.y > 596 && Math.hypot(b.vx, b.vy) < 140) {
-          b.state = "serve";
-          sim.charge = 0;
-          sim.saverT = Math.min(sim.saverT, -PB_SAVER_GRACE_AFTER);
-          return false;
-        }
-        /* Anti-stuck: a ball resting anywhere in play is
-           popped loose after a beat, so a game can never
-           soft-lock — with one exception (design-research
-           pass): a ball resting on a flipper's face is
-           CRADLED, held on purpose, and never popped. A ball
-           balanced on the flipper tips is not resting on a
-           face (see the cradled test below), so the pop stays
-           armed for the tip saddle. */
-        var speed = Math.hypot(b.vx, b.vy);
-        /* Cradled means resting on a bat's FACE, heel to mid
-           — the contact point must sit well short of the tip.
-           A ball balanced on the two flipper TIPS (contact at
-           the very end of both bats) is not a cradle but a
-           saddle: with rolling physics (flipper-roll pass) a
-           slow ball dribbling down the middle can settle into
-           that notch and sit forever, so the tip zone is
-           excluded here and the anti-stuck pop / low-speed
-           assist below stay armed for it — they shove it
-           through the gap it was about to drain through
-           anyway. */
-        var cradled = speed < 110 && [sim.left, sim.right].some(function (f) {
-          var ux = Math.cos(f.angle), uy = Math.sin(f.angle);
-          var sRaw = (b.x - f.px) * ux + (b.y - f.py) * uy;
-          if (sRaw > f.len - 16) return false;
-          var s = Math.max(0, Math.min(f.len, sRaw));
-          return Math.hypot(b.x - (f.px + ux * s), b.y - (f.py + uy * s)) <= PB_BALL_R + 8;
-        });
-        if (speed < 30) {
-          if (cradled) {
-            b.stuckT = 0;
           } else {
-            b.stuckT += dt;
-            if (b.stuckT > 1.1) {
-              b.vx += Math.random() * 180 - 90;
-              b.vy -= 320;
-              b.stuckT = 0;
-            }
+            /* BIG WIN: the fever itself is the prize. */
+            pch.totals.bigWins += 1;
+            sim.feverT = PC_FEVER_SECONDS;
+            sim.feverLaunchT = 0.25;
+            sim.popups.push({ x: pocket.cx, y: 540, text: T("大当たり！"), t: 1.4, big: true });
+            RA.sfx.pachinkoFanfare();
+            try {
+              if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate([30, 40, 30, 40, 60]);
+            } catch (e) { /* haptics are decoration only */ }
           }
         } else {
-          /* The clock DECAYS instead of resetting
-             (flipper-roll pass, synced from the main build):
-             the low-speed assist below fires at 0.9s — before
-             this pop's 1.1s — and its one-step speed spike
-             used to zero this clock every cycle, while its
-             straight-down push is absorbed whole by a wedged
-             ball (the flipper-tip saddle is the one such
-             wedge). The pop was therefore disarmed exactly
-             where it was needed. Decaying at 4× real time lets
-             brief spikes (an assist push, a rattle) cost the
-             clock almost nothing, so a genuinely resting ball
-             still pops. */
-          b.stuckT = Math.max(0, b.stuckT - dt * 4);
+          var pay = pocket.value * (fever ? 2 : 1);
+          pch.totals.payout += pay;
+          pch.totals.bestSingle = Math.max(pch.totals.bestSingle, pay);
+          sim.popups.push({ x: pocket.cx, y: 566, text: "+" + pay, t: 0.8, big: pay >= 4 });
+          RA.sfx.coin();
         }
-        /* Low-speed insurance (video pass, synced from the
-           main build, 2026-12-03): a ball that keeps CRAWLING
-           — creeping along a rail or nearly stalling on a
-           lower slope, as the video showed at the bottom of
-           the table — gets a small push along its travel (or
-           straight down the field when it has almost
-           stopped), repeated while the crawl lasts, so the
-           game keeps moving instead of idling. Two places are
-           exempt: the plunger lane (x ≥ 350 — a weak launch
-           settling back is the plunger's own business, and a
-           served ball must never be shoved), and a cradle: a
-           ball held on a flipper is the player's, not stuck. */
-        if (speed < 110 && !cradled && b.x < 350) {
-          b.slowT += dt;
-          if (b.slowT > 0.9) {
-            if (speed > 20) {
-              b.vx += (b.vx / speed) * 150;
-              b.vy += (b.vy / speed) * 150;
-            } else {
-              b.vy += 170;
+        var idx = PC_POCKETS.indexOf(pocket);
+        if (idx >= 0) sim.cupFlash[idx] = 0.45;
+        pchMaybeCheckpoint();
+      }
+      function pchStep(sim, dt) {
+        /* Charge: holding the launch button fills the power
+           over 0.9s and holds at full. */
+        if (pch && pch.input.launchHeld && pch.phase === "play") {
+          sim.charge = Math.min(1, sim.charge + dt / 0.9);
+        }
+        /* Fever: the clock always runs down (so the result
+           screen's leftover fever dies out), but free balls
+           launch only while the session is live. */
+        if (sim.feverT > 0) {
+          sim.feverT = Math.max(0, sim.feverT - dt);
+          if (pch && pch.phase === "play") {
+            sim.feverLaunchT -= dt;
+            if (sim.feverLaunchT <= 0 && sim.feverT > 0) {
+              sim.feverLaunchT = PC_FEVER_INTERVAL;
+              pchLaunchBall(sim, 0.87 + Math.random() * 0.13, true);
             }
-            b.slowT = 0;
-          }
-        } else b.slowT = 0;
-        /* Region-dwell watchdog (result / circling pass,
-           synced from the main build, 2026-12-03; the user's
-           "the ball goes around in circles in the same
-           place" report): the two guards above only see a
-           ball that RESTS or CRAWLS — a ball that keeps
-           moving inside one small neighbourhood (wedged
-           dancing between the ramp mouth, the guard peg and
-           a slingshot apex, or circling a post on the
-           low-speed push's own energy) stays above both
-           thresholds and loops there forever. A ball in
-           genuine open play never stays within 55px of one
-           anchor for 7 seconds — bumper kicks (680+) and
-           lane runs all carry it much further — so a ball
-           that does is trapped by definition, and it is
-           broken out with a downward shove toward the
-           table's centre, where every surface sheds to the
-           flippers. A cradle is the player's held ball, not
-           a trap, so it stays exempt (and keeps the watchdog
-           disarmed while held). */
-        if (cradled) {
-          b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
-        } else if (Math.hypot(b.x - b.anchorX, b.y - b.anchorY) > 55) {
-          b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
-        } else {
-          b.dwellT += dt;
-          if (b.dwellT > 7) {
-            b.vy = Math.max(b.vy, 430);
-            b.vx = (b.x < 200 ? 1 : -1) * 170;
-            b.anchorX = b.x; b.anchorY = b.y; b.dwellT = 0;
-            b.stuckT = 0; b.slowT = 0;
           }
         }
-        /* Drain: past the bottom (or somehow out of the table). */
-        return b.y - PB_BALL_R > PB_H + 10 || b.x < -30 || b.x > PB_W + 30;
+        for (var fi = 0; fi < sim.cupFlash.length; fi++) {
+          if (sim.cupFlash[fi] > 0) sim.cupFlash[fi] = Math.max(0, sim.cupFlash[fi] - dt);
+        }
+        sim.popups.forEach(function (p) { p.t -= dt; });
+        sim.popups = sim.popups.filter(function (p) { return p.t > 0; });
+        var sub = 2; // 2 substeps of the caller's 1/240 = 480Hz, the simulated rate
+        var h = dt / sub;
+        for (var s = 0; s < sub; s++) {
+          sim.balls.forEach(function (b) {
+            b.vy += PC_GRAV * h;
+            var sp = Math.hypot(b.vx, b.vy);
+            if (sp > PC_MAXV) { b.vx *= PC_MAXV / sp; b.vy *= PC_MAXV / sp; }
+            b.x += b.vx * h;
+            b.y += b.vy * h;
+            PC_SEGS.forEach(function (sg) { pchCollideSeg(b, sg); });
+            PC_PINS.forEach(function (pn) { pchCollidePin(sim, b, pn); });
+            /* Stuck breaker: a ball crawling for over 0.7s
+               gets a small hop — the machine's vibration
+               shaking it loose (the simulation's insurance,
+               kept here too). */
+            if (Math.hypot(b.vx, b.vy) < 14) {
+              b.slowT += h;
+              if (b.slowT > 0.7) {
+                b.vx += (Math.random() < 0.5 ? -1 : 1) * 70;
+                b.vy = -170;
+                b.slowT = 0;
+              }
+            } else b.slowT = 0;
+          });
+          /* Captures and drains. */
+          sim.balls = sim.balls.filter(function (b) {
+            if (b.y > 604 && b.x < 356) {
+              var pocket = null;
+              for (var pi = 0; pi < PC_POCKETS.length; pi++) {
+                if (b.x >= PC_POCKETS[pi].x0 && b.x <= PC_POCKETS[pi].x1) { pocket = PC_POCKETS[pi]; break; }
+              }
+              if (pocket) {
+                pchCaptureBall(sim, pocket);
+                return false;
+              }
+            }
+            return b.y <= 664;
+          });
+        }
       }
-      function pbStep(dt) {
-        if (!pin) return;
-        var sim = pin.sim;
-        var input = pin.input;
-        sim.simT += dt;
-        /* A tilted table ignores the flipper buttons until the
-           next ball is served. */
-        pbStepFlipper(sim.left, input.left > 0 && !sim.tilt, dt);
-        pbStepFlipper(sim.right, input.right > 0 && !sim.tilt, dt);
-        var i;
-        for (i = 0; i < sim.bumperFlash.length; i++) sim.bumperFlash[i] = Math.max(0, sim.bumperFlash[i] - dt);
-        for (i = 0; i < sim.slingFlash.length; i++) sim.slingFlash[i] = Math.max(0, sim.slingFlash[i] - dt);
-        for (i = 0; i < sim.laneFlash.length; i++) {
-          sim.laneFlash[i] = Math.max(0, sim.laneFlash[i] - dt);
-          sim.laneCd[i] = Math.max(0, sim.laneCd[i] - dt);
+      function pchReleaseLaunch() {
+        if (!pch) return;
+        var sim = pch.sim;
+        if (pch.phase !== "play") { sim.charge = 0; return; }
+        var power = sim.charge;
+        sim.charge = 0;
+        if (power < 0.02) return;
+        if (sim.feverT > 0) {
+          pchLaunchBall(sim, power, true);
+        } else if (pchSessionBalance() >= 1) {
+          pchLaunchBall(sim, power, false);
+          pchMaybeCheckpoint();
         }
-        sim.popups = sim.popups.filter(function (p) { return (p.t -= dt) > 0; });
-        if (sim.banner) {
-          sim.banner.t -= dt;
-          if (sim.banner.t <= 0) sim.banner = null;
-        }
-        sim.shakeT = Math.max(0, sim.shakeT - dt);
-        if (sim.bumperComboT > 0) {
-          sim.bumperComboT -= dt;
-          if (sim.bumperComboT <= 0) sim.bumperCombo = 0;
-        }
-        if (sim.targetsResetT > 0) {
-          sim.targetsResetT -= dt;
-          if (sim.targetsResetT <= 0) sim.targetsDown = PB_TARGETS.map(function () { return false; });
-        }
-        if (pin.phase !== "play" || sim.over) return;
-        /* The bonus count-up owns the table while it runs: no
-           ball moves, no saver clock burns. */
-        if (sim.bonus) {
-          pbStepBonus(sim, dt);
-          return;
-        }
-        /* CARROT RUSH countdown: when it runs out the word
-           unlights (and the target bank stands back up) so it
-           can be earned again within the same game.
-           Multiball's doubling is a rush rule, so it lapses
-           with the rush even if two balls are still rolling. */
-        if (sim.rushT > 0) {
-          sim.rushT -= dt;
-          if (sim.rushT <= 0) {
-            sim.rushT = 0;
-            sim.letters = PB_LETTERS.map(function () { return false; });
-            sim.rushLetters = PB_LETTERS.map(function () { return false; });
-            sim.multi = false;
-            sim.targetsDown = PB_TARGETS.map(function () { return false; });
-            sim.targetsResetT = 0;
-          }
-        }
-        var anyPlay = sim.balls.some(function (b) { return b.state === "play"; });
-        /* The saver's clock runs only while a ball is actually
-           in play — holding a charge on the plunger must not
-           burn the coverage before the ball even launches. It
-           counts down through the lamp's seconds into the
-           2-second grace and stops at the floor. */
-        if (anyPlay && sim.saverT > -PB_SAVER_GRACE_AFTER) {
-          sim.saverT = Math.max(-PB_SAVER_GRACE_AFTER, sim.saverT - dt);
-        }
-        /* A waiting serve sits on the plunger and charges. */
-        var serve = null;
-        for (var si2 = 0; si2 < sim.balls.length; si2++) if (sim.balls[si2].state === "serve") { serve = sim.balls[si2]; break; }
-        if (serve) {
-          serve.x = PB_SERVE_X; serve.y = PB_SERVE_Y; serve.vx = 0; serve.vy = 0;
-          if (input.launchHeld) sim.charge = Math.min(1, sim.charge + dt / 1.05);
-        }
-        /* Every live ball steps; drains are settled
-           afterwards so a multiball pair draining on the
-           same step is handled one at a time. */
-        var drained = [];
-        sim.balls.slice().forEach(function (b) {
-          if (b.state !== "play") return;
-          if (pbUpdateBall(sim, b, dt)) drained.push(b);
-        });
-        drained.forEach(function (b) { pbOnBallDrained(sim, b); });
       }
-      function pbDraw() {
-        if (!pin) return;
-        var canvas = $("pin-canvas");
+      /* ---------- drawing (the main build's board, line for line) ---------- */
+      function pchDraw() {
+        if (!pch) return;
+        var canvas = $("pch-canvas");
         if (!canvas) return;
         var c = canvas.getContext("2d");
         if (!c) return;
-        var sim = pin.sim;
-        c.setTransform(2, 0, 0, 2, 0, 0);
-        c.clearRect(0, 0, PB_W, PB_H);
-        /* A nudge shakes the whole playfield for a beat. */
-        if (sim.shakeT > 0) {
-          var sm = sim.shakeT * 26;
-          c.translate((Math.random() - 0.5) * 2 * sm * 0.14, (Math.random() - 0.5) * 2 * sm * 0.1);
-        }
-        /* Playfield art and rails: the approved sheet (pale-
-           green hills, carrots and orange crystals around the
-           rim) lies at the very bottom, cover-fit over the
-           whole table. A thin veil over it keeps the letters,
-           lamps and the silver ball readable against its pale
-           centre (deeper gold while the rush runs). Until the
-           sheet loads — or if it ever fails — the solid felt
-           stands in underneath. */
-        if (pinPlayfield && pinPlayfield.complete && pinPlayfield.naturalWidth > 0) {
-          var iw = pinPlayfield.naturalWidth, ih = pinPlayfield.naturalHeight;
-          var scale = Math.max((PB_W + 16) / iw, (PB_H + 16) / ih);
-          var dw = iw * scale, dh = ih * scale;
-          c.drawImage(pinPlayfield, -8 + (PB_W + 16 - dw) / 2, -8 + (PB_H + 16 - dh) / 2, dw, dh);
-          c.fillStyle = sim.rushT > 0 ? "rgba(122,90,30,0.38)" : "rgba(23,48,28,0.30)";
-          c.fillRect(-8, -8, PB_W + 16, PB_H + 16);
+        var sim = pch.sim;
+        c.save();
+        c.scale(2, 2);
+        /* Backdrop: the playfield art (pastel hills, carrots
+           and crystal shards around the rim — no characters),
+           reused as this machine's face, under a thin warm
+           veil so the pins and balls read clearly. */
+        var img = pchPlayfield;
+        if (img && img.complete && img.naturalWidth > 0) {
+          var scale = Math.max(PC_W / img.naturalWidth, PC_H / img.naturalHeight);
+          var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+          c.drawImage(img, (PC_W - dw) / 2, (PC_H - dh) / 2, dw, dh);
         } else {
-          c.fillStyle = sim.rushT > 0 ? "#7a5a1e" : "#2f6b3c";
-          c.fillRect(-8, -8, PB_W + 16, PB_H + 16);
-          c.fillStyle = "rgba(255,255,255,0.05)";
-          c.fillRect(0, 0, PB_W, PB_H / 2);
+          c.fillStyle = "#dfe8c8";
+          c.fillRect(0, 0, PC_W, PC_H);
         }
-        c.strokeStyle = "#7a4a21";
-        c.lineWidth = 11;
-        c.lineCap = "round";
-        c.lineJoin = "round";
-        c.beginPath();
-        PB_WALLS.forEach(function (w) { c.moveTo(w.ax, w.ay); c.lineTo(w.bx, w.by); });
-        /* The heel guides wear the same rail wood as the
-           walls (flipper-roll pass). */
-        PB_GUIDES.forEach(function (g) { c.moveTo(g.ax, g.ay); c.lineTo(g.bx, g.by); });
-        c.stroke();
-        /* The right ramp: a cream chute climbing the right
-           side, with a ringed mouth the ball drops into. */
-        c.beginPath();
-        PB_RAMP_PATH.forEach(function (p, i) { if (i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
-        c.strokeStyle = "rgba(122,74,33,0.85)";
-        c.lineWidth = 17;
-        c.stroke();
-        c.beginPath();
-        PB_RAMP_PATH.forEach(function (p, i) { if (i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
-        c.strokeStyle = "rgba(245,239,224,0.75)";
-        c.lineWidth = 11;
-        c.stroke();
-        c.beginPath();
-        c.arc(PB_RAMP_MOUTH.x, PB_RAMP_MOUTH.y, 13, 0, Math.PI * 2);
-        c.fillStyle = "#3d2c14";
-        c.fill();
-        c.strokeStyle = "#f2c14e";
-        c.lineWidth = 2.5;
-        c.stroke();
-        /* Slingshots: cream triangles with the flippers' red
-           outline above each flipper; a kick flashes the live
-           face gold (design-research pass). */
-        PB_SLINGS.forEach(function (sl, i) {
-          var flash = sim.slingFlash[i] > 0;
-          c.beginPath();
-          c.moveTo(sl.a.x, sl.a.y);
-          c.lineTo(sl.b.x, sl.b.y);
-          c.lineTo(sl.c.x, sl.c.y);
-          c.closePath();
-          c.fillStyle = flash ? "#ffe9a8" : "#f5efe0";
-          c.fill();
-          c.strokeStyle = "#b5443c";
-          c.lineWidth = 2;
-          c.stroke();
-          c.beginPath();
-          c.arc(sl.a.x, sl.a.y, 4, 0, Math.PI * 2);
-          c.fillStyle = "#cfd4d8";
-          c.fill();
-          c.strokeStyle = "#7d8489";
-          c.lineWidth = 1;
-          c.stroke();
-        });
-        /* Guidance (design-research pass): exactly one
-           fixture pulses as "shoot here next" — the next
-           unlit letter's lane or target (during a rush, the
-           second spelling's), or the ramp mouth while
-           multiball's jackpot is live. */
-        (function () {
-          var guide = null;
-          if (sim.multi) {
-            guide = { x: PB_RAMP_MOUTH.x, y: PB_RAMP_MOUTH.y, r: 15 };
-          } else {
-            var mask = sim.rushT > 0 ? sim.rushLetters : sim.letters;
-            var gi = -1;
-            for (var mi = 0; mi < mask.length; mi++) if (!mask[mi]) { gi = mi; break; }
-            if (gi >= 0 && gi < 3) {
-              var ln2 = PB_LANES[gi];
-              if (ln2) guide = { x: ln2.x, y: ln2.y, r: ln2.r + 3 };
-            } else if (gi >= 3) {
-              var tg2 = PB_TARGETS[gi - 3];
-              if (tg2) guide = { x: tg2.x, y: tg2.y, r: tg2.r + 4 };
-            }
-          }
-          if (guide && pin.phase === "play" && !sim.bonus) {
-            var pulse = 0.5 + 0.5 * Math.sin(performance.now() / 170);
+        c.fillStyle = "rgba(251, 248, 239, 0.30)";
+        c.fillRect(0, 0, PC_W, PC_H);
+        /* The launch lane: a soft channel up the right side. */
+        c.fillStyle = "rgba(122, 90, 33, 0.16)";
+        c.fillRect(356, 24, 34, PC_H - 24);
+        /* Fever frame lights: while the fever runs, bulbs
+           around the field's edge chase each other in colour. */
+        if (sim.feverT > 0) {
+          var t = performance.now() / 180;
+          var bulbs = [];
+          for (var bx = 26; bx <= 374; bx += 29) { bulbs.push([bx, 14]); bulbs.push([bx, PC_H - 8]); }
+          for (var by = 40; by <= 610; by += 29) { bulbs.push([14, by]); bulbs.push([386, by]); }
+          bulbs.forEach(function (bulb, i) {
+            var on = Math.floor(t + i) % 3;
+            c.fillStyle = on === 0 ? "#f2c14e" : on === 1 ? "#e8762c" : "#b5443c";
             c.beginPath();
-            c.arc(guide.x, guide.y, guide.r + 4 + pulse * 3.5, 0, Math.PI * 2);
-            c.strokeStyle = "rgba(242,193,78," + (0.35 + pulse * 0.55) + ")";
-            c.lineWidth = 3;
-            c.stroke();
-          }
-        })();
-        /* Rollover lanes: each wears its CARROT letter. An
-           unlit lamp joins the idle chase (the lamps light in
-           turn); a lit letter stays gold. */
-        var chaseIdx = Math.floor(performance.now() / 260) % 3;
-        PB_LANES.forEach(function (ln, i) {
-          var flash = sim.laneFlash[i] > 0;
-          var letterLit = sim.letters[i];
-          var chasing = !letterLit && !flash && i === chaseIdx;
+            c.arc(bulb[0], bulb[1], 3.4, 0, Math.PI * 2);
+            c.fill();
+          });
+        }
+        /* Rails and deflectors (the segments that are not cup
+           walls): warm wooden bars. */
+        c.strokeStyle = "#8a6410";
+        c.lineWidth = 4;
+        c.lineCap = "round";
+        [[356, 186, 336, 208], [356, 240, 326, 296]].forEach(function (s) {
           c.beginPath();
-          c.arc(ln.x, ln.y, ln.r, 0, Math.PI * 2);
-          c.fillStyle = letterLit || flash ? "#f2c14e" : chasing ? "rgba(242,193,78,0.45)" : "rgba(251,248,239,0.16)";
-          c.fill();
-          c.strokeStyle = letterLit || flash ? "#ffe9a8" : "rgba(251,248,239,0.55)";
-          c.lineWidth = 2;
+          c.moveTo(s[0], s[1]);
+          c.lineTo(s[2], s[3]);
           c.stroke();
-          c.font = "900 13px sans-serif";
-          c.textAlign = "center";
-          c.textBaseline = "middle";
-          c.fillStyle = letterLit || flash ? "#5a3d08" : "rgba(251,248,239,0.75)";
-          c.fillText(PB_LETTERS[i], ln.x, ln.y + 0.5);
         });
-        c.textBaseline = "alphabetic";
-        PB_POSTS.forEach(function (p) {
+        /* Pins: brass studs with a highlight. */
+        PC_PINS.forEach(function (p) {
+          c.fillStyle = "#a87f2e";
           c.beginPath();
           c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          c.fillStyle = "#cfd4d8";
           c.fill();
-          c.strokeStyle = "#7d8489";
-          c.lineWidth = 1.5;
-          c.stroke();
-        });
-        /* Drop targets: little carrots standing in a row, each
-           wearing its CARROT letter; a dropped one fades to a
-           ghost outline until the set resets. */
-        PB_TARGETS.forEach(function (tg, i) {
-          var down = sim.targetsDown[i];
+          c.fillStyle = "#f2d98c";
           c.beginPath();
-          c.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2);
-          c.fillStyle = down ? "rgba(232,118,44,0.25)" : "#e8762c";
+          c.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.42, 0, Math.PI * 2);
           c.fill();
-          c.strokeStyle = down ? "rgba(251,248,239,0.4)" : "#a34d12";
+        });
+        /* Cups: a tray with its payout printed in it; the
+           tulip wears its flower. A captured cup flashes
+           gold. */
+        PC_POCKETS.forEach(function (p, i) {
+          var flash = sim.cupFlash[i] > 0;
+          c.fillStyle = flash ? "#f2c14e" : p.tulip ? "#f6d9e2" : "#fbf8ef";
+          c.strokeStyle = p.tulip ? "#c96f8e" : "#8a6410";
           c.lineWidth = 2;
-          c.stroke();
-          if (!down) {
-            c.beginPath();
-            c.moveTo(tg.x - 3, tg.y - tg.r + 1);
-            c.lineTo(tg.x, tg.y - tg.r - 5);
-            c.lineTo(tg.x + 3, tg.y - tg.r + 1);
-            c.strokeStyle = "#3f9e4d";
-            c.lineWidth = 2.5;
-            c.stroke();
-          }
-          c.font = "900 11px sans-serif";
-          c.textAlign = "center";
-          c.textBaseline = "middle";
-          c.fillStyle = down ? "rgba(251,248,239,0.45)" : "#fff7ea";
-          c.fillText(PB_LETTERS[i + 3], tg.x, tg.y + 0.5);
-        });
-        c.textBaseline = "alphabetic";
-        /* Bumpers: the game's own faces (kinoko, slime,
-           kinoko) on cream rings; a hit squashes the face for
-           a beat and flashes an expanding gold ring. */
-        var bumperImgs = [pinKinoko, pinSlime, pinKinoko];
-        PB_BUMPERS.forEach(function (bp, i) {
-          var flash = sim.bumperFlash[i];
           c.beginPath();
-          c.arc(bp.x, bp.y, bp.r + 3, 0, Math.PI * 2);
-          c.fillStyle = flash > 0 ? "#ffe9a8" : "#f5efe0";
-          c.fill();
-          c.strokeStyle = sim.rushT > 0 ? "#f2c14e" : "#b5443c";
-          c.lineWidth = 2.5;
+          c.moveTo(p.x0, 590);
+          c.lineTo(p.x0, 618);
+          c.lineTo(p.x1, 618);
+          c.lineTo(p.x1, 590);
           c.stroke();
-          var img = bumperImgs[i];
-          if (img && img.complete && img.naturalWidth > 0) {
-            var s = bp.r * 2.05;
-            var q = flash > 0 ? Math.sin((flash / 0.25) * Math.PI) * 0.22 : 0;
-            c.save();
-            c.translate(bp.x, bp.y);
-            c.scale(1 + q, 1 - q);
-            c.drawImage(img, -s / 2, -s / 2, s, s);
-            c.restore();
-          } else {
+          c.fillRect(p.x0 + 1, 592, p.x1 - p.x0 - 2, 25);
+          if (p.tulip) {
+            /* The tulip: two petals over the cup, opening
+               wide while the fever runs. */
+            var open = sim.feverT > 0 ? 7 : 3.5;
+            c.fillStyle = "#d9577c";
             c.beginPath();
-            c.arc(bp.x, bp.y, bp.r * 0.62, Math.PI, Math.PI * 2);
-            c.fillStyle = "#d8402e";
+            c.ellipse(p.cx - open, 582, 5.5, 9, -0.5, 0, Math.PI * 2);
             c.fill();
-          }
-          if (flash > 0) {
             c.beginPath();
-            /* The hit ring spreads wider and brighter than it
-               did (feel pass) — the bumper's punctuation mark. */
-            c.arc(bp.x, bp.y, bp.r + 6 + (0.25 - flash) * 64, 0, Math.PI * 2);
-            c.strokeStyle = "rgba(242,193,78," + Math.min(1, flash * 4) + ")";
-            c.lineWidth = 3.5;
+            c.ellipse(p.cx + open, 582, 5.5, 9, -0.5 + 1.0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = "#e87a9c";
+            c.beginPath();
+            c.ellipse(p.cx, 580, 5, 10, 0, 0, Math.PI * 2);
+            c.fill();
+            c.strokeStyle = "#66704c";
+            c.lineWidth = 2.5;
+            c.beginPath();
+            c.moveTo(p.cx, 590);
+            c.lineTo(p.cx, 596);
             c.stroke();
-          }
-        });
-        /* Flippers (greyed while the table is tilted). */
-        [sim.left, sim.right].forEach(function (f) {
-          c.save();
-          c.translate(f.px, f.py);
-          c.rotate(f.angle);
-          c.beginPath();
-          if (c.roundRect) c.roundRect(0, -6, f.len, 12, 6); else c.rect(0, -6, f.len, 12);
-          c.fillStyle = sim.tilt ? "#b9b2a2" : "#fdf6d8";
-          c.fill();
-          c.strokeStyle = sim.tilt ? "#6e675a" : "#b5443c";
-          c.lineWidth = 2;
-          c.stroke();
-          c.restore();
-          c.beginPath();
-          c.arc(f.px, f.py, 6, 0, Math.PI * 2);
-          c.fillStyle = sim.tilt ? "#6e675a" : "#b5443c";
-          c.fill();
-        });
-        /* Ball saver lamp (design-research pass): the SHOOT
-           AGAIN insert between the flippers, as on a real
-           table. It FLASHES while the saver's seconds run,
-           holds steady through the 2-second grace after
-           them, and goes dark when the coverage is spent or
-           used. ("SHOOT AGAIN" is the lamp's printed legend,
-           the same on real machines in every country — it is
-           not UI copy.) */
-        var saverLive = pin.phase === "play" && !sim.saverUsed && sim.saverT > -PB_SAVER_GRACE_AFTER;
-        var saverFlashing = saverLive && sim.saverT > 0;
-        var lampOn = saverFlashing ? Math.floor(performance.now() / 220) % 2 === 0 : saverLive;
-        c.beginPath();
-        c.arc(200, 617, 6.5, 0, Math.PI * 2);
-        c.fillStyle = lampOn ? "#f2c14e" : "rgba(251,248,239,0.18)";
-        c.fill();
-        c.strokeStyle = lampOn ? "#ffe9a8" : "rgba(251,248,239,0.4)";
-        c.lineWidth = 1.5;
-        c.stroke();
-        if (saverLive) {
-          c.font = "900 8px sans-serif";
-          c.textAlign = "center";
-          c.fillStyle = lampOn ? "#ffe9a8" : "rgba(251,248,239,0.45)";
-          c.fillText("SHOOT AGAIN", 200, 634);
-        }
-        /* Plunger: a plate under the resting ball on a rod,
-           with the spring below it. Holding the launch button
-           PULLS the whole plunger down by up to 8px (and
-           squeezes the spring flat), so the charge reads in
-           the mechanism itself, not only in the gauge beside
-           it. The power gauge stands while a serve waits —
-           wide, bordered, with the gold skill-shot zone marked
-           and a percentage readout while a charge is being
-           held. (Synced from the main build, 2026-12-02.) */
-        var charge = sim.charge;
-        var pull = charge * 8;
-        var plateY = 626 + pull;
-        c.fillStyle = "#5c6064";
-        c.fillRect(373, plateY + 5, 4, Math.max(0, 640 - (plateY + 5)));
-        c.beginPath();
-        if (c.roundRect) c.roundRect(364, plateY, 22, 5, 2.5); else c.rect(364, plateY, 22, 5);
-        c.fillStyle = "#aeb4b9";
-        c.fill();
-        c.strokeStyle = "#5c6064";
-        c.lineWidth = 1.5;
-        c.stroke();
-        c.strokeStyle = "#7d8489";
-        c.lineWidth = 2;
-        var coils = 4;
-        var springTop = plateY + 5;
-        var springBottom = 640;
-        c.beginPath();
-        c.moveTo(375, springTop);
-        for (var si = 1; si <= coils; si++) {
-          var sy = springTop + ((springBottom - springTop) * si) / coils;
-          var sx = si % 2 === 0 ? 368 : 382;
-          c.lineTo(si === coils ? 375 : sx, sy);
-        }
-        c.stroke();
-        if (sim.balls.some(function (x) { return x.state === "serve"; }) && pin.phase === "play") {
-          var gX = 358, gY = 462, gW = 12, gH = 148;
-          c.fillStyle = "rgba(38,35,28,0.55)";
-          c.fillRect(gX, gY, gW, gH);
-          /* The skill-shot zone (charge band), drawn under the
-             fill. It BLINKS (P0 pass, synced from the main
-             build) — a steady gold patch was easy to miss;
-             a pulsing one reads as the target. */
-          var zoneTop = gY + gH * (1 - PB_SKILL_MAX);
-          var zoneH = gH * (PB_SKILL_MAX - PB_SKILL_MIN);
-          var zoneBlink = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(performance.now() / 150));
-          c.fillStyle = "rgba(242,193,78," + zoneBlink.toFixed(3) + ")";
-          c.fillRect(gX - 1, zoneTop, gW + 2, zoneH);
-          var inZone = charge >= PB_SKILL_MIN && charge <= PB_SKILL_MAX;
-          c.fillStyle = charge >= 1 ? "#f2c14e" : inZone ? "#ffe9a8" : "#e8762c";
-          c.fillRect(gX, gY + gH * (1 - charge), gW, gH * charge);
-          c.strokeStyle = "rgba(251,248,239,0.75)";
-          c.lineWidth = 1.5;
-          c.strokeRect(gX, gY, gW, gH);
-          if (charge > 0) {
+          } else {
+            c.fillStyle = flash ? "#5a3d08" : "#7a5a21";
             c.font = "900 13px sans-serif";
             c.textAlign = "center";
-            var pct = Math.round(charge * 100) + "%";
-            c.fillStyle = "rgba(38,35,28,0.65)";
-            c.fillText(pct, 365, gY - 5);
-            c.fillStyle = inZone || charge >= 1 ? "#ffe9a8" : "#fbf8ef";
-            c.fillText(pct, 364, gY - 6);
+            c.textBaseline = "middle";
+            c.fillText(String(p.value), p.cx, 606);
           }
-        }
-        /* The balls (one, or two in multiball), each with
-           its faint trail behind it. */
+        });
+        /* Balls: steel with a hard highlight. */
         sim.balls.forEach(function (b) {
-          b.trail.forEach(function (tp, ti) {
-            if (ti === 0) return;
-            c.beginPath();
-            c.arc(tp.x, tp.y, PB_BALL_R * (1 - ti * 0.1), 0, Math.PI * 2);
-            c.fillStyle = "rgba(255,255,255," + (0.16 - ti * 0.02) + ")";
-            c.fill();
-          });
-          var grad = c.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, PB_BALL_R + 1);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.55, "#dfe3e6");
-          grad.addColorStop(1, "#9aa1a6");
+          var g = c.createRadialGradient(b.x - 2.5, b.y - 2.5, 1, b.x, b.y, PC_BALL_R + 1);
+          g.addColorStop(0, "#ffffff");
+          g.addColorStop(0.55, "#cfd4d9");
+          g.addColorStop(1, "#8d9399");
+          c.fillStyle = g;
           c.beginPath();
-          c.arc(b.x, b.y, PB_BALL_R, 0, Math.PI * 2);
-          c.fillStyle = grad;
+          c.arc(b.x, b.y, PC_BALL_R, 0, Math.PI * 2);
           c.fill();
-          c.strokeStyle = "rgba(38,35,28,0.35)";
-          c.lineWidth = 1;
+          c.strokeStyle = "rgba(38, 35, 28, 0.35)";
+          c.lineWidth = 0.8;
           c.stroke();
         });
-        /* Score popups (JA source strings, localized here).
-           Each popup draws at its own size — big scores pop
-           bigger — and rises a little faster the bigger it is. */
-        c.textAlign = "center";
+        /* Popups: payouts float up out of their cups. */
         sim.popups.forEach(function (p) {
-          var psize = p.size || 15;
-          c.font = "900 " + psize + "px sans-serif";
-          c.fillStyle = "rgba(255,233,168," + Math.min(1, p.t / 0.5) + ")";
-          c.fillText(T(p.text), p.x, p.y - (0.9 - Math.min(0.9, p.t)) * (26 + psize * 0.55));
+          var a = Math.max(0, Math.min(1, p.t / 0.45));
+          c.globalAlpha = a;
+          c.fillStyle = p.big ? "#b5443c" : "#8a6410";
+          c.font = p.big ? "900 21px sans-serif" : "900 14px sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText(p.text, p.x, p.y - (0.9 - Math.min(0.9, p.t)) * 26);
+          c.globalAlpha = 1;
         });
-        /* Centre announcements. */
-        if (sim.banner) {
-          var bt = sim.banner.t;
-          var alpha = Math.min(1, bt / 0.4);
-          c.font = "900 30px sans-serif";
-          c.textAlign = "center";
-          c.fillStyle = "rgba(38,35,28," + 0.55 * alpha + ")";
-          c.fillText(T(sim.banner.text), 187, 303);
-          c.fillStyle = "rgba(255,233,168," + alpha + ")";
-          c.fillText(T(sim.banner.text), 185, 300);
+        c.restore();
+      }
+      /* ---------- HUD + panels ---------- */
+      function pchStatsLine() {
+        var m = miniOf();
+        return m.pachiShots > 0
+          ? T("総発射 {n}発 ・ 大当たり {m}回 ・ 最高払い戻し {k} コイン", { n: fmtNum(m.pachiShots), m: fmtNum(m.pachiBig), k: fmtNum(m.pachiBest) })
+          : T("まだ遊んでいません");
+      }
+      function pchUpdateHud(force) {
+        if (!pch) return;
+        var sim = pch.sim;
+        var balance = pch.phase === "ready" ? walletBalance() : pchSessionBalance();
+        var shots = pch.totals.ballsTotal;
+        var payout = pch.totals.payout;
+        var fever = Math.ceil(sim.feverT);
+        /* The charge enters the key rounded to 1/25 steps:
+           fine enough for the launch label / power strip to
+           track a hold without re-rendering every frame. */
+        var chargeQ = Math.round(sim.charge * 25) / 25;
+        var noBalls = pch.phase === "play" && balance < 1 && sim.balls.length === 0 && fever === 0;
+        var key = balance + "|" + shots + "|" + payout + "|" + fever + "|" + chargeQ + "|" + sim.balls.length + "|" + pch.phase + "|" + pch.totals.bigWins + "|" + noBalls;
+        if (!force && key === pch.hudKey) return;
+        pch.hudKey = key;
+        /* Play controls (launch + finish) show only while a
+           session is live — the ready / result panels carry
+           their phases' actions alone (the main build's
+           layout, and the pinball shell's result rule). */
+        $("pch-btns").classList.toggle("hidden", pch.phase !== "play");
+        $("pch-hud").innerHTML =
+          '<span class="coins"><img src="assets/30d00cf2496af518.png" alt="" draggable="false" />' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(balance) })) + "</span>" +
+          "<span>" + (pch.phase === "play" || pch.phase === "result" ? escHtml(T("発射 {n}発 ／ 払い戻し {m} コイン", { n: fmtNum(shots), m: fmtNum(payout) })) : "") + "</span>" +
+          "<span>" + (fever > 0 ? '<span class="pin-status fever">' + escHtml(T("フィーバー {n}秒", { n: fever })) + "</span>" : "") + "</span>";
+        $("pch-launch-label").textContent = sim.charge > 0 ? T("離して発射！") : T("長押しで発射！");
+        var strip = $("pch-launch-strip");
+        if (pch.phase === "play" && sim.charge > 0) {
+          strip.classList.remove("hidden");
+          strip.style.width = (sim.charge * 100) + "%";
+        } else {
+          strip.classList.add("hidden");
         }
-        /* End-of-ball bonus count-up (design-research
-           pass): a panel over the table's centre lists the
-           drained ball's tallies; the current item's count
-           ticks up (banking its points as it goes), finished
-           items rest at their full value, and the running
-           bonus total sits at the foot. */
-        if (sim.bonus) {
-          var bonus = sim.bonus;
-          var rows = bonus.items.length;
-          var panelW = 248;
-          var panelH = 58 + rows * 27 + 30;
-          var px = 200 - panelW / 2;
-          var py = 300 - panelH / 2;
-          c.beginPath();
-          if (c.roundRect) c.roundRect(px, py, panelW, panelH, 12); else c.rect(px, py, panelW, panelH);
-          c.fillStyle = "rgba(30,26,16,0.88)";
-          c.fill();
-          c.strokeStyle = "#f2c14e";
-          c.lineWidth = 2;
-          c.stroke();
-          c.font = "900 17px sans-serif";
-          c.textAlign = "center";
-          c.fillStyle = "#ffe9a8";
-          c.fillText(T("ボーナス"), 200, py + 26);
-          bonus.items.forEach(function (item, i) {
-            var y = py + 56 + i * 27;
-            var isCurrent = i === bonus.idx;
-            var isDone = i < bonus.idx;
-            var shownCount = isDone ? item.count : isCurrent ? bonus.shown : 0;
-            c.font = "900 14px sans-serif";
-            c.textAlign = "left";
-            c.fillStyle = isCurrent || isDone ? "#fbf8ef" : "rgba(251,248,239,0.4)";
-            c.fillText(T(item.label) + " ×" + shownCount, px + 18, y);
-            c.textAlign = "right";
-            c.fillStyle = isCurrent || isDone ? "#ffe9a8" : "rgba(251,248,239,0.4)";
-            c.fillText("+" + (shownCount * item.per).toLocaleString(), px + panelW - 18, y);
-          });
-          c.font = "900 15px sans-serif";
-          c.textAlign = "center";
-          c.fillStyle = "#f2c14e";
-          c.fillText("+" + bonus.total.toLocaleString(), 200, py + panelH - 12);
+        /* The BIG WIN banner: re-keyed on the session's big-win
+           count, so each fever pops it in fresh (its CSS
+           animation ends transparent — the pill never lingers). */
+        if (pch.totals.bigWins > pch.bannerShown && pch.phase === "play") {
+          pch.bannerShown = pch.totals.bigWins;
+          var banner = $("pch-fever");
+          banner.classList.remove("hidden");
+          banner.classList.remove("show");
+          void banner.offsetWidth;
+          banner.classList.add("show");
+        }
+        $("pch-noballs").classList.toggle("hidden", !noBalls);
+      }
+      function pchRenderPanel() {
+        if (!pch) return;
+        var box = $("pch-panel");
+        if (pch.phase === "play") { box.innerHTML = ""; return; }
+        if (pch.phase === "ready") {
+          var bal = walletBalance();
+          box.innerHTML =
+            '<div class="pin-panel-card ready">' +
+            (bal >= 1
+              ? '<button type="button" class="mini-big-btn" id="pch-start" style="background:#b5443c" aria-label="' + escHtml(T("にんじんパチンコをはじめる")) + '">' + escHtml(T("プレイをはじめる")) + "</button>"
+              : '<p class="slt-nocoin">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>") +
+            (pch.failure ? '<p class="mini-fail" role="alert">' + escHtml(pch.failure) + "</p>" : "") +
+            '<p class="mini-best-line">' + escHtml(pchStatsLine()) + "</p>" +
+            (miniOf().pachiShots > 0 ? miniResetRowHtml("pachinko") : "") + "</div>";
+          var st = $("pch-start");
+          if (st) st.addEventListener("click", function () { pchStart(); });
+          bindMiniReset(box, "pachinko", { onDone: function () { pchRenderPanel(); } });
+          return;
+        }
+        /* result */
+        var o = pch.outcome;
+        if (o) {
+          box.innerHTML =
+            '<div class="pin-panel-card result" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("発射 {n}発", { n: fmtNum(o.ballsTotal) })) + "</p>" +
+            (o.payout > 0
+              ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("払い戻し {n} コイン！", { n: fmtNum(o.payout) })) + "</p>"
+              : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("払い戻しなし…")) + "</p>") +
+            (o.bigWins > 0 ? '<p style="margin:0.25rem 0 0;font-size:0.875rem;font-weight:900;color:#b5443c">' + escHtml(T("大当たり {n}回！", { n: o.bigWins })) + "</p>" : "") +
+            '<p style="margin:0.25rem 0 0;font-size:0.875rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {a} 枚 → {b} 枚", { a: fmtNum(pch.walletBefore), b: fmtNum(o.walletAfter) })) + "</p>" +
+            (o.isBestPayout ? '<p><span class="mini-newbest">' + escHtml(T("最高払い戻し更新！")) + "</span></p>" : "") +
+            '<p class="mini-best-line">' + escHtml(pchStatsLine()) + "</p>" +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pch-again" ' + (o.walletAfter < 1 ? "disabled" : "") + ' aria-label="' + escHtml(T("もう一度プレイ")) + '">' + escHtml(T("もう一度プレイ")) + "</button>" +
+            '<button type="button" class="btn" id="pch-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div>" +
+            (o.walletAfter < 1 ? '<p style="margin:0.5rem 0 0;font-size:0.75rem;font-weight:900;color:#8a6410">' + escHtml(T("コインが足りません。ステージでコインを集めよう！")) + "</p>" : "") +
+            "</div>";
+          $("pch-again").addEventListener("click", function () { pchStart(); });
+          $("pch-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        } else if (pch.failure) {
+          box.innerHTML =
+            '<div class="pin-panel-card result" style="text-align:center"><p class="mini-fail" role="alert" style="margin:0">' + escHtml(pch.failure) + "</p>" +
+            '<div class="mini-btn-row"><button type="button" class="btn primary" id="pch-retry">' + escHtml(T("もう一度送る")) + "</button>" +
+            '<button type="button" class="btn" id="pch-back">' + escHtml(T("ミニゲームにもどる")) + "</button></div></div>";
+          $("pch-retry").addEventListener("click", function () { pchRetrySettle(); });
+          $("pch-back").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        } else {
+          box.innerHTML = '<div class="pin-panel-card result"><p class="sam-note" style="margin:0">' + escHtml(T("結果を保存中…")) + "</p></div>";
         }
       }
-      function pinPressSide(side, down) {
-        if (!pin) return;
-        if (side === "l") pin.input.left = Math.max(0, pin.input.left + (down ? 1 : -1));
-        else pin.input.right = Math.max(0, pin.input.right + (down ? 1 : -1));
+      function pchKeyDown(e) {
+        if (!pch || e.repeat) return;
+        if (e.key === " " || e.key === "ArrowDown") {
+          e.preventDefault();
+          pch.input.launchHeld = true;
+        }
       }
-      function pinSetLaunchHeld(held) {
-        if (!pin) return;
-        var was = pin.input.launchHeld;
-        pin.input.launchHeld = held;
-        if (was && !held && pin.phase === "play") pbLaunch(pin.sim);
-      }
-      function pinKeyDown(e) {
-        if (!pin || e.repeat) return;
-        if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", true);
-        else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", true);
-        else if (e.key === "ArrowUp") { var fb = null; for (var fi = 0; fi < pin.sim.balls.length; fi++) if (pin.sim.balls[fi].state === "play") { fb = pin.sim.balls[fi]; break; } pbNudge(fb && fb.x < 186 ? 1 : -1); }
-        else if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); if (pin.phase === "ready") pinStart(); pin.input.launchHeld = true; }
-      }
-      function pinKeyUp(e) {
-        if (!pin) return;
-        if (e.key === "ArrowLeft" || e.key === "z" || e.key === "Z") pinPressSide("l", false);
-        else if (e.key === "ArrowRight" || e.key === "/") pinPressSide("r", false);
-        else if (e.key === " " || e.key === "ArrowDown") {
-          var was = pin.input.launchHeld;
-          pin.input.launchHeld = false;
-          if (was && pin.phase === "play") pbLaunch(pin.sim);
+      function pchKeyUp(e) {
+        if (!pch) return;
+        if (e.key === " " || e.key === "ArrowDown") {
+          var was = pch.input.launchHeld;
+          pch.input.launchHeld = false;
+          if (was) pchReleaseLaunch();
         }
       }
       (function () {
-        var stage = $("pin-stage");
-        stage.addEventListener("pointerdown", function (e) {
-          if (!pin || pin.phase !== "play") return;
-          var rect = stage.getBoundingClientRect();
-          /* A tap on the table's upper area knocks the cabinet
-             (nudge) instead of flipping: left half shoves the
-             ball right, right half shoves it left. */
-          if (e.clientY - rect.top < rect.height * 0.28) {
-            pbNudge(e.clientX - rect.left < rect.width / 2 ? 1 : -1);
-            return;
-          }
-          var side = e.clientX - rect.left < rect.width / 2 ? "l" : "r";
-          pin.pointers[e.pointerId] = side;
-          pinPressSide(side, true);
-        });
-        var release = function (e) {
-          if (!pin) return;
-          var side = pin.pointers[e.pointerId];
-          if (side) { delete pin.pointers[e.pointerId]; pinPressSide(side, false); }
-        };
-        stage.addEventListener("pointerup", release);
-        stage.addEventListener("pointercancel", release);
-        stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-        /* The portrait hint swallows its own pointer events,
-           so a tap on the card never reaches the table
-           underneath (no stray flipper or nudge behind it).
-           Closing it is remembered on this device only, under
-           PB_PORTRAIT_HINT_KEY — never in a save slot or the
-           transfer code. */
-        var pinHint = $("pin-hint");
-        ["pointerdown", "pointerup", "pointercancel"].forEach(function (ev) {
-          pinHint.addEventListener(ev, function (e) { e.stopPropagation(); });
-        });
-        $("pin-hint-close").addEventListener("click", function () {
-          if (pin) pin.showPortraitHint = false;
-          pinHint.classList.add("hidden");
-          try { localStorage.setItem(PB_PORTRAIT_HINT_KEY, "1"); } catch (e) { /* storage unavailable — the hint simply returns next time */ }
-          RA.unlockAudio(); RA.sfx.click();
-          if (pin) pinUpdateHud(true);
-        });
-        [["pin-flip-l", "l"], ["pin-flip-r", "r"]].forEach(function (pair) {
-          var btn = $(pair[0]);
-          btn.addEventListener("pointerdown", function (e) { e.preventDefault(); pinPressSide(pair[1], true); });
-          btn.addEventListener("pointerup", function () { pinPressSide(pair[1], false); });
-          btn.addEventListener("pointerleave", function () { pinPressSide(pair[1], false); });
-          btn.addEventListener("pointercancel", function () { pinPressSide(pair[1], false); });
-          btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-        });
-        var launch = $("pin-launch");
+        $("pch-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
+        var launch = $("pch-launch");
         launch.addEventListener("pointerdown", function (e) {
           e.preventDefault();
-          if (!pin) return;
-          /* In the ready phase (and on the settled result)
-             this press IS the start button: it begins the
-             session, and the same hold then flows straight
-             into charging the plunger, so one long-press
-             starts the game and fires the first ball. If the
-             start did not take (no coins / a failed save),
-             scroll the panel into view so its message — until
-             now hidden below the fold — explains why. */
-          if (pin.phase === "ready" || (pin.phase === "result" && pin.outcome)) {
-            if (pin.phase === "result" && walletBalance() < PB_FEE) {
-              var panel0 = $("pin-panel");
-              if (panel0 && panel0.scrollIntoView) panel0.scrollIntoView({ block: "nearest" });
-              return;
-            }
-            pinStart();
-            if (pin.phase !== "play") {
-              var panel = $("pin-panel");
-              if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "nearest" });
-              return;
-            }
-          }
-          if (pin.phase === "play") pinSetLaunchHeld(true);
+          if (!pch || pch.phase !== "play") return;
+          RA.unlockAudio();
+          pch.input.launchHeld = true;
         });
-        launch.addEventListener("pointerup", function () { pinSetLaunchHeld(false); });
-        launch.addEventListener("pointerleave", function () { pinSetLaunchHeld(false); });
-        launch.addEventListener("pointercancel", function () { pinSetLaunchHeld(false); });
+        launch.addEventListener("pointerup", function () {
+          if (!pch) return;
+          pch.input.launchHeld = false;
+          pchReleaseLaunch();
+        });
+        launch.addEventListener("pointerleave", function () {
+          if (!pch) return;
+          if (pch.input.launchHeld) {
+            pch.input.launchHeld = false;
+            pchReleaseLaunch();
+          }
+        });
+        launch.addEventListener("pointercancel", function () {
+          if (!pch) return;
+          pch.input.launchHeld = false;
+          pch.sim.charge = 0;
+        });
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        $("pch-finish").addEventListener("click", function () { pchFinishSession(); });
+        $("pch-stage").addEventListener("contextmenu", function (e) { e.preventDefault(); });
       })();
+
       /* ----- にんじんポーカー (Hold'em vs the dealer girl) ----- */
       /* The sixth mini-game (2026-12-03, synced from the main
          build; versus rework the same day; Hold'em rework
@@ -17003,8 +15801,24 @@
          when the result lands — frustrated when the player
          wins, smug when he loses, shrugging on a draw. */
       var PK_BET_TIERS = [1, 5, 10, 25, 50];
-      /* The most the player may commit across one whole hand. */
+      /* The most the player may commit across one whole hand
+         — the ante below included. */
       var PK_HAND_CAP = 50;
+      /* The ante (2026-12-04, synced from the main build, the
+         user's call): both sides put 10 coins into the pot the
+         moment a hand is dealt, so the pot starts at 20 and a
+         showdown win always pays something — before this, two
+         check-through streets could reach the showdown with a
+         0 pot and a win that paid nothing. Her ante is the
+         house's money, never the player's; the player's 10 is
+         taken from the wallet at the deal (a hand cannot start
+         with fewer than 10 coins), and it counts toward the
+         50-coin hand cap like any other commitment. Fold and
+         draw settlements read the same totals as before: her
+         fold pays the whole pot (antes included), the player's
+         fold loses what they committed (ante included), and a
+         draw returns the player's total, ante included. */
+      var PK_ANTE = 10;
       var PK_RANK_LABELS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
       var PK_RANK_PLURALS_EN = ["2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s", "Jacks", "Queens", "Kings", "Aces"];
       /* Suit icon art by suit id (♠→star, ♥→heart, ♦→shard,
@@ -17365,7 +16179,7 @@
         }, 140);
       }
       function openPoker() {
-        closeRange(); closeMonster(); closeSlot(); closePinball();
+        closeRange(); closeMonster(); closeSlot(); closePachinko();
         pkr = { phase: "bet", cards: [], boardShown: 0, street: 0, playerTotal: 0, dealerTotal: 0, playerStreet: 0, dealerStreet: 0, dealerAction: "", dealerAmount: 0, result: null, revealed: 0, frozen: null, failure: null, raiseOpen: false, fresh: [], animating: false, animTimer: null, timers: [], sceneShown: null };
         /* Preload all ten scenes (both compositions of
            every state) once the table opens, so a rotation —
@@ -17496,23 +16310,37 @@
         pkr.dealerAction = snap.dealerAction; pkr.dealerAmount = snap.dealerAmount;
         pkr.result = snap.result; pkr.raiseOpen = snap.raiseOpen;
       }
-      /* Dealing is free: no bet is taken here — the betting
-         rounds move the coins. The fresh hand lands in the
-         save in the same write that opens it, so a reload
-         resumes it instead of re-dealing; calling this over
-         a settled hand deals a fresh one in its place. */
+      /* Dealing takes the ante: both sides put PK_ANTE into
+         the pot here (hers is the house's money — only the
+         player's 10 leaves the wallet), so the pot starts at
+         20 and the totals start at 10 apiece, the ante counting
+         toward the hand cap; the street totals start at 0 —
+         the ante is not a bet. A wallet under the ante deals
+         nothing and takes nothing. The fresh hand lands in the
+         save in the same write that opens it (ante included),
+         so a reload resumes it instead of re-dealing; calling
+         this over a settled hand deals a fresh one in its
+         place. */
       function pkrDeal() {
         if (!pkr || pkr.phase !== "bet") return;
         RA.unlockAudio();
         pkr.failure = null;
+        if (walletBalance() < PK_ANTE) {
+          /* The wallet cannot cover the 10-coin ante: no hand
+             is dealt and nothing is taken (the main build's
+             server contract, mirrored). */
+          pkr.failure = T("コインが足りません。ステージでコインを集めよう！");
+          pkrRender();
+          return;
+        }
         var st = pkStats();
         var snap = pkrSnapState(st);
         var deck = pkShuffledDeck();
         pkr.cards = deck.slice(0, 7);
         pkr.boardShown = 0;
         pkr.street = 0;
-        pkr.playerTotal = 0;
-        pkr.dealerTotal = 0;
+        pkr.playerTotal = PK_ANTE;
+        pkr.dealerTotal = PK_ANTE;
         pkr.playerStreet = 0;
         pkr.dealerStreet = 0;
         pkr.dealerAction = "";
@@ -17522,6 +16350,7 @@
         pkr.frozen = null;
         pkr.raiseOpen = false;
         pkr.phase = "action";
+        progress.wallet = walletBalance() - PK_ANTE;
         st.pending = pkrPendingSnapshot("betting");
         if (!saveProgress()) {
           pkrRestoreState(st, snap);
@@ -18195,7 +17024,6 @@
       }
       $("pkr-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
-      $("pin-quit").addEventListener("click", function () { RA.unlockAudio(); RA.sfx.click(); exitMiniToMenu(); });
 
       try { renderTitle(); } catch (e) { /* static fallback label stays */ }
       if (currentSlot) showScreen("title");
