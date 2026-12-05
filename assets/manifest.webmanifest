@@ -1,1 +1,1 @@
-{"name": "ラビットアーチャー", "short_name": "ラビットアーチャー", "start_url": "../rabitutoatiyapei-bu-ban.html", "scope": "../", "display": "standalone", "background_color": "#79bfe0", "theme_color": "#79bfe0", "icons": [{"src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{"background_color":"#79bfe0","display":"standalone","icons":[{"purpose":"any","sizes":"512x512","src":"app-icon.png","type":"image/png"}],"name":"ラビットアーチャー配布版","scope":"../","short_name":"ラビットアーチャー","start_url":"../index.html","theme_color":"#79bfe0"}
