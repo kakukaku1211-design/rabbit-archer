@@ -2715,12 +2715,40 @@
       /* carrot slot */
       .slot-shell { background: linear-gradient(to bottom, #6d5a30, #54452a 55%, #38301f); }
       .slot-shell .mini-quit { background: rgba(251,248,239,0.92); }
-      .slt-machine { margin: 0.25rem auto 0; max-width: 26rem; border-radius: 20px; border: 4px solid #7a4a21; background: linear-gradient(to bottom, #fdf3d0, #f7e3ac); padding: 0.9rem 0.9rem 1rem; box-shadow: 0 4px 14px rgba(38,35,28,0.25); }
+      /* The cabinet (2026-12-05 shrine redesign, synced from
+         the main build, on the user's approved concept): a
+         wood-and-brass shrine frame — brass corner brackets,
+         crystal shards set into the wood, and the carrot
+         crystal glowing on the crest (the existing
+         assets/f38a69197fc4e14e.png, wearing the story's own
+         crystal-glow). The machine's insides (wallet, bet
+         tiers, reels, status) keep their exact layout; only
+         the cabinet changed. */
+      .slt-machine { position: relative; margin: 0.25rem auto 0; max-width: 26rem; border-radius: 20px; border: 2px solid #8a6410; background: linear-gradient(165deg, #8a6538 0%, #6f4e2a 48%, #503722 100%); padding: 0.6rem; box-shadow: 0 10px 24px rgba(30,20,8,0.45); }
+      .slt-corner { position: absolute; width: 1.25rem; height: 1.25rem; pointer-events: none; }
+      .slt-corner.tl { left: 0.3rem; top: 0.3rem; border-left: 3px solid #e8c877; border-top: 3px solid #e8c877; border-top-left-radius: 14px; }
+      .slt-corner.tr { right: 0.3rem; top: 0.3rem; border-right: 3px solid #e8c877; border-top: 3px solid #e8c877; border-top-right-radius: 14px; }
+      .slt-corner.bl { left: 0.3rem; bottom: 0.3rem; border-left: 3px solid #e8c877; border-bottom: 3px solid #e8c877; border-bottom-left-radius: 14px; }
+      .slt-corner.br { right: 0.3rem; bottom: 0.3rem; border-right: 3px solid #e8c877; border-bottom: 3px solid #e8c877; border-bottom-right-radius: 14px; }
+      .slt-crest { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 0.1rem 0 0.5rem; }
+      .slt-crest-crystal { height: 4rem; width: auto; object-fit: contain; }
+      .slt-crest-glow { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 11rem; height: 0.65rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(242,193,78,0.5), transparent); pointer-events: none; }
+      .slt-shard { display: inline-block; clip-path: polygon(50% 0, 100% 78%, 50% 100%, 0 78%); }
+      .slt-shard.a { width: 0.75rem; height: 0.75rem; margin: 0 0.15rem 0.4rem 0; transform: rotate(-14deg); background: linear-gradient(135deg, #ffe9b0, #e8762c); }
+      .slt-shard.b { width: 1.1rem; height: 1.1rem; margin: 0 0.4rem 0.8rem 0; transform: rotate(-6deg); background: linear-gradient(135deg, #fff6da, #f2a541); }
+      .slt-shard.c { width: 1.1rem; height: 1.1rem; margin: 0 0 0.8rem 0.4rem; transform: rotate(6deg); background: linear-gradient(135deg, #fff6da, #f2a541); }
+      .slt-shard.d { width: 0.75rem; height: 0.75rem; margin: 0 0 0.4rem 0.15rem; transform: rotate(14deg); background: linear-gradient(135deg, #ffe9b0, #e8762c); }
+      /* The reel window's brass frame (shrine redesign): a
+         brass bezel on dark wood around the reels and the
+         lever — the window itself, the win-line overlay and
+         every control inside are unchanged. */
+      .slt-bezel { border-radius: 18px; background: linear-gradient(150deg, #e8c877 0%, #a87f2e 38%, #8a6410 62%, #d9b45f 100%); padding: 3px; box-shadow: 0 4px 10px rgba(58,40,12,0.35); }
+      .slt-bezel-in { border-radius: 15px; background: #43331d; padding: 0.5rem; }
       /* the classic machine layout (2026-12-02): the window
          and its stop row on the left, the lever on the right */
       .slt-layout { display: flex; gap: 0.75rem; align-items: flex-start; }
       .slt-window-wrap { flex: 1; min-width: 0; }
-      .slt-window { position: relative; display: flex; border-radius: 12px; border: 2px solid rgba(122,74,33,0.55); background: #fffdf4; overflow: hidden; }
+      .slt-window { position: relative; display: flex; border-radius: 12px; border: 2px solid #c19a5b; background: #fffdf4; overflow: hidden; }
       .slt-reel { flex: 1; min-width: 0; display: flex; flex-direction: column; cursor: pointer; }
       .slt-reel + .slt-reel { border-left: 2px solid rgba(122,74,33,0.3); }
       .slt-cell { height: 54px; display: flex; align-items: center; justify-content: center; }
@@ -2808,7 +2836,16 @@
         .slt-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "balance pay" "machine pay" "status status"; column-gap: 0.75rem; row-gap: 0.4rem; }
         .slt-col-main { display: contents; }
         .slt-col-main > div:first-child { grid-area: balance; align-self: center; }
-        .slt-machine { grid-area: machine; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 32rem; padding: 0.6rem 0.8rem 0.7rem; }
+        .slt-machine { grid-area: machine; align-self: center; justify-self: center; margin: 0; width: 100%; max-width: 32rem; padding: 0.45rem 0.6rem 0.5rem; }
+        /* the shrine crest compacts sideways: the crystal and
+           its shards shrink to a slim band so the one-screen
+           landscape fit the layout was tuned for still holds */
+        .slt-crest { padding: 0 0 0.25rem; }
+        .slt-crest-crystal { height: 1.9rem; }
+        .slt-crest-glow { width: 7rem; height: 0.45rem; }
+        .slt-shard.a, .slt-shard.d { width: 0.5rem; height: 0.5rem; margin-bottom: 0.2rem; }
+        .slt-shard.b, .slt-shard.c { width: 0.7rem; height: 0.7rem; margin-bottom: 0.35rem; }
+        .slt-bezel-in { padding: 0.4rem; }
         .slt-cell { height: 38px; }
         .slt-stop-row { margin-top: 0.45rem; }
         .slt-stop { min-height: 42px; }
@@ -2862,7 +2899,9 @@
         #ov-mini-slot .mini-col { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
         .slt-cols { row-gap: 0.25rem; }
         .slt-cell { height: 34px; }
-        .slt-machine { padding: 0.5rem 0.7rem 0.6rem; }
+        .slt-machine { padding: 0.4rem 0.55rem 0.45rem; }
+        .slt-crest-crystal { height: 1.5rem; }
+        .slt-crest { padding-bottom: 0.15rem; }
         .slt-stop { min-height: 40px; }
         .slt-lever { height: 7.2rem; }
         .slt-lever-arm { height: 4.8rem; }
@@ -2909,7 +2948,7 @@
       .slt-lever.dragging .slt-lever-knob { transition: none; transform: translate(-50%, var(--lever-dy, 0px)); }
       .slt-lever.snapping .slt-lever-knob { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
       .slt-lever.off { opacity: 0.45; cursor: default; }
-      .slt-lever-label { font-size: 10px; font-weight: 900; color: #7a4a21; }
+      .slt-lever-label { font-size: 10px; font-weight: 900; letter-spacing: 0.1em; color: #d9c9a3; }
       .slt-msg { margin: 0.7rem 0 0; min-height: 1.6em; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; color: #fbf8ef; }
       .slt-msg.win { color: #f2c14e; }
       .slt-msg.big { font-size: 1.3rem; }
@@ -2937,7 +2976,10 @@
         .slt-lever-knob { transition: none; }
         .slt-shower { display: none; }
       }
-      .pin-shell { background: linear-gradient(to bottom, #4a3a1c, #33270f 55%, #1d1608); justify-content: center; }
+      /* Pachinko shell (2026-12-05 redesign, synced from the
+         main build): the room behind the crystal-forest board
+         goes deep teal, the dusk the board art is painted in. */
+      .pin-shell { background: linear-gradient(to bottom, #274b4a, #1a2f2c 55%, #0d1a16); justify-content: center; }
       .pin-shell .mini-quit { background: rgba(251,248,239,0.92); }
       .pin-side { display: none; flex: 1; align-items: center; justify-content: center; }
       .pin-side img { width: 64px; opacity: 0.25; }
@@ -3002,7 +3044,7 @@
       .pin-objective { margin: 0.2rem 0 0; height: 15px; flex: none; text-align: center; font-size: 11px; font-weight: 900; line-height: 15px; color: #f2c14e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .pin-main { position: relative; margin-top: 0.375rem; flex: 1; min-height: 0; display: flex; flex-direction: column; }
       .pin-stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-      .pin-stage { position: relative; height: min(100%, calc(min(92vw, 400px, max(120px, calc((100dvh - 168px) * 0.625))) * 1.6)); aspect-ratio: 400 / 640; max-width: 100%; overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #7a4a21; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .pin-stage { position: relative; height: min(100%, calc(min(92vw, 400px, max(120px, calc((100dvh - 168px) * 0.625))) * 1.6)); aspect-ratio: 400 / 640; max-width: 100%; overflow: hidden; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); outline: 4px solid #3d5a52; touch-action: none; user-select: none; -webkit-user-select: none; }
       .pin-stage canvas { display: block; width: 100%; height: 100%; }
       .pin-btns { margin: 0.375rem auto 0; display: flex; width: 100%; max-width: 400px; gap: 0.5rem; flex: none; }
       .pin-flip, .pin-launch { display: flex; min-height: 50px; flex: 1; align-items: center; justify-content: center; border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.3); touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -3420,7 +3462,7 @@
           <div class="hero-rabbit">
             <div class="rabbit-stand">
               <div class="rabbit-shadow" aria-hidden="true"></div>
-              <img src="assets/8492fb6070939b00.png" alt="弓と矢筒を背負ったウサギの弓使い" />
+              <img src="assets/2b23bd479e5c20a6.png" alt="弓と矢筒を背負ったウサギの弓使い" />
             </div>
             <div class="hero-shard">
               <span id="story-crystal"></span>
@@ -4167,11 +4209,12 @@
          dropped straight down from an outlet sliding left and right
          along a rail across the top of the full-width field, nine
          payout cups along the bottom, and the centre tulip opens a
-         7-second fever. Its board wears the retired pinball table's
-         playfield art, and the screen keeps the pinball shell's
-         frame (.pin-shell / .pin-col / .pin-hud / .pin-main /
-         .pin-stage / .pin-btns / .pin-panel-card) — the machine
-         inherited the table's face and its furniture. -->
+         7-second fever. Its board wears the crystal-forest board
+         art (2026-12-05 redesign, synced from the main build: an
+         empty field inside a crystal frame — the real pegs, cups
+         and tulip are drawn over it), and the screen keeps the
+         pinball shell's frame (.pin-shell / .pin-col / .pin-hud /
+         .pin-main / .pin-stage / .pin-btns / .pin-panel-card). -->
     <div id="ov-mini-pachinko" class="mini-shell pin-shell hidden" role="dialog" aria-modal="true" aria-label="にんじんパチンコ">
       <div class="pin-side" aria-hidden="true"><img src="assets/62d83c3c8bd31b24.png" alt="" draggable="false" /></div>
       <div class="mini-col pin-col">
@@ -4609,6 +4652,7 @@
         "準備中…": "Getting ready…",
         "結果を保存中…": "Saving the result…",
         "もう一度送る": "Send again",
+        "有料 {n}発（無料 {m}発）": "Paid: {n} (free: {m})",
         /* pinball design-research pass (2026-12-02): the new
            strings live here because the distribution game
            bundle predates them — copied from the main build's
@@ -4939,7 +4983,7 @@
          machines' personal stats. All of it lives inside
          the slot like every other record, so the transfer code
          and slot switching treat it the same way. */
-      function emptyMini() { return { range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pachiShots: 0, pachiBig: 0, pachiBest: 0, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
+      function emptyMini() { return { range: null, monster: null, slotPlays: 0, slotBest: 0, slotFree: 0, pachiShots: 0, pachiBig: 0, pachiBest: 0, pachiBestSession: true, slotPot: 0, slotPotDoubled: false, poker: emptyPokerStats() }; }
       /* にんじんポーカー's personal record (2026-12-03, synced
          from the main build's poker_stats; versus rework the
          same day; Hold'em rework 2026-12-04): matches played,
@@ -5041,6 +5085,26 @@
           m.rangeMoved = true;
         });
       }
+      /* The 最高払い戻し redefinition (2026-12-05, mirrors the
+         main build's migration 0021): the pachinko record used
+         to keep the biggest SINGLE pocket payout; it now keeps
+         the biggest SESSION-TOTAL payout, compared only at a
+         session's final settle (see pchBankChunk). A value
+         stored under the old meaning is not comparable, so on
+         the first load under the new rule each slot's pachiBest
+         resets to 0, once — the pachiBestSession flag rides in
+         the mini record itself, and re-running is a no-op.
+         Total shots and big wins are untouched. */
+      function migratePachiBestSession(all) {
+        [1, 2, 3].forEach(function (n) {
+          var s = all.slots[n];
+          if (!s || !s.mini) return;
+          var m = s.mini;
+          if (m.pachiBestSession === true) return;
+          m.pachiBest = 0;
+          m.pachiBestSession = true;
+        });
+      }
       /* Grandfathering for the EXTRA-world rule change (2026-11-22,
          mirrors the main build's server flag): worlds 11/12 used to
          open on the stage-100 clear alone; they now open on Dark K's
@@ -5123,6 +5187,7 @@
               migrateSurvival(out);
               migrateWalletMini(out);
               migrateRangeMonster(out);
+              migratePachiBestSession(out);
               return out;
             }
           }
@@ -5144,6 +5209,7 @@
         migrateSurvival(all);
         migrateWalletMini(all);
         migrateRangeMonster(all);
+        migratePachiBestSession(all);
         try { localStorage.setItem(PKEY2, JSON.stringify(all)); } catch (e) { /* session-only */ }
         return all;
       }
@@ -11828,7 +11894,7 @@
         { id: "range", img: "assets/f8696dc139c276f5.png", nameKey: "ゴールデンアロー射的", descKey: "60秒の射的！ 的の輪を射抜いて、光の矢の一列貫通でボーナスを狙え。" },
         { id: "monster", img: "assets/36bf98feaaf408d3.png", nameKey: "モンスター大量発生", descKey: "60秒のモンスター退治！ 次々現れる敵を、タメなしの弓で撃ちまくれ。" },
         { id: "slot", img: "assets/339ee3d2c36ad636.png", nameKey: "にんじんスロット", descKey: "1プレイ10コインの運試し！ リールを止めて5ラインで絵柄を揃えよう。中段のかけら×3はBIG BONUS（フリースピン3回）。" },
-      { id: "pachinko", img: "assets/41bacb60d5dda223.webp", nameKey: "にんじんパチンコ", descKey: "1コインで玉1発！ 左右に動く排出口からタイミングよく落として、入賞口を狙おう。中央のチューリップで大当たりフィーバー！" },
+      { id: "pachinko", img: "assets/a6b450824d81cbe7.webp", nameKey: "にんじんパチンコ", descKey: "1コインで玉1発！ 左右に動く排出口からタイミングよく落として、入賞口を狙おう。中央のチューリップで大当たりフィーバー！" },
         { id: "poker", img: "assets/30d00cf2496af518.png", nameKey: "にんじんポーカー", descKey: "ホールデム対決！ 手札2枚＋共通3枚で彼女と役勝負。賭け金は1ハンド合計50枚まで、勝てばポット獲得。" }
       ];
       function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString(isEn() ? "en-US" : "ja-JP"); }
@@ -14619,10 +14685,12 @@
           '<p style="margin:0;font-size:0.875rem;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums">' + escHtml(T("所持コイン {n} 枚", { n: fmtNum(bal) })) + "</p>" +
           (potNow > 0 ? '<span class="slt-pot-chip">' + escHtml(T("ポット {n} コイン", { n: fmtNum(potNow) })) + "</span>" : "") + "</div>" +
           betHtml +
-          '<div class="slt-machine"><div class="slt-layout"><div class="slt-window-wrap"><div class="slt-window">' + reelsHtml + winOverlay + "</div>" +
+          '<div class="slt-machine"><span class="slt-corner tl" aria-hidden="true"></span><span class="slt-corner tr" aria-hidden="true"></span><span class="slt-corner bl" aria-hidden="true"></span><span class="slt-corner br" aria-hidden="true"></span>' +
+          '<div class="slt-crest" aria-hidden="true"><span class="slt-shard a"></span><span class="slt-shard b"></span><img class="slt-crest-crystal crystal-glow" src="assets/f38a69197fc4e14e.png" alt="" draggable="false" /><span class="slt-shard c"></span><span class="slt-shard d"></span><span class="slt-crest-glow"></span></div>' +
+          '<div class="slt-bezel"><div class="slt-bezel-in"><div class="slt-layout"><div class="slt-window-wrap"><div class="slt-window">' + reelsHtml + winOverlay + "</div>" +
           '<div class="slt-stop-row">' + stopsHtml + "</div></div>" +
           '<div class="slt-lever-col"><div class="' + leverCls + '" id="slt-lever" role="button" aria-label="' + escHtml(T("レバーを引く")) + '"><span class="slt-lever-knob"></span><span class="slt-lever-arm"></span><span class="slt-lever-base"></span></div>' +
-          '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div>" +
+          '<span class="slt-lever-label">' + escHtml(T("レバー")) + "</span></div></div></div></div></div>" +
           '<div class="slt-status"><div class="slt-status-msg">' + msg + "</div>" +
           '<p class="mini-best-line">' + escHtml(sltStatsLine()) + "</p>" +
           (slt.phase !== "spinning" && miniOf().slotPlays > 0 ? miniResetRowHtml("slot") : "") +
@@ -15043,9 +15111,14 @@
          timing error at the outlet's 200px/s pace) lands the
          tulip ≈2.4% of balls for a whole-machine return of
          ≈88% — the slot machine's neighbourhood).
-         The board's face is the retired pinball table's
-         playfield art, reused as this machine's face (the main
-         build does the same). The pinball record is gone with
+         The board's face is the crystal-forest board art
+         (2026-12-05 redesign, synced from the main build): the
+         user's approved crystal-forest sheet, prepared as an
+         EMPTY board — a dusk crystal-forest frame around a
+         plain teal field with a soft glow at the bottom
+         centre — so the real peg grid, cups and tulip drawn
+         on top never double up against painted ones. The
+         pinball record is gone with
          the game (see migrateWalletMini); like the slot
          machine this machine keeps NO ranking board — its
          record is the per-slot personal stat (total shots /
@@ -15128,12 +15201,12 @@
           pinStep: 0, lastPinSfxAt: 0
         };
       }
-      function pchZeroCounters() { return { shotsPaid: 0, ballsTotal: 0, payout: 0, bigWins: 0, bestSingle: 0 }; }
+      function pchZeroCounters() { return { shotsPaid: 0, ballsTotal: 0, payout: 0, bigWins: 0 }; }
       var pch = null;
       var pchPlayfield = null;
       function openPachinko() {
         closeRange(); closeMonster(); closeSlot(); closePoker();
-        if (!pchPlayfield) { pchPlayfield = new Image(); pchPlayfield.src = "assets/41bacb60d5dda223.webp"; }
+        if (!pchPlayfield) { pchPlayfield = new Image(); pchPlayfield.src = "assets/a6b450824d81cbe7.webp"; }
         pch = {
           phase: "ready", sim: pchFreshSim(), lastTap: 0, holdTimer: null, raf: 0, last: 0, acc: 0,
           totals: pchZeroCounters(), banked: pchZeroCounters(),
@@ -15168,7 +15241,7 @@
              properly onto the result panel; this covers every
              other way off the machine, exactly like the main
              build's unmount settle). */
-          if (pch.phase === "play") pchBankChunk();
+          if (pch.phase === "play") pchBankChunk(true);
           cancelAnimationFrame(pch.raf);
           pch = null;
         }
@@ -15182,8 +15255,7 @@
           shotsPaid: t.shotsPaid - b.shotsPaid,
           ballsTotal: t.ballsTotal - b.ballsTotal,
           payout: t.payout - b.payout,
-          bigWins: t.bigWins - b.bigWins,
-          bestSingle: t.bestSingle
+          bigWins: t.bigWins - b.bigWins
         };
       }
       function pchSessionBalance() {
@@ -15193,20 +15265,29 @@
          record, in one save. On a failed save nothing is
          applied — the chunk stays unsettled and a later
          checkpoint or the result panel's retry banks it
-         then. Returns whether the chunk is banked. */
-      function pchBankChunk() {
+         then. Returns whether the chunk is banked.
+         The 最高払い戻し record is the SESSION TOTAL (the
+         main build's settlePachinkoSession): the session
+         counters span the whole session, so the session's
+         running payout total is totals.payout itself, and
+         only a FINAL bank (final=true — the おわる settle,
+         its retry, or leaving mid-session) compares that
+         total against the record. Checkpoint banks
+         (final=false) leave the record untouched. */
+      function pchBankChunk(final) {
         if (!pch) return false;
         var u = pchUnsettled();
-        if (u.shotsPaid === 0 && u.ballsTotal === 0 && u.payout === 0 && u.bigWins === 0) {
-          pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins, bestSingle: pch.totals.bestSingle };
+        var m = miniOf();
+        var newBest = final ? Math.max(m.pachiBest, pch.totals.payout) : m.pachiBest;
+        if (u.shotsPaid === 0 && u.ballsTotal === 0 && u.payout === 0 && u.bigWins === 0 && newBest === m.pachiBest) {
+          pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins };
           return true;
         }
-        var m = miniOf();
         var prevWallet = progress.wallet, prevShots = m.pachiShots, prevBig = m.pachiBig, prevBest = m.pachiBest;
         progress.wallet = Math.max(0, walletBalance() - u.shotsPaid + u.payout);
         m.pachiShots += u.ballsTotal;
         m.pachiBig += u.bigWins;
-        if (u.bestSingle > m.pachiBest) m.pachiBest = u.bestSingle;
+        m.pachiBest = newBest;
         if (!saveProgress()) {
           progress.wallet = prevWallet;
           m.pachiShots = prevShots;
@@ -15214,12 +15295,12 @@
           m.pachiBest = prevBest;
           return false;
         }
-        pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins, bestSingle: pch.totals.bestSingle };
+        pch.banked = { shotsPaid: pch.totals.shotsPaid, ballsTotal: pch.totals.ballsTotal, payout: pch.totals.payout, bigWins: pch.totals.bigWins };
         return true;
       }
       function pchMaybeCheckpoint() {
         var u = pchUnsettled();
-        if (u.shotsPaid >= PC_CHECKPOINT_SHOTS || u.payout >= PC_CHECKPOINT_PAYOUT) pchBankChunk();
+        if (u.shotsPaid >= PC_CHECKPOINT_SHOTS || u.payout >= PC_CHECKPOINT_PAYOUT) pchBankChunk(false);
       }
       function pchStart() {
         if (!pch || pch.phase === "play") return;
@@ -15246,16 +15327,16 @@
         var t = pch.totals;
         pch.outcome = {
           shotsPaid: t.shotsPaid, ballsTotal: t.ballsTotal, payout: t.payout,
-          bigWins: t.bigWins, bestSingle: t.bestSingle,
+          bigWins: t.bigWins,
           walletAfter: walletBalance(),
-          isBestPayout: t.bestSingle > 0 && t.bestSingle >= miniOf().pachiBest && t.bestSingle > pch.bestBefore
+          isBestPayout: t.payout > 0 && t.payout >= miniOf().pachiBest && t.payout > pch.bestBefore
         };
         pch.failure = null;
       }
       function pchFinishSession() {
         if (!pch || pch.phase !== "play") return;
         RA.unlockAudio(); RA.sfx.click();
-        if (pchBankChunk()) pchBuildOutcome();
+        if (pchBankChunk(true)) pchBuildOutcome();
         else { pch.outcome = null; pch.failure = T("記録を保存できませんでした"); }
         pch.phase = "result";
         pchRenderPanel();
@@ -15263,7 +15344,7 @@
       }
       function pchRetrySettle() {
         if (!pch) return;
-        if (pchBankChunk()) pchBuildOutcome();
+        if (pchBankChunk(true)) pchBuildOutcome();
         pchRenderPanel();
         pchUpdateHud(true);
       }
@@ -15333,7 +15414,6 @@
         if (pocket.tulip) {
           if (fever) {
             pch.totals.payout += PC_FEVER_TULIP_PAY;
-            pch.totals.bestSingle = Math.max(pch.totals.bestSingle, PC_FEVER_TULIP_PAY);
             sim.popups.push({ x: pocket.cx, y: 566, text: "+" + PC_FEVER_TULIP_PAY, t: 0.9, big: true });
             RA.sfx.coin();
           } else {
@@ -15350,7 +15430,6 @@
         } else {
           var pay = pocket.value * (fever ? 2 : 1);
           pch.totals.payout += pay;
-          pch.totals.bestSingle = Math.max(pch.totals.bestSingle, pay);
           sim.popups.push({ x: pocket.cx, y: 566, text: "+" + pay, t: 0.8, big: pay >= 4 });
           RA.sfx.coin();
         }
@@ -15475,21 +15554,25 @@
         var sim = pch.sim;
         c.save();
         c.scale(2, 2);
-        /* Backdrop: the playfield art (pastel hills, carrots
-           and crystal shards around the rim — no characters),
-           reused as this machine's face, under a thin warm
-           veil so the pins and balls read clearly. */
+        /* Backdrop: the crystal-forest board art (2026-12-05
+           redesign, synced from the main build — an empty
+           field inside a crystal frame, dusk sky above, a soft
+           glow pooled at the bottom centre behind the cups).
+           The sheet is exactly the board's aspect, so the
+           cover draw below lands 1:1; the art paints NO pegs,
+           cups or flower, so everything playable drawn after
+           this is the one and only set. No veil any more — the
+           field's own calm teal is what the crystal pegs and
+           steel balls were tuned to read against. */
         var img = pchPlayfield;
         if (img && img.complete && img.naturalWidth > 0) {
           var scale = Math.max(PC_W / img.naturalWidth, PC_H / img.naturalHeight);
           var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
           c.drawImage(img, (PC_W - dw) / 2, (PC_H - dh) / 2, dw, dh);
         } else {
-          c.fillStyle = "#dfe8c8";
+          c.fillStyle = "#2e6f74";
           c.fillRect(0, 0, PC_W, PC_H);
         }
-        c.fillStyle = "rgba(251, 248, 239, 0.30)";
-        c.fillRect(0, 0, PC_W, PC_H);
         /* The outlet rail: a brass bar across the top empty
            band, with end stops — the outlet's whole road. */
         c.strokeStyle = "#8a6410";
@@ -15561,65 +15644,173 @@
             c.fill();
           });
         }
-        /* Pins: brass studs with a highlight. */
+        /* Pins: small light-blue crystals (2026-12-05
+           redesign, synced from the main build) — a pointed
+           shard standing on the field, pale tip, deep teal
+           base, one bright facet edge. The physics circle is
+           unchanged (p.r around p.x/p.y); the shard is drawn
+           a little taller than the circle so it reads as a
+           crystal, with a soft halo and a ground shadow so it
+           sits IN the field, not on it. The tulip's splitter
+           and gate pegs are crystals of the same cut (their r
+           differs, so they size themselves). */
         PC_PINS.forEach(function (p) {
-          c.fillStyle = "#a87f2e";
+          var w = p.r * 1.05, hTop = p.r * 2.1, hBase = p.r * 1.3;
+          /* Halo. */
+          c.fillStyle = "rgba(140, 220, 245, 0.16)";
           c.beginPath();
-          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.moveTo(p.x, p.y - hTop * 1.35);
+          c.lineTo(p.x + w * 1.7, p.y + hBase * 0.6);
+          c.lineTo(p.x - w * 1.7, p.y + hBase * 0.6);
+          c.closePath();
           c.fill();
-          c.fillStyle = "#f2d98c";
+          /* Ground shadow. */
+          c.fillStyle = "rgba(6, 40, 50, 0.28)";
           c.beginPath();
-          c.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.42, 0, Math.PI * 2);
+          c.ellipse(p.x, p.y + hBase * 0.92, w * 1.05, p.r * 0.42, 0, 0, Math.PI * 2);
+          c.fill();
+          /* Body. */
+          var cg = c.createLinearGradient(p.x, p.y - hTop, p.x, p.y + hBase);
+          cg.addColorStop(0, "#eafcff");
+          cg.addColorStop(0.45, "#8fd8ec");
+          cg.addColorStop(1, "#3d9dbd");
+          c.fillStyle = cg;
+          c.beginPath();
+          c.moveTo(p.x, p.y - hTop);
+          c.lineTo(p.x + w, p.y + hBase * 0.1);
+          c.lineTo(p.x + w * 0.68, p.y + hBase);
+          c.lineTo(p.x - w * 0.68, p.y + hBase);
+          c.lineTo(p.x - w, p.y + hBase * 0.1);
+          c.closePath();
+          c.fill();
+          /* Facet edge + tip sparkle. */
+          c.strokeStyle = "rgba(255, 255, 255, 0.55)";
+          c.lineWidth = 0.8;
+          c.beginPath();
+          c.moveTo(p.x, p.y - hTop);
+          c.lineTo(p.x, p.y + hBase * 0.9);
+          c.stroke();
+          c.fillStyle = "rgba(255, 255, 255, 0.85)";
+          c.beginPath();
+          c.arc(p.x, p.y - hTop + 1.2, 0.9, 0, Math.PI * 2);
           c.fill();
         });
-        /* Cups: a tray with its payout printed in it; the
-           tulip wears its flower. A captured cup flashes
-           gold. While the fever runs the printed number is
-           the DOUBLED one (the user's ask, 2026-12-05):
-           the payout was always doubled in the fever, but
-           the cups kept showing the plain 1/2/1/1…, which
-           read as if nothing had changed. The tulip prints
-           no number either way — its fever prize is the
-           flat 10 the capture popup shows. */
+        /* Cups: wooden vessels (2026-12-05 redesign, synced
+           from the main build) — a turned wooden bowl with a
+           dark hollow rim, its payout printed on the bowl's
+           belly; the tulip's bowl grows the pink crystal
+           flower. A captured cup flashes gold. While the
+           fever runs the printed number is the DOUBLED one
+           (the user's ask, 2026-12-05): the payout was always
+           doubled in the fever, but the cups kept showing the
+           plain 1/2/1/1…, which read as if nothing had
+           changed. The tulip prints no number either way —
+           its fever prize is the flat 10 the capture popup
+           shows. The physics walls/floors behind the bowls
+           are unchanged; the bowl is drawn a touch wider
+           than the opening, the way a real cup's rim
+           overhangs its mouth. */
         PC_POCKETS.forEach(function (p, i) {
           var flash = sim.cupFlash[i] > 0;
-          c.fillStyle = flash ? "#f2c14e" : p.tulip ? "#f6d9e2" : "#fbf8ef";
-          c.strokeStyle = p.tulip ? "#c96f8e" : "#8a6410";
-          c.lineWidth = 2;
+          var rw = (p.x1 - p.x0) / 2 + 5;
+          /* Bowl body. */
+          var bowlPath = function () {
+            c.beginPath();
+            c.moveTo(p.cx - rw, 590);
+            c.quadraticCurveTo(p.cx - rw * 0.92, 612, p.cx - rw * 0.45, 619);
+            c.lineTo(p.cx + rw * 0.45, 619);
+            c.quadraticCurveTo(p.cx + rw * 0.92, 612, p.cx + rw, 590);
+            c.closePath();
+          };
+          var wg = c.createLinearGradient(p.cx, 588, p.cx, 620);
+          wg.addColorStop(0, "#b0824a");
+          wg.addColorStop(0.55, "#96682f");
+          wg.addColorStop(1, "#6f4520");
+          bowlPath();
+          c.fillStyle = wg;
+          c.fill();
+          if (flash) {
+            bowlPath();
+            c.fillStyle = "rgba(242, 193, 78, 0.55)";
+            c.fill();
+          }
+          /* A wood-grain arc across the belly. */
+          c.strokeStyle = "rgba(74, 47, 20, 0.5)";
+          c.lineWidth = 1;
           c.beginPath();
-          c.moveTo(p.x0, 590);
-          c.lineTo(p.x0, 618);
-          c.lineTo(p.x1, 618);
-          c.lineTo(p.x1, 590);
+          c.moveTo(p.cx - rw * 0.8, 604);
+          c.quadraticCurveTo(p.cx, 609, p.cx + rw * 0.8, 604);
           c.stroke();
-          c.fillRect(p.x0 + 1, 592, p.x1 - p.x0 - 2, 25);
+          /* Rim and hollow. */
+          c.fillStyle = "#a87a3e";
+          c.beginPath();
+          c.ellipse(p.cx, 590, rw, 3.6, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = flash ? "#8a6410" : "#4a2f14";
+          c.beginPath();
+          c.ellipse(p.cx, 590, rw - 3, 2.4, 0, 0, Math.PI * 2);
+          c.fill();
           if (p.tulip) {
-            /* The tulip: two petals over the cup, opening
-               wide while the fever runs. */
-            var open = sim.feverT > 0 ? 7 : 3.5;
-            c.fillStyle = "#d9577c";
-            c.beginPath();
-            c.ellipse(p.cx - open, 582, 5.5, 9, -0.5, 0, Math.PI * 2);
-            c.fill();
-            c.beginPath();
-            c.ellipse(p.cx + open, 582, 5.5, 9, -0.5 + 1.0, 0, Math.PI * 2);
-            c.fill();
-            c.fillStyle = "#e87a9c";
-            c.beginPath();
-            c.ellipse(p.cx, 580, 5, 10, 0, 0, Math.PI * 2);
-            c.fill();
-            c.strokeStyle = "#66704c";
-            c.lineWidth = 2.5;
-            c.beginPath();
-            c.moveTo(p.cx, 590);
-            c.lineTo(p.cx, 596);
-            c.stroke();
+            /* The tulip: a pink crystal flower (2026-12-05
+               redesign) — three faceted petals rising from
+               the bowl, opening wider and glowing while the
+               fever runs, with two small teal crystal leaves
+               at its base in place of the old green stem. */
+            var fever = sim.feverT > 0;
+            if (fever) {
+              var hg = c.createRadialGradient(p.cx, 576, 2, p.cx, 576, 30);
+              hg.addColorStop(0, "rgba(244, 150, 190, 0.55)");
+              hg.addColorStop(1, "rgba(244, 150, 190, 0)");
+              c.fillStyle = hg;
+              c.beginPath();
+              c.arc(p.cx, 576, 30, 0, Math.PI * 2);
+              c.fill();
+            }
+            var petal = function (len, wid, ang, c0, c1) {
+              c.save();
+              c.translate(p.cx, 592);
+              c.rotate(ang);
+              var pg = c.createLinearGradient(0, 0, 0, -len);
+              pg.addColorStop(0, c1);
+              pg.addColorStop(1, c0);
+              c.fillStyle = pg;
+              c.beginPath();
+              c.moveTo(0, 0);
+              c.quadraticCurveTo(-wid, -len * 0.45, 0, -len);
+              c.quadraticCurveTo(wid, -len * 0.45, 0, 0);
+              c.fill();
+              c.strokeStyle = "rgba(255, 255, 255, 0.5)";
+              c.lineWidth = 0.8;
+              c.beginPath();
+              c.moveTo(0, -2);
+              c.lineTo(0, -len + 2);
+              c.stroke();
+              c.restore();
+            };
+            var spread = fever ? 0.82 : 0.52;
+            petal(fever ? 23 : 20, 6.4, -spread, "#f28bb4", "#d9577c");
+            petal(fever ? 23 : 20, 6.4, spread, "#f28bb4", "#d9577c");
+            petal(fever ? 30 : 26, 7.6, 0, "#ffd7e8", "#ef7ba6");
+            /* Crystal leaves. */
+            c.fillStyle = "#4aa8c4";
+            [-1, 1].forEach(function (s) {
+              c.beginPath();
+              c.moveTo(p.cx + s * 3, 592);
+              c.lineTo(p.cx + s * 11, 586);
+              c.lineTo(p.cx + s * 10, 593);
+              c.closePath();
+              c.fill();
+            });
           } else {
-            c.fillStyle = flash ? "#5a3d08" : sim.feverT > 0 ? "#b5443c" : "#7a5a21";
             c.font = "900 13px sans-serif";
             c.textAlign = "center";
             c.textBaseline = "middle";
-            c.fillText(String(sim.feverT > 0 ? p.value * 2 : p.value), p.cx, 606);
+            c.lineWidth = 2.5;
+            c.strokeStyle = "rgba(43, 26, 8, 0.65)";
+            var label = String(sim.feverT > 0 ? p.value * 2 : p.value);
+            c.strokeText(label, p.cx, 606);
+            c.fillStyle = flash ? "#fff3c4" : sim.feverT > 0 ? "#ffb59d" : "#ffe9b0";
+            c.fillText(label, p.cx, 606);
           }
         });
         /* Balls: steel with a hard highlight. */
@@ -15717,6 +15908,7 @@
         if (o) {
           box.innerHTML =
             '<div class="pin-panel-card result" style="text-align:center" aria-live="polite"><p style="margin:0;font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums">' + escHtml(T("発射 {n}発", { n: fmtNum(o.ballsTotal) })) + "</p>" +
+            '<p style="margin:0.125rem 0 0;font-size:0.875rem;font-weight:900;color:var(--dim);font-variant-numeric:tabular-nums">' + escHtml(T("有料 {n}発（無料 {m}発）", { n: fmtNum(o.shotsPaid), m: fmtNum(o.ballsTotal - o.shotsPaid) })) + "</p>" +
             (o.payout > 0
               ? '<p style="margin:0.25rem 0 0;font-size:1.25rem;font-weight:900;color:#8a6410">' + escHtml(T("払い戻し {n} コイン！", { n: fmtNum(o.payout) })) + "</p>"
               : '<p style="margin:0.25rem 0 0;font-size:1rem;font-weight:900;color:var(--dim)">' + escHtml(T("払い戻しなし…")) + "</p>") +
@@ -15849,7 +16041,7 @@
       var PK_SUIT_NAMES_JA = ["星", "ハート", "かけら", "にんじん"];
       var PK_SUIT_NAMES_EN = ["Star", "Heart", "Shard", "Carrot"];
       /* Face-card portraits by rank index (J=9, Q=10, K=11). */
-      var PK_FACE_IMGS = { 9: "assets/7c20db2cbe08d447.png", 10: "assets/5a23eaf9919f5886.webp", 11: "assets/8492fb6070939b00.png" };
+      var PK_FACE_IMGS = { 9: "assets/7c20db2cbe08d447.png", 10: "assets/5a23eaf9919f5886.webp", 11: "assets/2b23bd479e5c20a6.png" };
       /* The scenes: she sits across the table in the bar —
          waiting, dealing, and her three showdown reactions
          (frustrated with drooping ears on a player win, smug
