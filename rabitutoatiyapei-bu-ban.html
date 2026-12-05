@@ -3983,7 +3983,7 @@
                  shown only for a beaten boss by showConfirmBoss —
                  an unmet or unbeaten boss's popup carries no
                  ranking入口 (the three-stage reveal rule) -->
-            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">ランキングを見る</button>
+            <button type="button" id="cb-ranking" class="cb-rank-btn hidden">ランキング</button>
             <button type="button" id="cb-close" class="cb-close-btn hidden">とじる</button>
           </div>
         </div>
@@ -7513,7 +7513,7 @@
           (leader ? '<span class="leader"><span class="crown">' + rankCrownSvg(12) + '</span><span style="flex-shrink:0">' + T("今週1位：") + '</span><span class="who">' + escHtml(leader.name) + '</span><span style="flex-shrink:0">' + fmtTimeMs(leader.timeMs) + "</span></span>" : "") +
           "</div>" +
           '<button type="button" class="train-start" id="train-start" aria-label="' + T("訓練をはじめる") + '">' + T("訓練をはじめる") + "</button>" +
-          '<button type="button" class="train-board-btn" id="train-board" aria-label="' + T("訓練場のランキングを見る") + '">' + T("ランキングを見る") + "</button>" +
+          '<button type="button" class="train-board-btn" id="train-board" aria-label="' + T("訓練場のランキングを見る") + '">' + T("ランキング") + "</button>" +
           "</section>";
         body.innerHTML = html;
         $("train-start").addEventListener("click", function () {
@@ -10486,7 +10486,7 @@
         setText($("cb-q"), "このボスと再戦する？");
         setText($("cb-yes"), "再戦する");
         setText($("cb-no"), "やめる");
-        setText($("cb-ranking"), "ランキングを見る");
+        setText($("cb-ranking"), "ランキング");
         setText($("cb-close"), "とじる");
         /* ranking board */
         setAria($("ov-ranking"), "ランキング");
