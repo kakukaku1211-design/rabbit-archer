@@ -4542,6 +4542,7 @@
         "操作：ボタンかキーで左右移動、ジャンプは押したときに1回だけ跳びます。弓ボタン（スペース）は1回押して1発。矢を外さずに当て続けるとコンボが伸びるよ。": "Controls: move with the buttons or keys; jump leaps once per press. The bow button (Space) looses one arrow per press. Keep hitting without a miss to build your combo.",
         "退治をはじめる": "Start the hunt",
         "倒した敵：{n}": "Monsters down: {n}",
+        "撃破 {n}": "{n} defeated",
         "もう一度退治する": "Hunt again",
         "弓（押して発射）": "Bow (tap to loose)",
         "モンスターが次々現れる、60秒の退治スコアアタック。地上の敵は100点、空の敵は150点、金のスライムキングは300点。弓はタメなし：押しっぱなしで連射できます。矢は無制限です。": "A 60-second hunting score attack: monsters appear one after another and stay where they appear. Ground monsters are worth 100 points, flyers 150, and the golden Slime King 300. The bow has no charge: hold it down to rapid-fire. Arrows are unlimited.",
@@ -5087,8 +5088,13 @@
          record, kept in the slot like the rush records (and,
          like the mini records, NOT carried by the transfer
          code). Saves written before the field existed start
-         empty — nothing already earned is affected. */
-      function emptySurvival() { return { best: null, plays: 0 }; }
+         empty — nothing already earned is affected. The best
+         also keeps the kills of the run that set it (2026-12-05,
+         synced from the main build): flavour shown beside the
+         best only — the best is still judged on time alone.
+         Bests recorded before kills were stored keep
+         bestKills null and display without a kill count. */
+      function emptySurvival() { return { best: null, bestKills: null, plays: 0 }; }
       function migrateSurvival(all) {
         [1, 2, 3].forEach(function (n) {
           var s = all.slots[n];
@@ -5096,6 +5102,7 @@
           var sv = s.survival;
           if (!sv || typeof sv !== "object" || Array.isArray(sv)) { s.survival = emptySurvival(); return; }
           if (typeof sv.best !== "number" || !(sv.best > 0)) sv.best = null;
+          if (typeof sv.bestKills !== "number" || !(sv.bestKills >= 0)) sv.bestKills = null;
           if (typeof sv.plays !== "number" || !(sv.plays >= 0)) sv.plays = 0;
         });
       }
@@ -7494,6 +7501,12 @@
         if (!rh || !body) return;
         var sv = (progress && progress.survival) || emptySurvival();
         var best = typeof sv.best === "number" ? sv.best : null;
+        /* The kills of the run that set the best — shown
+           beside it for flavour only (the best is judged on
+           time alone). Null for bests recorded before kills
+           were stored with them (2026-12-05, synced from the
+           main build). */
+        var bestKills = typeof sv.bestKills === "number" ? sv.bestKills : null;
         var plays = sv.plays || 0;
         var leader = rh.leaders ? rh.leaders[RANK_SURVIVAL_BOARD] : null;
         var html = '<section aria-label="' + T("訓練場") + '">' +
@@ -7508,7 +7521,8 @@
              unchanged. */
           '<button type="button" class="mini-help-btn" id="train-help" aria-label="' + T("{name}の遊び方", { name: T("訓練場") }) + '">？</button></div>' +
           '<div class="train-best" role="status" aria-label="' + T("訓練場の自己ベスト") + '">' +
-          '<span>' + T("自己ベスト") + ' <span class="v">' + (best !== null ? fmtTimeMs(best) : "—") + "</span></span>" +
+          '<span>' + T("自己ベスト") + ' <span class="v">' + (best !== null ? fmtTimeMs(best) : "—") + "</span>" +
+          (best !== null && bestKills !== null ? '<span class="dim"> ／ ' + T("撃破 {n}", { n: bestKills }) + "</span>" : "") + "</span>" +
           '<span class="dim">' + T("挑戦回数") + ' <span class="v">' + plays + "</span></span>" +
           (leader ? '<span class="leader"><span class="crown">' + rankCrownSvg(12) + '</span><span style="flex-shrink:0">' + T("今週1位：") + '</span><span class="who">' + escHtml(leader.name) + '</span><span style="flex-shrink:0">' + fmtTimeMs(leader.timeMs) + "</span></span>" : "") +
           "</div>" +
@@ -9489,17 +9503,23 @@
       /* One finished training run （訓練場， 2026-12-04): the
          survival time joins the slot's record — the run count
          always grows, the best only when this run outlasted
-         it. No coins are paid anywhere in this mode. Mirrors
-         the main build's recordSurvivalResult. */
-      function recordSurvivalResult(ms) {
+         it. A new best also stores that run's kills beside it
+         (2026-12-05, synced from the main build); the kills
+         never affect the best itself, the board or the
+         submitted value. No coins are paid anywhere in this
+         mode. Mirrors the main build's recordSurvivalResult. */
+      function recordSurvivalResult(ms, kills) {
         if (!progress.survival || typeof progress.survival !== "object") progress.survival = emptySurvival();
         var sv = progress.survival;
         var total = Math.max(0, Math.round(ms || 0));
         var isBest = sv.best === null || total > sv.best;
-        if (isBest) sv.best = total;
+        if (isBest) {
+          sv.best = total;
+          sv.bestKills = typeof kills === "number" && kills >= 0 ? Math.round(kills) : null;
+        }
         sv.plays = (sv.plays || 0) + 1;
         var saved = saveProgress();
-        return { best: sv.best, isBest: isBest, saved: saved };
+        return { best: sv.best, bestKills: typeof sv.bestKills === "number" ? sv.bestKills : null, isBest: isBest, saved: saved };
       }
       function startRush(cid, ret) {
         var course = rushCourseById(cid);
@@ -11109,7 +11129,7 @@
         ended = true;
         releaseAllPads();
         var ms = typeof s.timeMs === "number" ? s.timeMs : Math.round(s.timeSec * 1000);
-        var res = recordSurvivalResult(ms);
+        var res = recordSurvivalResult(ms, s.kills);
         trainOver = { stats: s, ms: ms, res: res, ranks: null, fired: false };
         $("train-over-sub").textContent = T("生き延びた時間");
         $("train-over-time").textContent = fmtTimeMs(ms);
@@ -11482,6 +11502,42 @@
       });
       function releasePointerAndHeal(e) {
         padRegistry.forEach(function (r) { r.releasePointer(e.pointerId); });
+        /* Sixth report (2026-12-05, synced from the main
+           build's releaseAndHeal): the heal itself minted a
+           press. pointerup reaches this listener BEFORE the
+           matching touchend removes the lifted finger from
+           padLiveTouches, so the synchronous heal below still
+           saw that finger "down" on the pad it had just left
+           and adopted a fresh press for it — a phantom rising
+           edge a beat after every real release. Level-fed
+           pads only flickered, but モンスター大量発生 latches
+           press EDGES, so one tap on the bow loosed two
+           arrows (the latch fired ahead of the rapid-fire
+           cooldown; the sim now discards in-cooldown edges
+           too — see monStep there). The lifted finger's own
+           record therefore ends HERE, before any healing:
+           its last recorded point is the lift point this
+           very event carries, so drop the nearest live touch
+           at that point and end any adoption it holds. A
+           miss (the point drifted past the tolerance) is
+           harmless — the touchend a beat later still removes
+           the record, and the frame heal below runs against
+           the by-then-current truth; a wrong nearest match
+           can only be a second finger within 28px of the
+           lift, whose genuine press is keyed by its own
+           pointerId and untouched, and whose record the
+           next touchmove re-creates. */
+        if (e.pointerType === "touch") {
+          var bestId = null, bestD = 28 * 28;
+          padLiveTouches.forEach(function (p, id) {
+            var d = (p.x - e.clientX) * (p.x - e.clientX) + (p.y - e.clientY) * (p.y - e.clientY);
+            if (d < bestD) { bestD = d; bestId = id; }
+          });
+          if (bestId !== null) {
+            padLiveTouches.delete(bestId);
+            padRegistry.forEach(function (r) { r.releaseTouch(bestId); });
+          }
+        }
         /* The recycled-id collateral release lands here: undo
            it in the SAME beat from the live touches' current
            points (fifth report), then once more next frame for
@@ -11920,7 +11976,7 @@
           return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("ベットは1ライン2コイン（1/3/5ライン＝2/6/10コイン、フリースピンは無料で常に5ライン）。レバーを引くかスピンを押すと3つのリールが回ります。リールかボタンで1つずつ止めて、ベットしたラインで絵柄を揃えよう。かけら（クリスタルのかけら）はワイルドで、どの絵柄の代わりにもなります。当選コインはまず「ポット」に貯まります：受け取るか、ポットを賭けたダブルスピン（当選2倍・外れで消滅、1ポットに1回）で増やすか選べます。止めるタイミングが腕の見せどころ——リールは自分で止めるまで回り続けます。")) + "</p>";
         }
         if (game === "pachinko") {
-          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("1コインで玉1発。盤面の上の排出口がレールの上を左右に往復していて、発射ボタンを押すと、その瞬間に排出口がある位置から玉がまっすぐ落ちます。落とす場所とタイミングが腕の見せどころ。玉は釘に当たって落ちていき、下の入賞口に入ると書かれた数のコインが戻ります（口によって1〜2枚）。中央のチューリップに入ると大当たり！ 7秒間のフィーバーで、動いている排出口から玉が無料で自動で落ち続け、入賞の払い戻しが全部2倍になります（フィーバー中のチューリップは10枚）。所持コインが尽きたら「おわる」で精算。記録は総発射数・大当たり回数・最高払い戻しだけの個人記録です。")) + "</p>";
+          return '<p class="mh-sub" style="margin-top:0">' + escHtml(T("1コインで玉1発。盤面の上の排出口がレールの上を左右に往復していて、発射ボタンを押すと、その瞬間に排出口がある位置から玉がまっすぐ落ちます。ボタンを押し続けると約0.4秒ごとに落ち続けますが、落ちる位置は排出口の動き次第になります。落とす場所とタイミングが腕の見せどころ。玉は釘に当たって落ちていき、下の入賞口に入ると書かれた数のコインが戻ります（口によって1〜2枚）。中央のチューリップに入ると大当たり！ 7秒間のフィーバーで、動いている排出口から玉が無料で自動で落ち続け、入賞の払い戻しが全部2倍になります（フィーバー中のチューリップは10枚）。所持コインが尽きたら「おわる」で精算。記録は総発射数・大当たり回数・最高払い戻しだけの個人記録です。")) + "</p>";
         }
         if (game === "training") {
           /* The training ground's how-to (2026-12-04, synced
@@ -13451,8 +13507,10 @@
              2026-12-03 fix, ported with the model): the pad
              and keyboard latch every press EDGE, so a tap
              shorter than one frame is never dropped. A
-             latched bow press fires on the next sim step
-             even inside the hold cadence's cooldown, and
+             latched bow press fires on the next sim step —
+             since 2026-12-05 only once the 0.22s cadence
+             is ready (an edge inside the cooldown is
+             discarded; see the bow block in monStep) — and
              firing re-arms the same 0.22s cooldown; a
              latched jump press stays live for 0.15s — if K
              lands while it is fresh, the leftover becomes a
@@ -13475,9 +13533,13 @@
       var MONSTER_K_GRAVITY = 1500;
       var MONSTER_K_MAX_RISE = 320; /* ky ceiling: the main build's 372 folded onto this 480 field — head stays in the world */
       var MONSTER_BOW_INTERVAL = 0.22; /* seconds between held-bow arrows */
-      /* Input responsiveness (see the note above): a jump
-         press stays latched for this long, so a tap pressed
-         mid-air converts to a virtual hold on landing. */
+      /* Input responsiveness (see the note above): a
+         latched bow press fires on the next sim step —
+         since 2026-12-05 only once the 0.22s cadence is
+         ready (an edge inside the cooldown is discarded) —
+         and a jump press stays latched for this long, so a
+         tap pressed mid-air converts to a virtual hold on
+         landing. */
       var MONSTER_JUMP_BUFFER = 0.15; /* seconds a jump press stays latched */
       /* Spawning, old-build numbers. */
       var MONSTER_SPAWN_FIRST = 1.25; /* seconds between spawn ticks at t=0 */
@@ -13711,11 +13773,22 @@
           /* --- the bow: NO charge — while the button is
              held it rapid-fires, one plain arrow every
              0.22s. A latched press edge fires on this step
-             ahead of the cadence, so a tap is never
-             thinned by the cooldown or lost between
-             frames; firing re-arms the same 0.22s
-             cooldown, so a hold that follows keeps the
-             model's cadence --- */
+             AHEAD of the held cadence, so a tap between
+             frames is never lost — but since the sixth
+             report (2026-12-05, 一回タッチで二発) it no
+             longer fires INSIDE the cooldown: an edge that
+             arrives while the previous arrow's 0.22s is
+             still running is DISCARDED, not fired. The old
+             ahead-of-cadence rule turned any duplicated
+             press edge into a second arrow at the same
+             instant, and the pad heal (see the sixth-report
+             note at releasePointerAndHeal) could mint
+             exactly one phantom edge out of a plain tap's
+             release. One tap is now one arrow, always;
+             firing still re-arms the same 0.22s cooldown,
+             so a hold keeps the model's cadence, and the
+             release reset below still lets a fresh tap
+             after a real release fire at once --- */
           var fireArrow = function () {
             sim.arrows.push({
               x: sim.kx + 26, y: MONSTER_GY - sim.ky - 52,
@@ -13727,7 +13800,7 @@
           };
           if (sim.bowPresses > 0) {
             sim.bowPresses -= 1;
-            fireArrow();
+            if (sim.bowCd <= 0) fireArrow();
           } else if (input.bow && sim.bowCd <= 0) {
             fireArrow();
           }
@@ -15000,6 +15073,7 @@
       var PC_OUTLET_MIN = 40, PC_OUTLET_MAX = 360, PC_OUTLET_SPEED = 200;
       var PC_OUTLET_Y = 64; // rail height; balls leave at y+28
       var PC_FEVER_SECONDS = 7, PC_FEVER_INTERVAL = 0.65, PC_FEVER_TULIP_PAY = 10;
+      var PC_HOLD_REPEAT_MS = 400; /* launch button held: one drop every ~0.4s */
       var PC_CHECKPOINT_SHOTS = 10, PC_CHECKPOINT_PAYOUT = 40;
       /* The nine cups: openings along the bottom, values per
          cup, the centre one the tulip (value -1 marks it). With
@@ -15061,7 +15135,7 @@
         closeRange(); closeMonster(); closeSlot(); closePoker();
         if (!pchPlayfield) { pchPlayfield = new Image(); pchPlayfield.src = "assets/41bacb60d5dda223.webp"; }
         pch = {
-          phase: "ready", sim: pchFreshSim(), lastTap: 0, raf: 0, last: 0, acc: 0,
+          phase: "ready", sim: pchFreshSim(), lastTap: 0, holdTimer: null, raf: 0, last: 0, acc: 0,
           totals: pchZeroCounters(), banked: pchZeroCounters(),
           startWallet: walletBalance(), walletBefore: walletBalance(), bestBefore: miniOf().pachiBest,
           outcome: null, failure: null, hudKey: "", bannerShown: 0
@@ -15088,6 +15162,7 @@
       }
       function closePachinko() {
         if (pch) {
+          pchStopHoldLaunch();
           /* Leaving mid-session banks the final chunk on a
              best-effort basis (the おわる button settles
              properly onto the result panel; this covers every
@@ -15367,6 +15442,29 @@
           pchMaybeCheckpoint();
         }
       }
+      /* Hold-to-repeat (the user's ask, 2026-12-05, synced
+         from the main build): holding the launch button
+         keeps dropping balls, one every ~0.4s, each from
+         wherever the moving outlet is at that moment — the
+         tap's one-press-one-ball precision is untouched
+         (the first drop is the press itself, and letting go
+         stops the stream). The stream runs through
+         pchTapLaunch, so the fever's free drops, the
+         balance check and the checkpointing all behave
+         exactly as they do for taps; the fever's own
+         automatic drops are separate and unchanged. */
+      function pchStopHoldLaunch() {
+        if (pch && pch.holdTimer !== null) {
+          clearInterval(pch.holdTimer);
+          pch.holdTimer = null;
+        }
+      }
+      function pchStartHoldLaunch() {
+        if (!pch) return;
+        pchStopHoldLaunch();
+        pchTapLaunch();
+        pch.holdTimer = setInterval(pchTapLaunch, PC_HOLD_REPEAT_MS);
+      }
       /* ---------- drawing (the main build's board, line for line) ---------- */
       function pchDraw() {
         if (!pch) return;
@@ -15476,7 +15574,13 @@
         });
         /* Cups: a tray with its payout printed in it; the
            tulip wears its flower. A captured cup flashes
-           gold. */
+           gold. While the fever runs the printed number is
+           the DOUBLED one (the user's ask, 2026-12-05):
+           the payout was always doubled in the fever, but
+           the cups kept showing the plain 1/2/1/1…, which
+           read as if nothing had changed. The tulip prints
+           no number either way — its fever prize is the
+           flat 10 the capture popup shows. */
         PC_POCKETS.forEach(function (p, i) {
           var flash = sim.cupFlash[i] > 0;
           c.fillStyle = flash ? "#f2c14e" : p.tulip ? "#f6d9e2" : "#fbf8ef";
@@ -15511,11 +15615,11 @@
             c.lineTo(p.cx, 596);
             c.stroke();
           } else {
-            c.fillStyle = flash ? "#5a3d08" : "#7a5a21";
+            c.fillStyle = flash ? "#5a3d08" : sim.feverT > 0 ? "#b5443c" : "#7a5a21";
             c.font = "900 13px sans-serif";
             c.textAlign = "center";
             c.textBaseline = "middle";
-            c.fillText(String(p.value), p.cx, 606);
+            c.fillText(String(sim.feverT > 0 ? p.value * 2 : p.value), p.cx, 606);
           }
         });
         /* Balls: steel with a hard highlight. */
@@ -15588,6 +15692,9 @@
       }
       function pchRenderPanel() {
         if (!pch) return;
+        /* The hold-to-repeat stream lives only in play (the
+           main build stops it the same way on phase change). */
+        if (pch.phase !== "play") pchStopHoldLaunch();
         var box = $("pch-panel");
         if (pch.phase === "play") { box.innerHTML = ""; return; }
         if (pch.phase === "ready") {
@@ -15649,8 +15756,11 @@
           e.preventDefault();
           if (!pch || pch.phase !== "play") return;
           RA.unlockAudio();
-          pchTapLaunch();
+          pchStartHoldLaunch();
         });
+        launch.addEventListener("pointerup", pchStopHoldLaunch);
+        launch.addEventListener("pointercancel", pchStopHoldLaunch);
+        launch.addEventListener("pointerleave", pchStopHoldLaunch);
         launch.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         $("pch-finish").addEventListener("click", function () { pchFinishSession(); });
         $("pch-stage").addEventListener("contextmenu", function (e) { e.preventDefault(); });
