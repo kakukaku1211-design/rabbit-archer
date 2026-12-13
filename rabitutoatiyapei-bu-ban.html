@@ -19,16 +19,28 @@
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <title>ラビットアーチャー 〜にんじんクリスタルと光の矢〜</title>
     <!-- OGP / Twitter card: a shared link renders as a large card
-         with the cover-art icon (the shell's exact values). -->
+         wearing the current title key visual (assets/ogp.jpg,
+         1200x630, composed by tools/make-ogp.py from the cover
+         painting + K's standing illustration + logo). The image
+         filename is deliberately NOT the home-screen icon's:
+         app-icon.png stays the icon, and the new name also drops
+         LINE/X caches of the old square card. The published root
+         redirect page carries these exact values too
+         (tools/root-index.html). -->
     <meta property="og:title" content="ラビットアーチャー 〜にんじんクリスタルと光の矢〜" />
-    <meta property="og:description" content="〜にんじんクリスタルと光の矢〜 小さなウサギの弓使い「K」の横スクロールアクション。ブラウザですぐ遊べます" />
+    <meta property="og:description" content="小さなウサギの弓使い「K」の横スクロールアクション。ブラウザですぐ遊べます" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rabbit-archer.pages.dev/" />
-    <meta property="og:image" content="https://rabbit-archer.pages.dev/assets/app-icon.png" />
+    <meta property="og:image" content="https://rabbit-archer.pages.dev/assets/ogp.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ラビットアーチャー 〜にんじんクリスタルと光の矢〜" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ラビットアーチャー 〜にんじんクリスタルと光の矢〜" />
-    <meta name="twitter:description" content="〜にんじんクリスタルと光の矢〜 小さなウサギの弓使い「K」の横スクロールアクション。ブラウザですぐ遊べます" />
-    <meta name="twitter:image" content="https://rabbit-archer.pages.dev/assets/app-icon.png" />
+    <meta name="twitter:description" content="小さなウサギの弓使い「K」の横スクロールアクション。ブラウザですぐ遊べます" />
+    <meta name="twitter:image" content="https://rabbit-archer.pages.dev/assets/ogp.jpg" />
+    <meta name="twitter:image:alt" content="ラビットアーチャー 〜にんじんクリスタルと光の矢〜" />
     <style>
       /* First-paint ground, before the bundle's CSS arrives: the
          shell's cold-open guard — the page ground is the game's
