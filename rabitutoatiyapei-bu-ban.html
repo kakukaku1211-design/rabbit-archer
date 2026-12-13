@@ -48,7 +48,7 @@
          start reads as sky, never as a cream band. The bundle's
          theme.css (html.ra-dist) takes over from here. */
       html { background: #79bfe0; overscroll-behavior: none; }
-      body { margin: 0; background: #79bfe0; }
+      body { margin: 0; background: #79bfe0; min-height: 100dvh; }
       #ra-fallback {
         font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
         color: #fbf8ef; text-align: center; padding: 18vh 24px 0;
@@ -67,6 +67,36 @@
       // module load and answers every action from the device's
       // localStorage (local-api.ts) instead of the server.
       window.__RA_DIST__ = true;
+      // Visible-height variable, set before the bundle loads so
+      // the first paint already fits: on a landscape cold start
+      // iOS standalone reports a layout viewport taller than the
+      // area on screen (the hidden status bar's strip stays
+      // reserved), and 100dvh-sized screens ran past the visible
+      // bottom under a sky-blue band (the user's report,
+      // 2026-12-14). The visual viewport knows the visible
+      // height; the bundle's viewport.ts keeps --ra-vh current
+      // from here (resize / orientationchange / settle).
+      (function () {
+        var setVh = function () {
+          var h = Math.round(
+            (window.visualViewport && window.visualViewport.height) ||
+              window.innerHeight
+          );
+          if (h > 0) {
+            document.documentElement.style.setProperty("--ra-vh", h + "px");
+          }
+        };
+        setVh();
+        window.addEventListener("resize", setVh);
+        window.addEventListener("orientationchange", function () {
+          setVh();
+          setTimeout(setVh, 60);
+          setTimeout(setVh, 300);
+        });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", setVh);
+        }
+      })();
       // Boot hardening (the shell's __raFail, same contract): if
       // the app has not mounted within 12 seconds — bundle
       // blocked, subresource lost in a home-screen web app — the
@@ -83,14 +113,14 @@
           "<button type='button' onclick='location.reload()'>タップで再読み込み</button>";
       }, 12000);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/app-radqjbbv.css" />
+    <link rel="stylesheet" crossorigin href="./assets/app-aggpbjp3.css" />
     <!-- Classic script with defer, not a module script
          （改善4 フェーズ4): phase 3 had to rewrite this tag
          (and the beacon below) by hand when the candidate was
          placed in the distribution space; the converted form
          is now what the generator emits, so dist-candidate
          deploys as-is. -->
-    <script defer src="./assets/app-0zadt0p5.js"></script>
+    <script defer src="./assets/app-fs8az1s9.js"></script>
   </head>
   <body>
     <div data-generated-space-root="" data-generated-space-slug="rabitutoatiya">
