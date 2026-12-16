@@ -107,6 +107,36 @@
           (window.visualViewport && window.visualViewport.height) ||
             window.innerHeight
         );
+        // Portrait cold start (2026-12-16, the user's
+        // screenshot): standalone + black-translucent draws
+        // the page from the top of the screen but reports
+        // the viewport height short by the status-bar strip
+        // (797 on a 390x844 phone), leaving a 47px sky-blue
+        // band under the home screen. Mirror the bundle's
+        // correction (viewport.ts) for the first paint: in a
+        // full-width standalone portrait launch, a shortfall
+        // against the screen's long side of at most a status
+        // strip snaps to the full screen height; landscape
+        // only caps at the short side, as the bundle does.
+        var standalone =
+          (window.matchMedia &&
+            window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+        if (standalone && h > 0 && window.screen) {
+          var longSide = Math.max(window.screen.width, window.screen.height);
+          var shortSide = Math.min(window.screen.width, window.screen.height);
+          if (window.innerHeight > window.innerWidth) {
+            if (
+              window.innerWidth >= shortSide - 2 &&
+              h < longSide &&
+              longSide - h <= 80
+            ) {
+              h = longSide;
+            }
+          } else if (window.innerWidth >= longSide - 2 && h > shortSide) {
+            h = shortSide;
+          }
+        }
         if (h > 0) {
           document.documentElement.style.setProperty("--ra-vh", h + "px");
         }
@@ -134,7 +164,7 @@
          placed in the distribution space; the converted form
          is now what the generator emits, so dist-candidate
          deploys as-is. -->
-    <script defer src="./assets/app-bear3q12.js"></script>
+    <script defer src="./assets/app-cbtqv5y0.js"></script>
   </head>
   <body>
     <div data-generated-space-root="" data-generated-space-slug="rabitutoatiya">
