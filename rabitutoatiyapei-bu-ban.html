@@ -86,34 +86,29 @@
       // module load and answers every action from the device's
       // localStorage (local-api.ts) instead of the server.
       window.__RA_DIST__ = true;
-      // Visible-height variable, set before the bundle loads so
-      // the first paint already fits: on a landscape cold start
-      // iOS standalone reports a layout viewport taller than the
-      // area on screen (the hidden status bar's strip stays
-      // reserved), and 100dvh-sized screens ran past the visible
-      // bottom under a sky-blue band (the user's report,
-      // 2026-12-14). The visual viewport knows the visible
-      // height; the bundle's viewport.ts keeps --ra-vh current
-      // from here (resize / orientationchange / settle).
+      // Visible-height variable, seeded before the bundle loads
+      // so the first paint already fits: on a landscape cold
+      // start iOS standalone reports a layout viewport taller
+      // than the area on screen (the hidden status bar's strip
+      // stays reserved), and 100dvh-sized screens ran past the
+      // visible bottom under a sky-blue band (the user's
+      // report, 2026-12-14). The visual viewport knows the
+      // visible height. SEED ONLY — no listeners here: this
+      // script used to keep its own resize / orientationchange
+      // writers, and mid-rotation they wrote the OLD
+      // orientation's height over the bundle's correct value,
+      // leaving the portrait home sized by the landscape
+      // height (compressed into the top half over a blue void,
+      // the user's screenshot, 2026-12-16). The bundle's
+      // viewport.ts is the one writer from here; it measures
+      // before the first render and self-heals thereafter.
       (function () {
-        var setVh = function () {
-          var h = Math.round(
-            (window.visualViewport && window.visualViewport.height) ||
-              window.innerHeight
-          );
-          if (h > 0) {
-            document.documentElement.style.setProperty("--ra-vh", h + "px");
-          }
-        };
-        setVh();
-        window.addEventListener("resize", setVh);
-        window.addEventListener("orientationchange", function () {
-          setVh();
-          setTimeout(setVh, 60);
-          setTimeout(setVh, 300);
-        });
-        if (window.visualViewport) {
-          window.visualViewport.addEventListener("resize", setVh);
+        var h = Math.round(
+          (window.visualViewport && window.visualViewport.height) ||
+            window.innerHeight
+        );
+        if (h > 0) {
+          document.documentElement.style.setProperty("--ra-vh", h + "px");
         }
       })();
       // Boot hardening (the shell's __raFail, same contract): if
@@ -139,7 +134,7 @@
          placed in the distribution space; the converted form
          is now what the generator emits, so dist-candidate
          deploys as-is. -->
-    <script defer src="./assets/app-3byrkygs.js"></script>
+    <script defer src="./assets/app-bear3q12.js"></script>
   </head>
   <body>
     <div data-generated-space-root="" data-generated-space-slug="rabitutoatiya">
